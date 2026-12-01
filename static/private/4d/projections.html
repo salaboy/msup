@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>4D Projections &amp; Styles</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="4d-core.js"></script>
+<link rel="stylesheet" href="4d-ui.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <div id="legend"></div>
+    <div id="hint">drag to orbit · scroll to zoom · space to pause · R to reset</div>
+  </main>
+
+  <aside>
+    <h1>Projections &amp; styles</h1>
+    <p class="sub">The same tesseract, flattened and drawn five different ways.</p>
+    <p class="nav"><a href="tesseract.html">← Viewer</a> · <a href="paint.html">Paint study →</a></p>
+
+    <section>
+      <h2>Projection — 4D to 3D</h2>
+      <select id="proj">
+        <option value="persp" selected>Perspective — the usual one</option>
+        <option value="ortho">Orthographic — parallel shadow</option>
+        <option value="stereo">Stereographic — onto the 3-sphere</option>
+        <option value="section">Cross-section — a 3D slice</option>
+        <option value="shadow">Shadow — cast on a floor</option>
+      </select>
+
+      <div data-for="persp shadow">
+        <div class="row"><span>4D eye distance</span><output id="distOut"></output></div>
+        <input type="range" id="dist" min="2.6" max="12" step="0.05" value="4">
+        <div class="row"><span>W separation</span><output id="sepOut"></output></div>
+        <input type="range" id="sep" min="0" max="1.4" step="0.01" value="1">
+      </div>
+
+      <div data-for="section">
+        <div class="row"><span>slice at w</span><output id="sliceOut"></output></div>
+        <input type="range" id="slice" min="-1.6" max="1.6" step="0.01" value="0">
+        <div class="row"><span>sweep speed</span><output id="sweepOut"></output></div>
+        <input type="range" id="sweep" min="0" max="140" step="1" value="45">
+      </div>
+
+      <div data-for="stereo">
+        <div class="row"><span>arc segments</span><output id="arcOut"></output></div>
+        <input type="range" id="arc" min="1" max="24" step="1" value="14">
+      </div>
+
+      <p class="note" id="explain"></p>
+    </section>
+
+    <section>
+      <h2>Style — how it is drawn</h2>
+      <select id="style">
+        <option value="wire" selected>Wireframe — edges only</option>
+        <option value="solid">Solid — translucent faces</option>
+      </select>
+      <div data-for="persp ortho stereo shadow">
+        <div class="row"><span>motion trails</span><output id="trailOut"></output></div>
+        <input type="range" id="trail" min="0" max="160" step="1" value="0">
+      </div>
+      <label class="chk" id="vertsRow"><input type="checkbox" id="showVerts" checked>
+        <span class="swatch" style="background:#aab2c8"></span>vertices</label>
+      <div data-for="persp ortho stereo shadow">
+        <label class="chk"><input type="checkbox" id="showInner" checked>
+          <span class="swatch" style="background:var(--inner)"></span>inner cube</label>
+        <label class="chk"><input type="checkbox" id="showOuter" checked>
+          <span class="swatch" style="background:var(--outer)"></span>outer cube</label>
+        <label class="chk"><input type="checkbox" id="showLinks" checked>
+          <span class="swatch" style="background:var(--link)"></span>connecting edges</label>
+        <div class="row"><span>edge colour</span><b></b></div>
+        <select id="colorMode">
+          <option value="origin" selected>by starting cube</option>
+          <option value="current">by current w depth</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h2>Rotation</h2>
+      <select id="planeA">
+        <option value="XY" selected>A: XY — ordinary 3D spin</option>
+        <option value="XZ">A: XZ — ordinary 3D spin</option>
+        <option value="YZ">A: YZ — ordinary 3D spin</option>
+        <option value="XW">A: XW — through the 4th axis</option>
+        <option value="YW">A: YW — through the 4th axis</option>
+        <option value="ZW">A: ZW — through the 4th axis</option>
+      </select>
+      <div class="row"><span>speed A</span><output id="speedAOut"></output></div>
+      <input type="range" id="speedA" min="-60" max="60" step="1" value="11">
+      <!-- The angle is state, not a control, on this page: advance() reads and
+           writes it, and the speed slider is what you actually turn. -->
+      <input type="range" id="angleA" min="0" max="360" step="0.5" value="0" class="hide">
+
+      <div style="height:10px"></div>
+      <select id="planeB">
+        <option value="XY">B: XY — ordinary 3D spin</option>
+        <option value="XZ">B: XZ — ordinary 3D spin</option>
+        <option value="YZ">B: YZ — ordinary 3D spin</option>
+        <option value="XW">B: XW — through the 4th axis</option>
+        <option value="YW">B: YW — through the 4th axis</option>
+        <option value="ZW" selected>B: ZW — through the 4th axis</option>
+      </select>
+      <div class="row"><span>speed B</span><output id="speedBOut"></output></div>
+      <input type="range" id="speedB" min="-60" max="60" step="1" value="17">
+      <input type="range" id="angleB" min="0" max="360" step="0.5" value="0" class="hide">
+
+      <div id="orthoTag" class="tag">…</div>
+      <div class="row"><span>3D auto-spin</span><output id="spinOut"></output></div>
+      <input type="range" id="spin" min="-40" max="40" step="1" value="7">
+      <div class="btns">
+        <button id="playBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Presets</h2>
+      <div class="btns">
+        <button data-preset="compare">Perspective vs ortho</button>
+        <button data-preset="sphere">Curved edges</button>
+      </div>
+      <div class="btns">
+        <button data-preset="sweep">Slice sweep</button>
+        <button data-preset="clifford">Clifford trails</button>
+      </div>
+      <p class="note">
+        Every mode here draws the <b>same 16 vertices and 32 edges</b> under the same
+        rotation. All that changes is how the fourth coordinate is spent — on size,
+        on nothing, on curvature, or on time.
+      </p>
+    </section>
+  </aside>
+</div>
+
+<script>
+const { VERTS, EDGES, FACES, PLANES } = D4;
+
+// Which cube an edge or face belongs to. Axis 3 is w, so anything varying along
+// it is one of the eight pieces joining the two cubes.
+const EDGE_LINK  = EDGES.map(e => e.axis === 3);
+const EDGE_OUTER = EDGES.map(e => (e.a & 8) !== 0);
+const FACE_LINK  = FACES.map(f => f.axes.includes(3));
+const FACE_OUTER = FACES.map(f => (f.v[0] & 8) !== 0);
+
+const EXPLAIN = {
+  persp: '<b>Perspective.</b> Divide by distance in w, exactly as a camera divides by ' +
+         'distance in z. Whichever cube is nearer your 4D eye looks bigger, so an ' +
+         'XW/YW/ZW turn makes the inner cube swell, pass through, and become the outer one.',
+  ortho: '<b>Orthographic.</b> Drop w and keep the other three. No division, so nothing ' +
+         'swells and nothing turns inside out — both cubes stay the same size and the ' +
+         'figure folds flat through itself. This is the honest shadow; perspective is the ' +
+         'flattering one.',
+  stereo:'<b>Stereographic.</b> Inflate the tesseract onto the 3-sphere, then project from ' +
+         'the far pole. Straight edges become <b>curved arcs</b>, but angles survive intact, ' +
+         'so every corner still meets at a right angle however stretched it looks.',
+  section:'<b>Cross-section.</b> No projection at all — this is the solid you get by cutting ' +
+         'the tesseract with the flat space w = c, the way a plane cuts a cube into polygons. ' +
+         'Sweep w and a cube appears from nothing, swells, shrinks and vanishes. A flatlander ' +
+         'watching a cube fall through their plane sees exactly this.',
+  shadow: '<b>Shadow.</b> The projected 3D form above, and its own 2D shadow on the floor ' +
+         'below. Each step down loses a dimension and some truth with it — the shadow of a ' +
+         'cube is a hexagon, and this whole page is a shadow of something you cannot see.',
+};
+
+const LEGEND = {
+  cubes: '<span><i style="background:#36d6ff"></i>inner cube <em style="color:#8b93ab;font-style:normal">(w = −1)</em></span>' +
+         '<span><i style="background:#ff5fd2"></i>outer cube <em style="color:#8b93ab;font-style:normal">(w = +1)</em></span>' +
+         '<span><i style="background:#ffc14d"></i>connecting edges</span>',
+  slice: '<span><i style="background:#36d6ff"></i>slice near w = −1</span>' +
+         '<span><i style="background:#ff5fd2"></i>slice near w = +1</span>' +
+         '<span style="color:#8b93ab">the solid is the cut, not a projection</span>',
+};
+
+// ---- dom ------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const ui = {};
+['proj','style','dist','sep','slice','sweep','arc','trail','spin',
+ 'planeA','angleA','speedA','planeB','angleB','speedB',
+ 'showInner','showOuter','showLinks','showVerts','colorMode'].forEach(k => ui[k] = $(k));
+
+let playing = true;
+let viewRotX = -0.42, viewRotY = 0.6, viewSpin = 0, zoom = 1, dragging = false;
+let trails = [];                       // ring buffer, filled lazily
+
+const DEFAULTS = { dist:4, sep:1, slice:0, sweep:45, arc:14, trail:0, spin:7,
+                   angleA:0, speedA:11, angleB:0, speedB:17 };
+
+function clearTrails() { trails = VERTS.map(() => []); }
+clearTrails();
+
+function preset(name) {
+  const set = o => { for (const k in o) ui[k].value = o[k]; };
+  if (name === 'compare') {
+    ui.proj.value = 'ortho'; ui.style.value = 'wire';
+    ui.planeA.value = 'XW'; ui.planeB.value = 'ZW';
+    set({ speedA:14, speedB:0, trail:0 });
+  } else if (name === 'sphere') {
+    ui.proj.value = 'stereo'; ui.style.value = 'wire';
+    ui.planeA.value = 'XY'; ui.planeB.value = 'ZW';
+    set({ speedA:6, speedB:10, arc:14, trail:0 });
+  } else if (name === 'sweep') {
+    ui.proj.value = 'section'; ui.style.value = 'solid';
+    ui.planeA.value = 'XY'; ui.planeB.value = 'ZW';
+    set({ speedA:0, speedB:0, sweep:45 });
+  } else if (name === 'clifford') {
+    ui.proj.value = 'ortho'; ui.style.value = 'wire';
+    ui.planeA.value = 'XY'; ui.planeB.value = 'ZW';
+    set({ speedA:24, speedB:37, trail:120 });
+  }
+  clearTrails();
+  playing = true; $('playBtn').textContent = 'Pause';
+  syncVisibility();
+}
+
+document.querySelectorAll('[data-preset]').forEach(b =>
+  b.addEventListener('click', () => preset(b.dataset.preset)));
+
+$('playBtn').addEventListener('click', () => {
+  playing = !playing;
+  $('playBtn').textContent = playing ? 'Pause' : 'Play';
+});
+
+$('resetBtn').addEventListener('click', () => {
+  for (const k in DEFAULTS) ui[k].value = DEFAULTS[k];
+  ui.proj.value = 'persp'; ui.style.value = 'wire';
+  ui.planeA.value = 'XY';  ui.planeB.value = 'ZW';
+  ui.colorMode.value = 'origin';
+  ['showInner','showOuter','showLinks','showVerts'].forEach(k => ui[k].checked = true);
+  viewRotX = -0.42; viewRotY = 0.6; viewSpin = 0; zoom = 1;
+  clearTrails();
+  playing = true; $('playBtn').textContent = 'Pause';
+  syncVisibility();
+});
+
+// A control that does nothing in the current mode is hidden, not disabled — a
+// dead slider reads as a bug.
+function syncVisibility() {
+  const mode = ui.proj.value;
+  document.querySelectorAll('[data-for]').forEach(el =>
+    el.classList.toggle('hide', !el.dataset.for.split(' ').includes(mode)));
+  $('explain').innerHTML = EXPLAIN[mode];
+  $('legend').innerHTML = mode === 'section' ? LEGEND.slice : LEGEND.cubes;
+}
+
+ui.proj.addEventListener('change', () => { clearTrails(); syncVisibility(); });
+ui.style.addEventListener('change', clearTrails);
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); $('playBtn').click(); }
+  if (e.key === 'r' || e.key === 'R') $('resetBtn').click();
+});
+
+// ---- sketch ---------------------------------------------------------------
+let C = {};
+
+function setup() {
+  const stage = $('stage');
+  const cnv = createCanvas(stage.clientWidth, stage.clientHeight, WEBGL);
+  cnv.parent(stage);
+  cnv.mousePressed(() => { dragging = true; });
+  addEventListener('mouseup', () => { dragging = false; });
+  cnv.elt.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoom = constrain(zoom * (e.deltaY > 0 ? 0.94 : 1.06), 0.3, 4);
+  }, { passive: false });
+
+  C = {
+    inner: color('#36d6ff'), outer: color('#ff5fd2'),
+    link:  color('#ffc14d'), vert:  color('#aab2c8'),
+  };
+  syncVisibility();
+  // NB: do not call setAttributes() here — in p5 1.x it rebuilds the WEBGL
+  // canvas and the new element loses its .parent(), landing in <body>.
+}
+
+function windowResized() {
+  const stage = $('stage');
+  resizeCanvas(stage.clientWidth, stage.clientHeight);
+}
+
+function advance(angleEl, speedEl, dt) {
+  const speed = +speedEl.value;
+  if (playing && speed !== 0) {
+    let a = +angleEl.value + speed * dt;
+    angleEl.value = ((a % 360) + 360) % 360;
+  }
+  return radians(+angleEl.value);
+}
+
+// Sweep the slice plane back and forth across the body instead of wrapping,
+// so you see the solid grow and shrink rather than pop.
+let sweepDir = 1;
+function advanceSlice(dt) {
+  const v = +ui.sweep.value;
+  if (playing && v !== 0) {
+    let c = +ui.slice.value + sweepDir * (v / 100) * dt;
+    if (c > 1.6) { c = 1.6; sweepDir = -1; }
+    if (c < -1.6) { c = -1.6; sweepDir = 1; }
+    ui.slice.value = c;
+  }
+  return +ui.slice.value;
+}
+
+function draw() {
+  const dt = Math.min(deltaTime, 50) / 1000;
+  background('#080a10');
+
+  const angA = advance(ui.angleA, ui.speedA, dt);
+  const angB = advance(ui.angleB, ui.speedB, dt);
+  const A = PLANES[ui.planeA.value], B = PLANES[ui.planeB.value];
+  const mode = ui.proj.value, solid = ui.style.value === 'solid';
+  const S = 92 * zoom * (min(width, height) / 620);
+
+  // Rotate once; every projection below starts from these 4D points.
+  const rot = VERTS.map(v => D4.rotate(v, A, angA, B, angB));
+
+  // --- camera / orbit ---
+  if (dragging) {
+    viewRotY += (mouseX - pmouseX) * 0.01;
+    viewRotX += (mouseY - pmouseY) * 0.01;
+    viewRotX = constrain(viewRotX, -HALF_PI, HALF_PI);
+  }
+  if (playing) viewSpin += radians(+ui.spin.value) * dt;
+  const camX = viewRotX, camY = viewRotY + viewSpin;
+  rotateX(camX);
+  rotateY(camY);
+
+  if (mode === 'section') {
+    drawSection(rot, advanceSlice(dt), S, solid, camX, camY);
+  } else {
+    const pts = project(rot, mode, S);
+    if (+ui.trail.value > 0) pushTrails(pts);
+    drawTrails(S);
+    if (solid) drawSolid(rot, pts, mode, S, camX, camY);
+    else       drawWire(rot, pts, mode, S);
+    if (ui.showVerts.checked) drawVerts(pts);
+    if (mode === 'shadow') drawShadow(rot, pts, S);
+  }
+
+  syncReadouts();
+}
+
+// ---- projection -----------------------------------------------------------
+function project(rot, mode, S) {
+  const d4 = +ui.dist.value, sep = +ui.sep.value;
+  return rot.map(p => {
+    const o = mode === 'ortho'  ? D4.proj.orthographic(p)
+            : mode === 'stereo' ? D4.proj.stereographic(p)
+            :                     D4.proj.perspective(p, d4, sep);  // persp + shadow
+    return { x: o.x * S, y: o.y * S, z: o.z * S, w: o.w, k: o.k };
+  });
+}
+
+// ---- colour ---------------------------------------------------------------
+function edgeTint(i, pa, pb) {
+  if (EDGE_LINK[i]) return C.link;
+  if (ui.colorMode.value === 'current')
+    return lerpColor(C.inner, C.outer, constrain(map((pa.w + pb.w) / 2, -1.3, 1.3, 0, 1), 0, 1));
+  return EDGE_OUTER[i] ? C.outer : C.inner;
+}
+
+function edgeVisible(i) {
+  return EDGE_LINK[i] ? ui.showLinks.checked
+       : EDGE_OUTER[i] ? ui.showOuter.checked : ui.showInner.checked;
+}
+
+function strokeOf(col, alpha, weight) {
+  stroke(red(col), green(col), blue(col), alpha);
+  // strokeWeight is in PIXELS in WEBGL — it ignores the model matrix.
+  strokeWeight(weight);
+}
+
+// ---- wireframe ------------------------------------------------------------
+function drawWire(rot, pts, mode, S) {
+  noFill();
+  const segs = mode === 'stereo' ? +ui.arc.value : 1;
+
+  for (let i = 0; i < EDGES.length; i++) {
+    if (!edgeVisible(i)) continue;
+    const e = EDGES[i], p = pts[e.a], q = pts[e.b];
+    const col = edgeTint(i, p, q);
+    const near = (p.k + q.k) / 2;
+    strokeOf(col, EDGE_LINK[i] ? 170 : constrain(90 + near * 95, 70, 255),
+             constrain(near * (EDGE_LINK[i] ? 1.5 : 2.1), 0.9, 6));
+
+    if (segs === 1) {
+      line(p.x, p.y, p.z, q.x, q.y, q.z);
+    } else {
+      // On the 3-sphere a straight 4D edge is a great arc. Drawing it as one
+      // straight line would throw away the only thing this mode shows.
+      beginShape();
+      for (let s = 0; s <= segs; s++) {
+        const m = D4.proj.stereographic(D4.slerp(rot[e.a], rot[e.b], s / segs));
+        vertex(m.x * S, m.y * S, m.z * S);
+      }
+      endShape();
+    }
+  }
+}
+
+function drawVerts(pts) {
+  noStroke();
+  for (let i = 0; i < 16; i++) {
+    const outer = (i & 8) !== 0;
+    if (outer ? !ui.showOuter.checked : !ui.showInner.checked) continue;
+    const p = pts[i];
+    const col = ui.colorMode.value === 'current'
+      ? lerpColor(C.inner, C.outer, constrain(map(p.w, -1.3, 1.3, 0, 1), 0, 1))
+      : (outer ? C.outer : C.inner);
+    fill(red(col), green(col), blue(col), 235);
+    push();
+    translate(p.x, p.y, p.z);
+    sphere(constrain(p.k * 3.0, 1.8, 9), 10, 8);
+    pop();
+  }
+}
+
+// ---- solid ----------------------------------------------------------------
+// WebGL alpha blending is not order-independent, so translucent faces must be
+// drawn back to front. Depth testing is switched off for the pass: with it on,
+// a nearer face would reject the ones behind it and nothing would blend.
+function drawSolid(rot, pts, mode, S, camX, camY) {
+  const gl = drawingContext;
+  gl.disable(gl.DEPTH_TEST);
+
+  const quads = [];
+  for (let i = 0; i < FACES.length; i++) {
+    const vis = FACE_LINK[i] ? ui.showLinks.checked
+              : FACE_OUTER[i] ? ui.showOuter.checked : ui.showInner.checked;
+    if (!vis) continue;
+    const f = FACES[i];
+    for (const patch of facePatches(f, rot, pts, mode, S)) {
+      let z = 0;
+      for (const p of patch) z += D4.viewZ(p.x, p.y, p.z, camX, camY);
+      quads.push({ patch, z: z / patch.length, i });
+    }
+  }
+  quads.sort((a, b) => a.z - b.z);          // far (−z) first
+
+  // A subdivided face would otherwise show its internal grid as seams, so the
+  // outline is only drawn when the patch IS the face.
+  const seamless = mode === 'stereo';
+  for (const q of quads) {
+    const col = FACE_LINK[q.i] ? C.link : (FACE_OUTER[q.i] ? C.outer : C.inner);
+    fill(red(col), green(col), blue(col), seamless ? 26 : 42);
+    if (seamless) noStroke(); else strokeOf(col, 120, 1);
+    beginShape();
+    for (const p of q.patch) vertex(p.x, p.y, p.z);
+    endShape(CLOSE);
+  }
+
+  // Edges still carry the shape under stereographic, so draw them on top.
+  if (seamless) drawWire(rot, pts, mode, S);
+
+  gl.enable(gl.DEPTH_TEST);
+}
+
+// One quad per face, except under stereographic, where the face is a curved
+// patch on the sphere and gets subdivided by spherical bilinear interpolation.
+function facePatches(f, rot, pts, mode, S) {
+  if (mode !== 'stereo') return [f.v.map(i => pts[i])];
+
+  const n = 3, out = [];
+  const at = (s, t) => {
+    const e0 = D4.slerp(rot[f.v[0]], rot[f.v[1]], s);
+    const e1 = D4.slerp(rot[f.v[3]], rot[f.v[2]], s);
+    const m  = D4.proj.stereographic(D4.slerp(e0, e1, t));
+    return { x: m.x * S, y: m.y * S, z: m.z * S };
+  };
+  for (let a = 0; a < n; a++) {
+    for (let b = 0; b < n; b++) {
+      out.push([at(a/n, b/n), at((a+1)/n, b/n), at((a+1)/n, (b+1)/n), at(a/n, (b+1)/n)]);
+    }
+  }
+  return out;
+}
+
+// ---- cross-section --------------------------------------------------------
+function drawSection(rot, c, S, solid, camX, camY) {
+  const s = D4.slice(rot, c);
+  const col = lerpColor(C.inner, C.outer, constrain(map(c, -1.2, 1.2, 0, 1), 0, 1));
+  const sc = p => ({ x: p.x * S, y: p.y * S, z: p.z * S });
+
+  if (solid) {
+    const gl = drawingContext;
+    gl.disable(gl.DEPTH_TEST);
+    const polys = s.polys
+      .map(ring => ring.map(sc))
+      .map(ring => ({ ring, z: ring.reduce((a, p) => a + D4.viewZ(p.x, p.y, p.z, camX, camY), 0) / ring.length }))
+      .sort((a, b) => a.z - b.z);
+    for (const p of polys) {
+      fill(red(col), green(col), blue(col), 46);
+      strokeOf(col, 150, 1.2);
+      beginShape();
+      for (const v of p.ring) vertex(v.x, v.y, v.z);
+      endShape(CLOSE);
+    }
+    gl.enable(gl.DEPTH_TEST);
+  } else {
+    noFill();
+    strokeOf(col, 235, 2.2);
+    for (const [a, b] of s.edges) {
+      const p = sc(a), q = sc(b);
+      line(p.x, p.y, p.z, q.x, q.y, q.z);
+    }
+  }
+
+  if (ui.showVerts.checked) {
+    noStroke();
+    fill(red(col), green(col), blue(col), 235);
+    for (const v of s.verts) {
+      const p = sc(v);
+      push(); translate(p.x, p.y, p.z); sphere(3, 10, 8); pop();
+    }
+  }
+
+  // Ghost of the whole figure, so the slice reads as a cut through something.
+  noFill();
+  strokeOf(C.vert, 34, 1);
+  const ghost = rot.map(p => D4.proj.orthographic(p));
+  for (let i = 0; i < EDGES.length; i++) {
+    const a = ghost[EDGES[i].a], b = ghost[EDGES[i].b];
+    line(a.x*S, a.y*S, a.z*S, b.x*S, b.y*S, b.z*S);
+  }
+}
+
+// ---- shadow ---------------------------------------------------------------
+// A second, flatter projection one dimension down: the 3D form keeps its
+// height, the shadow does not. Fixed floor so it does not jitter frame to
+// frame as the figure breathes.
+function drawShadow(rot, pts, S) {
+  const floorY = 2.5 * S, half = 2.4 * S;
+
+  noFill();
+  strokeOf(C.vert, 26, 1);
+  for (let i = -4; i <= 4; i++) {
+    const t = (i / 4) * half;
+    line(-half, floorY, t, half, floorY, t);
+    line(t, floorY, -half, t, floorY, half);
+  }
+
+  for (let i = 0; i < EDGES.length; i++) {
+    if (!edgeVisible(i)) continue;
+    const e = EDGES[i], p = pts[e.a], q = pts[e.b];
+    strokeOf(C.vert, 90, 1.4);
+    line(p.x, floorY, p.z, q.x, floorY, q.z);
+  }
+
+  // Faint droppers, so you can see which point casts which.
+  strokeOf(C.vert, 24, 1);
+  for (let i = 0; i < 16; i++) {
+    const outer = (i & 8) !== 0;
+    if (outer ? !ui.showOuter.checked : !ui.showInner.checked) continue;
+    line(pts[i].x, pts[i].y, pts[i].z, pts[i].x, floorY, pts[i].z);
+  }
+}
+
+// ---- trails ---------------------------------------------------------------
+// Positions are banked in MODEL space, before the camera rotation, so orbiting
+// the view does not smear the tail. (Fading the background each frame would.)
+function pushTrails(pts) {
+  if (!playing) return;
+  const n = +ui.trail.value;
+  for (let i = 0; i < 16; i++) {
+    trails[i].push({ x: pts[i].x, y: pts[i].y, z: pts[i].z });
+    if (trails[i].length > n) trails[i].splice(0, trails[i].length - n);
+  }
+}
+
+function drawTrails(S) {
+  const n = +ui.trail.value;
+  if (n === 0) return;
+  noFill();
+  for (let i = 0; i < 16; i++) {
+    const outer = (i & 8) !== 0;
+    if (outer ? !ui.showOuter.checked : !ui.showInner.checked) continue;
+    const t = trails[i], col = outer ? C.outer : C.inner;
+    for (let j = 1; j < t.length; j++) {
+      const f = j / t.length;                 // oldest faintest
+      strokeOf(col, 10 + f * 120, 0.6 + f * 1.1);
+      line(t[j-1].x, t[j-1].y, t[j-1].z, t[j].x, t[j].y, t[j].z);
+    }
+  }
+}
+
+// ---- readouts -------------------------------------------------------------
+function syncReadouts() {
+  $('speedAOut').textContent = (+ui.speedA.value).toFixed(0) + '°/s';
+  $('speedBOut').textContent = (+ui.speedB.value).toFixed(0) + '°/s';
+  $('distOut').textContent   = (+ui.dist.value).toFixed(2);
+  $('sepOut').textContent    = (+ui.sep.value).toFixed(2);
+  $('sliceOut').textContent  = (+ui.slice.value).toFixed(2);
+  $('sweepOut').textContent  = (+ui.sweep.value).toFixed(0);
+  $('arcOut').textContent    = (+ui.arc.value).toFixed(0);
+  $('trailOut').textContent  = +ui.trail.value === 0 ? 'off' : (+ui.trail.value).toFixed(0) + ' frames';
+  $('spinOut').textContent   = (+ui.spin.value).toFixed(0) + '°/s';
+
+  const A = PLANES[ui.planeA.value], B = PLANES[ui.planeB.value];
+  const shares = A.some(i => B.includes(i));
+  const tag = $('orthoTag');
+  tag.classList.toggle('on', !shares);
+  tag.textContent = shares
+    ? `${ui.planeA.value} and ${ui.planeB.value} share an axis — rotations fight`
+    : `${ui.planeA.value} ⟂ ${ui.planeB.value} — true 4D double rotation`;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tesseract Viewer</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+<script src="4d-core.js"></script>
+<link rel="stylesheet" href="4d-ui.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <div id="legend">
+      <span><i style="background:#36d6ff"></i>inner cube <em style="color:#8b93ab;font-style:normal">(w = −1)</em></span>
+      <span><i style="background:#ff5fd2"></i>outer cube <em style="color:#8b93ab;font-style:normal">(w = +1)</em></span>
+      <span><i style="background:#ffc14d"></i>connecting edges</span>
+    </div>
+    <div id="hint">drag to orbit · scroll to zoom · space to pause · R to reset</div>
+  </main>
+
+  <aside>
+    <h1>Tesseract</h1>
+    <p class="sub">Two cubes joined corner to corner across a fourth axis.</p>
+    <p class="nav"><a href="projections.html">Projections</a> · <a href="paint.html">Paint study</a></p>
+
+    <section>
+      <h2>Rotation plane A</h2>
+      <select id="planeA">
+        <option value="XY" selected>XY — ordinary 3D spin</option>
+        <option value="XZ">XZ — ordinary 3D spin</option>
+        <option value="YZ">YZ — ordinary 3D spin</option>
+        <option value="XW">XW — through the 4th axis</option>
+        <option value="YW">YW — through the 4th axis</option>
+        <option value="ZW">ZW — through the 4th axis</option>
+      </select>
+      <div class="row"><span>angle</span><output id="angleAOut"></output></div>
+      <input type="range" id="angleA" min="0" max="360" step="0.5" value="0">
+      <div class="row"><span>speed</span><output id="speedAOut"></output></div>
+      <input type="range" id="speedA" min="-60" max="60" step="1" value="11">
+    </section>
+
+    <section>
+      <h2>Rotation plane B</h2>
+      <select id="planeB">
+        <option value="XY">XY — ordinary 3D spin</option>
+        <option value="XZ">XZ — ordinary 3D spin</option>
+        <option value="YZ">YZ — ordinary 3D spin</option>
+        <option value="XW">XW — through the 4th axis</option>
+        <option value="YW">YW — through the 4th axis</option>
+        <option value="ZW" selected>ZW — through the 4th axis</option>
+      </select>
+      <div class="row"><span>angle</span><output id="angleBOut"></output></div>
+      <input type="range" id="angleB" min="0" max="360" step="0.5" value="0">
+      <div class="row"><span>speed</span><output id="speedBOut"></output></div>
+      <input type="range" id="speedB" min="-60" max="60" step="1" value="17">
+      <div id="orthoTag" class="tag">…</div>
+      <div class="btns">
+        <button id="playBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projection</h2>
+      <div class="row"><span>4D eye distance</span><output id="distOut"></output></div>
+      <input type="range" id="dist" min="2.6" max="12" step="0.05" value="4">
+      <div class="row"><span>W separation</span><output id="sepOut"></output></div>
+      <input type="range" id="sep" min="0" max="1.4" step="0.01" value="1">
+      <div class="row"><span>3D auto-spin</span><output id="spinOut"></output></div>
+      <input type="range" id="spin" min="-40" max="40" step="1" value="7">
+    </section>
+
+    <section>
+      <h2>Show</h2>
+      <label class="chk"><input type="checkbox" id="showInner" checked>
+        <span class="swatch" style="background:var(--inner)"></span>inner cube</label>
+      <label class="chk"><input type="checkbox" id="showOuter" checked>
+        <span class="swatch" style="background:var(--outer)"></span>outer cube</label>
+      <label class="chk"><input type="checkbox" id="showLinks" checked>
+        <span class="swatch" style="background:var(--link)"></span>connecting edges</label>
+      <label class="chk"><input type="checkbox" id="showVerts" checked>
+        <span class="swatch" style="background:#555c72"></span>vertices</label>
+      <label class="chk"><input type="checkbox" id="showAxes">
+        <span class="swatch" style="background:linear-gradient(90deg,#ff7a6b 0 33%,#8ae86b 33% 66%,#9b8cff 66%)"></span>axes per cube (X Y Z)</label>
+      <div class="row"><span>edge colour</span><b></b></div>
+      <select id="colorMode">
+        <option value="origin" selected>by starting cube</option>
+        <option value="current">by current w depth</option>
+      </select>
+    </section>
+
+    <section>
+      <h2>Presets</h2>
+      <div class="btns">
+        <button data-preset="double">Double rotation</button>
+        <button data-preset="xw">XW only</button>
+        <button data-preset="still">Hold still</button>
+      </div>
+      <p class="note">
+        <b>Why it turns inside out.</b> Rotating in <b>XW</b>, <b>YW</b> or <b>ZW</b>
+        swaps which cube is nearer your 4D eye, so the small inner cube swells,
+        passes through, and becomes the outer one. The eight yellow edges never
+        stretch or break — in 4D they are all the same length.
+      </p>
+      <p class="note">
+        Pick two planes that share no axis (XY+ZW, XZ+YW, XW+YZ) and you get a true
+        4D <b>double rotation</b>: both turn at once, and nothing stays still.
+      </p>
+    </section>
+  </aside>
+</div>
+
+<script>
+// Geometry, rotation and projection maths live in 4d-core.js, shared with
+// projections.html. This file is just the sketch and its panel.
+const { VERTS, EDGES, PLANES, GLYPHS, AXIS_COL, AXIS_CH } = D4;
+
+// Rotate a 4D point in both chosen planes, project 4D -> 3D (perspective along
+// w), and scale to pixels. Every point must go through this individually — the
+// w-perspective is non-linear, so directions cannot be transformed in bulk.
+function xform(v, A, angA, B, angB, d4, sep, S) {
+  const p = D4.proj.perspective(D4.rotate(v, A, angA, B, angB), d4, sep);
+  return { x: p.x * S, y: p.y * S, z: p.z * S, w: p.w, k: p.k };
+}
+
+function glyph(ch, size) {
+  for (const poly of GLYPHS[ch]) {
+    for (let i = 0; i < poly.length - 1; i++) {
+      line((poly[i][0]     - 0.5) * size, -(poly[i][1]     - 0.5) * size, 0,
+           (poly[i + 1][0] - 0.5) * size, -(poly[i + 1][1] - 0.5) * size, 0);
+    }
+  }
+}
+
+// An X/Y/Z triad at one cube's centre. Both cubes are axis-aligned in 4D, so
+// any difference you see between the two triads is the projection talking.
+function drawTriad(wc, A, angA, B, angB, d4, sep, S, camX, camY) {
+  const L = 0.62;
+  const o = xform([0, 0, 0, wc], A, angA, B, angB, d4, sep, S);
+  for (let i = 0; i < 3; i++) {
+    const v = [0, 0, 0, wc];
+    v[i] = L;
+    const t = xform(v, A, angA, B, angB, d4, sep, S);
+    const col = color(AXIS_COL[i]);
+    stroke(red(col), green(col), blue(col), 220);
+    strokeWeight(1.7);
+    line(o.x, o.y, o.z, t.x, t.y, t.z);
+
+    // Label just past the tip, counter-rotated so it always faces the camera.
+    const e = 1.2;
+    push();
+    translate(o.x + (t.x - o.x) * e, o.y + (t.y - o.y) * e, o.z + (t.z - o.z) * e);
+    rotateY(-camY);
+    rotateX(-camX);
+    strokeWeight(1.5);
+    glyph(AXIS_CH[i], 11);
+    pop();
+  }
+}
+
+// ---- dom ------------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const ui = {};
+['planeA','angleA','speedA','planeB','angleB','speedB','dist','sep','spin',
+ 'showInner','showOuter','showLinks','showVerts','showAxes','colorMode'].forEach(k => ui[k] = $(k));
+
+let playing = true;
+let viewRotX = -0.42, viewRotY = 0.6, viewSpin = 0, zoom = 1, dragging = false;
+
+const DEFAULTS = { angleA:0, speedA:11, angleB:0, speedB:17, dist:4, sep:1, spin:7 };
+
+function preset(name) {
+  if (name === 'double') {
+    ui.planeA.value = 'XY'; ui.planeB.value = 'ZW';
+    ui.speedA.value = 11;   ui.speedB.value = 17;
+  } else if (name === 'xw') {
+    ui.planeA.value = 'XW'; ui.planeB.value = 'ZW';
+    ui.speedA.value = 14;   ui.speedB.value = 0;
+  } else if (name === 'still') {
+    ui.speedA.value = 0; ui.speedB.value = 0; ui.spin.value = 0;
+  }
+  playing = true; $('playBtn').textContent = 'Pause';
+}
+
+document.querySelectorAll('[data-preset]').forEach(b =>
+  b.addEventListener('click', () => preset(b.dataset.preset)));
+
+$('playBtn').addEventListener('click', () => {
+  playing = !playing;
+  $('playBtn').textContent = playing ? 'Pause' : 'Play';
+});
+
+$('resetBtn').addEventListener('click', () => {
+  for (const k in DEFAULTS) ui[k].value = DEFAULTS[k];
+  ui.planeA.value = 'XY'; ui.planeB.value = 'ZW';
+  viewRotX = -0.42; viewRotY = 0.6; viewSpin = 0; zoom = 1;
+  playing = true; $('playBtn').textContent = 'Pause';
+});
+
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space') { e.preventDefault(); $('playBtn').click(); }
+  if (e.key === 'r' || e.key === 'R') $('resetBtn').click();
+});
+
+// ---- sketch ---------------------------------------------------------------
+let C = {};
+
+function setup() {
+  const stage = $('stage');
+  const cnv = createCanvas(stage.clientWidth, stage.clientHeight, WEBGL);
+  cnv.parent(stage);
+  cnv.mousePressed(() => { dragging = true; });
+  addEventListener('mouseup', () => { dragging = false; });
+  cnv.elt.addEventListener('wheel', e => {
+    e.preventDefault();
+    zoom = constrain(zoom * (e.deltaY > 0 ? 0.94 : 1.06), 0.3, 4);
+  }, { passive: false });
+
+  C = {
+    inner: color('#36d6ff'), outer: color('#ff5fd2'),
+    link:  color('#ffc14d'), vert:  color('#aab2c8'),
+  };
+  // NB: do not call setAttributes() here — in p5 1.x it rebuilds the WEBGL
+  // canvas and the new element loses its .parent(), landing in <body>.
+}
+
+function windowResized() {
+  const stage = $('stage');
+  resizeCanvas(stage.clientWidth, stage.clientHeight);
+}
+
+function advance(angleEl, speedEl, dt) {
+  const speed = +speedEl.value;
+  if (playing && speed !== 0) {
+    let a = +angleEl.value + speed * dt;
+    angleEl.value = ((a % 360) + 360) % 360;
+  }
+  return radians(+angleEl.value);
+}
+
+function draw() {
+  const dt = Math.min(deltaTime, 50) / 1000;
+  background('#080a10');
+
+  const angA = advance(ui.angleA, ui.speedA, dt);
+  const angB = advance(ui.angleB, ui.speedB, dt);
+  const A = PLANES[ui.planeA.value];
+  const B = PLANES[ui.planeB.value];
+  const d4 = +ui.dist.value, sep = +ui.sep.value;
+  const S = 92 * zoom * (min(width, height) / 620);
+
+  // --- transform + project 4D -> 3D (perspective along w), straight to pixels ---
+  const pts = VERTS.map(v => xform(v, A, angA, B, angB, d4, sep, S));
+
+  // --- camera / orbit ---
+  if (dragging) {
+    viewRotY += (mouseX - pmouseX) * 0.01;
+    viewRotX += (mouseY - pmouseY) * 0.01;
+    viewRotX = constrain(viewRotX, -HALF_PI, HALF_PI);
+  }
+  if (playing) viewSpin += radians(+ui.spin.value) * dt;
+
+  const camX = viewRotX, camY = viewRotY + viewSpin;
+  rotateX(camX);
+  rotateY(camY);
+
+  const byDepth = ui.colorMode.value === 'current';
+  const showInner = ui.showInner.checked, showOuter = ui.showOuter.checked;
+  const showLinks = ui.showLinks.checked;
+
+  // --- edges ---
+  noFill();
+  for (const e of EDGES) {
+    const isLink = e.axis === 3;
+    const outer = (e.a & 8) !== 0;          // both ends share w when axis !== 3
+    if (isLink ? !showLinks : (outer ? !showOuter : !showInner)) continue;
+
+    const p = pts[e.a], q = pts[e.b];
+    let col;
+    if (isLink)          col = C.link;
+    else if (byDepth)    col = lerpColor(C.inner, C.outer, constrain(map((p.w + q.w) / 2, -1.3, 1.3, 0, 1), 0, 1));
+    else                 col = outer ? C.outer : C.inner;
+
+    const near = (p.k + q.k) / 2;
+    stroke(red(col), green(col), blue(col), isLink ? 170 : constrain(90 + near * 95, 70, 255));
+    // strokeWeight is in PIXELS in WEBGL — it ignores the model matrix.
+    strokeWeight(constrain(near * (isLink ? 1.5 : 2.1), 0.9, 6));
+    line(p.x, p.y, p.z, q.x, q.y, q.z);
+  }
+
+  // --- vertices ---
+  if (ui.showVerts.checked) {
+    noStroke();
+    for (let i = 0; i < 16; i++) {
+      const outer = (i & 8) !== 0;
+      if (outer ? !showOuter : !showInner) continue;
+      const p = pts[i];
+      const col = byDepth
+        ? lerpColor(C.inner, C.outer, constrain(map(p.w, -1.3, 1.3, 0, 1), 0, 1))
+        : (outer ? C.outer : C.inner);
+      fill(red(col), green(col), blue(col), 235);
+      push();
+      translate(p.x, p.y, p.z);
+      sphere(constrain(p.k * 3.0, 1.8, 9), 10, 8);
+      pop();
+    }
+  }
+
+  // --- per-cube axis triads ---
+  if (ui.showAxes.checked) {
+    noFill();
+    if (showInner) drawTriad(-1, A, angA, B, angB, d4, sep, S, camX, camY);
+    if (showOuter) drawTriad(+1, A, angA, B, angB, d4, sep, S, camX, camY);
+  }
+
+  syncReadouts();
+}
+
+function syncReadouts() {
+  $('angleAOut').textContent = (+ui.angleA.value).toFixed(0) + '°';
+  $('angleBOut').textContent = (+ui.angleB.value).toFixed(0) + '°';
+  $('speedAOut').textContent = (+ui.speedA.value).toFixed(0) + '°/s';
+  $('speedBOut').textContent = (+ui.speedB.value).toFixed(0) + '°/s';
+  $('distOut').textContent   = (+ui.dist.value).toFixed(2);
+  $('sepOut').textContent    = (+ui.sep.value).toFixed(2);
+  $('spinOut').textContent   = (+ui.spin.value).toFixed(0) + '°/s';
+
+  const A = PLANES[ui.planeA.value], B = PLANES[ui.planeB.value];
+  const shares = A.some(i => B.includes(i));
+  const tag = $('orthoTag');
+  tag.classList.toggle('on', !shares);
+  tag.textContent = shares
+    ? `${ui.planeA.value} and ${ui.planeB.value} share an axis — rotations fight`
+    : `${ui.planeA.value} ⟂ ${ui.planeB.value} — true 4D double rotation`;
+}
+</script>
+</body>
+</html>

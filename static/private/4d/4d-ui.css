@@ -1,0 +1,78 @@
+/* 4d-ui.css — shared chrome for the 4D viewer pages.
+   Canvas on the left, control panel on the right, stacking under 760px. */
+:root{
+  --bg:#080a10; --panel:#101420; --line:#232a3c; --fg:#e7ebf5; --dim:#8b93ab;
+  --inner:#36d6ff; --outer:#ff5fd2; --link:#ffc14d; --accent:#7c6cff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow:hidden;
+}
+#app{display:flex; height:100vh; width:100vw}
+#stage{flex:1; position:relative; min-width:0; cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block}
+#hint{
+  position:absolute; left:16px; bottom:14px; color:var(--dim);
+  font-size:12px; letter-spacing:.02em; pointer-events:none; user-select:none;
+}
+#legend{
+  position:absolute; left:16px; top:14px; font-size:12px; line-height:1.9;
+  pointer-events:none; user-select:none;
+}
+#legend span{display:block}
+#legend i{display:inline-block; width:20px; height:3px; border-radius:2px;
+  vertical-align:middle; margin-right:8px}
+
+aside{
+  width:312px; flex:0 0 312px; background:var(--panel);
+  border-left:1px solid var(--line); overflow-y:auto; padding:18px 18px 40px;
+}
+h1{font-size:15px; margin:0 0 2px; letter-spacing:.01em}
+.sub{color:var(--dim); font-size:12px; margin:0 0 18px}
+section{border-top:1px solid var(--line); padding:14px 0 4px}
+h2{font-size:11px; text-transform:uppercase; letter-spacing:.09em;
+   color:var(--dim); margin:0 0 10px; font-weight:600}
+.row{display:flex; justify-content:space-between; align-items:baseline;
+     font-size:12px; color:var(--dim); margin:10px 0 3px}
+.row b{color:var(--fg); font-weight:500}
+output{font-variant-numeric:tabular-nums; color:var(--fg)}
+select{
+  width:100%; background:#0b0e16; color:var(--fg); border:1px solid var(--line);
+  border-radius:6px; padding:7px 8px; font:inherit; font-size:13px;
+}
+input[type=range]{width:100%; margin:0; accent-color:var(--accent); height:20px}
+label.chk{display:flex; align-items:center; gap:9px; margin:9px 0; font-size:13px; cursor:pointer}
+label.chk input{accent-color:var(--accent); width:15px; height:15px}
+.swatch{width:12px; height:12px; border-radius:3px; flex:0 0 12px}
+.btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+button{
+  flex:1 1 auto; background:#19203045; color:var(--fg); border:1px solid var(--line);
+  border-radius:6px; padding:8px 10px; font:inherit; font-size:12px; cursor:pointer;
+}
+button:hover{border-color:var(--accent); background:#7c6cff1a}
+.tag{
+  display:inline-block; font-size:11px; padding:3px 8px; border-radius:99px;
+  border:1px solid var(--line); color:var(--dim); margin-top:10px;
+}
+.tag.on{color:var(--accent); border-color:var(--accent); background:#7c6cff14}
+.note{color:var(--dim); font-size:12px; margin:14px 0 0}
+.note b{color:var(--fg); font-weight:500}
+
+/* Controls that only apply to some projection modes are hidden, not disabled —
+   a dead slider reads as broken. */
+.hide{display:none !important}
+/* Link between the two pages, parked at the top of the panel. */
+.nav{font-size:12px; margin:0 0 14px}
+.nav a{color:var(--accent); text-decoration:none}
+.nav a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  body{overflow:auto}
+  #app{flex-direction:column; height:auto}
+  #stage{height:62vh; flex:none}
+  aside{width:100%; flex:none; border-left:none; border-top:1px solid var(--line)}
+}
