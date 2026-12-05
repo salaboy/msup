@@ -1,4 +1,4 @@
-/* app.js — state, filters, panel and the list / sheet / queue views. */
+/* app.js — collection header, the term table, filters and the detail drawer. */
 
 (function () {
   var S = window.SWNS;
@@ -8,17 +8,85 @@
 
   var GROUP = {};
   S.groups.forEach(function (g) { GROUP[g.id] = g; });
-  GROUP.core = { id: 'core', label: 'The collection', color: '#ece8df', blurb: S.thesis };
+  GROUP.core = { id: 'core', label: 'The collection', color: '#ece8df', blurb: '' };
+
+  /* Canonical group order, so sorting by group follows 00-core.js rather than
+   * the alphabet. */
+  var GORDER = {};
+  S.groups.forEach(function (g, i) { GORDER[g.id] = i; });
+
+  /* The thesis node is rendered as the page header, never as a table row. */
+  var COLLECTION = 'collection';
+  function listable(t) { return t.id !== COLLECTION; }
+
+  /* ---------- adjacency, paths, bridges ---------- */
+
+  /* `related` is declared per-term and one-directional in the data; the graph it
+   * describes is undirected, so both ends are recorded here. Ids that don't
+   * resolve are dropped, as are self-links. */
+  var ADJ = (function () {
+    var a = {}, terms = T.filter(listable);
+    terms.forEach(function (t) { a[t.id] = {}; });
+    terms.forEach(function (t) {
+      (t.related || []).forEach(function (r) {
+        if (r === t.id || !a[r]) return;
+        a[t.id][r] = 1;
+        a[r][t.id] = 1;
+      });
+    });
+    return a;
+  })();
+
+  function neighbours(id) { return Object.keys(ADJ[id] || {}); }
+
+  /* Plain BFS. 78 nodes, 213 edges, diameter 6 — no caching needed. Returns the
+   * id chain including both ends, or null if the two are not connected (they
+   * always are today, but a future edit to `related` could isolate one). */
+  function shortestPath(from, to) {
+    if (from === to) return [from];
+    var prev = {}, seen = {}, queue = [from];
+    seen[from] = 1;
+    while (queue.length) {
+      var cur = queue.shift();
+      var ns = neighbours(cur);
+      for (var i = 0; i < ns.length; i++) {
+        var n = ns[i];
+        if (seen[n]) continue;
+        seen[n] = 1;
+        prev[n] = cur;
+        if (n === to) {
+          var path = [to], c = to;
+          while (c !== from) { c = prev[c]; path.unshift(c); }
+          return path;
+        }
+        queue.push(n);
+      }
+    }
+    return null;
+  }
+
+  /* Terms adjacent to two or more of the picks. These are the real find: 80% of
+   * triples have no direct edge between any pair, but 64% have a bridge. */
+  function bridgesFor(ids) {
+    return T.filter(listable).filter(function (t) {
+      if (ids.indexOf(t.id) >= 0) return false;
+      var hits = 0;
+      ids.forEach(function (x) { if (ADJ[t.id] && ADJ[t.id][x]) hits++; });
+      return hits >= 2;
+    });
+  }
 
   var state = {
-    view: 'graph',
+    tab: 'dict',       // dict | combine
+    picks: [],         // combine: up to 3 term ids
     q: '',
     groups: {},        // empty = all
     tier: 'all',       // all | reel
     use: 'all',
     line: 'all',
     todoOnly: false,
-    selected: 'collection'
+    selected: null,
+    sort: { key: 'group', dir: 1 }
   };
 
   var $ = function (s) { return document.querySelector(s); };
@@ -30,53 +98,38 @@
     });
   }
 
-  /* ---------- graph construction ---------- */
+  /* ---------- collection header ---------- */
 
-  function buildGraph() {
-    var nodes = [], links = [];
-    var gl = S.groups;
+  function renderHeader() {
+    var c = byId[COLLECTION];
+    if (c) {
+      var paras = c.notes.split('\n\n');
+      /* The first two paragraphs are the description proper; anything after is
+       * working guidance (which words are reel-safe, and so on) and starts
+       * folded so the table stays above the fold. */
+      var lead = paras.slice(0, 2), rest = paras.slice(2);
+      var h = lead.map(function (p) { return '<p class="thesis">' + esc(p) + '</p>'; });
+      if (rest.length) {
+        h.push('<div id="thesis-rest" hidden>' +
+          rest.map(function (p) { return '<p class="thesis">' + esc(p) + '</p>'; }).join('') +
+          '</div>');
+        h.push('<button class="more" id="thesis-more" aria-expanded="false">' +
+          'show the rest of the description +</button>');
+      }
+      $('#thesis').innerHTML = h.join('');
+    }
 
-    nodes.push({ id: 'collection', label: S.title, color: GROUP.core.color,
-      r: 15, mass: 3.2, pull: 6, kind: 'root', seedAngle: 0, seedRing: 0 });
-
-    gl.forEach(function (g, i) {
-      var a = (i / gl.length) * Math.PI * 2 - Math.PI / 2;
-      nodes.push({ id: 'g:' + g.id, label: g.label, color: g.color,
-        r: 10, mass: 2.2, pull: 2.2, kind: 'group', seedAngle: a, seedRing: 300 });
-      links.push({ source: 'collection', target: 'g:' + g.id, len: 210, k: 0.022, kind: 'spine' });
-    });
-
-    var idx = {};
-    T.forEach(function (t) {
-      if (t.id === 'collection') return;
-      var gi = gl.map(function (g) { return g.id; }).indexOf(t.group);
-      var base = (gi / gl.length) * Math.PI * 2 - Math.PI / 2;
-      idx[t.group] = (idx[t.group] || 0) + 1;
-      var a = base + (idx[t.group] - 3) * 0.12;
-      nodes.push({ id: t.id, label: t.label, color: GROUP[t.group].color,
-        r: t.tier === 'reel' ? 7 : 5.5, mass: 1, pull: 0.85,
-        kind: 'term', seedAngle: a, seedRing: 470 });
-      links.push({ source: 'g:' + t.group, target: t.id, len: 130, k: 0.02, kind: 'member' });
-    });
-
-    var seen = {};
-    T.forEach(function (t) {
-      (t.related || []).forEach(function (r) {
-        var key = [t.id, r].sort().join('|');
-        if (seen[key] || !byId[r]) return;
-        seen[key] = 1;
-        links.push({ source: t.id, target: r, len: 185, k: 0.011, kind: 'rel' });
-      });
-    });
-
-    return { nodes: nodes, links: links };
+    $('#mechs').innerHTML = Object.keys(S.mechanisms).map(function (k) {
+      var m = S.mechanisms[k];
+      return '<div class="mech"><b>' + esc(m.label) + '</b><span>' + esc(m.text) + '</span></div>';
+    }).join('');
   }
 
   /* ---------- filtering ---------- */
 
   function matches(t) {
     var gkeys = Object.keys(state.groups);
-    if (gkeys.length && !state.groups[t.group] && t.group !== 'core') return false;
+    if (gkeys.length && !state.groups[t.group]) return false;
     if (state.tier === 'reel' && t.tier !== 'reel') return false;
     if (state.use !== 'all' && (t.use || []).indexOf(state.use) < 0) return false;
     if (state.line !== 'all' && (t.lines || []).indexOf(state.line) < 0) return false;
@@ -85,27 +138,114 @@
       var q = state.q.toLowerCase();
       var hay = [t.label, t.gloss, t.notes, t.group, t.kind]
         .concat((t.phrases || []).map(function (p) { return p.text + ' ' + p.source; }))
+        .concat((t.refs || []).map(function (r) { return r.label; }))
         .join(' ').toLowerCase();
       if (hay.indexOf(q) < 0) return false;
     }
     return true;
   }
 
-  function visible() { return T.filter(matches); }
+  function visible() { return T.filter(listable).filter(matches); }
 
   function applyFilters() {
     var vis = visible();
-    var set = { collection: true };
-    vis.forEach(function (t) { set[t.id] = true; });
-    S.groups.forEach(function (g) {
-      set['g:' + g.id] = vis.some(function (t) { return t.group === g.id; });
-    });
-    Graph.setDim(set);
-    $('#count').textContent = vis.length + ' / ' + (T.length - 1) + ' terms';
-    renderView();
+    var total = T.filter(listable).length;
+    $('#count').textContent = vis.length + ' / ' + total + ' terms';
+    renderTable(vis);
   }
 
-  /* ---------- detail panel ---------- */
+  /* ---------- the table ---------- */
+
+  var COLS = [
+    { key: 'term',   label: 'Term',       cls: 'c-term',   sort: true },
+    { key: 'group',  label: 'Group',      cls: 'c-group',  sort: true },
+    { key: null,     label: 'Gloss',      cls: 'c-gloss',  sort: false },
+    { key: null,     label: 'Supports',   cls: 'c-lines',  sort: false },
+    { key: null,     label: 'Use in',     cls: 'c-use',    sort: false },
+    { key: 'queue',  label: 'Queue',      cls: 'c-queue',  sort: true },
+    { key: null,     label: 'References', cls: 'c-refs',   sort: false }
+  ];
+
+  function sorted(vis) {
+    var k = state.sort.key, d = state.sort.dir;
+    return vis.slice().sort(function (a, b) {
+      var r = 0;
+      if (k === 'term') r = a.label.localeCompare(b.label);
+      else if (k === 'group') r = (GORDER[a.group] - GORDER[b.group]) || a.label.localeCompare(b.label);
+      else if (k === 'queue') {
+        /* Backlog (priority 0) always sorts last, in both directions — an
+         * unprioritised term has no position, rather than position zero. */
+        var ap = a.priority || Infinity, bp = b.priority || Infinity;
+        if (ap === Infinity && bp === Infinity) return a.label.localeCompare(b.label);
+        if (ap === Infinity) return 1;
+        if (bp === Infinity) return -1;
+        r = ap - bp;
+      }
+      return r * d;
+    });
+  }
+
+  function renderTable(vis) {
+    var wrap = $('#tablewrap');
+    if (!vis.length) {
+      wrap.innerHTML = '<p class="empty">Nothing matches those filters.</p>';
+      return;
+    }
+
+    var h = ['<table class="dict"><thead><tr>'];
+    COLS.forEach(function (c) {
+      var on = c.sort && state.sort.key === c.key;
+      h.push('<th class="' + c.cls + (c.sort ? ' sortable' : '') + '"' +
+        (c.sort ? ' data-sort="' + c.key + '" tabindex="0" role="button"' : '') +
+        (on ? ' aria-sort="' + (state.sort.dir > 0 ? 'ascending' : 'descending') + '"' : '') +
+        '>' + esc(c.label) +
+        (c.sort ? '<span class="ar">' + (on && state.sort.dir < 0 ? '▾' : '▴') + '</span>' : '') +
+        '</th>');
+    });
+    h.push('</tr></thead><tbody>');
+
+    sorted(vis).forEach(function (t) {
+      var g = GROUP[t.group];
+      h.push('<tr data-goto="' + t.id + '" style="--gc:' + g.color + '"' +
+        (t.id === state.selected ? ' class="is-sel"' : '') + '>');
+
+      h.push('<td class="c-term"><span class="tm"><strong>' + esc(t.label) + '</strong>' +
+        (t.tier === 'reel' ? '<span class="reelmark">REEL</span>' : '') + '</span></td>');
+
+      h.push('<td class="c-group"><span class="gtag"><i></i>' + esc(g.label) + '</span></td>');
+
+      h.push('<td class="c-gloss">' + esc(t.gloss) + '</td>');
+
+      h.push('<td class="c-lines">' + (t.lines || []).map(function (l) {
+        return '<span class="mini-chip">' + esc(S.lines[l].label) + '</span>';
+      }).join('') + '</td>');
+
+      h.push('<td class="c-use">' + (t.use || []).map(function (u) {
+        return '<span class="mini-chip">' + esc(S.uses[u]) + '</span>';
+      }).join('') + '</td>');
+
+      h.push('<td class="c-queue"><span class="refcount">' +
+        (t.priority ? '#' + t.priority : '—') +
+        (t.status === 'done' ? ' done' : '') + '</span></td>');
+
+      /* Reference links are live: clicking one must open the source, not the
+       * row, so the row handler skips clicks that land on an anchor. */
+      h.push('<td class="c-refs">' + ((t.refs || []).length
+        ? t.refs.map(function (r) {
+            return r.url
+              ? '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.label) + '</a>'
+              : '<span class="refcount">' + esc(r.label) + '</span>';
+          }).join('<span class="refcount"> · </span>')
+        : '<span class="refcount">—</span>') + '</td>');
+
+      h.push('</tr>');
+    });
+
+    h.push('</tbody></table>');
+    wrap.innerHTML = h.join('');
+  }
+
+  /* ---------- detail drawer ---------- */
 
   function chips(t) {
     var out = [];
@@ -149,22 +289,47 @@
     return h.join('');
   }
 
+  /* Always rendered, for every term: the bridge from this term back to the
+   * collection description. `lines` is the baseline every term already carries;
+   * `mechanism` and `tie` are optional and render above it when a term has them. */
+  function renderTieback(t, color) {
+    var h = ['<div class="tieback" style="--gc:' + color + '">',
+             '<h3>How this ties back</h3>'];
+
+    var m = t.mechanism && S.mechanisms[t.mechanism];
+    if (m) h.push('<p class="tb-mech">◆ ' + esc(m.label) + '</p>');
+    if (t.tie) h.push('<p class="tb-tie">' + esc(t.tie) + '</p>');
+
+    (t.lines || []).forEach(function (l) {
+      var ln = S.lines[l];
+      if (!ln) return;
+      h.push('<div class="tb-line"><b>' + esc(l) + ' · ' + esc(ln.label) + '</b>' +
+        '<span>' + esc(ln.text) + '</span></div>');
+    });
+
+    h.push('</div>');
+    return h.join('');
+  }
+
   function showTerm(id) {
     var t = byId[id];
     if (!t) return;
     state.selected = id;
-    Graph.select(id);
     var g = GROUP[t.group];
     var h = [];
 
     h.push('<div class="pan-head" style="--gc:' + g.color + '">');
+    h.push('<button class="pclose" id="pclose" title="Close (esc)" aria-label="Close">✕</button>');
     h.push('<div class="pan-group">' + esc(g.label) + (t.tier === 'reel' ? ' · <span class="reel">reel-safe</span>' : '') + '</div>');
     h.push('<h2>' + esc(t.label) + '</h2>');
     h.push('<p class="gloss">' + esc(t.gloss) + '</p>');
     h.push('<div class="chips">' + chips(t) + '</div>');
+    h.push('<div class="cmb-actions" style="margin:12px 0 0">' +
+      '<button class="mini" data-addcombine="' + t.id + '">+ add to combine</button></div>');
     h.push('</div>');
 
     h.push('<div class="pan-body">');
+    h.push(renderTieback(t, g.color));
     h.push(renderVisuals(t));
     t.notes.split('\n\n').forEach(function (p) { h.push('<p>' + esc(p) + '</p>'); });
 
@@ -186,7 +351,7 @@
       h.push('</ul>');
     }
 
-    var rel = (t.related || []).filter(function (r) { return byId[r]; });
+    var rel = (t.related || []).filter(function (r) { return byId[r] && r !== COLLECTION; });
     if (rel.length) {
       h.push('<h3>Connected</h3><div class="rel">');
       rel.forEach(function (r) {
@@ -202,100 +367,400 @@
     }
     h.push('</div>');
 
-    $('#panel').innerHTML = h.join('');
-    $('#panel').scrollTop = 0;
+    var p = $('#panel');
+    p.innerHTML = h.join('');
+    p.hidden = false;
+    p.scrollTop = 0;
+    document.querySelector('main').classList.add('has-panel');
+
+    markSelectedRow();
   }
 
-  /* ---------- views ---------- */
+  /* The sticky table header and the sticky drawer both sit directly below the
+   * controls, whose height changes when the toolbar wraps. Measure it rather
+   * than hard-coding a number that is wrong at two breakpoints. */
+  function measureControls() {
+    var c = document.querySelector('.controls');
+    if (c) document.documentElement.style.setProperty('--ctrl-h', c.offsetHeight + 'px');
+  }
 
-  function renderView() {
-    var v = state.view;
-    $('#graphwrap').hidden = v !== 'graph';
-    $('#tablewrap').hidden = v === 'graph';
-    $$('.tab').forEach(function (b) {
-      b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false');
+  function markSelectedRow() {
+    $$('.dict tbody tr').forEach(function (tr) {
+      tr.classList.toggle('is-sel', tr.dataset.goto === state.selected);
     });
-    if (v === 'graph') { Graph.resize(); return; }
-    if (v === 'list')  renderList();
-    if (v === 'sheet') renderSheet();
-    if (v === 'queue') renderQueue();
   }
 
-  function renderList() {
-    var vis = visible().filter(function (t) { return t.id !== 'collection'; });
-    var out = [], cur = null;
-    S.groups.forEach(function (g) {
-      var inG = vis.filter(function (t) { return t.group === g.id; });
-      if (!inG.length) return;
-      out.push('<h3 class="grp" style="--gc:' + g.color + '">' + esc(g.label) +
-        ' <span>' + inG.length + '</span></h3><div class="cards">');
-      inG.forEach(function (t) {
-        var img = visualsFor(t.id).filter(function (v) { return v.kind === 'img'; })[0];
-        out.push('<button class="card' + (img ? ' has-thumb' : '') + '" data-goto="' + t.id +
-          '" style="--gc:' + g.color + '">' +
-          (img ? '<span class="thumb"><img src="imgs/' + esc(img.file) + '" alt="" loading="lazy"></span>' : '') +
+  function closePanel() {
+    state.selected = null;
+    var p = $('#panel');
+    p.hidden = true;
+    p.innerHTML = '';
+    document.querySelector('main').classList.remove('has-panel');
+    markSelectedRow();
+    if (location.hash) history.pushState('', document.title, location.pathname + location.search);
+  }
+
+  /* ---------- deep links ---------- */
+
+  function hashId() {
+    return decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  }
+
+  function syncFromHash() {
+    var id = hashId();
+
+    /* `#combine` and `#combine=a,b,c` select the tab and restore the picks, so
+     * a brainstorm is linkable. Anything else is a term id. */
+    if (id === 'combine' || id.indexOf('combine=') === 0) {
+      if (id.indexOf('=') > 0) {
+        state.picks = id.slice(id.indexOf('=') + 1).split(',')
+          .filter(function (x) { return byId[x] && x !== COLLECTION; })
+          .slice(0, 3);
+      }
+      setTab('combine', true);
+      return;
+    }
+
+    if (state.tab === 'combine') setTab('dict', true);
+
+    if (id && byId[id] && id !== COLLECTION) {
+      if (id !== state.selected) showTerm(id);
+    } else if (state.selected) {
+      state.selected = null;
+      $('#panel').hidden = true;
+      $('#panel').innerHTML = '';
+      document.querySelector('main').classList.remove('has-panel');
+      markSelectedRow();
+    }
+  }
+
+  function goTo(id) {
+    if (!byId[id]) return;
+    /* From the Combine tab a term click is a lookup, not a navigation: show the
+     * drawer without leaving the tab or clobbering the combine hash. */
+    if (state.tab === 'combine') { showTerm(id); return; }
+    /* Render now rather than waiting for the hashchange the next line triggers —
+     * that event fires a tick late, which shows as a visible lag on click.
+     * syncFromHash then no-ops, because state.selected already matches. */
+    showTerm(id);
+    if (hashId() !== id) location.hash = id;
+  }
+
+  /* ---------- combine ---------- */
+
+  var LS_KEY = 'swns.combos.v1';
+  var lsBroken = false;
+
+  /* Private windows and blocked site-data throw on access, not just on write,
+   * so every call is guarded and the tab degrades to session-only. */
+  function lsGet() {
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      var v = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+    } catch (e) { lsBroken = true; return []; }
+  }
+
+  function lsSet(v) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(v)); return true; }
+    catch (e) { lsBroken = true; return false; }
+  }
+
+  var localCombos = lsGet();
+
+  function committedCombos() {
+    var c = S.combos;
+    return Object.prototype.toString.call(c) === '[object Array]' ? c : [];
+  }
+
+  /* Committed combos win: once an exported file has been dropped into data/,
+   * the browser's copy of the same combo is redundant and is dropped. */
+  function allCombos() {
+    var committed = committedCombos().map(function (c) {
+      return { id: c.id, terms: c.terms || [], note: c.note || '',
+               saved: c.saved || '', locked: true };
+    });
+    var ids = {};
+    committed.forEach(function (c) { ids[c.id] = 1; });
+    var mine = localCombos.filter(function (c) { return !ids[c.id]; });
+    return committed.concat(mine);
+  }
+
+  function comboTitle(ids) {
+    return ids.map(function (i) { return byId[i] ? byId[i].label : i; }).join(' · ');
+  }
+
+  function pickedTerms() {
+    return state.picks.filter(function (i) { return byId[i]; });
+  }
+
+  function renderSlots() {
+    var h = [];
+    for (var i = 0; i < 3; i++) {
+      var id = state.picks[i], t = id && byId[id];
+      if (t) {
+        var g = GROUP[t.group];
+        h.push('<div class="slot" style="--gc:' + g.color + '">' +
+          '<button class="sx" data-unpick="' + i + '" title="Remove" aria-label="Remove">✕</button>' +
+          '<span class="sn">Term ' + (i + 1) + '</span>' +
           '<strong>' + esc(t.label) + '</strong>' +
-          '<span class="cg">' + esc(t.gloss) + '</span>' +
-          '<span class="cmeta">' + (t.lines || []).map(function (l) {
-            return esc(S.lines[l].label);
-          }).join(' · ') + '</span></button>');
-      });
-      out.push('</div>');
-    });
-    $('#tablewrap').innerHTML = out.join('') || '<p class="empty">Nothing matches those filters.</p>';
+          '<span class="sg">' + esc(g.label) + '</span></div>');
+      } else {
+        h.push('<div class="slot empty-slot">' +
+          '<span class="sn">Term ' + (i + 1) + '</span>' +
+          '<select data-pick="' + i + '"><option value="">Choose a term…</option>' +
+          S.groups.map(function (gr) {
+            var inG = T.filter(listable).filter(function (x) { return x.group === gr.id; })
+              .sort(function (a, b) { return a.label.localeCompare(b.label); });
+            if (!inG.length) return '';
+            return '<optgroup label="' + esc(gr.label) + '">' +
+              inG.map(function (x) {
+                return '<option value="' + x.id + '"' +
+                  (state.picks.indexOf(x.id) >= 0 ? ' disabled' : '') + '>' +
+                  esc(x.label) + '</option>';
+              }).join('') + '</optgroup>';
+          }).join('') + '</select></div>');
+      }
+    }
+    $('#slots').innerHTML = h.join('');
   }
 
-  function renderSheet() {
-    var vis = visible().filter(function (t) { return t.id !== 'collection'; });
-    var rows = [];
-    vis.forEach(function (t) {
-      (t.phrases || []).forEach(function (p) {
-        rows.push({ t: t, text: p.text, src: p.source });
-      });
-    });
-    var h = ['<div class="sheethead"><p>The working dictionary: every phrase, the line of the ' +
-      'description it supports, and where it goes. ' + rows.length + ' phrases from ' +
-      vis.length + ' terms.</p>' +
-      '<button id="csv-phrases" class="mini">Export phrases CSV</button> ' +
-      '<button id="csv-terms" class="mini">Export terms CSV</button></div>'];
-    h.push('<table class="sheet"><thead><tr><th>Term</th><th>Phrase</th><th>Supports</th><th>Use in</th></tr></thead><tbody>');
-    rows.forEach(function (r) {
-      h.push('<tr><th scope="row"><button class="linkish" data-goto="' + r.t.id + '" style="--gc:' +
-        GROUP[r.t.group].color + '">' + esc(r.t.label) + '</button></th>' +
-        '<td><q>' + esc(r.text) + '</q><span class="src">' + esc(r.src) + '</span></td>' +
-        '<td>' + (r.t.lines || []).map(function (l) { return esc(S.lines[l].label); }).join('<br>') + '</td>' +
-        '<td>' + (r.t.use || []).map(function (u) { return esc(S.uses[u]); }).join('<br>') + '</td></tr>');
-    });
-    h.push('</tbody></table>');
-    $('#tablewrap').innerHTML = h.join('');
-    $('#csv-phrases').onclick = function () { exportCsv('phrases'); };
-    $('#csv-terms').onclick = function () { exportCsv('terms'); };
+  function hopBtn(id, picks, bridgeIds) {
+    var t = byId[id];
+    if (!t) return '';
+    var cls = 'hop';
+    if (picks.indexOf(id) >= 0) cls += ' is-pick';
+    else if (bridgeIds.indexOf(id) >= 0) cls += ' is-bridge';
+    return '<button class="' + cls + '" data-goto="' + id + '" style="--gc:' +
+      GROUP[t.group].color + '">' + esc(t.label) + '</button>';
   }
 
-  function renderQueue() {
-    var q = visible().filter(function (t) { return t.priority > 0; })
-      .sort(function (a, b) { return a.priority - b.priority || a.label.localeCompare(b.label); });
-    var rest = visible().filter(function (t) { return !t.priority && t.id !== 'collection'; });
-    var h = ['<div class="sheethead"><p>Read in this order. Position comes from the research ' +
-      'plan; everything else is backlog. Edit <code>priority</code> and <code>status</code> in ' +
-      'the data files as you work through it.</p></div>'];
-    h.push('<ol class="queue">');
-    var last = null;
-    q.forEach(function (t) {
-      if (t.priority !== last) { last = t.priority; }
-      h.push('<li style="--gc:' + GROUP[t.group].color + '"><span class="qn">' + t.priority + '</span>' +
-        '<button class="linkish" data-goto="' + t.id + '">' + esc(t.label) + '</button>' +
-        '<span class="qg">' + esc(t.gloss) + '</span>' +
-        '<span class="qs" data-status="' + t.status + '">' + t.status + '</span></li>');
-    });
-    h.push('</ol>');
-    h.push('<h3 class="grp">Backlog <span>' + rest.length + '</span></h3><div class="cards">');
-    rest.forEach(function (t) {
-      h.push('<button class="card" data-goto="' + t.id + '" style="--gc:' + GROUP[t.group].color + '">' +
-        '<strong>' + esc(t.label) + '</strong><span class="cg">' + esc(t.gloss) + '</span></button>');
-    });
+  function renderCombine() {
+    renderSlots();
+    var picks = pickedTerms();
+    var box = $('#cmb-res');
+
+    if (picks.length < 2) {
+      box.innerHTML = '<p class="nothing">Pick at least two terms to see how they connect.</p>';
+      renderSaved();
+      return;
+    }
+
+    var bridges = bridgesFor(picks);
+    var bridgeIds = bridges.map(function (t) { return t.id; });
+    var h = [];
+
+    /* Paths, one per pair. */
+    h.push('<h3>How these connect</h3><div class="paths">');
+    for (var i = 0; i < picks.length; i++) {
+      for (var j = i + 1; j < picks.length; j++) {
+        var a = picks[i], b = picks[j];
+        var path = shortestPath(a, b);
+        h.push('<div class="path"><div class="plabel">' +
+          esc(byId[a].label) + ' → ' + esc(byId[b].label) +
+          (path && path.length === 2 ? ' <span class="direct">· directly connected</span>' : '') +
+          '</div><div class="chain">');
+        if (!path) {
+          h.push('<span class="nothing">No path between these two.</span>');
+        } else {
+          path.forEach(function (id, k) {
+            if (k) h.push('<span class="arrow">→</span>');
+            h.push(hopBtn(id, state.picks, bridgeIds));
+          });
+        }
+        h.push('</div></div>');
+      }
+    }
     h.push('</div>');
-    $('#tablewrap').innerHTML = h.join('');
+
+    /* Bridges. */
+    h.push('<h3>Bridge terms <span class="smeta">connected to two or more of your picks</span></h3>');
+    h.push(bridges.length
+      ? '<div class="bridgerow">' + bridges.map(function (t) {
+          return hopBtn(t.id, state.picks, bridgeIds);
+        }).join('') + '</div>'
+      : '<p class="nothing">None — nothing in the dictionary touches two of these.</p>');
+
+    /* Shared description lines: all picks first, then any pair. */
+    var sets = picks.map(function (id) { return byId[id].lines || []; });
+    var all = Object.keys(S.lines).filter(function (l) {
+      return sets.every(function (s) { return s.indexOf(l) >= 0; });
+    });
+    var some = Object.keys(S.lines).filter(function (l) {
+      if (all.indexOf(l) >= 0) return false;
+      return sets.filter(function (s) { return s.indexOf(l) >= 0; }).length >= 2;
+    });
+    h.push('<h3>What they share</h3>');
+    if (!all.length && !some.length) {
+      h.push('<p class="nothing">No description line in common — which may be the interesting part.</p>');
+    } else {
+      h.push('<div class="shared">');
+      all.forEach(function (l) {
+        h.push('<span class="chip">all three · ' + esc(S.lines[l].label) + '</span>');
+      });
+      some.forEach(function (l) {
+        h.push('<span class="mini-chip">two of them · ' + esc(S.lines[l].label) + '</span>');
+      });
+      h.push('</div>');
+    }
+
+    /* Pooled phrases. */
+    var phrases = [];
+    picks.forEach(function (id) {
+      (byId[id].phrases || []).forEach(function (p) {
+        phrases.push({ t: byId[id], p: p });
+      });
+    });
+    h.push('<h3>Phrases in play <span class="smeta">' + phrases.length + '</span></h3>');
+    h.push(phrases.length
+      ? '<ul class="phrases">' + phrases.map(function (x) {
+          return '<li><q>' + esc(x.p.text) + '</q><span class="src">' +
+            esc(x.t.label) + ' — ' + esc(x.p.source) + '</span></li>';
+        }).join('') + '</ul>'
+      : '<p class="nothing">None of these terms has a phrase yet.</p>');
+
+    /* Pooled references. */
+    var refs = [];
+    picks.forEach(function (id) {
+      (byId[id].refs || []).forEach(function (r) { refs.push({ t: byId[id], r: r }); });
+    });
+    if (refs.length) {
+      h.push('<h3>References</h3><ul class="refs">');
+      refs.forEach(function (x) {
+        h.push('<li>' + (x.r.url
+          ? '<a href="' + esc(x.r.url) + '" target="_blank" rel="noopener">' + esc(x.r.label) + '</a>'
+          : esc(x.r.label)) + ' <span class="src">' + esc(x.t.label) + '</span></li>');
+      });
+      h.push('</ul>');
+    }
+
+    box.innerHTML = h.join('');
+    renderSaved();
+  }
+
+  function renderSaved() {
+    var list = allCombos();
+    var h = [];
+    if (!list.length) {
+      h.push('<p class="nothing">Nothing saved yet.</p>');
+    } else {
+      h.push('<ul class="saved">');
+      list.slice().reverse().forEach(function (c) {
+        h.push('<li><div class="st"><span class="sttl">' + esc(comboTitle(c.terms)) + '</span></div>');
+        if (c.note) h.push('<p class="snote">' + esc(c.note) + '</p>');
+        h.push('<div class="smeta"><span>' + esc(c.saved || '') + '</span>' +
+          '<button class="linkbtn" data-load="' + esc(c.id) + '">open</button>' +
+          (c.locked
+            ? '<span class="lock">committed</span>'
+            : '<button class="linkbtn" data-del="' + esc(c.id) + '">delete</button>') +
+          '</div></li>');
+      });
+      h.push('</ul>');
+    }
+    if (lsBroken) {
+      h.push('<p class="warn">Browser storage is unavailable here, so saving lasts ' +
+        'only until you close the tab. Use Download to keep anything.</p>');
+    }
+    $('#cmb-saved').innerHTML = h.join('');
+  }
+
+  function saveCombo() {
+    var picks = pickedTerms();
+    if (picks.length < 2) { cmbMsg('Pick at least two terms first.'); return; }
+    var note = $('#cmb-note').value.trim();
+    var combo = {
+      id: 'c' + Date.now().toString(36),
+      terms: picks.slice(),
+      note: note,
+      saved: new Date().toISOString().slice(0, 10)
+    };
+    localCombos.push(combo);
+    var ok = lsSet(localCombos);
+    cmbMsg(ok ? 'Saved.' : 'Saved for this session only — browser storage is unavailable.');
+    $('#cmb-note').value = '';
+    renderSaved();
+  }
+
+  function cmbMsg(s) {
+    var el = $('#cmb-msg');
+    el.textContent = s;
+    setTimeout(function () { if (el.textContent === s) el.textContent = ''; }, 4000);
+  }
+
+  function comboFile() {
+    var list = allCombos().map(function (c) {
+      return { id: c.id, terms: c.terms, note: c.note, saved: c.saved };
+    });
+    return '/* data/11-combos.js — saved term combinations.\n' +
+      ' *\n' +
+      ' * Exported from the Combine tab. Drop this file into data/ and commit: the\n' +
+      ' * combinations below then ship with the site and render as read-only.\n' +
+      ' *\n' +
+      ' * Shape: { id, terms: [\'term-id\', …], note, saved: \'YYYY-MM-DD\' }\n' +
+      ' */\n\nwindow.SWNS.combos = ' + JSON.stringify(list, null, 1) + ';\n';
+  }
+
+  function comboMarkdown() {
+    return allCombos().map(function (c) {
+      var lines = ['## ' + comboTitle(c.terms), ''];
+      var picks = c.terms.filter(function (i) { return byId[i]; });
+      for (var i = 0; i < picks.length; i++) {
+        for (var j = i + 1; j < picks.length; j++) {
+          var p = shortestPath(picks[i], picks[j]);
+          if (p) lines.push('- ' + p.map(function (x) {
+            return byId[x] ? byId[x].label : x;
+          }).join(' → '));
+        }
+      }
+      var br = bridgesFor(picks);
+      if (br.length) lines.push('', 'Bridges: ' + br.map(function (t) { return t.label; }).join(', '));
+      if (c.note) lines.push('', c.note);
+      if (c.saved) lines.push('', '*' + c.saved + '*');
+      return lines.join('\n');
+    }).join('\n\n---\n\n');
+  }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  /* ---------- tabs ---------- */
+
+  function setTab(tab, skipHash) {
+    state.tab = tab === 'combine' ? 'combine' : 'dict';
+    var isC = state.tab === 'combine';
+    $('#combine').hidden = !isC;
+    $('#tablewrap').hidden = isC;
+    $('#toolbar').hidden = isC;
+    $('#legend').hidden = isC;
+    if (isC && state.selected) closePanel();
+    $$('.tab').forEach(function (b) {
+      b.setAttribute('aria-selected', b.dataset.tab === state.tab ? 'true' : 'false');
+    });
+    if (isC) renderCombine();
+    /* Hiding the toolbar and legend changes the controls height, which the
+     * sticky table header and drawer both offset from. */
+    measureControls();
+    if (!skipHash) writeCombineHash();
+  }
+
+  function writeCombineHash() {
+    if (state.tab !== 'combine') return;
+    var picks = pickedTerms();
+    var want = picks.length ? 'combine=' + picks.join(',') : 'combine';
+    if (hashId() !== want) location.hash = want;
+  }
+
+  function setPick(i, id) {
+    if (id && state.picks.indexOf(id) >= 0) return;
+    state.picks[i] = id || undefined;
+    renderCombine();
+    writeCombineHash();
   }
 
   /* ---------- csv ---------- */
@@ -303,7 +768,7 @@
   function csvCell(s) { return '"' + String(s).replace(/"/g, '""') + '"'; }
 
   function exportCsv(which) {
-    var vis = visible().filter(function (t) { return t.id !== 'collection'; });
+    var vis = visible();
     var lines = [];
     if (which === 'phrases') {
       lines.push(['term', 'phrase', 'source', 'supports', 'use in', 'group'].map(csvCell).join(','));
@@ -360,7 +825,6 @@
       var b = e.target.closest('.leg'); if (!b) return;
       var g = b.dataset.group;
       if (state.groups[g]) delete state.groups[g]; else state.groups[g] = true;
-      b.classList.toggle('off', !state.groups[g] && Object.keys(state.groups).length > 0);
       $$('.leg').forEach(function (x) {
         var on = !Object.keys(state.groups).length || state.groups[x.dataset.group];
         x.classList.toggle('off', !on);
@@ -381,50 +845,138 @@
       $('#q').value = ''; $('#f-line').value = 'all'; $('#f-use').value = 'all';
       $('#f-reel').checked = false; $('#f-todo').checked = false;
       $$('.leg').forEach(function (x) { x.classList.remove('off'); });
-      applyFilters(); Graph.fit();
+      applyFilters();
     });
 
-    $$('.tab').forEach(function (b) {
-      b.addEventListener('click', function () { state.view = b.dataset.view; renderView(); });
+    $('#csv-terms').addEventListener('click', function () { exportCsv('terms'); });
+    $('#csv-phrases').addEventListener('click', function () { exportCsv('phrases'); });
+
+    /* Column sort, delegated so it survives every re-render. */
+    $('#tablewrap').addEventListener('click', function (e) {
+      var th = e.target.closest('th[data-sort]'); if (!th) return;
+      sortBy(th.dataset.sort);
+    });
+    $('#tablewrap').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var th = e.target.closest('th[data-sort]'); if (!th) return;
+      e.preventDefault();
+      sortBy(th.dataset.sort);
     });
 
     document.addEventListener('click', function (e) {
+      var tab = e.target.closest('.tab');
+      if (tab) { setTab(tab.dataset.tab); return; }
+
+      if (e.target.closest('#thesis-more')) {
+        var rest = $('#thesis-rest'), btn = $('#thesis-more');
+        rest.hidden = !rest.hidden;
+        btn.setAttribute('aria-expanded', String(!rest.hidden));
+        btn.textContent = rest.hidden
+          ? 'show the rest of the description +'
+          : 'hide the rest of the description −';
+        measureControls();
+        return;
+      }
+      if (e.target.closest('#pclose')) { closePanel(); return; }
+
+      /* --- combine --- */
+      var add = e.target.closest('[data-addcombine]');
+      if (add) {
+        var free = [0, 1, 2].filter(function (i) { return !state.picks[i]; })[0];
+        if (state.picks.indexOf(add.dataset.addcombine) >= 0) { cmbMsg('Already picked.'); return; }
+        if (free === undefined) { cmbMsg('All three slots are full — clear one first.'); return; }
+        state.picks[free] = add.dataset.addcombine;
+        setTab('combine');
+        return;
+      }
+      var un = e.target.closest('[data-unpick]');
+      if (un) { setPick(Number(un.dataset.unpick), null); return; }
+      var load = e.target.closest('[data-load]');
+      if (load) {
+        var c = allCombos().filter(function (x) { return x.id === load.dataset.load; })[0];
+        if (c) {
+          state.picks = c.terms.slice(0, 3);
+          $('#cmb-note').value = c.note || '';
+          setTab('combine');
+        }
+        return;
+      }
+      var del = e.target.closest('[data-del]');
+      if (del) {
+        localCombos = localCombos.filter(function (x) { return x.id !== del.dataset.del; });
+        lsSet(localCombos);
+        renderSaved();
+        return;
+      }
+
+      /* A reference link inside a row opens the source; it must not also open
+       * the drawer. */
+      if (e.target.closest('a')) return;
       var g = e.target.closest('[data-goto]');
-      if (g) { showTerm(g.dataset.goto); if (state.view === 'graph') Graph.focus(g.dataset.goto); return; }
-      var c = e.target.closest('.chip-line');
-      if (c) { state.line = c.dataset.line; $('#f-line').value = c.dataset.line; applyFilters(); }
+      if (g) { goTo(g.dataset.goto); return; }
+      var c2 = e.target.closest('.chip-line');
+      if (c2) { state.line = c2.dataset.line; $('#f-line').value = c2.dataset.line; applyFilters(); }
     });
 
-    $('#zin').onclick  = function () { Graph.zoomBy(1.25); };
-    $('#zout').onclick = function () { Graph.zoomBy(0.8); };
-    $('#zfit').onclick = function () { Graph.fit(); };
+    document.addEventListener('change', function (e) {
+      var p = e.target.closest('[data-pick]');
+      if (p) setPick(Number(p.dataset.pick), p.value);
+    });
+
+    $('#cmb-save').addEventListener('click', saveCombo);
+    $('#cmb-clear').addEventListener('click', function () {
+      state.picks = []; $('#cmb-note').value = ''; renderCombine(); writeCombineHash();
+    });
+    $('#cmb-random').addEventListener('click', function () {
+      var pool = T.filter(listable), out = [];
+      while (out.length < 3 && pool.length) {
+        var x = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+        out.push(x.id);
+      }
+      state.picks = out;
+      renderCombine();
+      writeCombineHash();
+    });
+    $('#cmb-export').addEventListener('click', function () {
+      download('11-combos.js', comboFile(), 'text/javascript');
+    });
+    $('#cmb-copy').addEventListener('click', function () {
+      var md = comboMarkdown();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(
+          function () { cmbMsg('Copied.'); },
+          function () { download('combos.md', md, 'text/markdown'); }
+        );
+      } else {
+        download('combos.md', md, 'text/markdown');
+      }
+    });
+
+    window.addEventListener('hashchange', syncFromHash);
 
     document.addEventListener('keydown', function (e) {
       if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
-      if (e.key === 'Escape') { $('#q').value = ''; state.q = ''; applyFilters(); $('#q').blur(); }
+      if (e.key === 'Escape') {
+        if (state.selected) { closePanel(); return; }
+        $('#q').value = ''; state.q = ''; applyFilters(); $('#q').blur();
+      }
     });
+  }
+
+  function sortBy(key) {
+    if (state.sort.key === key) state.sort.dir = -state.sort.dir;
+    else state.sort = { key: key, dir: 1 };
+    applyFilters();
   }
 
   /* ---------- boot ---------- */
 
   document.title = S.title + ' — term dictionary';
+  renderHeader();
   buildControls();
   wire();
-  Graph.init($('#svg'), {
-    onSelect: function (id) {
-      if (id.indexOf('g:') === 0) {
-        var g = id.slice(2);
-        state.groups = {}; state.groups[g] = true;
-        $$('.leg').forEach(function (x) { x.classList.toggle('off', x.dataset.group !== g); });
-        applyFilters();
-        return;
-      }
-      showTerm(id);
-    }
-  });
-  var gd = buildGraph();
-  Graph.setData(gd.nodes, gd.links);
   applyFilters();
-  showTerm('collection');
-  setTimeout(function () { Graph.fit(); }, 700);
+  measureControls();
+  window.addEventListener('resize', measureControls);
+  syncFromHash();
 })();

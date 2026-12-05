@@ -8,15 +8,33 @@
 window.SWNS = {
   title: 'symbols with no shadows',
 
-  thesis:
-    'A shadow is a projection: light meets an object and loses a dimension. ' +
-    'A symbol with no shadow is one of three things — it has no body to cast one, ' +
-    'it is the light itself, or it is already a shadow, and shadows cast nothing. ' +
-    'The collection lives in that ambiguity: flat marks the eye insists on reading ' +
-    'as solid, codes that look readable and are not, geometry that cannot be built.',
+  /* The thesis prose itself is the `collection` term's `notes` in 08-answer.js,
+   * which the page header renders. It is not duplicated here. */
+
+  /* The three ways a symbol can fail to cast a shadow. The thesis argues for
+   * these in prose; naming them here makes the structure visible in the header
+   * instead of leaving it buried in a paragraph. A term may carry one as
+   * `mechanism: 'm1'` — most do not, and the panel simply omits the line. */
+  mechanisms: {
+    m1: { label: 'no body to cast one',
+          text: 'The figure reads as solid, so the eye supplies a body for it. ' +
+                'Nothing is actually standing in the light: the solid that is locally ' +
+                'correct and globally impossible, the copy whose original was never ' +
+                'there, the diagram offered as the structure under something it has ' +
+                'never touched.' },
+    m2: { label: 'it is the light itself',
+          text: 'A source casts nothing, because it is what does the casting. The ' +
+                'static that carries the oldest light there is, the monolith lit from ' +
+                'nowhere, the self-luminous body in a render with cast shadows ' +
+                'switched off.' },
+    m3: { label: 'it is already a shadow',
+          text: 'A shadow cannot have a shadow. Everything on the cave wall, the flat ' +
+                'trace of a higher thing seen edge-on, the script with the language ' +
+                'taken out — already a projection, already a dimension short.' }
+  },
 
   /* The lines of the public description. Every term is tagged with the ones it
-   * supports, so the sheet view can answer "what is this phrase FOR". */
+   * supports, so the table can answer "what is this phrase FOR". */
   lines: {
     l1: { label: 'shadow',          text: 'Shadow — the thing the symbol does not cast.' },
     l2: { label: 'dimension',       text: 'Dimension and parallel universe — a flat trace of something higher.' },

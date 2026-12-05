@@ -14,94 +14,143 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);
-  overflow:hidden;-webkit-font-smoothing:antialiased}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column}
 
-/* ---------- header ---------- */
-header{display:flex;align-items:center;gap:18px;padding:12px 18px;
-  border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-h1{font:400 19px/1 var(--serif);margin:0;letter-spacing:.015em;white-space:nowrap}
-h1 em{font-style:normal;color:var(--ink3)}
-.tabs{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--line);
-  border-radius:8px;padding:2px}
-.tab{appearance:none;border:0;background:none;color:var(--ink2);font:500 12px/1 var(--sans);
-  padding:7px 12px;border-radius:6px;cursor:pointer;letter-spacing:.02em}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected=true]{background:#262632;color:var(--ink)}
-.grow{flex:1}
+/* ---------- collection header ---------- */
+header{border-bottom:1px solid var(--line);background:var(--panel);
+  padding:26px 28px 22px;flex:none}
+.hwrap{max-width:1180px}
+h1{font:400 27px/1.15 var(--serif);margin:0 0 14px;letter-spacing:.015em}
+h1 em{font-style:normal;color:var(--ink3);font-size:.62em}
+.thesis{margin:0 0 11px;color:#c9c9d4;font:15px/1.6 var(--serif);max-width:74ch}
+.thesis:last-of-type{margin-bottom:0}
+.mechs{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));
+  gap:10px;margin-top:20px;max-width:1000px}
+.mech{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  border-top:2px solid #4a4a60;padding:12px 14px}
+.mech b{display:block;font:600 11px/1.3 var(--mono);color:var(--ink);
+  letter-spacing:.02em;margin-bottom:6px}
+.mech span{font:12.5px/1.52 var(--sans);color:var(--ink2)}
+.more{appearance:none;background:none;border:0;color:var(--ink3);cursor:pointer;
+  font:11px var(--mono);padding:8px 0 0;letter-spacing:.06em}
+.more:hover{color:var(--ink2)}
+
+/* ---------- toolbar ---------- */
+/* Tabs, toolbar and legend scroll with the description, then pin. The drawer
+   pins directly below them, so --ctrl-h is measured in app.js rather than
+   guessed — both rows wrap at narrow widths, the toolbar and legend hide on the
+   Combine tab, and a hard-coded height goes wrong in all three cases. */
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);flex:none}
+.tabs{display:flex;gap:2px;padding:9px 28px 0}
+.tab{appearance:none;border:0;background:none;color:var(--ink3);
+  font:500 12.5px/1 var(--sans);padding:9px 14px;border-radius:7px 7px 0 0;
+  cursor:pointer;letter-spacing:.02em;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink2)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:#8d8dff;
+  background:var(--panel)}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:11px 28px;border-bottom:1px solid var(--line)}
+/* A class with `display` out-specifies the UA's [hidden]{display:none}, so the
+   attribute does nothing without this. Applies to every display-setting class
+   that is ever hidden from script. */
+.toolbar[hidden],.legendbar[hidden]{display:none}
 #q{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);
-  font:14px var(--sans);padding:8px 12px;width:260px;outline:none}
+  font:14px var(--sans);padding:8px 12px;width:280px;outline:none;flex:1;min-width:180px;max-width:360px}
 #q:focus{border-color:#3b3b4d}
 #q::placeholder{color:var(--ink3)}
-#count{color:var(--ink3);font:12px var(--mono);white-space:nowrap}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  color:var(--ink);font:13px var(--sans);padding:7px 9px;outline:none;max-width:190px}
+.check{display:flex;align-items:center;gap:7px;color:var(--ink2);font-size:12.5px;
+  cursor:pointer;white-space:nowrap}
+.check input{accent-color:#8d8dff}
+.mini{appearance:none;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);
+  font:12px var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.mini:hover{color:var(--ink);border-color:#3b3b4d}
+#count{color:var(--ink3);font:12px var(--mono);white-space:nowrap;margin-left:auto}
+.grow{flex:1}
 
-/* ---------- layout ---------- */
-main{display:grid;grid-template-columns:232px minmax(0,1fr) 400px;
-  height:calc(100% - 53px)}
-aside{border-right:1px solid var(--line);background:var(--panel);
-  padding:16px 14px;overflow-y:auto}
-#stage{position:relative;min-width:0;overflow:hidden}
-#panel{border-left:1px solid var(--line);background:var(--panel);overflow-y:auto}
-
-/* ---------- filters ---------- */
-.flabel{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink3);margin:0 0 9px}
-aside section{margin-bottom:22px}
-#legend{display:flex;flex-direction:column;gap:1px}
-.leg{display:flex;align-items:center;gap:9px;width:100%;text-align:left;appearance:none;
-  background:none;border:0;color:var(--ink2);font:13px var(--sans);padding:6px 7px;
-  border-radius:6px;cursor:pointer;line-height:1.25}
-.leg i{width:9px;height:9px;border-radius:50%;background:var(--gc);flex:none;
+/* ---------- group legend ---------- */
+.legendbar{display:flex;flex-wrap:wrap;gap:4px;padding:0 28px 11px;
+  border-bottom:1px solid var(--line)}
+.leg{display:inline-flex;align-items:center;gap:7px;appearance:none;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink2);
+  font:12px var(--sans);padding:5px 10px;border-radius:999px;cursor:pointer}
+.leg i{width:8px;height:8px;border-radius:50%;background:var(--gc);flex:none;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 18%,transparent)}
 .leg:hover{background:var(--panel2);color:var(--ink)}
 .leg.off{opacity:.34}
-select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:7px;
-  color:var(--ink);font:13px var(--sans);padding:7px 9px;margin-bottom:7px;outline:none}
-.check{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:13px;
-  padding:5px 0;cursor:pointer}
-.check input{accent-color:#8d8dff}
-#reset{appearance:none;background:none;border:1px solid var(--line);color:var(--ink2);
-  font:12px var(--sans);padding:7px 10px;border-radius:7px;cursor:pointer;width:100%}
-#reset:hover{color:var(--ink);border-color:#3b3b4d}
-.hint{color:var(--ink3);font-size:11.5px;line-height:1.45;margin:10px 0 0}
-kbd{font:11px var(--mono);background:var(--panel2);border:1px solid var(--line);
-  border-radius:4px;padding:1px 4px}
 
-/* ---------- graph ---------- */
-#graphwrap{position:absolute;inset:0}
-#svg{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-#svg.is-panning{cursor:grabbing}
-.lnk{stroke:#2e2e3d;stroke-width:1;transition:stroke .15s,opacity .15s}
-.lnk[data-kind=spine]{stroke:#3a3a4d;stroke-width:1.4}
-.lnk[data-kind=rel]{stroke:#272735;stroke-dasharray:2 3}
-.lnk.is-far{opacity:.3}
-.lnk.is-near{stroke:#6f6f90;opacity:1;stroke-dasharray:none}
-.lnk.is-dim{opacity:.07}
-.nd{cursor:pointer}
-.nd .halo{opacity:0;stroke-width:1.2;transition:opacity .15s}
-.nd .dot{transition:opacity .15s}
-.lbl{font:500 10.5px var(--sans);pointer-events:none;paint-order:stroke;
-  stroke:var(--bg);stroke-width:3.5px;stroke-linejoin:round;transition:opacity .15s}
-.nd[data-kind=root] .lbl{font:400 15px var(--serif);letter-spacing:.02em}
-.nd[data-kind=group] .lbl{font:600 11.5px var(--sans);letter-spacing:.03em}
-.nd:hover .halo,.nd.is-sel .halo{opacity:.85}
-.nd.is-sel .halo{stroke-width:1.8}
-.nd.is-far{opacity:.26}
-.nd.is-dim{opacity:.1;pointer-events:none}
-.zoom{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:5px}
-.zoom button{width:30px;height:30px;border-radius:7px;border:1px solid var(--line);
-  background:rgba(17,17,22,.86);color:var(--ink2);font:14px var(--sans);cursor:pointer}
-.zoom button:hover{color:var(--ink);border-color:#3b3b4d}
+/* ---------- layout ---------- */
+/* The page scrolls as one document, so the description reads as the top of the
+   page rather than as a frozen banner. The drawer pins itself instead. */
+main{flex:1;display:flex;align-items:flex-start}
+#tablewrap{flex:1;min-width:0}
 
-/* ---------- panel ---------- */
-.pan-head{padding:22px 24px 18px;border-bottom:1px solid var(--line);
+/* ---------- the table ---------- */
+table.dict{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.dict th,.dict td{text-align:left;vertical-align:top;padding:11px 14px;
+  border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.dict thead th{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);background:var(--bg);position:sticky;top:var(--ctrl-h,82px);z-index:2;
+  box-shadow:inset 0 -1px 0 var(--line);white-space:nowrap}
+.c-term{width:184px}
+.c-group{width:168px}
+.c-gloss{width:auto}
+.c-lines{width:146px}
+.c-use{width:152px}
+.c-queue{width:68px}
+.c-refs{width:196px}
+/* With the drawer open the table loses 430px, which a fixed layout takes out of
+   the only flexible column. Use-in and References are both shown in full in the
+   drawer, so drop them here rather than starve the gloss. Container-dependent,
+   so it is a class rather than a media query. */
+main.has-panel .c-use,main.has-panel .c-refs{display:none}
+main.has-panel .c-group{width:150px}
+main.has-panel .c-lines{width:132px}
+.dict thead th.sortable{cursor:pointer;user-select:none}
+.dict thead th.sortable:hover{color:var(--ink2)}
+.dict thead th .ar{font:10px var(--mono);color:var(--ink3);margin-left:4px;opacity:0}
+.dict thead th[aria-sort] .ar{opacity:1;color:var(--ink)}
+.dict tbody tr{cursor:pointer}
+.dict tbody tr:hover{background:var(--panel)}
+.dict tbody tr.is-sel{background:var(--panel2)}
+.dict tbody tr.is-sel td:first-child{box-shadow:inset 2px 0 0 var(--gc)}
+.tm{display:flex;align-items:baseline;gap:7px}
+.tm strong{font:500 14px var(--sans);color:var(--ink)}
+.dict td.c-gloss{color:var(--ink2);font:13.5px/1.5 var(--serif);max-width:42ch}
+.gtag{display:inline-flex;align-items:center;gap:6px;font:11px var(--mono);
+  color:var(--ink2);white-space:nowrap}
+.gtag i{width:7px;height:7px;border-radius:50%;background:var(--gc);flex:none}
+.mini-chip{display:inline-block;font:10px/1.35 var(--mono);padding:3px 6px;border-radius:4px;
+  border:1px solid var(--line);color:var(--ink3);background:var(--panel2);
+  margin:0 3px 3px 0;max-width:100%}
+.reelmark{font:9.5px var(--mono);color:var(--ink3);letter-spacing:.08em}
+.refcount{font:11px var(--mono);color:var(--ink3);white-space:nowrap}
+.refcount a{color:#9fb8e8;text-decoration:none}
+.refcount a:hover{text-decoration:underline}
+.empty{color:var(--ink3);padding:40px 28px}
+
+/* ---------- detail drawer ---------- */
+/* Sticky, not scrolled-to: the drawer pins under the controls and stays in the
+   viewport however far down the table you are. */
+#panel{flex:none;width:430px;border-left:1px solid var(--line);background:var(--panel);
+  position:sticky;top:var(--ctrl-h,82px);max-height:calc(100vh - var(--ctrl-h,82px));
+  overflow-y:auto;align-self:flex-start}
+#panel[hidden]{display:none}
+.pan-head{padding:20px 24px 18px;border-bottom:1px solid var(--line);position:relative;
   background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 9%,transparent),transparent)}
 .pan-group{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gc);margin-bottom:11px}
+  color:var(--gc);margin-bottom:11px;padding-right:30px}
 .reel{color:var(--ink3)}
 #panel h2{font:400 25px/1.2 var(--serif);margin:0 0 9px;letter-spacing:.01em}
 .gloss{margin:0 0 14px;color:var(--ink2);font:16px/1.45 var(--serif);font-style:italic}
+.pclose{position:absolute;top:16px;right:16px;appearance:none;background:none;border:0;
+  color:var(--ink3);font:17px var(--sans);cursor:pointer;line-height:1;padding:4px 7px;
+  border-radius:6px}
+.pclose:hover{color:var(--ink);background:var(--panel2)}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chip{font:11px/1 var(--mono);padding:4px 7px;border-radius:5px;border:1px solid var(--line);
   color:var(--ink2);background:var(--panel2)}
@@ -112,6 +161,19 @@ kbd{font:11px var(--mono);background:var(--panel2);border:1px solid var(--line);
 .pan-body p{margin:0 0 13px;color:#c9c9d4;font-size:14.5px;line-height:1.62}
 #panel h3{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink3);margin:26px 0 11px}
+
+/* how this ties back */
+.tieback{background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+  border-left:2px solid var(--gc);padding:14px 16px 4px;margin:0 0 20px}
+.tieback h3{margin:0 0 12px!important}
+.tieback .tb-mech{font:600 11px/1.35 var(--mono);color:var(--ink);margin:0 0 10px;
+  letter-spacing:.02em}
+.tieback .tb-tie{color:#c9c9d4;font:14px/1.6 var(--sans);margin:0 0 13px}
+.tb-line{margin:0 0 12px}
+.tb-line b{display:block;font:11px/1 var(--mono);color:var(--gc);margin-bottom:4px;
+  letter-spacing:.02em}
+.tb-line span{font:13.5px/1.55 var(--sans);color:var(--ink2)}
+
 .phrases{list-style:none;margin:0;padding:0}
 .phrases li{border-left:2px solid var(--line);padding:2px 0 2px 13px;margin-bottom:13px}
 .phrases q{display:block;font:15px/1.5 var(--serif);color:var(--ink);quotes:'"' '"'}
@@ -145,114 +207,153 @@ a:hover{color:#c3d4f4}
 .vl-cap{font:11.5px/1.45 var(--sans);color:var(--ink2)}
 .viz-plate svg{width:100%;height:auto;display:block;background:#0b0b10;color:#aeb4c6}
 .vizrow.one .viz-plate svg{max-height:210px}
-.card.has-thumb{padding:0;overflow:hidden}
-.card .thumb{display:block;height:92px;background:#07070a;line-height:0}
-.card .thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(.85)}
-.card.has-thumb strong,.card.has-thumb .cg,.card.has-thumb .cmeta{padding:0 13px}
-.card.has-thumb strong{padding-top:11px}
-.card.has-thumb .cmeta{padding-bottom:12px}
 
-/* ---------- table views ---------- */
-#tablewrap{position:absolute;inset:0;overflow-y:auto;padding:24px 28px 80px}
-.grp{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--gc,var(--ink3));margin:28px 0 12px;display:flex;align-items:center;gap:8px}
-.grp:first-child{margin-top:0}
-.grp span{font:11px var(--mono);color:var(--ink3);letter-spacing:0}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:9px}
-.card{appearance:none;text-align:left;background:var(--panel);border:1px solid var(--line);
-  border-left:2px solid var(--gc);border-radius:8px;padding:12px 13px;cursor:pointer;
-  display:flex;flex-direction:column;gap:5px}
-.card:hover{background:var(--panel2);border-color:#3b3b4d;border-left-color:var(--gc)}
-.card strong{font:500 14.5px var(--sans);color:var(--ink)}
-.cg{font:13px/1.45 var(--sans);color:var(--ink2)}
-.cmeta{font:10.5px var(--mono);color:var(--ink3);margin-top:2px}
-.sheethead{margin-bottom:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sheethead p{margin:0;color:var(--ink2);font-size:13px;flex:1;min-width:300px}
-.mini{appearance:none;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);
-  font:12px var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer}
-.mini:hover{color:var(--ink);border-color:#3b3b4d}
-.sheet{width:100%;border-collapse:collapse;font-size:13.5px}
-.sheet th,.sheet td{text-align:left;vertical-align:top;padding:11px 12px;
-  border-bottom:1px solid var(--line)}
-.sheet thead th{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--ink3);position:sticky;top:-24px;background:var(--bg);z-index:1}
-.sheet q{font:14px/1.45 var(--serif);color:var(--ink)}
-.sheet td:nth-child(3),.sheet td:nth-child(4){font:11px var(--mono);color:var(--ink3);
-  white-space:nowrap}
-.linkish{appearance:none;background:none;border:0;border-left:2px solid var(--gc);
-  padding:0 0 0 8px;color:var(--ink);font:500 13.5px var(--sans);cursor:pointer;text-align:left}
-.linkish:hover{color:#fff}
-.queue{list-style:none;margin:0 0 32px;padding:0;counter-reset:q}
-.queue li{display:grid;grid-template-columns:30px 200px 1fr 78px;gap:12px;align-items:baseline;
-  padding:10px 12px;border-bottom:1px solid var(--line);border-left:2px solid var(--gc)}
-.qn{font:11px var(--mono);color:var(--ink3)}
-.qg{color:var(--ink2);font-size:13px}
-.qs{font:10px var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
-.qs[data-status=done]{color:#2ec4b6}
-.empty{color:var(--ink3)}
+/* ---------- combine tab ---------- */
+#combine{flex:1;min-width:0;padding:26px 28px 90px;max-width:1080px}
+#combine[hidden]{display:none}
+.cmb-intro{color:var(--ink2);font:14px/1.6 var(--sans);margin:0 0 20px;max-width:70ch}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  border-left:2px solid var(--gc,var(--line));padding:12px 14px;min-height:76px;
+  display:flex;flex-direction:column;gap:5px;position:relative}
+.slot.empty-slot{border-left-color:var(--line);border-style:dashed}
+.slot .sn{font:9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3)}
+.slot strong{font:500 15px var(--sans);color:var(--ink)}
+.slot .sg{font:11px var(--mono);color:var(--ink2)}
+.slot .sx{position:absolute;top:8px;right:9px;appearance:none;background:none;
+  border:0;color:var(--ink3);cursor:pointer;font:14px var(--sans);padding:3px 6px;
+  border-radius:5px;line-height:1}
+.slot .sx:hover{color:var(--ink);background:var(--panel2)}
+.slot select{width:100%;margin:0}
+.cmb-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.cmb-res{border-top:1px solid var(--line);padding-top:22px}
+#combine h3{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 12px}
+#combine h3:not(:first-child){margin-top:28px}
+/* The qualifier after a heading must not inherit the heading's caps and
+   tracking, or the two read as one run-on title. */
+#combine h3 .smeta{font:400 10.5px var(--mono);letter-spacing:0;text-transform:none;
+  color:var(--ink3);margin-left:8px}
+.paths{display:flex;flex-direction:column;gap:14px}
+.path .plabel{font:11px var(--mono);color:var(--ink3);margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.chain .arrow{color:var(--ink3);font:12px var(--mono)}
+.hop{appearance:none;background:var(--panel2);border:1px solid var(--line);
+  border-left:2px solid var(--gc);color:var(--ink2);font:12.5px var(--sans);
+  padding:5px 9px;border-radius:5px;cursor:pointer}
+.hop:hover{color:var(--ink);background:#1e1e27}
+.hop.is-pick{color:var(--ink);background:#1e1e27;font-weight:500}
+.hop.is-bridge{border-color:#8d8dff;color:var(--ink)}
+.direct{color:#a3e635;font:11px var(--mono)}
+.bridgerow{display:flex;flex-wrap:wrap;gap:6px}
+.shared{display:flex;flex-wrap:wrap;gap:6px}
+.nothing{color:var(--ink3);font:13px var(--sans);margin:0}
+#cmb-note{width:100%;max-width:70ch;background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;color:var(--ink);font:14px/1.55 var(--sans);padding:11px 13px;
+  outline:none;resize:vertical;min-height:76px}
+#cmb-note:focus{border-color:#3b3b4d}
+.saved{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.saved li{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.saved .st{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.saved .sttl{font:500 14px var(--sans);color:var(--ink)}
+.saved .snote{color:var(--ink2);font:13.5px/1.5 var(--serif);margin:0}
+.saved .smeta{font:10.5px var(--mono);color:var(--ink3);display:flex;gap:10px;
+  align-items:center;flex-wrap:wrap}
+.saved .lock{color:#ffd166}
+.linkbtn{appearance:none;background:none;border:0;color:var(--ink3);cursor:pointer;
+  font:10.5px var(--mono);padding:0;text-decoration:underline}
+.linkbtn:hover{color:var(--ink)}
+.warn{color:#ff8c42;font:12px var(--mono);margin:10px 0 0}
 
 @media (max-width:1180px){
-  main{grid-template-columns:200px minmax(0,1fr) 330px}
+  #panel{width:370px}
+  .dict td.c-use,.dict th.c-use{display:none}
 }
-@media (max-width:900px){
-  body{overflow:auto}
-  main{display:block;height:auto}
-  aside{border-right:0;border-bottom:1px solid var(--line)}
-  #stage{height:62vh}
-  #panel{border-left:0;border-top:1px solid var(--line);max-height:none}
-  #q{width:100%}
-  header{gap:10px}
+@media (max-width:980px){
+  .dict td.c-refs,.dict th.c-refs{display:none}
+  .dict td.c-gloss,.dict th.c-gloss{display:none}
+}
+@media (max-width:860px){
+  header{padding:20px 18px 18px}
+  .toolbar,.legendbar{padding-left:18px;padding-right:18px}
+  .tabs{padding-left:18px;padding-right:18px}
+  #combine{padding:20px 18px 80px}
+  .slots{grid-template-columns:1fr}
+  h1{font-size:23px}
+  /* The drawer becomes a full overlay — a side-by-side split leaves no usable
+     width for either half. */
+  #panel{position:fixed;inset:0;width:auto;max-height:none;z-index:10;border-left:0;
+    top:0}
+  #q{max-width:none}
+  #count{width:100%;margin-left:0}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>symbols with no shadows <em>— term dictionary</em></h1>
-  <div class="tabs" role="tablist">
-    <button class="tab" data-view="graph" role="tab" aria-selected="true">Graph</button>
-    <button class="tab" data-view="list"  role="tab" aria-selected="false">Terms</button>
-    <button class="tab" data-view="sheet" role="tab" aria-selected="false">Sheet</button>
-    <button class="tab" data-view="queue" role="tab" aria-selected="false">Queue</button>
+  <div class="hwrap">
+    <h1>symbols with no shadows <em>— term dictionary</em></h1>
+    <div id="thesis"></div>
+    <div class="mechs" id="mechs"></div>
   </div>
-  <span class="grow"></span>
-  <span id="count"></span>
-  <input id="q" type="search" placeholder="Search terms, notes, phrases…" autocomplete="off">
 </header>
 
-<main>
-  <aside>
-    <section>
-      <p class="flabel">Groups</p>
-      <div id="legend"></div>
-    </section>
-    <section>
-      <p class="flabel">Filter</p>
-      <select id="f-line"></select>
-      <select id="f-use"></select>
-      <label class="check"><input type="checkbox" id="f-reel"> Reel-safe terms only</label>
-      <label class="check"><input type="checkbox" id="f-todo"> Still to research</label>
-    </section>
-    <section>
-      <button id="reset">Reset filters</button>
-      <p class="hint">Click a node to open it, a group node to isolate that group.
-        Drag to rearrange, scroll to zoom. <kbd>/</kbd> search, <kbd>esc</kbd> clear.</p>
-    </section>
-  </aside>
-
-  <div id="stage">
-    <div id="graphwrap">
-      <svg id="svg"></svg>
-      <div class="zoom">
-        <button id="zin"  title="Zoom in">+</button>
-        <button id="zout" title="Zoom out">−</button>
-        <button id="zfit" title="Fit to view">⤢</button>
-      </div>
-    </div>
-    <div id="tablewrap" hidden></div>
+<div class="controls">
+  <div class="tabs" role="tablist">
+    <button class="tab" data-tab="dict" role="tab" aria-selected="true">Dictionary</button>
+    <button class="tab" data-tab="combine" role="tab" aria-selected="false">Combine</button>
   </div>
+  <div class="toolbar" id="toolbar">
+    <input id="q" type="search" placeholder="Filter terms, notes, phrases…" autocomplete="off">
+    <select id="f-line"></select>
+    <select id="f-use"></select>
+    <label class="check"><input type="checkbox" id="f-reel"> Reel-safe</label>
+    <label class="check"><input type="checkbox" id="f-todo"> To research</label>
+    <button id="reset" class="mini">Reset</button>
+    <button id="csv-terms" class="mini">Terms CSV</button>
+    <button id="csv-phrases" class="mini">Phrases CSV</button>
+    <span id="count"></span>
+  </div>
+  <div class="legendbar" id="legend"></div>
+</div>
 
-  <div id="panel"></div>
+<main>
+  <div id="tablewrap"></div>
+  <aside id="panel" hidden></aside>
+
+  <section id="combine" hidden>
+    <p class="cmb-intro">Pick two or three terms. The dictionary rarely connects
+      them directly — four times out of five there is no edge between any pair —
+      so what you get is the shortest chain between each, the terms that bridge
+      two or more of your picks, and everything they share. Save the ones worth
+      keeping.</p>
+
+    <div class="slots" id="slots"></div>
+
+    <div class="cmb-actions">
+      <button id="cmb-random" class="mini">Surprise me</button>
+      <button id="cmb-clear" class="mini">Clear</button>
+    </div>
+
+    <div class="cmb-res" id="cmb-res"></div>
+
+    <h3>Note</h3>
+    <textarea id="cmb-note" placeholder="What does this collision suggest? A title, a caption, a question…"></textarea>
+    <div class="cmb-actions" style="margin-top:12px">
+      <button id="cmb-save" class="mini">Save combination</button>
+      <span id="cmb-msg" class="smeta"></span>
+    </div>
+
+    <h3>Saved</h3>
+    <div id="cmb-saved"></div>
+    <div class="cmb-actions" style="margin-top:14px">
+      <button id="cmb-export" class="mini">Download 11-combos.js</button>
+      <button id="cmb-copy" class="mini">Copy as Markdown</button>
+    </div>
+  </section>
 </main>
 
 <script src="data/00-core.js"></script>
@@ -266,7 +367,7 @@ a:hover{color:#c3d4f4}
 <script src="data/08-answer.js"></script>
 <script src="data/09-visuals.js"></script>
 <script src="data/10-plates.js"></script>
-<script src="graph.js"></script>
+<script src="data/11-combos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
