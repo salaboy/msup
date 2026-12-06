@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>symbols with no shadows — term dictionary</title>
 <style>
@@ -14,10 +14,14 @@
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{height:100%}
+html{height:100%;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
   font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
   display:flex;flex-direction:column}
+/* Set from script while the mobile drawer is open. iOS Safari ignores
+   overflow:hidden on body, so the scroll position is pinned with position:fixed
+   and restored on close. */
+body.locked{position:fixed;width:100%;overflow:hidden}
 
 /* ---------- collection header ---------- */
 header{border-bottom:1px solid var(--line);background:var(--panel);
@@ -138,7 +142,10 @@ main.has-panel .c-lines{width:132px}
    viewport however far down the table you are. */
 #panel{flex:none;width:430px;border-left:1px solid var(--line);background:var(--panel);
   position:sticky;top:var(--ctrl-h,82px);max-height:calc(100vh - var(--ctrl-h,82px));
-  overflow-y:auto;align-self:flex-start}
+  overflow-y:auto;align-self:flex-start;overscroll-behavior:contain}
+@supports (height:100dvh){
+  #panel{max-height:calc(100dvh - var(--ctrl-h,82px))}
+}
 #panel[hidden]{display:none}
 .pan-head{padding:20px 24px 18px;border-bottom:1px solid var(--line);position:relative;
   background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 9%,transparent),transparent)}
@@ -275,6 +282,13 @@ a:hover{color:#c3d4f4}
   .dict td.c-refs,.dict th.c-refs{display:none}
   .dict td.c-gloss,.dict th.c-gloss{display:none}
 }
+
+/* iOS zooms the page in when a focused field is under 16px. Applies to touch
+   devices only, so the desktop control sizes are untouched. */
+@media (pointer:coarse){
+  #q,select,#cmb-note,textarea{font-size:16px}
+}
+
 @media (max-width:860px){
   header{padding:20px 18px 18px}
   .toolbar,.legendbar{padding-left:18px;padding-right:18px}
@@ -282,12 +296,56 @@ a:hover{color:#c3d4f4}
   #combine{padding:20px 18px 80px}
   .slots{grid-template-columns:1fr}
   h1{font-size:23px}
-  /* The drawer becomes a full overlay — a side-by-side split leaves no usable
-     width for either half. */
-  #panel{position:fixed;inset:0;width:auto;max-height:none;z-index:10;border-left:0;
-    top:0}
-  #q{max-width:none}
+
+  /* A 300px sticky control block leaves no room for results on a phone, and the
+     sticky table header would pin to the wrong offset. Both scroll away. */
+  .controls{position:static}
+  .dict thead th{position:static}
+
+  /* Exporting a CSV on a phone is not a thing anyone does. */
+  #csv-terms,#csv-phrases{display:none}
   #count{width:100%;margin-left:0}
+  #q{max-width:none}
+
+  /* The description is the point of the page but it is ~760px tall here, so
+     everything after the first paragraph folds behind the existing toggle. */
+  #thesis .thesis:not(:first-of-type){display:none}
+  .mechs{display:none}
+  body.hdr-open #thesis .thesis{display:block}
+  body.hdr-open .mechs{display:grid}
+
+  /* Full-screen drawer. An explicit height beats relying on inset:0 — iOS
+     resolves 100vh against the toolbar-hidden viewport, so dvh is what keeps
+     the bottom of the panel reachable, and overscroll-behavior stops the drag
+     from chaining to the page behind. */
+  #panel{position:fixed;inset:0;top:0;width:auto;max-height:none;
+    height:100vh;z-index:10;border-left:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom)}
+}
+@supports (height:100dvh){
+  @media (max-width:860px){ #panel{height:100dvh} }
+}
+
+/* Below this the table cannot fit its columns, so each row becomes a card.
+   Fixed column widths totalled 566px, which is wider than any phone. */
+@media (max-width:700px){
+  table.dict{table-layout:auto}
+  .dict thead{display:none}
+  .dict,.dict tbody,.dict tr,.dict td{display:block;width:auto}
+  .dict tbody tr{border-bottom:1px solid var(--line);padding:13px 18px;
+    border-left:2px solid var(--gc)}
+  .dict tbody tr.is-sel td:first-child{box-shadow:none}
+  .dict td{border:0;padding:2px 0;max-width:none}
+  .dict td.c-term{padding-bottom:4px}
+  .dict td.c-gloss,.dict th.c-gloss{display:block;font:13.5px/1.5 var(--serif);
+    color:var(--ink2);max-width:none;padding-bottom:6px}
+  .dict td.c-group{padding-bottom:6px}
+  .dict td.c-queue{display:inline-block;margin-right:8px}
+  .dict td.c-lines{display:inline-block}
+  .dict td.c-use,.dict td.c-refs{display:none}
+  .empty{padding:30px 18px}
 }
 </style>
 </head>

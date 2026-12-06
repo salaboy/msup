@@ -372,6 +372,7 @@
     p.hidden = false;
     p.scrollTop = 0;
     document.querySelector('main').classList.add('has-panel');
+    lockScroll(true);
 
     markSelectedRow();
   }
@@ -382,6 +383,34 @@
   function measureControls() {
     var c = document.querySelector('.controls');
     if (c) document.documentElement.style.setProperty('--ctrl-h', c.offsetHeight + 'px');
+    /* A rotate or resize out of the overlay breakpoint must not leave the body
+     * pinned by a lock that no longer has an overlay to justify it. */
+    if (scrollLock !== null && !isNarrow()) lockScroll(false);
+  }
+
+  function isNarrow() {
+    return window.matchMedia && window.matchMedia('(max-width:860px)').matches;
+  }
+
+  /* iOS Safari ignores overflow:hidden on body, so the only reliable lock is to
+   * fix the body at a negative offset and put the scroll back on release.
+   * Without it, dragging the full-screen drawer scrolls the page behind it. */
+  var scrollLock = null;
+
+  function lockScroll(on) {
+    if (on) {
+      if (scrollLock !== null || !isNarrow()) return;
+      scrollLock = window.pageYOffset || document.documentElement.scrollTop || 0;
+      document.body.style.top = (-scrollLock) + 'px';
+      document.body.classList.add('locked');
+    } else {
+      if (scrollLock === null) return;
+      var y = scrollLock;
+      scrollLock = null;
+      document.body.classList.remove('locked');
+      document.body.style.top = '';
+      window.scrollTo(0, y);
+    }
   }
 
   function markSelectedRow() {
@@ -396,6 +425,7 @@
     p.hidden = true;
     p.innerHTML = '';
     document.querySelector('main').classList.remove('has-panel');
+    lockScroll(false);
     markSelectedRow();
     if (location.hash) history.pushState('', document.title, location.pathname + location.search);
   }
@@ -430,6 +460,7 @@
       $('#panel').hidden = true;
       $('#panel').innerHTML = '';
       document.querySelector('main').classList.remove('has-panel');
+      lockScroll(false);
       markSelectedRow();
     }
   }
@@ -739,6 +770,7 @@
     $('#toolbar').hidden = isC;
     $('#legend').hidden = isC;
     if (isC && state.selected) closePanel();
+    else if (isC) lockScroll(false);
     $$('.tab').forEach(function (b) {
       b.setAttribute('aria-selected', b.dataset.tab === state.tab ? 'true' : 'false');
     });
@@ -870,6 +902,9 @@
       if (e.target.closest('#thesis-more')) {
         var rest = $('#thesis-rest'), btn = $('#thesis-more');
         rest.hidden = !rest.hidden;
+        /* Below 860px the same toggle reveals paragraph two onward and the
+         * mechanism cards, which are collapsed to keep the table reachable. */
+        document.body.classList.toggle('hdr-open', !rest.hidden);
         btn.setAttribute('aria-expanded', String(!rest.hidden));
         btn.textContent = rest.hidden
           ? 'show the rest of the description +'
