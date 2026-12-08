@@ -77,8 +77,10 @@
   }
 
   var state = {
-    tab: 'dict',       // dict | combine
+    tab: 'dict',       // dict | combine | provoke
     picks: [],         // combine: up to 3 term ids
+    deck: 'all',       // provoke: all | distant | mechanism
+    card: null,        // provoke: the card currently dealt
     q: '',
     groups: {},        // empty = all
     tier: 'all',       // all | reel
@@ -441,6 +443,8 @@
 
     /* `#combine` and `#combine=a,b,c` select the tab and restore the picks, so
      * a brainstorm is linkable. Anything else is a term id. */
+    if (id === 'provoke') { setTab('provoke', true); return; }
+
     if (id === 'combine' || id.indexOf('combine=') === 0) {
       if (id.indexOf('=') > 0) {
         state.picks = id.slice(id.indexOf('=') + 1).split(',')
@@ -451,7 +455,7 @@
       return;
     }
 
-    if (state.tab === 'combine') setTab('dict', true);
+    if (state.tab !== 'dict') setTab('dict', true);
 
     if (id && byId[id] && id !== COLLECTION) {
       if (id !== state.selected) showTerm(id);
@@ -469,7 +473,7 @@
     if (!byId[id]) return;
     /* From the Combine tab a term click is a lookup, not a navigation: show the
      * drawer without leaving the tab or clobbering the combine hash. */
-    if (state.tab === 'combine') { showTerm(id); return; }
+    if (state.tab !== 'dict') { showTerm(id); return; }
     /* Render now rather than waiting for the hashchange the next line triggers —
      * that event fires a tick late, which shows as a visible lag on click.
      * syncFromHash then no-ops, because state.selected already matches. */
@@ -508,7 +512,8 @@
    * the browser's copy of the same combo is redundant and is dropped. */
   function allCombos() {
     var committed = committedCombos().map(function (c) {
-      return { id: c.id, terms: c.terms || [], note: c.note || '',
+      return { id: c.id, kind: c.kind || 'combo', deck: c.deck || '',
+               terms: c.terms || [], note: c.note || '',
                saved: c.saved || '', locked: true };
     });
     var ids = {};
@@ -670,7 +675,7 @@
   }
 
   function renderSaved() {
-    var list = allCombos();
+    var list = allCombos().filter(function (c) { return (c.kind || 'combo') === 'combo'; });
     var h = [];
     if (!list.length) {
       h.push('<p class="nothing">Nothing saved yet.</p>');
@@ -701,6 +706,7 @@
     var note = $('#cmb-note').value.trim();
     var combo = {
       id: 'c' + Date.now().toString(36),
+      kind: 'combo',
       terms: picks.slice(),
       note: note,
       saved: new Date().toISOString().slice(0, 10)
@@ -720,15 +726,20 @@
 
   function comboFile() {
     var list = allCombos().map(function (c) {
-      return { id: c.id, terms: c.terms, note: c.note, saved: c.saved };
+      return { id: c.id, kind: c.kind || 'combo', deck: c.deck || undefined,
+               terms: c.terms, note: c.note, saved: c.saved };
     });
-    return '/* data/11-combos.js — saved term combinations.\n' +
+    var tags = {};
+    T.filter(listable).forEach(function (t) { if (t.mechanism) tags[t.id] = t.mechanism; });
+    return '/* data/11-combos.js — saved combinations, provocations, and mechanism tags.\n' +
       ' *\n' +
-      ' * Exported from the Combine tab. Drop this file into data/ and commit: the\n' +
-      ' * combinations below then ship with the site and render as read-only.\n' +
+      ' * Exported from the Combine and Provoke tabs. Drop this file into data/ and\n' +
+      ' * commit: the contents then ship with the site and render as read-only.\n' +
       ' *\n' +
-      ' * Shape: { id, terms: [\'term-id\', …], note, saved: \'YYYY-MM-DD\' }\n' +
-      ' */\n\nwindow.SWNS.combos = ' + JSON.stringify(list, null, 1) + ';\n';
+      ' *   combos  { id, kind, terms: [\'term-id\', …], deck, note, saved }\n' +
+      ' *   tags    { \'term-id\': \'m1\' }\n' +
+      ' */\n\nwindow.SWNS.combos = ' + JSON.stringify(list, null, 1) + ';\n' +
+      '\nwindow.SWNS.tags = ' + JSON.stringify(tags, null, 1) + ';\n';
   }
 
   function comboMarkdown() {
@@ -763,25 +774,31 @@
   /* ---------- tabs ---------- */
 
   function setTab(tab, skipHash) {
-    state.tab = tab === 'combine' ? 'combine' : 'dict';
-    var isC = state.tab === 'combine';
-    $('#combine').hidden = !isC;
-    $('#tablewrap').hidden = isC;
-    $('#toolbar').hidden = isC;
-    $('#legend').hidden = isC;
-    if (isC && state.selected) closePanel();
-    else if (isC) lockScroll(false);
+    state.tab = (tab === 'combine' || tab === 'provoke') ? tab : 'dict';
+    var isDict = state.tab === 'dict';
+    $('#combine').hidden = state.tab !== 'combine';
+    $('#provoke').hidden = state.tab !== 'provoke';
+    $('#tablewrap').hidden = !isDict;
+    $('#toolbar').hidden = !isDict;
+    $('#legend').hidden = !isDict;
+    if (!isDict && state.selected) closePanel();
+    else if (!isDict) lockScroll(false);
     $$('.tab').forEach(function (b) {
       b.setAttribute('aria-selected', b.dataset.tab === state.tab ? 'true' : 'false');
     });
-    if (isC) renderCombine();
+    if (state.tab === 'combine') renderCombine();
+    if (state.tab === 'provoke') { if (!state.card) deal(); else renderCard(); }
     /* Hiding the toolbar and legend changes the controls height, which the
      * sticky table header and drawer both offset from. */
     measureControls();
-    if (!skipHash) writeCombineHash();
+    if (!skipHash) writeTabHash();
   }
 
-  function writeCombineHash() {
+  function writeTabHash() {
+    if (state.tab === 'provoke') {
+      if (hashId() !== 'provoke') location.hash = 'provoke';
+      return;
+    }
     if (state.tab !== 'combine') return;
     var picks = pickedTerms();
     var want = picks.length ? 'combine=' + picks.join(',') : 'combine';
@@ -792,7 +809,211 @@
     if (id && state.picks.indexOf(id) >= 0) return;
     state.picks[i] = id || undefined;
     renderCombine();
-    writeCombineHash();
+    writeTabHash();
+  }
+
+  /* ---------- provoke ---------- */
+
+  var TAGS_KEY = 'swns.tags.v1';
+
+  function tagsGet() {
+    try {
+      var raw = localStorage.getItem(TAGS_KEY);
+      var v = raw ? JSON.parse(raw) : {};
+      return (v && typeof v === 'object') ? v : {};
+    } catch (e) { lsBroken = true; return {}; }
+  }
+
+  var localTags = tagsGet();
+
+  /* Committed tags land first, then anything tagged in this browser on top, so
+   * a local tag survives until the export has been committed and then simply
+   * agrees with it. Written straight onto the term so renderTieback picks it up
+   * with no extra plumbing. */
+  function applyTags() {
+    var committed = (S.tags && typeof S.tags === 'object') ? S.tags : {};
+    Object.keys(committed).forEach(function (id) {
+      if (byId[id] && S.mechanisms[committed[id]]) byId[id].mechanism = committed[id];
+    });
+    Object.keys(localTags).forEach(function (id) {
+      if (byId[id] && S.mechanisms[localTags[id]]) byId[id].mechanism = localTags[id];
+    });
+  }
+
+  /* All-pairs shortest paths, computed once on first use. 78 BFS runs over 213
+   * edges — a few milliseconds, so there is no reason to precompute at boot. */
+  var DIST = null;
+  function distances() {
+    if (DIST) return DIST;
+    DIST = {};
+    T.filter(listable).forEach(function (t) {
+      var d = {}, queue = [t.id];
+      d[t.id] = 0;
+      while (queue.length) {
+        var cur = queue.shift();
+        neighbours(cur).forEach(function (n) {
+          if (d[n] === undefined) { d[n] = d[cur] + 1; queue.push(n); }
+        });
+      }
+      DIST[t.id] = d;
+    });
+    return DIST;
+  }
+
+  /* The deck that earns its place: pairs sitting four or more hops apart that
+   * nonetheless support the same description line. Near pairs are what the
+   * Combine tab is for; these are the ones you would not have put together. */
+  var DISTANT = null;
+  function distantPairs() {
+    if (DISTANT) return DISTANT;
+    var D = distances(), terms = T.filter(listable), out = [];
+    for (var i = 0; i < terms.length; i++) {
+      for (var j = i + 1; j < terms.length; j++) {
+        var a = terms[i], b = terms[j];
+        var d = D[a.id][b.id];
+        if (d === undefined || d < 4) continue;
+        var shared = (a.lines || []).filter(function (l) {
+          return (b.lines || []).indexOf(l) >= 0;
+        });
+        if (shared.length) out.push({ a: a.id, b: b.id, d: d, shared: shared });
+      }
+    }
+    DISTANT = out;
+    return out;
+  }
+
+  function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  /* One brief per mechanism. Phrased as an instruction rather than a definition
+   * — the card has to be something you could act on, not something to read. */
+  var MECH_BRIEF = {
+    m1: 'Make it with nothing there to cast. The eye supplies a body the work never provides.',
+    m2: 'Make it the source. It casts nothing because it is what does the casting.',
+    m3: 'Make it a projection of something you never show — already flat, already a dimension short.'
+  };
+
+  function dealDistant() {
+    var p = pickOne(distantPairs());
+    if (!p) return null;
+    return { deck: 'distant', terms: [p.a, p.b], d: p.d, shared: p.shared };
+  }
+
+  function dealMechanism() {
+    var t = pickOne(T.filter(listable));
+    /* Force a mechanism the term is not already tagged with — the point is the
+     * one it does not naturally occupy. */
+    var keys = Object.keys(S.mechanisms).filter(function (k) { return k !== t.mechanism; });
+    return { deck: 'mechanism', terms: [t.id], mech: pickOne(keys) };
+  }
+
+  function deal() {
+    var want = state.deck;
+    var card = null;
+    if (want === 'distant') card = dealDistant();
+    else if (want === 'mechanism') card = dealMechanism();
+    else card = Math.random() < 0.5 ? dealDistant() : dealMechanism();
+    state.card = card;
+    renderCard();
+  }
+
+  function renderCard() {
+    var c = state.card, box = $('#pv-card');
+    if (!c) { box.innerHTML = '<p class="nothing">Nothing to deal.</p>'; return; }
+    var h = [];
+
+    if (c.deck === 'distant') {
+      var a = byId[c.terms[0]], b = byId[c.terms[1]];
+      h.push('<div class="card-big" style="--gc:' + GROUP[a.group].color + '">');
+      h.push('<span class="card-deck">Far apart, same line</span>');
+      h.push('<p class="card-main">' + esc(a.label) +
+        '<span class="card-x">×</span>' + esc(b.label) + '</p>');
+      h.push('<p class="card-why">' + c.d + ' steps apart in the dictionary — ' +
+        esc(GROUP[a.group].label) + ' and ' + esc(GROUP[b.group].label) +
+        ' — and both serve <strong>' +
+        c.shared.map(function (l) { return esc(S.lines[l].label); }).join('</strong> and <strong>') +
+        '</strong>.</p>');
+      h.push('<p class="card-ask">What single work holds both?</p>');
+      h.push('<div class="card-terms">' +
+        c.terms.map(function (id) { return hopBtn(id, [], []); }).join('') + '</div>');
+      h.push('</div>');
+    } else {
+      var t = byId[c.terms[0]], m = S.mechanisms[c.mech];
+      h.push('<div class="card-big" style="--gc:' + GROUP[t.group].color + '">');
+      h.push('<span class="card-deck">Force the mechanism</span>');
+      h.push('<p class="card-main">' + esc(t.label) +
+        '<span class="card-x">— but <em>' + esc(m.label) + '</em></span></p>');
+      h.push('<p class="card-why">' + esc(t.gloss) + '</p>');
+      h.push('<p class="card-ask">' + esc(MECH_BRIEF[c.mech]) + '</p>');
+      h.push('<div class="card-terms">' + hopBtn(t.id, [], []) +
+        '<span class="mechpick">' + Object.keys(S.mechanisms).map(function (k) {
+          return '<button class="mini" data-tag="' + t.id + ':' + k + '"' +
+            (t.mechanism === k ? ' aria-pressed="true"' : '') + '>' +
+            (t.mechanism === k ? '✓ ' : 'tag: ') + esc(S.mechanisms[k].label) + '</button>';
+        }).join('') + '</span></div>');
+      h.push('</div>');
+    }
+
+    box.innerHTML = h.join('');
+    $('#pv-pool').textContent = state.deck === 'mechanism'
+      ? T.filter(listable).length + ' terms × 3 mechanisms'
+      : distantPairs().length + ' distant pairs in the deck';
+    renderKept();
+  }
+
+  function renderKept() {
+    var kept = allCombos().filter(function (c) { return c.kind === 'provocation'; });
+    var h = [];
+    if (!kept.length) h.push('<p class="nothing">Nothing kept yet.</p>');
+    else {
+      h.push('<ul class="saved">');
+      kept.slice().reverse().forEach(function (c) {
+        h.push('<li><div class="st"><span class="sttl">' + esc(comboTitle(c.terms)) + '</span>' +
+          '<span class="mini-chip">' + esc(c.deck || '') + '</span></div>');
+        if (c.note) h.push('<p class="snote">' + esc(c.note) + '</p>');
+        h.push('<div class="smeta"><span>' + esc(c.saved || '') + '</span>' +
+          (c.locked ? '<span class="lock">committed</span>'
+                    : '<button class="linkbtn" data-del="' + esc(c.id) + '">delete</button>') +
+          '</div></li>');
+      });
+      h.push('</ul>');
+    }
+    $('#pv-kept').innerHTML = h.join('');
+  }
+
+  function keepCard() {
+    var c = state.card;
+    if (!c) return;
+    var note = c.deck === 'mechanism'
+      ? byId[c.terms[0]].label + ' — ' + S.mechanisms[c.mech].label
+      : c.d + ' steps apart; both serve ' +
+        c.shared.map(function (l) { return S.lines[l].label; }).join(', ');
+    localCombos.push({
+      id: 'p' + Date.now().toString(36),
+      kind: 'provocation',
+      deck: c.deck,
+      terms: c.terms.slice(),
+      note: note,
+      saved: new Date().toISOString().slice(0, 10)
+    });
+    var ok = lsSet(localCombos);
+    pvMsg(ok ? 'Kept.' : 'Kept for this session only — browser storage is unavailable.');
+    renderKept();
+  }
+
+  function pvMsg(s) {
+    var el = $('#pv-msg');
+    el.textContent = s;
+    setTimeout(function () { if (el.textContent === s) el.textContent = ''; }, 4000);
+  }
+
+  function tagTerm(id, mech) {
+    if (!byId[id] || !S.mechanisms[mech]) return;
+    if (localTags[id] === mech) { delete localTags[id]; delete byId[id].mechanism; }
+    else { localTags[id] = mech; byId[id].mechanism = mech; }
+    try { localStorage.setItem(TAGS_KEY, JSON.stringify(localTags)); }
+    catch (e) { lsBroken = true; }
+    renderCard();
+    pvMsg(byId[id].mechanism ? 'Tagged — it now shows in the term panel.' : 'Tag removed.');
   }
 
   /* ---------- csv ---------- */
@@ -924,6 +1145,21 @@
         setTab('combine');
         return;
       }
+      var dk = e.target.closest('[data-deck]');
+      if (dk) {
+        state.deck = dk.dataset.deck;
+        $$('[data-deck]').forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.dataset.deck === state.deck));
+        });
+        deal();
+        return;
+      }
+      var tg = e.target.closest('[data-tag]');
+      if (tg) {
+        var bits = tg.dataset.tag.split(':');
+        tagTerm(bits[0], bits[1]);
+        return;
+      }
       var un = e.target.closest('[data-unpick]');
       if (un) { setPick(Number(un.dataset.unpick), null); return; }
       var load = e.target.closest('[data-load]');
@@ -940,7 +1176,10 @@
       if (del) {
         localCombos = localCombos.filter(function (x) { return x.id !== del.dataset.del; });
         lsSet(localCombos);
+        /* Both tabs read the same store, so both lists have to be redrawn —
+         * deleting from Provoke used to leave the row on screen. */
         renderSaved();
+        renderKept();
         return;
       }
 
@@ -958,9 +1197,11 @@
       if (p) setPick(Number(p.dataset.pick), p.value);
     });
 
+    $('#pv-deal').addEventListener('click', deal);
+    $('#pv-keep').addEventListener('click', keepCard);
     $('#cmb-save').addEventListener('click', saveCombo);
     $('#cmb-clear').addEventListener('click', function () {
-      state.picks = []; $('#cmb-note').value = ''; renderCombine(); writeCombineHash();
+      state.picks = []; $('#cmb-note').value = ''; renderCombine(); writeTabHash();
     });
     $('#cmb-random').addEventListener('click', function () {
       var pool = T.filter(listable), out = [];
@@ -970,7 +1211,7 @@
       }
       state.picks = out;
       renderCombine();
-      writeCombineHash();
+      writeTabHash();
     });
     $('#cmb-export').addEventListener('click', function () {
       download('11-combos.js', comboFile(), 'text/javascript');
@@ -990,6 +1231,13 @@
     window.addEventListener('hashchange', syncFromHash);
 
     document.addEventListener('keydown', function (e) {
+      var el = document.activeElement, tag = el ? el.tagName : '';
+      var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+      /* Space deals the next card, but only on the Provoke tab and never while
+       * a field has focus, where it has to stay a space. */
+      if (e.key === ' ' && state.tab === 'provoke' && !typing && !state.selected) {
+        e.preventDefault(); deal(); return;
+      }
       if (e.key === '/' && document.activeElement !== $('#q')) { e.preventDefault(); $('#q').focus(); }
       if (e.key === 'Escape') {
         if (state.selected) { closePanel(); return; }
@@ -1007,6 +1255,7 @@
   /* ---------- boot ---------- */
 
   document.title = S.title + ' — term dictionary';
+  applyTags();
   renderHeader();
   buildControls();
   wire();

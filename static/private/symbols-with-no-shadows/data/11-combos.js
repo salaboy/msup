@@ -1,11 +1,14 @@
-/* data/11-combos.js — saved term combinations.
+/* data/11-combos.js — saved combinations, provocations, and mechanism tags.
  *
- * Combinations saved in the Combine tab live in that browser's localStorage
- * until you export them. The export button downloads a replacement for this
- * file: drop it here, commit, and those combinations ship with the site and
- * render as read-only for everyone.
+ * Everything the Combine and Provoke tabs save lives in that browser's
+ * localStorage until you export it. The export button downloads a replacement
+ * for this file: drop it here, commit, and the contents ship with the site and
+ * render as read-only.
  *
- * Shape: { id, terms: ['term-id', …], note, saved: 'YYYY-MM-DD' }
+ *   combos  { id, kind: 'combo' | 'provocation', terms: ['term-id', …],
+ *             deck, note, saved: 'YYYY-MM-DD' }
+ *   tags    { 'term-id': 'm1' }   which of the three mechanisms a term shows
  */
 
 window.SWNS.combos = [];
+window.SWNS.tags = {};

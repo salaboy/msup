@@ -274,6 +274,29 @@ a:hover{color:#c3d4f4}
 .linkbtn:hover{color:var(--ink)}
 .warn{color:#ff8c42;font:12px var(--mono);margin:10px 0 0}
 
+/* ---------- provoke tab ---------- */
+#provoke{flex:1;min-width:0;padding:26px 28px 90px;max-width:1080px}
+#provoke[hidden]{display:none}
+.deckbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.deckbar .mini[aria-pressed=true]{color:var(--ink);border-color:#8d8dff;background:#1e1e27}
+.card-big{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  border-top:2px solid var(--gc,#8d8dff);padding:30px 32px;max-width:720px;
+  min-height:290px;display:flex;flex-direction:column;gap:16px}
+.card-deck{font:600 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink3)}
+.card-main{font:400 26px/1.3 var(--serif);color:var(--ink);margin:0}
+.card-main em{font-style:normal;color:var(--ink3)}
+.card-x{display:block;font:400 17px/1 var(--serif);color:var(--ink3);margin:9px 0}
+.card-why{color:var(--ink2);font:13.5px/1.6 var(--sans);margin:0}
+.card-ask{color:#c9c9d4;font:15px/1.55 var(--serif);font-style:italic;margin:0;
+  padding-left:13px;border-left:2px solid var(--gc,#8d8dff)}
+.card-terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.card-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.kbd{font:10px var(--mono);background:var(--panel2);border:1px solid var(--line);
+  border-radius:4px;padding:2px 5px;color:var(--ink3)}
+.mechpick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pool{font:10.5px var(--mono);color:var(--ink3);margin:14px 0 0}
+
 @media (max-width:1180px){
   #panel{width:370px}
   .dict td.c-use,.dict th.c-use{display:none}
@@ -294,6 +317,9 @@ a:hover{color:#c3d4f4}
   .toolbar,.legendbar{padding-left:18px;padding-right:18px}
   .tabs{padding-left:18px;padding-right:18px}
   #combine{padding:20px 18px 80px}
+  #provoke{padding:20px 18px 80px}
+  .card-big{padding:22px 20px;min-height:0}
+  .card-main{font-size:22px}
   .slots{grid-template-columns:1fr}
   h1{font-size:23px}
 
@@ -363,6 +389,7 @@ a:hover{color:#c3d4f4}
   <div class="tabs" role="tablist">
     <button class="tab" data-tab="dict" role="tab" aria-selected="true">Dictionary</button>
     <button class="tab" data-tab="combine" role="tab" aria-selected="false">Combine</button>
+    <button class="tab" data-tab="provoke" role="tab" aria-selected="false">Provoke</button>
   </div>
   <div class="toolbar" id="toolbar">
     <input id="q" type="search" placeholder="Filter terms, notes, phrases…" autocomplete="off">
@@ -411,6 +438,32 @@ a:hover{color:#c3d4f4}
       <button id="cmb-export" class="mini">Download 11-combos.js</button>
       <button id="cmb-copy" class="mini">Copy as Markdown</button>
     </div>
+  </section>
+
+  <section id="provoke" hidden>
+    <p class="cmb-intro">One card at a time. <strong>Far apart</strong> deals two terms
+      that sit four or more steps apart in the dictionary and still serve the same
+      line of the description — linked, but not obviously. <strong>Force the
+      mechanism</strong> takes one term and runs it through one of the thesis's three
+      ways of casting no shadow. Keep the ones worth working on.</p>
+
+    <div class="deckbar">
+      <button class="mini" data-deck="all" aria-pressed="true">Mixed</button>
+      <button class="mini" data-deck="distant" aria-pressed="false">Far apart</button>
+      <button class="mini" data-deck="mechanism" aria-pressed="false">Force the mechanism</button>
+      <span class="pool" id="pv-pool"></span>
+    </div>
+
+    <div id="pv-card"></div>
+
+    <div class="cmb-actions" style="margin-top:16px">
+      <button id="pv-keep" class="mini">Keep this</button>
+      <button id="pv-deal" class="mini">Deal again <span class="kbd">space</span></button>
+      <span id="pv-msg" class="smeta"></span>
+    </div>
+
+    <h3 style="font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:30px 0 12px">Kept</h3>
+    <div id="pv-kept"></div>
   </section>
 </main>
 
