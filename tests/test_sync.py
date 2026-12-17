@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 import urllib.error
 import urllib.request
 
@@ -1298,6 +1299,46 @@ class TestBuildCollections(unittest.TestCase):
         )
         self.assertEqual([w["id"] for w in members["winter"]], ["1111111111", "999"])
 
+    def test_collection_cards_carry_wall_label_spec_lines(self):
+        """Type and Size print under the title on the collection page, like a
+        gallery label; the plain works grid stays title-and-price."""
+        feed = feed_with(
+            '<p class="description">Title: T<br />Type: hand drawn original<br />'
+            'Size: A3<br />Collection: Winter Series</p>'
+        )
+        db, _ = m.merge(m.empty_db(), m.parse_feed(feed)[0], now="2026-08-31")
+        _, pages = self.render([self.collection()], db=db)
+        page = pages["collections/winter/index.html"]
+        self.assertIn('<span class="work-spec">Hand drawn original</span>', page)
+        self.assertIn('<span class="work-spec">A3</span>', page)
+        self.assertNotIn("work-spec", pages["works/index.html"])
+
+    def test_home_teaser_tiles_are_trimmed_to_an_even_block(self):
+        site = self.build.Site(self.cfg([self.collection()]), self.db(), tempfile.mkdtemp())
+        coll = self.build.collections(self.cfg([self.collection()]))[0]
+        work = {"slug": "w", "alt": "a", "cover": {"src": "https://x/y.jpg"}}
+        for count, tiles in ((0, 1), (1, 2), (3, 2), (5, 4)):
+            html_text = site.series_teaser(coll, [work] * count, "")
+            self.assertEqual(html_text.count('class="series-tile'), tiles, count)
+
+    def test_statement_is_credited_only_when_someone_else_wrote_it(self):
+        content = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, content, True)
+        os.makedirs(os.path.join(content, "collections"))
+        with open(os.path.join(content, "collections", "winter.txt"), "w") as fh:
+            fh.write("First paragraph.\n\nSecond <b>paragraph</b>.\n")
+        site = self.build.Site(self.cfg([]), self.db(), content)
+        with mock.patch.object(self.build, "CONTENT", content):
+            own = site.collection_statement(self.collection())
+            theirs = site.collection_statement(self.collection(foreword_by="Ana"))
+            none = site.collection_statement(self.collection(slug="spring"))
+        self.assertIn('class="series-statement"', own)
+        self.assertIn("Second &lt;b&gt;paragraph&lt;/b&gt;.", own)
+        self.assertNotIn("series-byline", own)
+        self.assertIn("series-byline", theirs)
+        self.assertIn("Ana", theirs)
+        self.assertEqual(none, "")
+
     def test_collection_page_is_in_the_sitemap_once(self):
         _, pages = self.render([self.collection()])
         self.assertEqual(pages["sitemap.xml"].count("https://example.com/collections/winter/"), 1)
@@ -1556,16 +1597,18 @@ class TestBuildExhibitions(unittest.TestCase):
         _, pages = self.render([self.exhibition(on_home=False)], today="2026-01-01")
         self.assertNotIn("exhibition-banner", pages["index.html"])
 
-    def test_home_row_holds_both_teasers_with_the_show_first(self):
-        """They sit side by side in one row, and the show leads — it is the one
-        with a date on it."""
+    def test_the_show_row_leads_and_collections_follow_as_series_bands(self):
+        """The show has a date on it, so it comes first; collections get their
+        own full-width bands below rather than sharing its row."""
         self.static()
         coll = {"slug": "winter", "title": "Winter Series", "on_home": True,
                 "banner": "img/w.jpg", "intro": "Drawings from one winter."}
         _, pages = self.render([self.exhibition()], collections=[coll])
         home = pages["index.html"]
-        self.assertIn('class="home-banners"', home)
-        self.assertLess(home.index("exhibition-banner"), home.index("collection-banner"))
+        row = home[home.index('class="home-banners"'):home.index('class="home-series"')]
+        self.assertIn("exhibition-banner", row)
+        self.assertNotIn("series-teaser", row)
+        self.assertIn('class="series-teaser"', home[home.index('class="home-series"'):])
 
     def test_a_lone_teaser_still_gets_the_row_wrapper(self):
         """The :only-child rule in style.css is what widens a single teaser

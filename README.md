@@ -74,17 +74,24 @@ matter: `collection: sabiduria universal` finds the same set.
 | `slug` | The URL: `/collections/<slug>/`. Lowercase words joined by `-`. |
 | `title` | The heading. **Also matched against the Etsy label**, so typing either the title or the slug on a listing works. |
 | `nav_label` | Shorter label for the menu. Defaults to the title. |
-| `in_nav` / `on_home` | Show in the menu / show the banner on the home page. |
-| `intro` | One or two sentences beside the banner. |
-| `foreword_by` / `foreword_role` | Who the foreword is by, and the line after their name. Only used if the collection has a foreword file — see below. |
+| `in_nav` / `on_home` | Show in the menu / give it a band on the home page. |
+| `intro` | One or two sentences under the title, on its page and on the home page. |
+| `foreword_by` / `foreword_role` | Who wrote the statement, and the line after their name. Leave out for your own words — no byline is shown. Only used if the collection has a statement file — see below. |
 | `banner` | The image, relative to `static/` — **no leading slash**. |
 | `banner_alt` | Alt text. Leave empty if the banner is decorative. |
 
-**To add a foreword**, put the text in `content/collections/<slug>.txt`, one
-blank line between paragraphs, same as `content/about.txt`. It appears between
-the banner and the grid as a collapsible panel, open by default. A collection
-with no such file shows nothing, so this is opt-in — and `foreword_by` /
-`foreword_role` in `site.json` set the byline.
+**To add a statement**, put the text in `content/collections/<slug>.txt`, one
+blank line between paragraphs, same as `content/about.txt`. A collection with
+no such file shows nothing, so this is opt-in.
+
+Collections are laid out the way a gallery hangs a series (modelled on
+[rudymeyer.com](https://rudymeyer.com)). The page is a large uppercase title
+and the intro, then the banner full width, then the statement set open and
+centred, then the works. Each work has a wall-label caption: title, the
+listing's `Type` and `Size`, then the price. On the home page, each `on_home`
+collection gets its own band: title, intro and a **Browse the series** button
+beside up to four of its pieces. A collection with fewer than two pieces shows
+its banner there instead.
 
 The banner is the one image that doesn't come from Etsy: put the file in
 `static/img/collections/` and commit it. Everything in the grid below it is the
@@ -92,7 +99,7 @@ usual Etsy photo. Members keep appearing in **Work** as well — a collection is
 second way in, not a separate shop.
 
 **To link an outside write-up**, add a `spotlight` block to the collection. It
-renders between the foreword and the grid — where someone who has just read
+renders between the statement and the grid — where someone who has just read
 your own words is most likely to want somebody else's:
 
 ```json
@@ -206,8 +213,8 @@ A photo not listed there is treated as decorative — a made-up description is
 worse than none.
 
 **To add a note about the show**, put the text in
-`content/exhibitions/<slug>.txt`, exactly like a collection foreword. It
-appears between the poster and the photos in the same collapsible panel.
+`content/exhibitions/<slug>.txt`, the same way as a collection statement. It
+appears between the poster and the photos as a collapsible panel.
 
 ## Photos: the gallery
 
@@ -328,7 +335,7 @@ Edit it directly on GitHub and the site rebuilds on save.
 python3 scripts/serve.py                 # build + preview at localhost:8000/msup/
 python3 scripts/sync_etsy.py --dry-run   # show what a sync would change
 python3 scripts/build.py                 # build into _site/
-python3 -m unittest discover -s tests    # 115 tests, no network needed
+python3 -m unittest discover -s tests    # 157 tests, no network needed
 ```
 
 `_site/` is generated and gitignored — never edit it. The only file the sync

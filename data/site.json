@@ -34,6 +34,17 @@
         "image_alt": "Mauricio Salatino and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
       }
 
+    },
+    {
+      "slug": "symbols-with-no-shadows",
+      "title": "Symbols with no shadows",
+      "in_nav": true,
+      "on_home": true,
+      "intro": "Shadow, dimension, hidden code, simulation, parallel universe. Your brain tries to build an impossible 3D world.",
+      "banner": "img/collections/symbols-with-no-shadows.svg",
+      "banner_alt": "A ten-pointed girih star drawn in pale lines on near-black, its centre a solid black decagon.",
+      "banner_width": 900,
+      "banner_height": 600
     }
   ],
   "exhibitions": [

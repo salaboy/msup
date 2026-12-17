@@ -115,6 +115,20 @@ GA_ID_RE = re.compile(r"^G-[A-Z0-9]{4,20}$", re.I)
 # rather than escaped — see collections() for why that distinction matters.
 COLLECTION_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
+# The spec rows a collection-page caption shows, in order — medium, then size,
+# the way a gallery wall label reads. Keys are Etsy labels, lowercased.
+SPEC_LINES = ("type", "size")
+
+# How many works a home-page series teaser shows beside its words.
+TEASER_TILES = 4
+
+
+def capitalise(text):
+    """First letter up, the rest untouched: 'hand drawn original' reads as a
+    label, while 'A3 (29.7 x 42.0 cm)' must not become 'A3 (29.7 X 42.0 Cm)'."""
+    text = text.strip()
+    return text[:1].upper() + text[1:]
+
 
 def external_url(value, what):
     """An absolute http(s) link, or refuse it by name.
@@ -592,7 +606,10 @@ class Site:
 
     # -- work pages ------------------------------------------------------
 
-    def card(self, work, rel):
+    def card(self, work, rel, with_spec=False):
+        """A grid tile. `with_spec` adds the medium and size under the title —
+        the caption a collection page uses, where a visitor is comparing
+        pieces of one series rather than browsing the shop."""
         cover = work["cover"] or {}
         srcset = ' srcset="%s"' % esc(cover["srcset"]) if cover.get("srcset") else ""
         dims = ""
@@ -607,7 +624,16 @@ class Site:
         else:
             meta = "Sold"
 
+        spec_html = ""
+        if with_spec:
+            spec = dict((k.strip().lower(), v) for k, v in work["details"])
+            spec_html = "".join(
+                '        <span class="work-spec">%s</span>\n' % esc(capitalise(spec[key]))
+                for key in SPEC_LINES if spec.get(key, "").strip()
+            )
+
         return template("partials/work_card.html").safe_substitute(
+            spec_html=spec_html,
             rel=rel,
             slug=esc(work["slug"]),
             img_src=esc(self.img_url(cover, rel)),
@@ -619,13 +645,13 @@ class Site:
             card_modifier="" if work["available"] else " work-card-sold",
         )
 
-    def grid(self, works, rel):
-        return "\n".join(self.card(w, rel) for w in works)
+    def grid(self, works, rel, with_spec=False):
+        return "\n".join(self.card(w, rel, with_spec) for w in works)
 
     # -- collections -----------------------------------------------------
 
-    def collection_banner(self, coll, rel, heading_html, cta_html=""):
-        """One collection banner, rendered per page.
+    def banner_img(self, coll, rel, extra_attrs=""):
+        """The banner <img>, rendered per page.
 
         `rel` is an argument rather than something baked in once: the home
         teaser renders at '' and the collection page at '../../', so a shared
@@ -636,24 +662,31 @@ class Site:
             dims = ' width="%d" height="%d"' % (
                 int(coll["banner_width"]), int(coll["banner_height"])
             )
-        return template("partials/collection_banner.html").safe_substitute(
-            banner_src=esc(rel + coll["banner"]),
-            # No fallback to the title: that would read the <h1> twice to a
-            # screen reader. An unset alt means the banner is decorative.
-            banner_alt=esc(coll.get("banner_alt") or ""),
-            dim_attrs=dims,
-            heading_html=heading_html,
-            intro_html='<p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
-            cta_html=cta_html,
+        # No fallback to the title: that would read the heading twice to a
+        # screen reader. An unset alt means the banner is decorative.
+        return '<img src="%s" alt="%s"%s%s decoding="async">' % (
+            esc(rel + coll["banner"]), esc(coll.get("banner_alt") or ""), dims, extra_attrs
         )
 
-    def collection_foreword(self, coll):
-        """The curator's foreword for a collection, or '' if it has none.
+    def collection_hero(self, coll, rel):
+        """The full-width image under a collection's title. A collection with
+        no banner simply goes from its title to its statement."""
+        if not coll["banner"]:
+            return ""
+        return '<figure class="series-hero">\n  %s\n</figure>' % self.banner_img(coll, rel)
+
+    def collection_statement(self, coll):
+        """The collection's statement, or '' if it has none.
 
         The text lives in `content/collections/<slug>.txt` rather than in
         site.json: it runs to several paragraphs, and site.json's other
         collection fields are one-liners. A collection with no such file
         renders nothing, so this is opt-in per collection.
+
+        It is set open, centred under the hero, the way a gallery prints the
+        words for a series on the wall beside it. Without `foreword_by` it is
+        the artist's own statement and carries no byline; with one it is
+        credited to whoever wrote it.
 
         The slug is safe to join onto a path — collections() has already
         refused anything that is not lowercase words joined by '-'.
@@ -664,12 +697,55 @@ class Site:
         body = paragraphs(read(path))
         if not body:
             return ""
-        role = coll.get("foreword_role")
-        return template("partials/collection_foreword.html").safe_substitute(
-            foreword_body_html=body,
-            foreword_by=esc(coll.get("foreword_by") or self.cfg["title"]),
-            foreword_role_html=
-            '<span class="foreword-date">%s</span>' % esc(" · %s" % role) if role else "",
+        byline_html = ""
+        if coll.get("foreword_by"):
+            role = coll.get("foreword_role")
+            byline_html = '<p class="series-byline">Words by <span class="series-byline-name">' \
+                          '%s</span>%s</p>' % (
+                              esc(coll["foreword_by"]), esc(", %s" % role) if role else "")
+        return template("partials/collection_statement.html").safe_substitute(
+            body_html=body,
+            byline_html=byline_html,
+        )
+
+    def series_teaser(self, coll, members, rel):
+        """A collection on the home page: its title, a line about it and a
+        way in, beside a few pieces from it — so the series is shown, not
+        just named.
+
+        Tiles are works from the collection, in canonical order. An odd count
+        is trimmed to even so the 2×2 block never has a hole in it. A
+        collection with one piece leads with its banner beside it; one with
+        none shows the banner alone, which the stylesheet widens back out.
+        """
+        works = members[:TEASER_TILES]
+        if len(works) > 1:
+            works = works[:len(works) // 2 * 2]
+        tiles = []
+        if len(works) < 2 and coll["banner"]:
+            tiles.append(
+                '    <li class="series-tile series-tile-banner"><a href="%s%s">'
+                '<div class="frame">%s</div></a></li>'
+                % (rel, esc(coll["path"]), self.banner_img(coll, rel, ' loading="lazy"'))
+            )
+        for work in works:
+            cover = work["cover"] or {}
+            srcset = ' srcset="%s" sizes="(max-width: 900px) 46vw, 22vw"' % esc(cover["srcset"]) \
+                if cover.get("srcset") else ""
+            tiles.append(
+                '    <li class="series-tile"><a href="%sworks/%s/"><div class="frame">'
+                '<img src="%s"%s alt="%s" loading="lazy" decoding="async" '
+                'referrerpolicy="no-referrer"></div></a></li>'
+                % (rel, esc(work["slug"]), esc(self.img_url(cover, rel)), srcset,
+                   esc(cover.get("alt") or work["alt"]))
+            )
+        return template("partials/series_teaser.html").safe_substitute(
+            rel=rel,
+            slug=esc(coll["slug"]),
+            path=esc(coll["path"]),
+            title=esc(coll["title"]),
+            intro_html='    <p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
+            tiles_html="\n".join(tiles),
         )
 
     def collection_spotlight(self, coll, rel):
@@ -738,10 +814,12 @@ class Site:
 
         main_html = template("collection.html").safe_substitute(
             rel=rel,
-            banner_html=self.collection_banner(coll, rel, "<h1>%s</h1>" % esc(coll["title"])),
-            foreword_html=self.collection_foreword(coll),
+            title=esc(coll["title"]),
+            intro_html='  <p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
+            hero_html=self.collection_hero(coll, rel),
+            statement_html=self.collection_statement(coll),
             spotlight_html=self.collection_spotlight(coll, rel),
-            works_html=self.grid(works, rel),
+            works_html=self.grid(works, rel, with_spec=True),
             empty_html="" if works else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
             etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
@@ -834,7 +912,7 @@ class Site:
 
     def exhibition_banner(self, ex, rel, heading_html, cta_html=""):
         """One poster beside its details. `rel` is an argument for the same
-        reason as collection_banner()'s: the home teaser renders at '' and the
+        reason as banner_img()'s: the home teaser renders at '' and the
         show's own page at '../../'."""
         dims = ""
         if ex.get("poster_width") and ex.get("poster_height"):
@@ -1200,14 +1278,15 @@ class Site:
         for ex in self.exhibitions:
             self.check_poster(ex)
 
-        home_banners = "\n".join(
-            self.collection_banner(
-                coll, "",
-                "<h2>%s</h2>" % esc(coll["title"]),
-                '<p><a class="button" href="%s">View the collection</a></p>' % esc(coll["path"]),
-            )
+        # Each collection gets its own band on the home page — title, a line
+        # about it, a way in, and a few pieces from it — one after another,
+        # the way a gallery site walks you through its series.
+        home_series_html = "\n\n".join(
+            self.series_teaser(coll, members.get(coll["slug"], []), "")
             for coll in self.collections if coll.get("on_home")
         )
+        if home_series_html:
+            home_series_html = '<div class="home-series">\n%s\n</div>' % home_series_html
 
         # Only shows still ahead of us, and only those that asked. A past show
         # taking up the top of the home page would be the site telling people
@@ -1227,21 +1306,20 @@ class Site:
             for ex in self.upcoming() if ex.get("on_home")
         )
 
-        # The row wraps both kinds of teaser so they sit side by side, the show
-        # first — it is the one with a date on it. Built here rather than in
-        # the template so that a home page with neither emits no empty row, and
-        # one with a single teaser still gets the wrapper, which is what the
+        # Upcoming shows sit side by side in one row, above the series — they
+        # are the ones with a date on them. Built here rather than in the
+        # template so that a home page with none emits no empty row, and one
+        # with a single show still gets the wrapper, which is what the
         # :only-child rule in style.css widens back out.
         home_banners_html = ""
-        if home_exhibitions or home_banners:
-            home_banners_html = '<div class="home-banners">\n%s\n</div>' % "\n".join(
-                b for b in (home_exhibitions, home_banners) if b
-            )
+        if home_exhibitions:
+            home_banners_html = '<div class="home-banners">\n%s\n</div>' % home_exhibitions
 
         home = template("home.html").safe_substitute(
             rel="",
             home_intro=esc(read(os.path.join(CONTENT, "home_intro.txt")).strip()),
             home_banners_html=home_banners_html,
+            home_series_html=home_series_html,
             works_html=self.grid(featured, ""),
             empty_html="" if featured else
             '<p class="empty-note">Nothing listed right now — new work is added as it goes up on Etsy.</p>',
