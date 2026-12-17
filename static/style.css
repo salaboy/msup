@@ -2,7 +2,7 @@
    no FOUT), art dominates, chrome recedes. */
 
 :root {
-  --ground: #fafaf9;
+  --ground: #fff;
   --ink: #111110;
   --ink-soft: #57534e;
   --ink-faint: #a8a29e;
@@ -120,8 +120,8 @@ h2 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); font-weight: 600; letter
 }
 
 .brand-logo {
-  width: 56px;
-  height: 56px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;   /* the logo is a circular badge */
   flex: none;
 }
@@ -354,20 +354,7 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
 .work-title { font-weight: 600; letter-spacing: -0.01em; }
 .work-meta { font-size: 0.875rem; color: var(--ink-soft); }
 
-.work-card-sold .work-title::after {
-  content: "Sold";
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: 600;
-  color: var(--ink-soft);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.1em 0.6em;
-  margin-left: 0.6em;
-  vertical-align: 0.15em;
-}
-.work-card-sold .frame img { opacity: 0.78; }
+.work-sold { font-weight: 400; color: var(--ink-soft); }
 
 .empty-note { color: var(--ink-soft); font-style: italic; }
 
@@ -560,9 +547,17 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
 }
 .series-byline-name { color: var(--ink); font-weight: 600; }
 
-/* Wall-label captions: title, medium, size, then price. */
+/* Wall-label captions: title, then medium and size. */
 .work-spec { font-size: 0.875rem; color: var(--ink-soft); }
-.series-grid .work-meta { margin-top: 0.35rem; color: var(--ink); }
+
+/* On a series page the whole artwork is shown, never cropped: most
+   visitors arrive from Instagram on a phone and should see the full piece. */
+.series-grid .frame { aspect-ratio: auto; background: none; border-radius: 0; }
+.series-grid .frame img { height: auto; object-fit: contain; }
+
+.series-inquire { text-align: center; display: grid; gap: 1rem; justify-items: center; }
+.series-inquire p { margin: 0; }
+.series-inquire-note { color: var(--ink-soft); max-width: 46ch; }
 
 /* Home: words on one side, a 2×2 block of the series on the other. */
 .series-teaser {
@@ -856,4 +851,89 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* ---------- home hero ---------- */
+
+.hero {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.hero > * { min-width: 0; }
+.hero-text { display: grid; gap: 0.6rem; }
+.hero-text p { margin: 0; }
+.hero-name { margin: 0; font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem); }
+.hero-aka { font-size: 1.125rem; color: var(--ink-soft); }
+.hero-tagline { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.6rem); font-weight: 600; margin-top: 0.6rem !important; }
+.hero-proof {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+.hero-photo, .about-photo, .contact-photo { margin: 0; }
+.hero-photo img, .about-photo img, .contact-photo img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+
+/* ---------- press ---------- */
+
+.press { text-align: center; }
+.press-heading {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+.press-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+.press-list img { height: 40px; width: auto; }
+
+.home-about { display: grid; gap: 1.5rem; justify-items: start; }
+.home-about p { margin: 0; }
+.home-about .lede { max-width: 60ch; color: var(--ink); }
+
+/* ---------- about / contact ---------- */
+
+.about { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+.facts { margin: 0; display: grid; gap: 0.75rem; }
+.facts div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; border-top: 1px solid var(--rule); padding-top: 0.6rem; }
+.facts dt { color: var(--ink-soft); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.facts dd { margin: 0; }
+.about-photos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+
+.contact { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.contact > * { min-width: 0; }
+.contact-photo { max-width: 22rem; }
+.contact-text p { margin: 0 0 1rem; }
+
+@media (min-width: 900px) {
+  .about { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+}
+
+.footer-brand { margin: 0; }
+
+/* ---------- phones ---------- */
+
+/* The nav gets its own row under the brand, on one line. Home drops out:
+   the brand already goes there, and five items do not fit a phone. */
+@media (max-width: 600px) {
+  .site-header { gap: 0.75rem; padding-block: 1rem; }
+  .site-header nav { width: 100%; }
+  .site-header nav ul { flex-wrap: nowrap; justify-content: space-between; gap: 0.75rem; }
+  .site-header nav a { font-size: 0.875rem; }
+  .nav-home { display: none; }
 }

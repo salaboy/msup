@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+<rect width="600" height="600" fill="#f1f1ef"/>
+<circle cx="300.0" cy="228.0" r="96.0" fill="#d6d6d3"/>
+<rect x="132.0" y="348.0" width="336.00000000000006" height="252.0" rx="120.0" fill="#d6d6d3"/>
+<text x="300.0" y="48.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24.0" fill="#555">Photo: your face</text>
+</svg>

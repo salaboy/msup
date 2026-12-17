@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+<rect width="800" height="1000" fill="#f1f1ef"/>
+<circle cx="400.0" cy="380.0" r="128.0" fill="#d6d6d3"/>
+<rect x="176.0" y="580.0" width="448.00000000000006" height="420.0" rx="160.0" fill="#d6d6d3"/>
+<text x="400.0" y="80.0" text-anchor="middle" font-family="system-ui,sans-serif" font-size="32.0" fill="#555">Photo: painting in the studio</text>
+</svg>

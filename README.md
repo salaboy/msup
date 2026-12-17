@@ -7,8 +7,30 @@ GitHub Pages, with artworks synced from the
 No build tooling, no dependencies: Python 3 standard library and plain
 HTML/CSS. Nothing to install.
 
-Buying happens on Etsy. Everything else goes to
-[Instagram](https://instagram.com/marylandsupreme).
+The site is a portfolio, not a shop: no prices, no cart, no Etsy links and no
+email address. Every inquiry goes to an Instagram DM
+(`instagram_dm_url`, `https://ig.me/m/marylandsupreme`). Etsy is still where
+the artworks' data comes from.
+
+Pages: **Home** (hero, "As seen in", one band per series, the short bio),
+one page per **series** in the menu, **About** (the long bio, a facts block,
+studio photos) and **Contact** (a photo and one "DM me on Instagram" button).
+`/works/` is an unlisted archive of everything on Etsy: it is not in the menu
+or the sitemap, and it is marked `noindex`.
+
+### Home, About and Contact in `data/site.json`
+
+| Key | Effect |
+|---|---|
+| `tagline` | The value line under your name. Keep it the same as on Instagram. |
+| `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
+| `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
+| `home.photo`, `contact.photo`, `about.photos[]` | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
+| `about.facts[]` | `{"label", "value"}` rows beside the bio (Born, Based, Shown…). |
+| `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
+
+The photos currently point at placeholders in `static/img/placeholders/`.
+Swap in the real files and update `src`, `width` and `height`.
 
 ---
 
@@ -79,6 +101,7 @@ matter: `collection: sabiduria universal` finds the same set.
 | `foreword_by` / `foreword_role` | Who wrote the statement, and the line after their name. Leave out for your own words — no byline is shown. Only used if the collection has a statement file — see below. |
 | `banner` | The image, relative to `static/` — **no leading slash**. |
 | `banner_alt` | Alt text. Leave empty if the banner is decorative. |
+| `placeholder_works` | `[{"title", "subtitle", "image"}]`: stand-in works shown while no Etsy listing belongs to the collection. Once a real member is listed, they disappear. |
 
 **To add a statement**, put the text in `content/collections/<slug>.txt`, one
 blank line between paragraphs, same as `content/about.txt`. A collection with
@@ -88,15 +111,17 @@ Collections are laid out the way a gallery hangs a series (modelled on
 [rudymeyer.com](https://rudymeyer.com)). The page is a large uppercase title
 and the intro, then the banner full width, then the statement set open and
 centred, then the works. Each work has a wall-label caption: title, the
-listing's `Type` and `Size`, then the price. On the home page, each `on_home`
-collection gets its own band: title, intro and a **Browse the series** button
-beside up to four of its pieces. A collection with fewer than two pieces shows
-its banner there instead.
+listing's `Type` and `Size`, plus "(sold)" when it's gone. Works are not links,
+and each image is shown whole (never cropped) so phones see the full piece. The
+only way onward is a single **Inquire on Instagram** button under the series.
+On the home page, each `on_home` collection gets its own band: title, intro
+and a **Browse the series** button beside up to four of its pieces (or its
+placeholder works). A collection with fewer than two pieces shows its banner
+there instead. Collections appear in the order they are listed in `site.json`.
 
 The banner is the one image that doesn't come from Etsy: put the file in
 `static/img/collections/` and commit it. Everything in the grid below it is the
-usual Etsy photo. Members keep appearing in **Work** as well — a collection is a
-second way in, not a separate shop.
+usual Etsy photo. Members also stay in the `/works/` archive.
 
 **To link an outside write-up**, add a `spotlight` block to the collection. It
 renders between the statement and the grid — where someone who has just read
@@ -278,8 +303,8 @@ no tracking code is emitted at all.
 
 **Nothing to do**, as long as the sync is running with `--use-api`. Etsy is the
 source of truth: the API lists every active listing, so a piece that is gone
-from Etsy is gone from the site — it leaves `/works/`, the home page and its
-collection on the next sync.
+from Etsy is gone from the site — it leaves the `/works/` archive, the home
+page and its collection on the next sync.
 
 Its own page at `/works/<slug>/` stays live and reads **Sold**, so links you
 have shared, Instagram posts and search results keep working instead of 404ing.

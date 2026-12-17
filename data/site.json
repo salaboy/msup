@@ -1,6 +1,6 @@
 {
   "title": "Maryland Supreme",
-  "tagline": "Hand drawn originals",
+  "tagline": "Signal hidden in the noise.",
   "description": "Original hand drawn work by Maryland Supreme (Mauricio Salatino), exploring the interconnections between the natural world and the unknown.",
   "author": "Mauricio Salatino",
   "base_url": "https://www.marylandsupreme.com/",
@@ -8,8 +8,123 @@
   "etsy_shop": "MSupShop",
   "etsy_shop_url": "https://www.etsy.com/shop/MSupShop",
   "instagram_url": "https://instagram.com/marylandsupreme",
+  "instagram_dm_url": "https://ig.me/m/marylandsupreme",
   "google_analytics": "G-NLJQBVZD47",
   "collections": [
+    {
+      "slug": "symbols-with-no-shadows",
+      "title": "Symbols without shadows",
+      "in_nav": true,
+      "on_home": true,
+      "intro": "Some symbols feel familiar. You just can't place them.",
+      "banner": "img/collections/symbols-with-no-shadows.svg",
+      "banner_alt": "A ten-pointed girih star drawn in pale lines on near-black, its centre a solid black decagon.",
+      "banner_width": 900,
+      "banner_height": 600,
+      "nav_label": "Symbols",
+      "placeholder_works": [
+        {
+          "title": "Umbrae realitatem effugiunt",
+          "subtitle": "Shadows escape reality",
+          "image": {
+            "src": "img/placeholders/symbols-01.svg",
+            "alt": "Placeholder for Umbrae realitatem effugiunt.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Imago Altera",
+          "subtitle": "The Other Image",
+          "image": {
+            "src": "img/placeholders/symbols-02.svg",
+            "alt": "Placeholder for Imago Altera.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Fode Altius",
+          "subtitle": "Dig Deeper",
+          "image": {
+            "src": "img/placeholders/symbols-03.svg",
+            "alt": "Placeholder for Fode Altius.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Quod Non Videmus",
+          "subtitle": "What We Do Not See",
+          "image": {
+            "src": "img/placeholders/symbols-04.svg",
+            "alt": "Placeholder for Quod Non Videmus.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Clavis Absens",
+          "subtitle": "The Missing Key",
+          "image": {
+            "src": "img/placeholders/symbols-05.svg",
+            "alt": "Placeholder for Clavis Absens.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Sine Umbra",
+          "subtitle": "Without Shadow",
+          "image": {
+            "src": "img/placeholders/symbols-06.svg",
+            "alt": "Placeholder for Sine Umbra.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Signum in Strepitu",
+          "subtitle": "Signal in the Noise",
+          "image": {
+            "src": "img/placeholders/symbols-07.svg",
+            "alt": "Placeholder for Signum in Strepitu.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Memento Mori",
+          "subtitle": "Remember to die",
+          "image": {
+            "src": "img/placeholders/symbols-08.svg",
+            "alt": "Placeholder for Memento Mori.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Nemini Crede",
+          "subtitle": "Trust no one",
+          "image": {
+            "src": "img/placeholders/symbols-09.svg",
+            "alt": "Placeholder for Nemini Crede.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Angelus Ignotus",
+          "subtitle": "The unknown angel",
+          "image": {
+            "src": "img/placeholders/symbols-10.svg",
+            "alt": "Placeholder for Angelus Ignotus.",
+            "width": 600,
+            "height": 750
+          }
+        }
+      ]
+    },
     {
       "slug": "sabiduria-universal",
       "title": "Sabiduría Universal",
@@ -32,19 +147,8 @@
         "label": "Read the interview",
         "image": "img/press/sabiduria-universal-spotlight.jpg",
         "image_alt": "Mauricio Salatino and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
-      }
-
-    },
-    {
-      "slug": "symbols-with-no-shadows",
-      "title": "Symbols with no shadows",
-      "in_nav": true,
-      "on_home": true,
-      "intro": "Shadow, dimension, hidden code, simulation, parallel universe. Your brain tries to build an impossible 3D world.",
-      "banner": "img/collections/symbols-with-no-shadows.svg",
-      "banner_alt": "A ten-pointed girih star drawn in pale lines on near-black, its centre a solid black decagon.",
-      "banner_width": 900,
-      "banner_height": 600
+      },
+      "nav_label": "Sabiduría"
     }
   ],
   "exhibitions": [
@@ -55,8 +159,8 @@
       "time": "5:30 to 9:00pm",
       "place": "Argentinian Residency",
       "address": "49 Belgrave Square, London SW1X 8QZ",
-      "in_nav": true,
-      "on_home": true,
+      "in_nav": false,
+      "on_home": false,
       "intro": "An evening of drawings by Maryland Supreme & Sebastián Andía, exploring the universe, our surroundings and the expansion of life.",
       "collection": "sabiduria-universal",
       "rsvp_url": "https://www.eventbrite.com/e/sabiduria-universal-london-argentinian-residency-tickets-2003932043687?aff=oddtdtcreator",
@@ -68,12 +172,75 @@
   ],
   "nav": [
     {
-      "label": "Work",
-      "path": "works/"
+      "label": "Home",
+      "path": ""
     },
     {
       "label": "About",
       "path": "about/"
+    },
+    {
+      "label": "Contact",
+      "path": "contact/"
     }
-  ]
+  ],
+  "home": {
+    "name": "Mauricio Salatino",
+    "aka": "aka Maryland Supreme",
+    "proof": "10+ years painting · Shown in London and Argentina",
+    "photo": {
+      "src": "img/placeholders/hero.svg",
+      "alt": "Placeholder: Mauricio Salatino in the pink shirt next to a piece.",
+      "width": 800,
+      "height": 1000
+    }
+  },
+  "press": [
+    {
+      "name": "The Holy Art",
+      "logo": "img/press/the-holy-art.png"
+    }
+  ],
+  "about": {
+    "facts": [
+      {
+        "label": "Born",
+        "value": "Argentina"
+      },
+      {
+        "label": "Based",
+        "value": "London"
+      },
+      {
+        "label": "Shown",
+        "value": "London and Argentina"
+      },
+      {
+        "label": "Painting",
+        "value": "10+ years"
+      }
+    ],
+    "photos": [
+      {
+        "src": "img/placeholders/about-studio.svg",
+        "alt": "Placeholder: painting in the studio.",
+        "width": 800,
+        "height": 1000
+      },
+      {
+        "src": "img/placeholders/about-movement.svg",
+        "alt": "Placeholder: at work, in movement.",
+        "width": 800,
+        "height": 1000
+      }
+    ]
+  },
+  "contact": {
+    "photo": {
+      "src": "img/placeholders/contact-face.svg",
+      "alt": "Placeholder: Mauricio Salatino.",
+      "width": 600,
+      "height": 600
+    }
+  }
 }

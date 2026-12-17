@@ -1,14 +1,12 @@
 <li class="work-card${card_modifier}">
-  <a href="${rel}works/$slug/">
+  $link_open
     <figure>
       <div class="frame">
-        <img src="$img_src"$srcset_attr sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw"
-             alt="$alt"$dim_attrs loading="lazy" decoding="async" referrerpolicy="no-referrer">
+        $img_html
       </div>
       <figcaption>
-        <span class="work-title">$title</span>
-$spec_html        <span class="work-meta">$meta</span>
-      </figcaption>
+        <span class="work-title">$title$sold_html</span>
+$spec_html      </figcaption>
     </figure>
-  </a>
+  $link_close
 </li>

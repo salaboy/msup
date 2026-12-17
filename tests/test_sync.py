@@ -815,7 +815,7 @@ class TestEtsyWinsInTheBuild(unittest.TestCase):
             with open(os.path.join(out, "works", pages[0], "index.html"), encoding="utf-8") as fh:
                 page = fh.read()
             self.assertIn("Sold", page)
-            self.assertIn("SoldOut", page, "structured data must agree with the label")
+            self.assertNotIn('"offers"', page, "no price or offer on the site")
 
     def test_superseded_piece_is_also_kept_out_of_the_grid(self):
         db = self.two_work_db()
@@ -1209,7 +1209,51 @@ class TestBuildCollections(unittest.TestCase):
         page = pages["collections/winter/index.html"]
         self.assertIn("Winter Series", page)
         self.assertIn("Drawings made over one winter.", page)
-        self.assertIn('href="../../works/999-thing/"', page)
+        self.assertIn('<span class="work-title">T</span>', page)
+        # Wall labels, not links: the way onward is the inquiry button.
+        self.assertNotIn('href="../../works/999-thing/"', page)
+        self.assertIn('Inquire on Instagram', page)
+
+    def test_placeholder_works_stand_in_until_the_series_is_listed(self):
+        coll = self.collection(placeholder_works=[
+            {"title": "Sine Umbra", "subtitle": "Without Shadow",
+             "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder.", "width": 6, "height": 7}},
+        ])
+        _, pages = self.render([coll], db=self.db("Something Else"))
+        page = pages["collections/winter/index.html"]
+        self.assertIn('<span class="work-title">Sine Umbra</span>', page)
+        self.assertIn('<span class="work-spec">Without Shadow</span>', page)
+        self.assertIn('src="../../img/placeholders/s.svg"', page)
+        self.assertNotIn("empty-note", page)
+        self.assertIn('src="img/placeholders/s.svg"', pages["index.html"])
+        # Real members win over placeholders.
+        _, listed = self.render([coll])
+        self.assertNotIn("Sine Umbra", listed["collections/winter/index.html"])
+
+    def test_no_prices_or_shop_links_anywhere(self):
+        """Originals are sold by conversation: every inquiry is an Instagram DM."""
+        cfg_coll = [self.collection()]
+        out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, True)
+        cfg = self.cfg(cfg_coll)
+        cfg["instagram_dm_url"] = "https://ig.me/m/marylandsupreme"
+        self.build.Site(cfg, self.db(), out).build()
+        for root, _dirs, names in os.walk(out):
+            for name in names:
+                if name.endswith(".html"):
+                    with open(os.path.join(root, name), encoding="utf-8") as fh:
+                        page = fh.read()
+                    self.assertNotIn("etsy.com", page, name)
+                    self.assertNotIn("mailto:", page, name)
+                    self.assertNotIn('"offers"', page, name)
+        with open(os.path.join(out, "contact", "index.html"), encoding="utf-8") as fh:
+            self.assertIn('href="https://ig.me/m/marylandsupreme"', fh.read())
+
+    def test_archive_is_unlisted(self):
+        _, pages = self.render([self.collection()])
+        self.assertIn('content="noindex', pages["works/index.html"])
+        self.assertNotIn("https://example.com/works/</loc>", pages["sitemap.xml"])
+        self.assertIn("https://example.com/contact/", pages["sitemap.xml"])
 
     def test_banner_src_is_depth_relative_on_every_page(self):
         """The one bug this feature invites: the home teaser renders at '' and
@@ -1301,7 +1345,7 @@ class TestBuildCollections(unittest.TestCase):
 
     def test_collection_cards_carry_wall_label_spec_lines(self):
         """Type and Size print under the title on the collection page, like a
-        gallery label; the plain works grid stays title-and-price."""
+        gallery label; the plain archive grid stays title-only."""
         feed = feed_with(
             '<p class="description">Title: T<br />Type: hand drawn original<br />'
             'Size: A3<br />Collection: Winter Series</p>'

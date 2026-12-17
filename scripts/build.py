@@ -177,6 +177,57 @@ def spotlight(entry, slug):
     return spot
 
 
+def photo(data, what):
+    """Validate an image entry — {"src", "alt", "width", "height"} — or None.
+
+    Used for the artist's own photos (home, about, contact) and for
+    placeholder works, which all live under static/ like a banner does.
+    """
+    if not data:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("%s must be an object, got %r" % (what, data))
+    out = dict(data)
+    out["src"] = asset_path(out.get("src"), "%s src" % what)
+    if not out["src"]:
+        raise ValueError("%s needs a src" % what)
+    out["alt"] = out.get("alt") or ""
+    return out
+
+
+def placeholder_works(entry, slug):
+    """A collection's stand-in works: titles known, pieces not yet released.
+
+    They render as captioned tiles with a stand-in image, so the page can be
+    seen at its finished shape before the real works are listed. Once Etsy
+    lists a member they are no longer shown.
+    """
+    items = entry.get("placeholder_works") or []
+    if not isinstance(items, list):
+        raise ValueError("collection %r: placeholder_works must be a list" % slug)
+    out = []
+    for i, item in enumerate(items):
+        if not isinstance(item, dict) or not item.get("title"):
+            raise ValueError("collection %r: placeholder_works[%d] needs a title" % (slug, i))
+        p = dict(item)
+        p["image"] = photo(item.get("image"), "collection %r: placeholder_works[%d] image" % (slug, i))
+        out.append(p)
+    return out
+
+
+def photo_html(image, rel, cls="photo", lazy=True):
+    """A <figure> for one of the artist's photos, or '' if none is set."""
+    if not image:
+        return ""
+    dims = ""
+    if image.get("width") and image.get("height"):
+        dims = ' width="%d" height="%d"' % (int(image["width"]), int(image["height"]))
+    return '<figure class="%s"><img src="%s" alt="%s"%s%s decoding="async"></figure>' % (
+        cls, esc(rel + image["src"]), esc(image["alt"]), dims,
+        ' loading="lazy"' if lazy else "",
+    )
+
+
 def collections(cfg):
     """Validate and normalise cfg['collections'].
 
@@ -216,6 +267,7 @@ def collections(cfg):
         coll["title"] = coll.get("title") or slug
         coll["path"] = "collections/%s/" % slug
         coll["spotlight"] = spotlight(coll, slug)
+        coll["placeholder_works"] = placeholder_works(coll, slug)
         out.append(coll)
     return out
 
@@ -439,6 +491,27 @@ class Site:
         # three frames down. main() leaves it unset; tests pin it.
         self.today = today or datetime.date.today()
         self.nav_items = nav_entries(cfg, self.collections, self.exhibitions)
+        # Every inquiry goes to an Instagram DM — the site carries no email
+        # address and no shop. ig.me/m/<handle> opens the conversation
+        # directly, one tap fewer than the profile.
+        self.dm_url = external_url(cfg.get("instagram_dm_url"), "instagram_dm_url") \
+            or cfg["instagram_url"]
+        # The artist's own photos and a press row. All optional, so a cfg
+        # without them still builds — the page just leaves the slot out.
+        home = cfg.get("home") or {}
+        self.hero_photo = photo(home.get("photo"), "home photo")
+        about = cfg.get("about") or {}
+        self.about_photos = [photo(p, "about photos[%d]" % i)
+                             for i, p in enumerate(about.get("photos") or [])]
+        self.about_facts = about.get("facts") or []
+        self.contact_photo = photo((cfg.get("contact") or {}).get("photo"), "contact photo")
+        self.press = []
+        for i, item in enumerate(cfg.get("press") or []):
+            if not isinstance(item, dict) or not item.get("name"):
+                raise ValueError("press[%d] needs a name" % i)
+            entry = dict(item)
+            entry["logo"] = asset_path(item.get("logo"), "press[%d] logo" % i)
+            self.press.append(entry)
         self.warnings = []
 
     # -- exhibition dates ------------------------------------------------
@@ -466,8 +539,9 @@ class Site:
         for entry in self.nav_items:
             current = ' aria-current="page"' if entry["path"] == active else ""
             items.append(
-                '      <li><a href="%s%s"%s>%s</a></li>'
-                % (rel, esc(entry["path"]), current, esc(entry["label"]))
+                '      <li%s><a href="%s"%s>%s</a></li>'
+                % ('' if entry["path"] else ' class="nav-home"',
+                   esc(rel + entry["path"]) or "./", current, esc(entry["label"]))
             )
         return template("partials/nav.html").safe_substitute(
             rel=rel, nav_items_html="\n".join(items)
@@ -476,9 +550,11 @@ class Site:
     def footer(self, rel):
         return template("partials/footer.html").safe_substitute(
             rel=rel,
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
             instagram_url=esc(self.cfg["instagram_url"]),
         )
+
+    def inquire_button(self, label="Inquire on Instagram", cls="button"):
+        return '<a class="%s" href="%s" rel="noopener">%s</a>' % (cls, esc(self.dm_url), esc(label))
 
     def render_page(self, out_path, main_html, title, description,
                     og_type="website", og_image=None, head_extra_html="",
@@ -606,23 +682,19 @@ class Site:
 
     # -- work pages ------------------------------------------------------
 
-    def card(self, work, rel, with_spec=False):
+    def card(self, work, rel, with_spec=False, linked=True):
         """A grid tile. `with_spec` adds the medium and size under the title —
         the caption a collection page uses, where a visitor is comparing
-        pieces of one series rather than browsing the shop."""
+        pieces of one series. `linked=False` drops the link to the work's own
+        page: on a series page the wall label is the whole story, and the
+        only way onward is the inquiry button under the series.
+
+        No price, anywhere: originals are sold by conversation, not by cart."""
         cover = work["cover"] or {}
         srcset = ' srcset="%s"' % esc(cover["srcset"]) if cover.get("srcset") else ""
         dims = ""
         if cover.get("width") and cover.get("height"):
             dims = ' width="%d" height="%d"' % (cover["width"], cover["height"])
-
-        price = work["price"]
-        if work["available"] and price.get("amount"):
-            meta = "%s %s" % (price["amount"], price.get("currency") or "")
-        elif work["available"]:
-            meta = price.get("raw") or "Available"
-        else:
-            meta = "Sold"
 
         spec_html = ""
         if with_spec:
@@ -633,20 +705,42 @@ class Site:
             )
 
         return template("partials/work_card.html").safe_substitute(
+            link_open='<a href="%sworks/%s/">' % (rel, esc(work["slug"])) if linked else "",
+            link_close="</a>" if linked else "",
             spec_html=spec_html,
-            rel=rel,
-            slug=esc(work["slug"]),
-            img_src=esc(self.img_url(cover, rel)),
-            srcset_attr=srcset,
-            dim_attrs=dims,
-            alt=esc(cover.get("alt") or work["alt"]),
+            img_html='<img src="%s"%s sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw"'
+                     '\n             alt="%s"%s loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+                     % (esc(self.img_url(cover, rel)), srcset, esc(cover.get("alt") or work["alt"]), dims),
             title=esc(work["title"]),
-            meta=esc(meta.strip()),
+            sold_html="" if work["available"] else ' <span class="work-sold">(sold)</span>',
             card_modifier="" if work["available"] else " work-card-sold",
         )
 
-    def grid(self, works, rel, with_spec=False):
-        return "\n".join(self.card(w, rel, with_spec) for w in works)
+    def grid(self, works, rel, with_spec=False, linked=True):
+        return "\n".join(self.card(w, rel, with_spec, linked) for w in works)
+
+    def placeholder_card(self, item, rel):
+        """A stand-in for a work that has a title but is not released yet."""
+        image = item.get("image")
+        img_html = ""
+        if image:
+            dims = ""
+            if image.get("width") and image.get("height"):
+                dims = ' width="%d" height="%d"' % (int(image["width"]), int(image["height"]))
+            img_html = '<img src="%s" alt="%s"%s loading="lazy" decoding="async">' % (
+                esc(rel + image["src"]), esc(image["alt"]), dims)
+        spec_html = "".join(
+            '        <span class="work-spec">%s</span>\n' % esc(item[key])
+            for key in ("subtitle", "note") if item.get(key)
+        )
+        return template("partials/work_card.html").safe_substitute(
+            link_open="", link_close="",
+            spec_html=spec_html,
+            img_html=img_html,
+            title=esc(item["title"]),
+            sold_html="",
+            card_modifier=" work-card-placeholder",
+        )
 
     # -- collections -----------------------------------------------------
 
@@ -713,32 +807,36 @@ class Site:
         way in, beside a few pieces from it — so the series is shown, not
         just named.
 
-        Tiles are works from the collection, in canonical order. An odd count
-        is trimmed to even so the 2×2 block never has a hole in it. A
-        collection with one piece leads with its banner beside it; one with
-        none shows the banner alone, which the stylesheet widens back out.
+        Tiles are works from the collection in canonical order, or its
+        placeholder works while it has none listed. An odd count is trimmed
+        to even so the 2×2 block never has a hole in it. A single piece is led
+        by the banner; with none the banner stands alone, which the
+        stylesheet widens back out.
+
+        Tiles are pictures, not links: "Browse the series" is the one way in,
+        which keeps the page to a handful of things to tap.
         """
-        works = members[:TEASER_TILES]
-        if len(works) > 1:
-            works = works[:len(works) // 2 * 2]
         tiles = []
-        if len(works) < 2 and coll["banner"]:
-            tiles.append(
-                '    <li class="series-tile series-tile-banner"><a href="%s%s">'
-                '<div class="frame">%s</div></a></li>'
-                % (rel, esc(coll["path"]), self.banner_img(coll, rel, ' loading="lazy"'))
-            )
-        for work in works:
-            cover = work["cover"] or {}
-            srcset = ' srcset="%s" sizes="(max-width: 900px) 46vw, 22vw"' % esc(cover["srcset"]) \
-                if cover.get("srcset") else ""
-            tiles.append(
-                '    <li class="series-tile"><a href="%sworks/%s/"><div class="frame">'
-                '<img src="%s"%s alt="%s" loading="lazy" decoding="async" '
-                'referrerpolicy="no-referrer"></div></a></li>'
-                % (rel, esc(work["slug"]), esc(self.img_url(cover, rel)), srcset,
-                   esc(cover.get("alt") or work["alt"]))
-            )
+        if members:
+            for work in members[:TEASER_TILES]:
+                cover = work["cover"] or {}
+                srcset = ' srcset="%s" sizes="(max-width: 900px) 46vw, 22vw"' % esc(cover["srcset"]) \
+                    if cover.get("srcset") else ""
+                tiles.append(
+                    '<img src="%s"%s alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+                    % (esc(self.img_url(cover, rel)), srcset, esc(cover.get("alt") or work["alt"]))
+                )
+        else:
+            for item in coll["placeholder_works"][:TEASER_TILES]:
+                if item.get("image"):
+                    tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
+                                 % (esc(rel + item["image"]["src"]), esc(item["image"]["alt"])))
+        if len(tiles) > 1:
+            tiles = tiles[:len(tiles) // 2 * 2]
+        tiles = ['    <li class="series-tile"><div class="frame">%s</div></li>' % t for t in tiles]
+        if len(tiles) < 2 and coll["banner"]:
+            tiles.insert(0, '    <li class="series-tile series-tile-banner"><div class="frame">%s</div></li>'
+                         % self.banner_img(coll, rel, ' loading="lazy"'))
         return template("partials/series_teaser.html").safe_substitute(
             rel=rel,
             slug=esc(coll["slug"]),
@@ -819,10 +917,11 @@ class Site:
             hero_html=self.collection_hero(coll, rel),
             statement_html=self.collection_statement(coll),
             spotlight_html=self.collection_spotlight(coll, rel),
-            works_html=self.grid(works, rel, with_spec=True),
-            empty_html="" if works else
+            works_html=self.grid(works, rel, with_spec=True, linked=False) if works else
+            "\n".join(self.placeholder_card(p, rel) for p in coll["placeholder_works"]),
+            empty_html="" if works or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
+            inquire_html=self.inquire_button(),
         )
 
         ld = {
@@ -1052,7 +1151,7 @@ class Site:
             statement_html=self.exhibition_statement(ex),
             photos_html=photos_html,
             empty_html=empty_html,
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
+            inquire_html=self.inquire_button(),
         )
 
         ld = {
@@ -1156,15 +1255,6 @@ class Site:
         rel = rel_prefix(out_path)
         main_image_html, thumbs_html = self.gallery(work, rel)
 
-        price = work["price"]
-        price_html = ""
-        if price.get("amount"):
-            price_html = '<p class="work-price">%s %s</p>' % (
-                esc(price["amount"]), esc(price.get("currency") or "")
-            )
-        elif price.get("raw"):
-            price_html = '<p class="work-price">%s</p>' % esc(price["raw"])
-
         description_html = "\n    ".join(
             '<p class="work-description">%s</p>' % esc(p.strip())
             for p in (work["description"] or "").split("\n") if p.strip()
@@ -1197,36 +1287,21 @@ class Site:
             )
             details_html = '<dl class="work-details">\n%s\n      </dl>' % rows
 
-        if work["available"] and work["etsy_url"]:
-            buy_html = '<a class="button" href="%s" rel="noopener">Buy on Etsy</a>' % esc(work["etsy_url"])
-        elif work["available"]:
-            buy_html = '<a class="button" href="%s" rel="noopener">See the shop</a>' % esc(self.cfg["etsy_shop_url"])
-        else:
-            buy_html = '<a class="button button-quiet" href="%s" rel="noopener">See available work on Etsy</a>' % esc(self.cfg["etsy_shop_url"])
-
+        # No price and no shop link: originals are sold by conversation.
         main_html = template("work.html").safe_substitute(
             rel=rel,
+            back_html='<a href="%s%s">&larr; %s</a>' % (rel, esc(coll["path"]), esc(coll["title"]))
+            if coll else '<a href="%sworks/">&larr; Archive</a>' % rel,
             title=esc(work["title"]),
             status=esc(work["status"]),
             status_label=esc("Available" if work["available"] else "Sold"),
             collection_html=collection_html,
-            price_html=price_html,
             description_html=description_html,
             details_html=details_html,
-            buy_html=buy_html,
+            inquire_html=self.inquire_button(),
             main_image_html=main_image_html,
             thumbs_html=thumbs_html,
-            instagram_url=esc(self.cfg["instagram_url"]),
         )
-
-        offer = {
-            "@type": "Offer",
-            "availability": "https://schema.org/%s" % ("InStock" if work["available"] else "SoldOut"),
-            "url": work["etsy_url"] or self.cfg["etsy_shop_url"],
-        }
-        if price.get("amount") and price.get("currency"):
-            offer["price"] = price["amount"]
-            offer["priceCurrency"] = price["currency"]
 
         ld = {
             "@context": "https://schema.org",
@@ -1235,7 +1310,6 @@ class Site:
             "creator": {"@type": "Person", "name": self.cfg["author"],
                         "alternateName": self.cfg["title"]},
             "url": urllib.parse.urljoin(self.base_url, "works/%s/" % work["slug"]),
-            "offers": offer,
         }
         if work["description"]:
             ld["description"] = work["description"]
@@ -1256,7 +1330,7 @@ class Site:
             og_type="article",
             og_image=self.abs_img(work),
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
-            active="works/",
+            active=coll["path"] if coll else None,
         )
 
     # -- pages -----------------------------------------------------------
@@ -1315,24 +1389,42 @@ class Site:
         if home_exhibitions:
             home_banners_html = '<div class="home-banners">\n%s\n</div>' % home_exhibitions
 
+        home_cfg = self.cfg.get("home") or {}
+        press_html = ""
+        if self.press:
+            logos = "\n".join(
+                '    <li>%s</li>' % (
+                    '<img src="%s" alt="%s" loading="lazy" decoding="async">' % (esc(p["logo"]), esc(p["name"]))
+                    if p.get("logo") else esc(p["name"]))
+                for p in self.press
+            )
+            press_html = ('<section class="press" aria-label="As seen in">\n'
+                          '  <h2 class="press-heading">As seen in</h2>\n'
+                          '  <ul class="press-list">\n%s\n  </ul>\n</section>' % logos)
         home = template("home.html").safe_substitute(
             rel="",
+            name=esc(home_cfg.get("name") or self.cfg["title"]),
+            aka_html='<p class="hero-aka">%s</p>' % esc(home_cfg["aka"]) if home_cfg.get("aka") else "",
+            tagline=esc(self.cfg["tagline"]),
+            proof_html='<p class="hero-proof">%s</p>' % esc(home_cfg["proof"]) if home_cfg.get("proof") else "",
+            hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
+            press_html=press_html,
             home_intro=esc(read(os.path.join(CONTENT, "home_intro.txt")).strip()),
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
-            works_html=self.grid(featured, ""),
-            empty_html="" if featured else
-            '<p class="empty-note">Nothing listed right now — new work is added as it goes up on Etsy.</p>',
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
+            inquire_html=self.inquire_button("DM me on Instagram"),
         )
         self.render_page(
             "index.html", home,
             title="%s — %s" % (self.cfg["title"], self.cfg["tagline"]),
             description=self.cfg["description"],
             og_image=self.abs_img(featured[0]) if featured else None,
-            changefreq="weekly",
+            changefreq="weekly", active="",
         )
 
+        # Everything Etsy lists, kept as an unlisted archive: not in the nav,
+        # not in the sitemap, not indexed. Older and off-series pieces stay
+        # reachable from links already out there without diluting the series.
         sold_section = ""
         if sold:
             sold_section = (
@@ -1342,17 +1434,18 @@ class Site:
             )
         works_index = template("works_index.html").safe_substitute(
             rel="../",
-            intro=esc("Originals and prints. Everything available is sold through Etsy."),
+            intro=esc("Earlier work and pieces outside the current series."),
             available_html=self.grid(available, "../"),
             available_empty_html="" if available else
-            '<p class="empty-note">Nothing available at the moment.</p>',
+            '<p class="empty-note">Nothing here at the moment.</p>',
             sold_section_html=sold_section,
         )
         self.render_page(
             "works/index.html", works_index,
-            title="Work — %s" % self.cfg["title"],
-            description="All work by %s, available and sold." % self.cfg["title"],
-            active="works/", changefreq="weekly",
+            title="Archive — %s" % self.cfg["title"],
+            description="Earlier work by %s." % self.cfg["title"],
+            head_extra_html='<meta name="robots" content="noindex, follow">',
+            in_sitemap=False,
         )
 
         for work in works:
@@ -1382,11 +1475,20 @@ class Site:
             in_sitemap=False,
         )
 
+        facts_html = ""
+        if self.about_facts:
+            facts_html = '<dl class="facts">\n%s\n</dl>' % "\n".join(
+                '  <div><dt>%s</dt><dd>%s</dd></div>' % (esc(f.get("label", "")), esc(f.get("value", "")))
+                for f in self.about_facts
+            )
         about = template("about.html").safe_substitute(
             rel="../",
             about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
-            instagram_url=esc(self.cfg["instagram_url"]),
+            facts_html=facts_html,
+            photos_html='<div class="about-photos">\n%s\n</div>' % "\n".join(
+                photo_html(p, "../", "about-photo") for p in self.about_photos
+            ) if self.about_photos else "",
+            inquire_html=self.inquire_button("DM me on Instagram"),
         )
         self.render_page(
             "about/index.html", about,
@@ -1396,12 +1498,23 @@ class Site:
             active="about/", changefreq="yearly",
         )
 
+        contact = template("contact.html").safe_substitute(
+            rel="../",
+            photo_html=photo_html(self.contact_photo, "../", "contact-photo", lazy=False),
+            inquire_html=self.inquire_button("DM me on Instagram"),
+        )
+        self.render_page(
+            "contact/index.html", contact,
+            title="Contact — %s" % self.cfg["title"],
+            description="Get in touch with %s on Instagram." % self.cfg["title"],
+            active="contact/", changefreq="yearly",
+        )
+
         # 404 — base_path-absolute, never relative (see module docstring)
         self.write("404.html", template("404.html").safe_substitute(
             analytics_html=self.analytics_html,
             base_path=esc(self.base_path),
             site_title=esc(self.cfg["title"]),
-            etsy_shop_url=esc(self.cfg["etsy_shop_url"]),
             instagram_url=esc(self.cfg["instagram_url"]),
         ))
 
