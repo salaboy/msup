@@ -1,7 +1,7 @@
 {
   "title": "Maryland Supreme",
   "tagline": "Signal hidden in the noise.",
-  "description": "Original hand drawn work by Maryland Supreme (Mauricio Salatino), exploring the interconnections between the natural world and the unknown.",
+  "description": "Original hand drawn work by Maryland Supreme, exploring the interconnections between the natural world and the unknown.",
   "author": "Mauricio Salatino",
   "base_url": "https://www.marylandsupreme.com/",
   "base_path": "/",
@@ -142,11 +142,11 @@
         "source": "The Holy Art",
         "logo": "img/press/the-holy-art.png",
         "kicker": "Artist spotlight",
-        "title": "Sebastián Andía & Mauricio Salatino",
+        "title": "Sebastián Andía & Maryland Supreme",
         "note": "A ten-question interview about the series — how the collaboration started, what the two of them are chasing, and where it goes next.",
         "label": "Read the interview",
         "image": "img/press/sabiduria-universal-spotlight.jpg",
-        "image_alt": "Mauricio Salatino and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
+        "image_alt": "Maryland Supreme and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
       },
       "nav_label": "Sabiduría"
     }
@@ -185,12 +185,11 @@
     }
   ],
   "home": {
-    "name": "Mauricio Salatino",
-    "aka": "aka Maryland Supreme",
+    "name": "Maryland Supreme",
     "proof": "10+ years painting · Shown in London and Argentina",
     "photo": {
       "src": "img/placeholders/hero.svg",
-      "alt": "Placeholder: Mauricio Salatino in the pink shirt next to a piece.",
+      "alt": "Placeholder: Maryland Supreme in the pink shirt next to a piece.",
       "width": 800,
       "height": 1000
     }
@@ -238,7 +237,7 @@
   "contact": {
     "photo": {
       "src": "img/placeholders/contact-face.svg",
-      "alt": "Placeholder: Mauricio Salatino.",
+      "alt": "Placeholder: Maryland Supreme.",
       "width": 600,
       "height": 600
     }

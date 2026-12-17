@@ -1163,8 +1163,7 @@ class Site:
             "eventStatus": "https://schema.org/EventScheduled",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "url": urllib.parse.urljoin(self.base_url, ex["path"]),
-            "performer": {"@type": "Person", "name": self.cfg["author"],
-                          "alternateName": self.cfg["title"]},
+            "performer": {"@type": "Person", "name": self.cfg["title"]},
         }
         if ex.get("place") or ex.get("address"):
             place = {"@type": "Place", "name": ex.get("place") or ex.get("address")}
@@ -1307,8 +1306,7 @@ class Site:
             "@context": "https://schema.org",
             "@type": "VisualArtwork",
             "name": work["title"],
-            "creator": {"@type": "Person", "name": self.cfg["author"],
-                        "alternateName": self.cfg["title"]},
+            "creator": {"@type": "Person", "name": self.cfg["title"]},
             "url": urllib.parse.urljoin(self.base_url, "works/%s/" % work["slug"]),
         }
         if work["description"]:
