@@ -4,16 +4,6 @@
 (function () {
   'use strict';
 
-  var PAGES = [
-    ['index.html', 'Index'],
-    ['bio.html', 'Bio'],
-    ['avatar.html', 'Avatar'],
-    ['alignment.html', 'Alignment'],
-    ['collection.html', 'Collection'],
-    ['../symbols-calendar/', 'Calendar ↗'],
-    ['../symbols-with-no-shadows/', 'Dictionary ↗']
-  ];
-
   // Where each markdown file is rendered, so cross-links between the .md
   // files keep working as page links. `section` becomes the wrapper's id.
   var MD = {
@@ -29,8 +19,6 @@
   };
 
   var here = location.pathname.split('/').pop() || 'index.html';
-  // Work pages (work.html?w=<slug>) belong to the Collection tab.
-  var navHere = here === 'work.html' ? 'collection.html' : here;
   var slugs = {};
   // Folder of the .md being rendered, relative to brand/. Links in an .md are
   // written relative to the file itself (so they also work on GitHub) and get
@@ -103,14 +91,6 @@
     }
   });
 
-  function nav() {
-    document.getElementById('nav').innerHTML =
-      '<a class="mark" href="index.html">∑ ∞!</a>' +
-      PAGES.map(function (p) {
-        return '<a href="' + p[0] + '"' + (p[0] === navHere ? ' class="on"' : '') + '>' + p[1] + '</a>';
-      }).join('');
-  }
-
   function toc() {
     var hs = document.querySelectorAll('#content h2');
     if (hs.length < 3) return;
@@ -135,7 +115,6 @@
     });
   }
 
-  nav();
   var files = (document.body.getAttribute('data-md') || '').split(/\s+/).filter(Boolean);
   if (document.body.hasAttribute('data-work')) {
     var w = new URLSearchParams(location.search).get('w') || '';
