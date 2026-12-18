@@ -3,8 +3,8 @@
 The working copy of the collection's public texts, the ten works and the ideas
 still open. Edit this file to refine them; the page updates on push.
 
-- **Title:** *symbols with no shadows* (brand docs use *Symbols without
-  shadows*, see the alignment check on the index page)
+- **Title:** *symbols with no shadows*. Use this exact title everywhere: site,
+  captions, bio, press. On the website it is set as "Symbols with no shadows".
 - **Works:** 10 · **Mechanisms:** 3 · **Dictionary:** 78 terms in 8 groups
 - **Post ideas per work:** [launch calendar](../symbols-calendar/#ideas)
 - **Sources:** `symbols-with-no-shadows/STORIES.md` (story drafts),

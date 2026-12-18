@@ -1,6 +1,8 @@
-# Brand Avatar — Daniel
+# Avatar
 
-The target audience for Maryland Supreme. Every collection, caption and website change should be written for him.
+Daniel is the target audience for Maryland Supreme. Every collection, caption and website change should be written for him.
+
+This is the only definition of Daniel. Other docs link here instead of copying it.
 
 <!-- Photo: a Google image of a 45-year-old engineer who looks like Daniel. Save it as brand/avatar/daniel.jpg -->
 ![Daniel](avatar/daniel.jpg)
@@ -30,11 +32,30 @@ The target audience for Maryland Supreme. Every collection, caption and website 
   - A paid tech networking group
 - **Photo:** a Google image of a 45-year-old engineer who looks like Daniel, at the top of the worksheet (see above)
 
+## Test for every work
+
+Would Daniel hang it as a statement of **how he thinks**? Each work should give him:
+
+1. one idea he can explain to a guest, such as a physics or chess or engineering concept;
+2. one reference he recognises from his own world (music, chess, occult reading);
+3. one thing left unresolved, so it keeps making him think.
+
+## Dictionary terms for Daniel
+
+How the *symbols with no shadows* dictionary maps to his world.
+
+| His world | Term ids |
+|---|---|
+| Music | `aphex-twin`, `autechre`, `boards-of-canada`, `math-rock` (Battles, Don Caballero, toe, Covet), plus the Tool terms (`forty-six-and-two`, `schism`, `lateralus`, `vicarious`, `aenema`) |
+| Quantum physics | `double-slit`, `hidden-variables` |
+| Chess | `kriegspiel` (also covers blindfold chess and *The Seventh Seal*) |
+| Occult and ancient knowledge | `treadwells`, plus `enochian`, `sigil`, `alchemy`, `tarot` |
+
 ## Extra references
 
-References that complement the definition. Add new ones here as they come up.
+References that complement the definition but are not part of it. Use them as
+secondary signals, never as the main hook. Add new ones here as they come up.
 
 - **Self-image** (from the [brand prism](BRAND-PRISM.md)): "I keep digging when everyone else accepts the easy answer. I want understanding, not just knowledge."
-- **90s pop culture:** The X-Files, Twin Peaks, Neon Genesis Evangelion
+- **90s pop culture:** The X-Files, Twin Peaks, Neon Genesis Evangelion. These stay in the dictionary as references.
 - **More music:** Nine Inch Nails, Radiohead, The Mars Volta
-- **Collection-specific notes:** [symbols-with-no-shadows/DANIEL.md](../symbols-with-no-shadows/DANIEL.md) has the "test for every work" and the dictionary terms mapped to his world

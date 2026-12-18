@@ -7,8 +7,9 @@
   var PAGES = [
     ['index.html', 'Index'],
     ['bio.html', 'Bio'],
-    ['avatar.html', 'Daniel'],
+    ['avatar.html', 'Avatar'],
     ['collection.html', 'Collection'],
+    ['alignment.html', 'Alignment'],
     ['../symbols-calendar/', 'Calendar ↗'],
     ['../symbols-with-no-shadows/', 'Dictionary ↗']
   ];
@@ -18,7 +19,8 @@
   var MD = {
     'INDEX.md':                    { page: 'index.html',      section: 'index' },
     'README.md':                   { page: 'index.html',      section: 'index' },
-    'WEBSITE.md':                  { page: 'index.html',      section: 'website' },
+    'ALIGNMENT.md':                { page: 'alignment.html',  section: 'alignment' },
+    'WEBSITE.md':                  { page: 'alignment.html',  section: 'website' },
     'BIO.md':                      { page: 'bio.html',        section: 'bio' },
     'BRAND-PRISM.md':              { page: 'bio.html',        section: 'prism' },
     'AVATAR.md':                   { page: 'avatar.html',     section: 'avatar' },
