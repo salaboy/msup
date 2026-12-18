@@ -72,7 +72,7 @@
     document.getElementById('head').innerHTML =
       '<h1>symbols with no shadows <em>launch calendar</em></h1>' +
       '<p class="sub">' + esc(fmt(C.meta.start)) + ' → ' + esc(fmt(C.meta.end)) +
-      ' · times ' + esc(C.meta.tz) + ' · one work every Tuesday · <a href="' + C.meta.dict + '">dictionary</a> · <a href="../4d/">4d</a></p>' +
+      ' · times ' + esc(C.meta.tz) + ' · one work every Tuesday · <a href="' + C.meta.dict + '">dictionary</a></p>' +
       '<div class="top">' +
         '<div class="card next"><h3>Next post</h3>' + next + '</div>' +
         '<div class="card"><h3>Progress</h3><div class="bar"><i style="width:' + (100 * n / total).toFixed(1) + '%"></i></div>' +

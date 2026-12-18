@@ -6,7 +6,7 @@ still open. Edit this file to refine them; the page updates on push.
 - **Title:** *symbols with no shadows*. Use this exact title everywhere: site,
   captions, bio, press. On the website it is set as "Symbols with no shadows".
 - **Works:** 10 · **Mechanisms:** 3 · **Dictionary:** 78 terms in 8 groups
-- **Post ideas per work:** [launch calendar](../symbols-calendar/#ideas)
+- **Collection tools:** [launch calendar](../symbols-calendar/) (post ideas per work: [ideas](../symbols-calendar/#ideas)) · [dictionary](../symbols-with-no-shadows/)
 - **Sources:** `symbols-with-no-shadows/STORIES.md` (story drafts),
   `GLYPHS.md` (glyph research), `data/08-answer.js` (dictionary thesis)
 

@@ -4,14 +4,28 @@ Working pages for Maryland Supreme. Unlisted and noindex, so anyone with a link
 can read them, but search engines won't list them. Each brand page renders from a
 markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 
-## Pages
+## Brand
 
 | Page | What it's for | Edit |
 |---|---|---|
 | [Bio](bio.html) | Long bio, website short bio, Instagram bio, brand prism | `brand/BIO.md`, `brand/BRAND-PRISM.md` |
 | [Avatar](avatar.html) | Daniel: who every caption and work is for, plus extra references | `brand/AVATAR.md` |
-| [Collection — symbols with no shadows](collection.html) | Collection texts, the ten works, ideas, how to write a collection | `brand/SYMBOLS-WITH-NO-SHADOWS.md`, `brand/COLLECTIONS.md` |
 | [Alignment](alignment.html) | Open conflicts between brand, collection and avatar, checks for new copy, pending website changes | `brand/ALIGNMENT.md`, `brand/WEBSITE.md` |
+
+## Collections
+
+### symbols with no shadows
+
+| Page | What it's for | Edit |
+|---|---|---|
+| [Collection](collection.html) | Collection texts, the ten works and their pages, ideas, how to write a collection | `brand/SYMBOLS-WITH-NO-SHADOWS.md`, `brand/COLLECTIONS.md` |
 | [Launch calendar](../symbols-calendar/) | Weekly website + Instagram plan, ideas per work | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
 | [Dictionary](../symbols-with-no-shadows/) | 78 terms behind the collection: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
+
+## Others
+
+Experiments. Not part of the brand or any collection.
+
+| Page | What it's for | Edit |
+|---|---|---|
 | [4D tesseract](../4d/tesseract.html) · [projections](../4d/projections.html) · [paint](../4d/paint.html) | 4D viewer and drawing tools | `4d/` |

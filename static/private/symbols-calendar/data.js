@@ -63,7 +63,7 @@ CAL.works = {
     hook: 'You are looking at the shadow of a hidden dimension.',
     anchors: ['extra-dimensions', 'tesseract', 'projection', 'steganography'],
     ideas: {
-      A: 'A rotating tesseract (from /private/4d/) collapses into the glyph in the work.',
+      A: 'A rotating tesseract collapses into the glyph in the work.',
       B: '"This cube is a shadow of something you can\'t see."',
       C: 'Screen capture of the 4D viewer + drawing the glyph (glyphs/quod-non-videmus.svg).',
       D: 'Work → glyph alone → tesseract projection → dashed "hidden line" drafting convention → ensō/bindu references.',

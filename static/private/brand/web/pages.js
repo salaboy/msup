@@ -8,8 +8,8 @@
     ['index.html', 'Index'],
     ['bio.html', 'Bio'],
     ['avatar.html', 'Avatar'],
-    ['collection.html', 'Collection'],
     ['alignment.html', 'Alignment'],
+    ['collection.html', 'Collection'],
     ['../symbols-calendar/', 'Calendar ↗'],
     ['../symbols-with-no-shadows/', 'Dictionary ↗']
   ];
