@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Unlisted planning page. Kept out of search engines three ways:
+     1. robots.txt on marylandsupreme.com disallows /private/ (site repo, templates/robots.txt)
+     2. these meta tags, for crawlers that fetch the page anyway
+     3. it is linked from nowhere public, and not in the sitemap
+     GitHub Pages can't send an X-Robots-Tag header, so this is the strongest
+     available without real access control. -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
+<!-- Outbound links don't reveal this URL in the Referer header. -->
+<meta name="referrer" content="no-referrer">
+<title>symbols with no shadows — launch calendar</title>
+<style>
+:root{
+  --bg:#0a0a0d; --panel:#111116; --panel2:#16161d; --line:#242430;
+  --ink:#e9e9ee; --ink2:#a7a7b4; --ink3:#6f6f7e; --acc:#ff6fae;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--ink3);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--acc)}
+
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:26px 28px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 27px/1.15 var(--serif);margin:0 0 6px;letter-spacing:.015em}
+h1 em{font-style:normal;color:var(--ink3);font-size:.62em}
+.sub{color:var(--ink2);font:13px/1.5 var(--mono);margin:0 0 16px}
+.sub a{color:var(--ink2)}
+.top{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 6px;font:600 11px/1.3 var(--mono);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.next .t{font:400 20px/1.25 var(--serif);margin:2px 0 6px}
+.next .w{color:var(--ink2);font-size:13.5px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+.small{font:12px/1.5 var(--mono);color:var(--ink3)}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(10,10,13,.92);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;padding:8px 28px;flex-wrap:wrap;align-items:center}
+nav a{font:12.5px/1 var(--mono);padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--ink2)}
+nav a:hover{background:var(--panel2);color:var(--ink)}
+nav .sp{flex:1}
+button,.btn{font:12px/1 var(--mono);background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+  border-radius:6px;padding:8px 10px;cursor:pointer}
+button:hover{border-color:var(--ink3)}
+label.tog{font:12px/1 var(--mono);color:var(--ink2);display:flex;gap:6px;align-items:center;cursor:pointer;padding:0 6px}
+
+main{padding:10px 28px 80px}
+section{margin-top:34px}
+h2{font:400 21px/1.2 var(--serif);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+
+.week{border:1px solid var(--line);border-radius:10px;margin-bottom:14px;background:var(--panel);overflow:hidden}
+.week.now{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.week.past{opacity:.62}
+.wh{display:grid;grid-template-columns:86px 1fr auto;gap:14px;padding:14px 16px;cursor:pointer;align-items:start}
+.wn{font:600 11px/1.3 var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+.wn b{display:block;font:400 22px/1.1 var(--serif);color:var(--ink);letter-spacing:0;text-transform:none;margin-top:2px}
+.wt{font:400 18px/1.25 var(--serif)}
+.wt em{font-style:normal;color:var(--ink3);font-size:.78em}
+.hook{color:var(--acc);font:14px/1.4 var(--serif);font-style:italic;margin-top:3px}
+.note{color:var(--ink2);font-size:12.5px;margin-top:4px}
+.meta{text-align:right;font:12px/1.6 var(--mono);color:var(--ink3);white-space:nowrap}
+.pill{display:inline-block;font:11px/1 var(--mono);border:1px solid var(--line);border-radius:99px;padding:4px 7px;color:var(--ink2)}
+.wb{display:none;border-top:1px solid var(--line);padding:6px 16px 14px}
+.week.open .wb{display:block}
+.day{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.day:last-child{border-bottom:0}
+.dl{font:12px/1.5 var(--mono);color:var(--ink2)}
+.dl.today{color:var(--acc);font-weight:600}
+.task{display:grid;grid-template-columns:18px 50px 78px 1fr;gap:8px;align-items:start;padding:3px 0;font-size:13.5px}
+.task input{margin:3px 0 0;accent-color:var(--acc)}
+.task .tm{font:12px/1.6 var(--mono);color:var(--ink3)}
+.task.big .wh2{font-weight:600}
+.task.done .wh2{text-decoration:line-through;color:var(--ink3)}
+.ch{font:10.5px/1 var(--mono);padding:4px 6px;border-radius:4px;text-align:center;margin-top:1px;
+  background:#1d1d27;color:var(--ink2)}
+.ch.reel{background:#3a1430;color:#ffb3d6}.ch.carousel{background:#14263a;color:#9fcaff}
+.ch.trial{background:#2b1d3a;color:#d6b3ff}.ch.stories{background:#15302a;color:#9fe8c9}
+.ch.website{background:#33280f;color:#ffd98a}.ch.studio{background:#262626;color:#ddd}
+.ch.review,.ch.setup{background:#1d1d27;color:var(--ink2)}
+.ideas-inline{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
+
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.work{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.work h4{margin:0;font:400 19px/1.2 var(--serif)}
+.work .en{color:var(--ink3);font-size:13px;margin:2px 0 8px}
+.idea{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;color:var(--ink2)}
+.idea b{display:block;font:600 10.5px/1.3 var(--mono);color:var(--ink);letter-spacing:.03em;margin-bottom:3px}
+.work .idea{margin-top:6px}
+.anchors{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.anchors a{font:11px/1 var(--mono);padding:4px 6px;border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink2)}
+.anchors a:hover{border-color:var(--acc);color:var(--ink)}
+
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font:600 11px/1.3 var(--mono);color:var(--ink3);text-transform:uppercase;letter-spacing:.05em}
+td.k{font:12.5px/1.5 var(--mono);color:var(--ink2);white-space:nowrap}
+td.src{font:11.5px/1.5 var(--mono);color:var(--ink3)}
+ul.rules{margin:0;padding-left:18px;color:var(--ink2)}
+ul.rules li{margin:4px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+@media (max-width:860px){
+  header,main{padding-left:16px;padding-right:16px}
+  nav .wrap{padding:8px 16px}
+  .top,.two{grid-template-columns:1fr}
+  .wh{grid-template-columns:62px 1fr}.meta{grid-column:2;text-align:left}
+  .day{grid-template-columns:1fr;gap:2px}
+  .task{grid-template-columns:18px 44px 70px 1fr}
+  .works{grid-template-columns:1fr}
+}
+@media print{
+  nav,button{display:none}.wb{display:block!important}.week.past{opacity:1}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap" id="head"></div></header>
+<nav><div class="wrap">
+  <a href="#calendar">Calendar</a>
+  <a href="#ideas">Ideas per work</a>
+  <a href="#rhythm">Weekly rhythm</a>
+  <a href="#website">Website</a>
+  <a href="#blockers">Blockers</a>
+  <a href="#research">Research</a>
+  <span class="sp"></span>
+  <label class="tog"><input type="checkbox" id="hidePast"> hide past weeks</label>
+  <button id="expand">expand all</button>
+  <button id="ics" title="Download every scheduled post as calendar events">.ics</button>
+</div></nav>
+<main class="wrap">
+  <section id="calendar"><h2>Calendar</h2><div id="weeks"></div></section>
+  <section id="ideas"><h2>Ideas per work</h2><div class="works" id="works"></div></section>
+  <section id="rhythm"><h2>Weekly rhythm</h2><div id="rhythmT"></div></section>
+  <section id="website"><h2>Website updates</h2><div id="webT"></div></section>
+  <section id="blockers"><h2>Blockers &amp; decisions</h2><div id="blockT"></div></section>
+  <section id="research"><h2>Research &amp; rules</h2><div id="resT"></div></section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

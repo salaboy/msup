@@ -205,7 +205,8 @@ window.SWNS.terms.push(
     { text: 'two dots and a line is enough', source: 'own' },
     { text: 'hold the viewer just under the threshold of recognising', source: 'own' }
   ],
-  refs: [{ label: 'Pareidolia', url: 'https://en.wikipedia.org/wiki/Pareidolia' }],
+  refs: [
+    { label: 'Trevor Paglen — invisible images, machine-vision hallucinations', url: 'https://en.wikipedia.org/wiki/Trevor_Paglen' },{ label: 'Pareidolia', url: 'https://en.wikipedia.org/wiki/Pareidolia' }],
   related: ['apophenia', 'asemic-writing', 'necker-cube', 'static-snow'] },
 
 /* The collection itself — the root of the graph. */

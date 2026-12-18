@@ -170,7 +170,8 @@ window.SWNS.terms.push(
     { text: 'a copy whose original was never there', source: 'own, after Baudrillard' },
     { text: 'not meaningless — unreferenced', source: 'own' }
   ],
-  refs: [{ label: 'Simulacrum', url: 'https://en.wikipedia.org/wiki/Simulacrum' }],
+  refs: [
+    { label: 'René Magritte — The Treachery of Images (1929)', url: 'https://en.wikipedia.org/wiki/The_Treachery_of_Images' },{ label: 'Simulacrum', url: 'https://en.wikipedia.org/wiki/Simulacrum' }],
   related: ['baudrillard', 'wax-simulacra', 'asemic-writing', 'voynich', 'the-matrix'] },
 
 { id: 'baudrillard', label: 'Simulacra and Simulation', group: 'impossible', kind: 'text',

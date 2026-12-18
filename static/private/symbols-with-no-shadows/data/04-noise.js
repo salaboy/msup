@@ -48,7 +48,8 @@ window.SWNS.terms.push(
     { text: 'below the noise floor', source: 'engineering — good title' },
     { text: 'still being transmitted, no longer recoverable', source: 'own' }
   ],
-  refs: [{ label: 'Signal-to-noise ratio', url: 'https://en.wikipedia.org/wiki/Signal-to-noise_ratio' }],
+  refs: [
+    { label: 'Ryoji Ikeda — data, signal and noise as material', url: 'https://en.wikipedia.org/wiki/Ryoji_Ikeda' },{ label: 'Signal-to-noise ratio', url: 'https://en.wikipedia.org/wiki/Signal-to-noise_ratio' }],
   related: ['shannon-entropy', 'static-snow', 'empty-vessels', 'backwards-speech', 'apophenia'] },
 
 { id: 'static-snow', label: 'Static', group: 'noise', kind: 'object',
@@ -185,6 +186,48 @@ window.SWNS.terms.push(
     { text: 'the proverb means it as an insult; take it as a method', source: 'own' }
   ],
   refs: [{ label: 'Henry V', url: 'https://en.wikipedia.org/wiki/Henry_V_(play)' }],
-  related: ['signal-to-noise', 'asemic-writing', 'simulacrum', 'shannon-entropy'] }
+  related: ['signal-to-noise', 'asemic-writing', 'simulacrum', 'shannon-entropy'] },
+
+{ id: 'autechre', label: 'Autechre', group: 'noise', kind: 'figure',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l6', 'l5', 'l7'],
+  use: ['about', 'dm', 'email'],
+  mechanism: 'm2',
+  gloss: 'Generative systems that sound like noise until the structure shows, often performed in total darkness.',
+  notes:
+    'Rob Brown and Sean Booth, from Rochdale, on Warp since 1993. From around Confield (2001) much of the music is produced by self-built generative systems (Max/MSP and later their own tools). The rules are composed and the surface is left to the machine, so the listener hears the output of a process whose rules are not shown.\n\n' +
+    'Their live shows are typically played in complete darkness, with no lights on stage and no visuals: sound with nothing to see and nothing to cast a shadow.\n\n' +
+    'Alex Rutterford\'s video for "Gantz Graf" (2002) is a single impossible machine-object that morphs in sync with every sound, structure made visible for six minutes (link only).',
+  tie: 'Signal inside apparent noise, and a stage with no light at all. It links Signum in Strepitu to Sine Umbra.',
+  phrases: [
+    { text: 'compose the rules, not the notes', source: 'own' },
+    { text: 'played in the dark', source: 'fact, widely reported' }
+  ],
+  refs: [
+    { label: 'Autechre', url: 'https://en.wikipedia.org/wiki/Autechre' },
+    { label: 'Gantz Graf (link only)', url: 'https://en.wikipedia.org/wiki/Gantz_Graf' }
+  ],
+  related: ['glitch', 'shannon-entropy', 'signal-to-noise', 'aphex-twin'] },
+
+{ id: 'math-rock', label: 'Math rock', group: 'noise', kind: 'concept',
+  tier: 'reel', priority: 0, status: 'todo',
+  lines: ['l6', 'l7'],
+  use: ['caption', 'about', 'dm'],
+  gloss: 'Rock built on odd and shifting time signatures, where the listener has to find the pulse.',
+  notes:
+    'Irregular meters (7/8, 5/4, changing bar by bar), interlocking guitar loops and tapping, and drums that state the structure rather than the beat. Don Caballero (Pittsburgh, 1991; drummer Damon Che) set the template. Battles (New York, 2002), co-founded by ex-Don Caballero guitarist Ian Williams, turned it into loops on top of loops ("Atlas", Mirrored, 2007). toe (Tokyo, 2000) and Covet (San Jose, Yvette Young) are the melodic, tapping-led line.\n\n' +
+    'Listening is active. The ear counts, guesses the bar line, is wrong, and corrects. Tool sit at the edge of this: "Schism" famously shifts meter all the way through, and "Lateralus" builds on Fibonacci syllables.\n\n' +
+    'For Daniel: this is engineering as pleasure. The structure is the point, and you enjoy it by decoding it in real time.',
+  tie: 'Signal in the noise as a listening habit. The pattern is there, but only for someone who counts.',
+  phrases: [
+    { text: 'you find the pulse or you lose it', source: 'own' },
+    { text: 'the structure is the hook', source: 'own' }
+  ],
+  refs: [
+    { label: 'Math rock', url: 'https://en.wikipedia.org/wiki/Math_rock' },
+    { label: 'Battles', url: 'https://en.wikipedia.org/wiki/Battles_(band)' },
+    { label: 'Don Caballero', url: 'https://en.wikipedia.org/wiki/Don_Caballero' }
+  ],
+  related: ['schism', 'lateralus', 'fibonacci', 'signal-to-noise', 'apophenia'] }
 
 );

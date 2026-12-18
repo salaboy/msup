@@ -101,7 +101,8 @@ window.SWNS.terms.push(
     { text: 'the blackening is not an obstacle to the work, it is the first operation of it', source: 'own' },
     { text: 'the productive black', source: 'own' }
   ],
-  refs: [{ label: 'Nigredo', url: 'https://en.wikipedia.org/wiki/Nigredo' }],
+  refs: [
+    { label: 'Anish Kapoor — Descent into Limbo (1992), a black hole in the floor', url: 'https://en.wikipedia.org/wiki/Anish_Kapoor' },{ label: 'Nigredo', url: 'https://en.wikipedia.org/wiki/Nigredo' }],
   related: ['alchemy', 'jung-shadow', 'solve-et-coagula', 'thermodynamic-entropy', 'black-lodge'] },
 
 { id: 'tarot', label: 'Tarot', group: 'occult', kind: 'object',
@@ -192,6 +193,25 @@ window.SWNS.terms.push(
     { text: 'half dark and half light, in the same line', source: 'own, on the Chrysopoeia drawing' }
   ],
   refs: [{ label: 'Ouroboros', url: 'https://en.wikipedia.org/wiki/Ouroboros' }],
-  related: ['alchemy', 'penrose-stairs', 'as-above-so-below', 'print-gallery', 'solve-et-coagula'] }
+  related: ['alchemy', 'penrose-stairs', 'as-above-so-below', 'print-gallery', 'solve-et-coagula'] },
+
+{ id: 'treadwells', label: 'Treadwell\'s Books', group: 'occult', kind: 'object',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l3', 'l7'],
+  use: ['about', 'dm', 'email'],
+  gloss: 'London\'s occult bookshop and lecture room, where ancient knowledge is studied as history.',
+  notes:
+    'Independent occult bookshop founded in 2003 in Covent Garden by Dr Christina Oakley Harrington, a former academic historian. Since 2011 it has been at 33 Store Street, Bloomsbury, around the corner from the British Museum. It is known for evening lectures on magic, folklore, alchemy and the history of the occult, with a scholarly rather than credulous tone.\n\n' +
+    'Nearby, the British Museum holds objects said to be John Dee\'s: an obsidian "shew-stone" mirror and wax discs engraved with the Sigillum Dei, used in the Enochian sessions (verify which items are on display).\n\n' +
+    'For Daniel: this is the room where his "passing obsession" happens, and the audience that reads Dee and the Goetia as history. It is a natural place to show or talk about the works.',
+  tie: 'The real-world venue for the collection\'s occult half: knowledge kept as study and mystery, not as belief.',
+  phrases: [
+    { text: 'occult as history, not as belief', source: 'own' }
+  ],
+  refs: [
+    { label: 'Treadwell\'s Books', url: 'https://www.treadwells-london.com/' },
+    { label: 'John Dee (mirror and seals in the British Museum)', url: 'https://en.wikipedia.org/wiki/John_Dee' }
+  ],
+  related: ['enochian', 'sigil', 'tarot', 'alchemy', 'as-above-so-below'] }
 
 );

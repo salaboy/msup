@@ -51,7 +51,10 @@ window.SWNS.terms.push(
     { text: 'a shadow is a dimension being deleted, neatly', source: 'own' },
     { text: 'the silhouette is true and it is not the object', source: 'own' }
   ],
-  refs: [{ label: 'Projection (mathematics)', url: 'https://en.wikipedia.org/wiki/Projection_(mathematics)' }],
+  refs: [
+    { label: 'Tauba Auerbach — Fold paintings: the canvas as a shadow of its folded 3D life', url: 'https://en.wikipedia.org/wiki/Tauba_Auerbach' },
+    { label: 'Shigeo Fukuda — shadow sculptures', url: 'https://en.wikipedia.org/wiki/Shigeo_Fukuda' },
+    { label: 'Tim Noble & Sue Webster — shadow sculptures from refuse', url: 'https://en.wikipedia.org/wiki/Tim_Noble_and_Sue_Webster' },{ label: 'Projection (mathematics)', url: 'https://en.wikipedia.org/wiki/Projection_(mathematics)' }],
   related: ['flatland', 'platos-cave', 'tesseract', 'umbra-penumbra', 'corinthian-maid'] },
 
 { id: 'tesseract', label: 'Tesseract', group: 'dimension', kind: 'object',
@@ -72,7 +75,8 @@ window.SWNS.terms.push(
   phrases: [
     { text: 'the picture of the tesseract is its shadow, not the thing', source: 'own, after Schlegel' }
   ],
-  refs: [{ label: 'Tesseract', url: 'https://en.wikipedia.org/wiki/Tesseract' }],
+  refs: [
+    { label: 'Marcel Duchamp — the fourth dimension, the Large Glass, painted shadows in Tu m\' (1918)', url: 'https://en.wikipedia.org/wiki/Marcel_Duchamp' },{ label: 'Tesseract', url: 'https://en.wikipedia.org/wiki/Tesseract' }],
   related: ['charles-hinton', 'corpus-hypercubus', 'flatland', 'projection', 'extra-dimensions'] },
 
 { id: 'charles-hinton', label: 'Hinton cubes', group: 'dimension', kind: 'figure',
@@ -93,6 +97,7 @@ window.SWNS.terms.push(
     'any lineage.',
   phrases: [],
   refs: [
+    { label: 'Paul Laffoley — esoteric diagrams of the fourth dimension', url: 'https://en.wikipedia.org/wiki/Paul_Laffoley' },
     { label: 'Charles Howard Hinton', url: 'https://en.wikipedia.org/wiki/Charles_Howard_Hinton' },
     { label: 'Henderson, The Fourth Dimension and Non-Euclidean Geometry in Modern Art — book' }
   ],
@@ -231,7 +236,8 @@ window.SWNS.terms.push(
   phrases: [
     { text: 'one wrong cue, held long enough to be noticed', source: 'own' }
   ],
-  refs: [{ label: 'Glitch art', url: 'https://en.wikipedia.org/wiki/Glitch_art' }],
+  refs: [
+    { label: 'Rosa Menkman — glitch art and theory', url: 'https://en.wikipedia.org/wiki/Rosa_Menkman' },{ label: 'Glitch art', url: 'https://en.wikipedia.org/wiki/Glitch_art' }],
   related: ['shadowless-render', 'the-matrix', 'simulation-theory', 'necker-cube', 'static-snow'] },
 
 { id: 'dark-city', label: 'Dark City', group: 'dimension', kind: 'work',
@@ -250,6 +256,70 @@ window.SWNS.terms.push(
     'collector emails rather than a caption.',
   phrases: [],
   refs: [{ label: 'Dark City (1998)', url: 'https://en.wikipedia.org/wiki/Dark_City_(1998_film)' }],
-  related: ['the-matrix', 'simulation-theory', 'platos-cave', 'shadowless-render'] }
+  related: ['the-matrix', 'simulation-theory', 'platos-cave', 'shadowless-render'] },
+
+{ id: 'double-slit', label: 'Double-slit experiment', group: 'dimension', kind: 'concept',
+  tier: 'reel', priority: 0, status: 'todo',
+  lines: ['l1', 'l2', 'l4'],
+  use: ['caption', 'about', 'email'],
+  mechanism: 'm2',
+  gloss: 'Light through two slits makes a pattern no single path explains, and the pattern vanishes once you watch which slit.',
+  notes:
+    'Thomas Young (about 1801–1803) showed light interfering like waves. The modern version sends particles one at a time: electrons (Tonomura et al., Hitachi, 1989) or single photons land as individual dots, and the dots build an interference pattern over time. If you measure which slit each one went through, the pattern collapses into two plain bands.\n\n' +
+    'The screen is literally a shadow-play. It shows the bright and dark of what was not observed, and observation changes it.\n\n' +
+    'Careful phrasing: "observation" means any physical which-path record, not a conscious watcher. Popular accounts overstate this, so keep it to the physics.',
+  tie: 'Light that is the whole subject (m2): the pattern only exists while the path stays unseen.',
+  phrases: [
+    { text: 'the pattern is made of what you did not look at', source: 'own' },
+    { text: 'one particle at a time, the waves still appear', source: 'standard account' }
+  ],
+  refs: [
+    { label: 'Double-slit experiment', url: 'https://en.wikipedia.org/wiki/Double-slit_experiment' }
+  ],
+  related: ['umbra-penumbra', 'projection', 'parallel-universe', 'hidden-variables'] },
+
+{ id: 'hidden-variables', label: 'Hidden variables & Bell\'s theorem', group: 'dimension', kind: 'concept',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l2', 'l3', 'l4'],
+  use: ['about', 'email'],
+  mechanism: 'm1',
+  gloss: 'Is there a hidden layer that fixes the outcomes? Experiment says: not a local one.',
+  notes:
+    'Einstein, Podolsky and Rosen (1935) argued quantum mechanics must be incomplete, with hidden variables underneath. John Bell (1964) turned that into a testable inequality: any local hidden-variable theory must obey it. Experiments by Clauser (1972), Aspect (1982) and Zeilinger\'s group violate it, with the major loopholes closed in 2015. The three shared the 2022 Nobel Prize in Physics.\n\n' +
+    'The result is subtle and should be stated carefully. It does not say nothing is hidden. It says nothing hidden can be local, pre-set and consistent with the measured correlations, so the unseen layer cannot be a simple hidden copy of the visible one.\n\n' +
+    'For Daniel: the strongest real-world version of "what we do not see". It is a rigorous result, not mysticism, which is what makes it land with an engineer.',
+  tie: 'Quod Non Videmus at the level of physics: the unseen is real, but it is not a missing picture you could simply uncover.',
+  phrases: [
+    { text: 'not a hidden picture, a hidden structure', source: 'own' },
+    { text: 'Nobel Prize in Physics 2022', source: 'fact' }
+  ],
+  refs: [
+    { label: 'Bell\'s theorem', url: 'https://en.wikipedia.org/wiki/Bell%27s_theorem' },
+    { label: 'Nobel Prize in Physics 2022', url: 'https://www.nobelprize.org/prizes/physics/2022/summary/' }
+  ],
+  related: ['extra-dimensions', 'double-slit', 'parallel-universe', 'simulation-theory'] },
+
+{ id: 'kriegspiel', label: 'Kriegspiel & blindfold chess', group: 'dimension', kind: 'technique',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l2', 'l3', 'l7'],
+  use: ['about', 'dm', 'email'],
+  mechanism: 'm1',
+  gloss: 'Chess where you cannot see the opponent\'s pieces, or cannot see the board at all.',
+  notes:
+    'Kriegspiel, devised by Henry Michael Temple in 1899, gives each player a board showing only their own pieces. A referee says whether a move is legal and announces captures and checks. You play against a position you have to infer from the illegal moves you try.\n\n' +
+    'Blindfold chess removes the board entirely, so the position lives only in memory. Philidor\'s blindfold games in 18th-century London were a public sensation (verify dates and the number of boards).\n\n' +
+    'Bergman\'s The Seventh Seal (1957), a knight playing chess with Death, is the bridge to Memento Mori (link only).\n\n' +
+    'For Daniel: a chess player already thinks in unseen positions, since calculation is seeing moves that are not on the board yet.',
+  tie: 'The game as a model of the collection: the board you see is the shadow, and the real position is the one you infer.',
+  phrases: [
+    { text: 'play the position you cannot see', source: 'own' },
+    { text: 'the board is in your head', source: 'blindfold chess' }
+  ],
+  refs: [
+    { label: 'Kriegspiel (chess)', url: 'https://en.wikipedia.org/wiki/Kriegspiel_(chess)' },
+    { label: 'Blindfold chess', url: 'https://en.wikipedia.org/wiki/Blindfold_chess' },
+    { label: 'The Seventh Seal (link only)', url: 'https://en.wikipedia.org/wiki/The_Seventh_Seal' }
+  ],
+  related: ['steganography', 'hidden-variables', 'apophenia', 'trust-no-one'] }
 
 );

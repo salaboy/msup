@@ -55,6 +55,8 @@ window.SWNS.terms.push(
     { text: 'you recognise it as writing before you discover you cannot read it', source: 'own' }
   ],
   refs: [
+    { label: 'Xu Bing — A Book from the Sky (1987–91), invented characters', url: 'https://en.wikipedia.org/wiki/A_Book_from_the_Sky' },
+    { label: 'Mirtha Dermisache — asemic writing', url: 'https://en.wikipedia.org/wiki/Mirtha_Dermisache' },
     { label: 'Asemic writing', url: 'https://en.wikipedia.org/wiki/Asemic_writing' },
     { label: 'Xu Bing, Book from the Sky', url: 'https://en.wikipedia.org/wiki/Book_from_the_Sky' }
   ],
@@ -105,7 +107,8 @@ window.SWNS.terms.push(
   phrases: [
     { text: 'dictated backwards because forwards was held to be dangerous', source: 'Dee and Kelley — verify' }
   ],
-  refs: [{ label: 'Enochian', url: 'https://en.wikipedia.org/wiki/Enochian' }],
+  refs: [
+    { label: 'Hilma af Klint — paintings directed by the \'High Masters\'', url: 'https://en.wikipedia.org/wiki/Hilma_af_Klint' },{ label: 'Enochian', url: 'https://en.wikipedia.org/wiki/Enochian' }],
   related: ['backwards-speech', 'sigil', 'voynich', 'as-above-so-below', 'bedlam-ouija'] },
 
 { id: 'sigil', label: 'Sigil', group: 'cipher', kind: 'technique',
@@ -179,7 +182,8 @@ window.SWNS.terms.push(
   phrases: [
     { text: 'the title track is not on the album', source: 'The Mars Volta — verify' }
   ],
-  refs: [{ label: 'Frances the Mute', url: 'https://en.wikipedia.org/wiki/Frances_the_Mute' }],
+  refs: [
+    { label: 'Storm Thorgerson — cover art for Frances the Mute', url: 'https://en.wikipedia.org/wiki/Storm_Thorgerson' },{ label: 'Frances the Mute', url: 'https://en.wikipedia.org/wiki/Frances_the_Mute' }],
   related: ['bedlam-ouija', 'wax-simulacra', 'voynich', 'simulacrum'] },
 
 { id: 'bedlam-ouija', label: 'The Soothsayer', group: 'cipher', kind: 'work',
@@ -227,6 +231,48 @@ window.SWNS.terms.push(
     { text: 'a signal shaped exactly like a solution', source: 'own' }
   ],
   refs: [{ label: 'Twin Peaks', url: 'https://en.wikipedia.org/wiki/Twin_Peaks' }],
-  related: ['black-lodge', 'backwards-speech', 'truth-is-out-there', 'steganography'] }
+  related: ['black-lodge', 'backwards-speech', 'truth-is-out-there', 'steganography'] },
+
+{ id: 'aphex-twin', label: 'Aphex Twin', group: 'cipher', kind: 'figure',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l3', 'l6', 'l1'],
+  use: ['about', 'dm', 'email'],
+  mechanism: 'm1',
+  gloss: 'Richard D. James hid his own face inside a track, readable only as a spectrogram.',
+  notes:
+    'The second track on the Windowlicker single (Warp, 1999), usually called "Equation" after its formula-title, sounds like harsh noise. Run it through a spectrogram (frequency on one axis, time on the other) and a face appears, generally read as James\'s own, grinning. The end of "Windowlicker" itself hides a spiral the same way. It is steganography in the strict sense: the message is carried in a channel nobody thinks to look at.\n\n' +
+    'The face recurs as a mask. In Chris Cunningham\'s videos for "Come to Daddy" (1997) and "Windowlicker" (1999), children and dancers all wear James\'s grinning face: a double with no original, copied onto bodies that are not his.\n\n' +
+    'For Daniel: this is the cleanest verifiable proof that an image can live in a dimension the ear does not have. He can check it himself with free software, which turns the reference into an experiment.',
+  tie: 'Hidden code you can actually decode: the image was always in the sound and needed a change of axis to appear. That is Quod Non Videmus in one file.',
+  phrases: [
+    { text: 'the face is in the spectrogram', source: 'own' },
+    { text: 'a message in the channel nobody looks at', source: 'own' }
+  ],
+  refs: [
+    { label: 'Windowlicker (single), hidden spectrogram images', url: 'https://en.wikipedia.org/wiki/Windowlicker' },
+    { label: 'Come to Daddy (link only, music video)', url: 'https://en.wikipedia.org/wiki/Come_to_Daddy_(EP)' }
+  ],
+  related: ['steganography', 'simulacrum', 'doppelganger', 'signal-to-noise', 'glitch'] },
+
+{ id: 'boards-of-canada', label: 'Boards of Canada', group: 'cipher', kind: 'figure',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l3', 'l6'],
+  use: ['about', 'dm'],
+  mechanism: 'm1',
+  gloss: 'Albums built to be decoded: buried voices, numerology, and a release campaign that was itself a cipher.',
+  notes:
+    'Scottish duo Michael Sandison and Marcus Eoin, on Warp. Music Has the Right to Children (1998) and Geogaddi (2002) are dense with half-heard voices, reversed speech and number patterns. Geogaddi\'s running time is usually quoted as 66:06 (verify). Fans have spent two decades transcribing and decoding them, and much of the decoding is certainly projection.\n\n' +
+    'For Tomorrow\'s Harvest (2013), the announcement was a puzzle. Six fragments of a code appeared on a record-store 12", on radio and online, and together they unlocked the release (verify the details before print).\n\n' +
+    'The interesting part is the split. Some of the hidden content is real and some is supplied by the listener. Nobody can say where the line falls, which is exactly the apophenia problem.',
+  tie: 'A real cipher and an imagined one in the same object. Clavis Absens: the key exists for some messages and the brain makes up the rest.',
+  phrases: [
+    { text: 'half of it is hidden and half of it is you', source: 'own' },
+    { text: 'a release that had to be decoded', source: 'own' }
+  ],
+  refs: [
+    { label: 'Boards of Canada', url: 'https://en.wikipedia.org/wiki/Boards_of_Canada' },
+    { label: 'Tomorrow\'s Harvest, promotion', url: 'https://en.wikipedia.org/wiki/Tomorrow%27s_Harvest' }
+  ],
+  related: ['steganography', 'apophenia', 'backwards-speech', 'static-snow', 'aphex-twin'] }
 
 );

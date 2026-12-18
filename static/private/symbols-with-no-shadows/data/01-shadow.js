@@ -203,7 +203,8 @@ window.SWNS.terms.push(
     'inverse of the title — a shadow with no symbol rather than a symbol with no shadow — and ' +
     'because it is a reminder that this subject is not only a pleasant optical game.',
   phrases: [],
-  refs: [{ label: 'Hiroshima Peace Memorial Museum', url: 'https://hpmmuseum.jp/?lang=eng' }],
+  refs: [
+    { label: 'Christian Boltanski — Théâtres d\'ombres, shadow theatres of mortality', url: 'https://en.wikipedia.org/wiki/Christian_Boltanski' },{ label: 'Hiroshima Peace Memorial Museum', url: 'https://hpmmuseum.jp/?lang=eng' }],
   related: ['corinthian-maid', 'peter-schlemihl', 'umbra-penumbra'] },
 
 { id: 'shadowless-render', label: 'Shadows off', group: 'shadow', kind: 'technique',
