@@ -29,7 +29,23 @@
   };
 
   var here = location.pathname.split('/').pop() || 'index.html';
+  // Work pages (work.html?w=<slug>) belong to the Collection tab.
+  var navHere = here === 'work.html' ? 'collection.html' : here;
   var slugs = {};
+  // Folder of the .md being rendered, relative to brand/. Links in an .md are
+  // written relative to the file itself (so they also work on GitHub) and get
+  // re-based onto the page here.
+  var base = '';
+
+  function resolve(href) {
+    if (!base || /^(?:[a-z]+:|\/|#)/i.test(href)) return href;
+    var out = [];
+    (base + href).split('/').forEach(function (seg, i, all) {
+      if (seg === '..' && out.length && out[out.length - 1] !== '..') out.pop();
+      else if (seg !== '.' && !(seg === '' && i < all.length - 1)) out.push(seg);
+    });
+    return out.join('/');
+  }
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -48,6 +64,10 @@
 
   function rewrite(href) {
     if (!href || /^(https?:|mailto:|#)/.test(href)) return { href: href };
+    href = resolve(href);
+    var w = href.match(/^(?:\.\/)?works\/([a-z0-9-]+)\.md(#.*)?$/);
+    if (w) return { href: 'work.html?w=' + w[1] + (w[2] || '') };
+    if (/\.(m4a|mp3|wav|ogg)$/i.test(href)) return { audio: href };
     var m = href.match(/^(?:\.\/)?([A-Z0-9-]+\.md)(#.*)?$/);
     if (m && MD[m[1]]) {
       var t = MD[m[1]];
@@ -68,12 +88,15 @@
       },
       link: function (href, title, text) {
         var r = rewrite(href);
+        if (r.audio) return '<span class="audio"><span class="lbl">' + text + '</span>' +
+          '<audio controls preload="none" src="' + esc(r.audio) + '"></audio></span>';
         if (r.repo) return '<span class="repo" title="Repo file: ' + esc(r.repo) + '">' + text + '</span>';
         var ext = /^https?:/.test(r.href);
         return '<a href="' + esc(r.href) + '"' + (title ? ' title="' + esc(title) + '"' : '') +
           (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + text + '</a>';
       },
       image: function (href, title, text) {
+        href = resolve(href);
         return '<figure class="img"><img src="' + esc(href) + '" alt="' + esc(text) + '" data-src="' + esc(href) + '">' +
           (title ? '<figcaption>' + esc(title) + '</figcaption>' : '') + '</figure>';
       }
@@ -84,7 +107,7 @@
     document.getElementById('nav').innerHTML =
       '<a class="mark" href="index.html">∑ ∞!</a>' +
       PAGES.map(function (p) {
-        return '<a href="' + p[0] + '"' + (p[0] === here ? ' class="on"' : '') + '>' + p[1] + '</a>';
+        return '<a href="' + p[0] + '"' + (p[0] === navHere ? ' class="on"' : '') + '>' + p[1] + '</a>';
       }).join('');
   }
 
@@ -104,13 +127,20 @@
     }).then(function (md) {
       md = md.replace(/<!--[\s\S]*?-->/g, '');
       var id = (MD[name] || {}).section || slug(name);
-      return '<section class="md" id="' + id + '">' + marked.parse(md) +
+      base = name.indexOf('/') > -1 ? name.replace(/[^/]+$/, '') : '';
+      var html = marked.parse(md);
+      base = '';
+      return '<section class="md" id="' + id + '">' + html +
         '<p class="src">Source: <code>brand/' + esc(name) + '</code></p></section>';
     });
   }
 
   nav();
   var files = (document.body.getAttribute('data-md') || '').split(/\s+/).filter(Boolean);
+  if (document.body.hasAttribute('data-work')) {
+    var w = new URLSearchParams(location.search).get('w') || '';
+    files = /^[a-z0-9-]+$/.test(w) ? ['works/' + w + '.md'] : ['works/(none).md'];
+  }
   Promise.all(files.map(load)).then(function (parts) {
     document.getElementById('content').innerHTML = parts.join('');
     // Missing images (e.g. the avatar photo before it's added) get a placeholder.
@@ -121,6 +151,8 @@
       });
     });
     toc();
+    var h1 = document.querySelector('#content h1');
+    if (h1 && document.body.hasAttribute('data-work')) document.title = h1.textContent + ' · ∑ ∞! private';
     if (location.hash) {
       var el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (el) el.scrollIntoView();

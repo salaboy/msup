@@ -73,160 +73,20 @@ parallel universe.**
 
 ## The ten works
 
-| # | Work | Mechanism | Glyph | Reel line |
-|---|---|---|---|---|
-| 1 | Umbrae realitatem effugiunt — *Shadows escape reality* | m3 | not started | "What if the shadow is the one that gets out?" |
-| 2 | Imago Altera — *The Other Image* | m1 | not started | "Which one of you is the parallel universe?" |
-| 3 | Fode Altius — *Dig Deeper* | m3 | not started | "Under the shadow there is another dimension." |
-| 4 | Quod Non Videmus — *What We Do Not See* | m1/m3 | ✅ girih with an empty centre | "You are looking at the shadow of a hidden dimension." |
-| 5 | Clavis Absens — *The Missing Key* | m1 | ✅ ☥ with a keyhole loop | "Hidden code. No key. Your brain reads it anyway." |
-| 6 | Sine Umbra — *Without Shadow* | m2 | 🟡 in progress | "The one tell that this is a simulation: nothing casts a shadow." |
-| 7 | Signum in Strepitu — *Signal in the Noise* | m2 | not started | "Somewhere in the static there is a signal. Or a face." |
-| 8 | Memento Mori — *Remember to die* | m3 | not started | "A shadow remembers the body after it has gone." |
-| 9 | Nemini Crede — *Trust no one* | m1 | nazar candidate | "Trust no one — including the pattern." |
-| 10 | Angelus Ignotus — *The unknown angel* | m2/m3 | not started | "An angel is what a higher dimension looks like from here." |
+Each work has its own page with its story, sound and a link to its post ideas. Edit `brand/works/<work>.md`.
 
-### 1. Umbrae realitatem effugiunt — "Shadows escape reality"
-
-Plato's prisoners were never wrong about the shadows — only about which way the
-arrow points. Here it is reversed: the shadows are the ones leaving. A figure
-stays chained and the shadow walks off the wall, out of the cave, into the
-dimension the body cannot follow. What is left behind is the thing that was
-supposed to be real, now the flatter of the two.
-
-Anchors: [platos-cave](../symbols-with-no-shadows/#platos-cave),
-[projection](../symbols-with-no-shadows/#projection),
-[flatland](../symbols-with-no-shadows/#flatland),
-[hiroshima-shadows](../symbols-with-no-shadows/#hiroshima-shadows)
-
-### 2. Imago Altera — "The Other Image"
-
-Two faces, one original that nobody can find. The double is not a copy of you;
-it is a copy of a version of you from the parallel universe next door, which
-leaked. Jung's reading sits underneath: the other image is the part you kept out
-of the light. Neither figure casts a shadow, because each is standing in the
-other's.
-
-Anchors: [doppelganger](../symbols-with-no-shadows/#doppelganger),
-[jung-shadow](../symbols-with-no-shadows/#jung-shadow),
-[parallel-universe](../symbols-with-no-shadows/#parallel-universe),
-[simulacrum](../symbols-with-no-shadows/#simulacrum)
-
-### 3. Fode Altius — "Dig Deeper"
-
-The descent as the price of the next step — Tool's digging through the shadow,
-the alchemist's blackening. Each layer dug is a dimension down, not a depth in
-metres. At the bottom there is no treasure; there is the first stage of the
-work, undifferentiated black, from which everything is rebuilt. The artist's
-own arc (engineer → artist) is the shovel.
-
-Anchors: [forty-six-and-two](../symbols-with-no-shadows/#forty-six-and-two),
-[nigredo](../symbols-with-no-shadows/#nigredo),
-[solve-et-coagula](../symbols-with-no-shadows/#solve-et-coagula),
-[extra-dimensions](../symbols-with-no-shadows/#extra-dimensions)
-
-### 4. Quod Non Videmus — "What We Do Not See"
-
-A tesseract seen as its own shadow: the part we can draw stands in for the part
-we cannot. The story is about the margin — curled-up dimensions too small to
-walk down, a message hidden by hiding that there is one. The work shows the
-visible 10% and trains the eye to feel the missing 90%.
-
-**Glyph:** a girih decagon, one tile of a Penrose field, with its centre left
-empty — the part of the projection we do not get. Decagonal = 10-fold, one point
-per work; it could frame all ten glyphs.
-
-Anchors: [extra-dimensions](../symbols-with-no-shadows/#extra-dimensions),
-[tesseract](../symbols-with-no-shadows/#tesseract),
-[projection](../symbols-with-no-shadows/#projection),
-[steganography](../symbols-with-no-shadows/#steganography)
-
-### 5. Clavis Absens — "The Missing Key"
-
-A lock with no keyhole, or a key-shaped absence. The script passes every test
-for being a language and yields nothing: the key was never lost, it was never
-cut. The viewer's brain supplies the reading anyway (apophenia), which is the
-real subject — the key is the part of you that insists there must be one.
-
-**Glyph:** ☥ with a keyhole loop, with Dee's Monas Hieroglyphica as provenance.
-
-Anchors: [voynich](../symbols-with-no-shadows/#voynich),
-[asemic-writing](../symbols-with-no-shadows/#asemic-writing),
-[codex-seraphinianus](../symbols-with-no-shadows/#codex-seraphinianus),
-[sigil](../symbols-with-no-shadows/#sigil),
-[enochian](../symbols-with-no-shadows/#enochian)
-
-### 6. Sine Umbra — "Without Shadow"
-
-The title piece of the idea. A body lit from inside, or a render with cast
-shadows switched off: the checkbox that tells you this is a simulation.
-Schlemihl sold his shadow for gold and became unbearable to look at; this figure
-never had one to sell. Luminous, flawless, and slightly wrong — the seam where
-you notice.
-
-**Glyph (open):** recommendation is a dot over a stem with no shadow line ("noon
-at Mecca", Syene, the Turkish İ). It rhymes with #4's dot-and-stroke grammar.
-Alternative: the Aten hand-rays, which hand the ☥ forward from #5.
-
-Anchors: [shadowless-render](../symbols-with-no-shadows/#shadowless-render),
-[peter-schlemihl](../symbols-with-no-shadows/#peter-schlemihl),
-[umbra-penumbra](../symbols-with-no-shadows/#umbra-penumbra),
-[simulation-theory](../symbols-with-no-shadows/#simulation-theory)
-
-### 7. Signum in Strepitu — "Signal in the Noise"
-
-Static is the oldest light there is, and a small part of the snow on the screen
-is the afterglow of the beginning. A face (or a hex, or a word) surfaces and
-sinks again. Whether it is message or pareidolia is exactly the ratio the work
-leaves open. The signal is the light; the noise is what it has to cross.
-
-Anchors: [signal-to-noise](../symbols-with-no-shadows/#signal-to-noise),
-[static-snow](../symbols-with-no-shadows/#static-snow),
-[shannon-entropy](../symbols-with-no-shadows/#shannon-entropy),
-[pareidolia](../symbols-with-no-shadows/#pareidolia)
-
-### 8. Memento Mori — "Remember to die"
-
-Death as the one shadow that is permanently cast: bleached into stone with the
-body gone. Entropy supplies the physics (the inside rearranges, the outside
-never notices), nigredo the alchemy (blackening comes before gold), ouroboros
-the refusal of an ending. The skull is the symbol with the most shadow — so the
-work removes it.
-
-Anchors: [hiroshima-shadows](../symbols-with-no-shadows/#hiroshima-shadows),
-[nigredo](../symbols-with-no-shadows/#nigredo),
-[thermodynamic-entropy](../symbols-with-no-shadows/#thermodynamic-entropy),
-[ouroboros](../symbols-with-no-shadows/#ouroboros)
-
-### 9. Nemini Crede — "Trust no one"
-
-The X-Files position that turns every pattern into evidence. Truth as a thing
-withheld by someone, and the hunger that buys it. The figure holds its own
-mask; the paranoid reading and the correct one look identical from outside, and
-the collection's own thesis implicates the viewer: the apparatus that finds
-meaning cannot be switched off. Even this title is a pattern you were handed.
-
-**Glyph candidate:** nazar (evil eye).
-
-Anchors: [trust-no-one](../symbols-with-no-shadows/#trust-no-one),
-[truth-is-out-there](../symbols-with-no-shadows/#truth-is-out-there),
-[apophenia](../symbols-with-no-shadows/#apophenia),
-[seele](../symbols-with-no-shadows/#seele),
-[the-matrix](../symbols-with-no-shadows/#the-matrix)
-
-### 10. Angelus Ignotus — "The unknown angel"
-
-An angel as a source of light that is never described, only received, letter by
-letter, in reverse (Dee and Kelley). Evangelion's angels are the same
-structure: a being we can only observe by its projection. Metatron's Cube
-holds the shadows of all five solids; the unknown angel is the one solid not in
-the set. It casts nothing because it is the light, and we are the wall.
-
-Anchors: [enochian](../symbols-with-no-shadows/#enochian),
-[evangelion](../symbols-with-no-shadows/#evangelion),
-[tree-of-life](../symbols-with-no-shadows/#tree-of-life),
-[metatrons-cube](../symbols-with-no-shadows/#metatrons-cube),
-[seele](../symbols-with-no-shadows/#seele)
+| # | Work | Mechanism | Glyph | Sound | Reel line |
+|---|---|---|---|---|---|
+| 1 | [Umbrae realitatem effugiunt](works/umbrae-realitatem-effugiunt.md) — *Shadows escape reality* | m3 | not started | — | "What if the shadow is the one that gets out?" |
+| 2 | [Imago Altera](works/imago-altera.md) — *The Other Image* | m1 | not started | — | "Which one of you is the parallel universe?" |
+| 3 | [Fode Altius](works/fode-altius.md) — *Dig Deeper* | m3 | not started | — | "Under the shadow there is another dimension." |
+| 4 | [Quod Non Videmus](works/quod-non-videmus.md) — *What We Do Not See* | m1/m3 | ✅ girih with an empty centre | 🎧 groove + samples | "You are looking at the shadow of a hidden dimension." |
+| 5 | [Clavis Absens](works/clavis-absens.md) — *The Missing Key* | m1 | ✅ ☥ with a keyhole loop | 🎧 groove + samples | "Hidden code. No key. Your brain reads it anyway." |
+| 6 | [Sine Umbra](works/sine-umbra.md) — *Without Shadow* | m2 | 🟡 in progress | 🎧 groove + samples | "The one tell that this is a simulation: nothing casts a shadow." |
+| 7 | [Signum in Strepitu](works/signum-in-strepitu.md) — *Signal in the Noise* | m2 | not started | — | "Somewhere in the static there is a signal. Or a face." |
+| 8 | [Memento Mori](works/memento-mori.md) — *Remember to die* | m3 | not started | — | "A shadow remembers the body after it has gone." |
+| 9 | [Nemini Crede](works/nemini-crede.md) — *Trust no one* | m1 | nazar candidate | — | "Trust no one — including the pattern." |
+| 10 | [Angelus Ignotus](works/angelus-ignotus.md) — *The unknown angel* | m2/m3 | not started | — | "An angel is what a higher dimension looks like from here." |
 
 ## Ideas
 

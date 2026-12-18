@@ -155,7 +155,8 @@
   function renderWorks() {
     document.getElementById('works').innerHTML = weeks.filter(function (w) { return w.work; }).map(function (w) {
       var k = w.work;
-      return '<div class="work"><div class="small">week ' + esc(w.raw.n) + ' · ' + esc(fmt(w.raw.tue)) + ' · ' + esc(k.mech) + ' — ' +
+      var id = 'work-' + k.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return '<div class="work" id="' + id + '"><div class="small">week ' + esc(w.raw.n) + ' · ' + esc(fmt(w.raw.tue)) + ' · ' + esc(k.mech) + ' — ' +
         esc(k.mech.split('/').map(function (m) { return C.mechanisms[m]; }).join(' / ')) + '</div>' +
         '<h4>' + esc(k.title) + '</h4><div class="en">' + esc(k.en) + '</div>' +
         '<div class="hook">“' + esc(k.hook) + '”</div>' +
@@ -234,4 +235,9 @@
   renderWeeks();
   renderWorks();
   renderTables();
+  // Content is built after load, so the browser's own jump to #work-… misses it.
+  if (location.hash) {
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView();
+  }
 })();

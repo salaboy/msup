@@ -63,3 +63,7 @@ figure.img img{max-width:320px;width:100%;border-radius:10px;border:1px solid va
   nav#nav{padding:8px 12px}
 }
 @media print{nav#nav,#toc{display:none}body{background:#fff;color:#000}}
+
+.audio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0}
+.audio .lbl{min-width:14em}
+.audio audio{height:32px;max-width:100%}
