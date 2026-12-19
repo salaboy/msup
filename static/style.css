@@ -937,3 +937,53 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
   .site-header nav a { font-size: 0.875rem; }
   .nav-home { display: none; }
 }
+
+/* ---------- work detail dialog ---------- */
+
+.work-dialog {
+  width: min(64rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  overflow: auto;
+}
+.work-dialog::backdrop { background: rgb(17 17 16 / 0.6); }
+.work-dialog-body {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+.work-dialog-image {
+  background: var(--well);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.work-dialog-image img { display: block; width: 100%; height: auto; }
+.work-dialog-text { align-self: center; max-width: 42ch; }
+.work-dialog-text p { margin: 0 0 1rem; line-height: 1.6; }
+.work-dialog-title { margin: 0 0 0.25rem; font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.02em; }
+.work-dialog-subtitle { font-style: italic; color: var(--ink-soft); }
+.work-dialog-text .work-dialog-dimensions {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+.work-dialog form { position: absolute; top: 0.75rem; right: 0.75rem; margin: 0; }
+.work-dialog-close {
+  width: 44px; height: 44px;
+  border: 0; border-radius: 999px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 1.75rem; line-height: 1;
+  cursor: pointer;
+}
+.work-dialog-close:hover { background: var(--rule); }
+
+@media (min-width: 760px) {
+  .work-dialog-body { grid-template-columns: 1.1fr 1fr; }
+}

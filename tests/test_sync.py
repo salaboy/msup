@@ -1230,6 +1230,29 @@ class TestBuildCollections(unittest.TestCase):
         _, listed = self.render([coll])
         self.assertNotIn("Sine Umbra", listed["collections/winter/index.html"])
 
+    def test_placeholder_work_opens_a_detail_dialog(self):
+        coll = self.collection(placeholder_works=[
+            {"title": "Sine Umbra", "subtitle": "Without Shadow", "dimensions": "60 × 75 cm",
+             "story": ["No body, <no> shadow.", "Watch the wall."],
+             "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder.", "width": 6, "height": 7}},
+            {"title": "Bare", "image": {"src": "img/placeholders/b.svg", "alt": "B."}},
+        ])
+        _, pages = self.render([coll], db=self.db("Something Else"))
+        page = pages["collections/winter/index.html"]
+        self.assertIn('<a href="#work-01" data-dialog="work-01"', page)
+        self.assertIn('<dialog class="work-dialog" id="work-01"', page)
+        self.assertIn('id="work-01-title">Sine Umbra</h2>', page)
+        self.assertIn("60 × 75 cm", page)
+        self.assertIn("<p>No body, &lt;no&gt; shadow.</p>", page)
+        self.assertIn("<p>Watch the wall.</p>", page)
+        # The dialog lives inside its <li>; a tile with nothing to tell stays a plain label.
+        self.assertRegex(page, r"</dialog>\s*</li>")
+        self.assertNotIn('data-dialog="work-02"', page)
+
+    def test_placeholder_story_must_be_text(self):
+        with self.assertRaises(ValueError):
+            self.build.placeholder_works({"placeholder_works": [{"title": "X", "story": 3}]}, "w")
+
     def test_no_prices_or_shop_links_anywhere(self):
         """Originals are sold by conversation: every inquiry is an Instagram DM."""
         cfg_coll = [self.collection()]

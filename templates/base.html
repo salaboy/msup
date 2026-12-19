@@ -37,6 +37,17 @@ document.addEventListener('error', function (e) {
   img.src = '${rel}img/placeholder.svg';
   if (img.closest('figure')) img.closest('figure').classList.add('img-missing');
 }, true);
+
+/* Placeholder works open a <dialog> with the story behind the piece. */
+document.addEventListener('click', function (e) {
+  var link = e.target.closest && e.target.closest('[data-dialog]');
+  if (link) {
+    var dlg = document.getElementById(link.dataset.dialog);
+    if (dlg && dlg.showModal) { e.preventDefault(); dlg.showModal(); }
+    return;
+  }
+  if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
+});
 </script>
 </body>
 </html>

@@ -211,6 +211,16 @@ def placeholder_works(entry, slug):
             raise ValueError("collection %r: placeholder_works[%d] needs a title" % (slug, i))
         p = dict(item)
         p["image"] = photo(item.get("image"), "collection %r: placeholder_works[%d] image" % (slug, i))
+        story = item.get("story") or []
+        if isinstance(story, str):
+            story = [story]
+        if not isinstance(story, list) or not all(isinstance(s, str) for s in story):
+            raise ValueError("collection %r: placeholder_works[%d] story must be text "
+                             "or a list of paragraphs" % (slug, i))
+        p["story"] = [s.strip() for s in story if s.strip()]
+        if not isinstance(item.get("dimensions") or "", str):
+            raise ValueError("collection %r: placeholder_works[%d] dimensions must be text" % (slug, i))
+        p["id"] = "work-%02d" % (i + 1)
         out.append(p)
     return out
 
@@ -733,14 +743,48 @@ class Site:
             '        <span class="work-spec">%s</span>\n' % esc(item[key])
             for key in ("subtitle", "note") if item.get(key)
         )
-        return template("partials/work_card.html").safe_substitute(
-            link_open="", link_close="",
+        has_detail = bool(item.get("story") or item.get("dimensions"))
+        card = template("partials/work_card.html").safe_substitute(
+            link_open='<a href="#%s" data-dialog="%s" aria-haspopup="dialog">'
+                      % (esc(item["id"]), esc(item["id"])) if has_detail else "",
+            link_close="</a>" if has_detail else "",
             spec_html=spec_html,
             img_html=img_html,
             title=esc(item["title"]),
             sold_html="",
             card_modifier=" work-card-placeholder",
         )
+        if not has_detail:
+            return card
+        head, tail = card.rsplit("</li>", 1)
+        return head + self.placeholder_dialog(item, rel) + "\n</li>" + tail
+
+    def placeholder_dialog(self, item, rel):
+        """The detail view behind a placeholder tile: a large image, the
+        title, its size and the story behind the piece."""
+        wid = esc(item["id"])
+        image = item.get("image")
+        img_html = ""
+        if image:
+            dims = ""
+            if image.get("width") and image.get("height"):
+                dims = ' width="%d" height="%d"' % (int(image["width"]), int(image["height"]))
+            img_html = ('    <div class="work-dialog-image"><img src="%s" alt="%s"%s loading="lazy" '
+                        'decoding="async"></div>\n' % (esc(rel + image["src"]), esc(image["alt"]), dims))
+        lines = ['<dialog class="work-dialog" id="%s" aria-labelledby="%s-title">' % (wid, wid),
+                 '  <div class="work-dialog-body">', img_html.rstrip("\n"),
+                 '    <div class="work-dialog-text">',
+                 '      <h2 class="work-dialog-title" id="%s-title">%s</h2>' % (wid, esc(item["title"]))]
+        if item.get("subtitle"):
+            lines.append('      <p class="work-dialog-subtitle">%s</p>' % esc(item["subtitle"]))
+        if item.get("dimensions"):
+            lines.append('      <p class="work-dialog-dimensions">%s</p>' % esc(item["dimensions"]))
+        lines += ['      <p>%s</p>' % esc(s) for s in item.get("story", [])]
+        lines += ['    </div>', '  </div>',
+                  '  <form method="dialog"><button class="work-dialog-close" aria-label="Close">'
+                  '&times;</button></form>',
+                  '</dialog>']
+        return "\n".join(l for l in lines if l)
 
     # -- collections -----------------------------------------------------
 
