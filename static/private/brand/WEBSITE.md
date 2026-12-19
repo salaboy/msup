@@ -6,6 +6,6 @@ Pending changes to align the site with the brand docs.
 - [ ] Add tagline "Signal hidden in the noise." and the `∑ ∞!` mark to header/hero
 - [ ] Use pink shirt + `∑ ∞!` as recognition signals in imagery
 - [ ] Collection pages follow [COLLECTIONS.md](COLLECTIONS.md) structure
-- [x] Add "shapes with no shadows" collection copy (replaces the old *symbols with no shadows*): menu "Shapes", `/collections/shapes-with-no-shadows/`, draft Tier 2 statement and five placeholder works. Swap in the approved statement and real images when ready
+- [x] Add "shapes with no shadows" collection copy (replaces the old *symbols with no shadows*): menu "Shapes", `/collections/shapes-with-no-shadows/`, draft Tier 2 statement and nine placeholder works. Swap in the approved statement and real images when ready
 - [ ] Footer: shipping worldwide, DM/contact for inquiries, Instagram link
 - [ ] Review all copy against the [brand prism](BRAND-PRISM.md): no decoration language

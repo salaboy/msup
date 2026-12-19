@@ -7,7 +7,7 @@ Edit this file to refine them; the page updates on push.
   captions, bio, press. On the website it is set as "Shapes with no shadows".
 - **Renamed** from *symbols with no shadows* in December 2026. Everything was
   restarted: the old ten works, their stories and their audio were removed.
-  The website (menu "Shapes") shows the five works as placeholders, and the
+  The website (menu "Shapes") shows all nine works as placeholders, and the
   [launch calendar](../symbols-calendar/) schedules them
   (Tue 22 Dec – Tue 26 Jan, wrap-up 2 Feb). The
   [dictionary](../symbols-with-no-shadows/) still describes the old concept
