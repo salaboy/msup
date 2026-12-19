@@ -20,10 +20,10 @@ Keeps the artist brand, the collection and the avatar saying the same thing.
 - [ ] **Music with no work behind it.** NIN and Radiohead are in Daniel's extra
   references but have no dictionary terms. Battles, Don Caballero, toe and Covet are covered
   only by `math-rock`.
-- [ ] **Website copy and dictionary still show the old collection.** The
-  collection is now *shapes with no shadows* (Latin phrases about global news).
-  The launch calendar is updated to the five new works. The website copy and the
-  dictionary still describe the old *symbols with no shadows* concept.
+- [ ] **The dictionary still shows the old collection.** The collection is now
+  *shapes with no shadows* (Latin phrases about global news). The website and
+  the launch calendar show the five new works; the dictionary still describes
+  the old *symbols with no shadows* concept.
 
 ### Settled
 
