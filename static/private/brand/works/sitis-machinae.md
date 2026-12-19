@@ -8,27 +8,22 @@
 
 ## Story
 
-A hyperscale data centre can draw as much electricity as 100,000 homes and use
-up to 5 million gallons of water a day for cooling. Around Phoenix, in the
-desert, data centres use 385 million gallons a year. With the planned sites
-built, that could reach 3.7 billion, nearly twice what Flagstaff uses.
+There is a thirst that doesn't live in a body. It sits in long, low rooms at
+the edge of town and drinks the river, and it is never full.
 
-US home electricity prices rose in 48 of 51 states and districts in 2026. In the PJM grid
-alone, data centre demand accounted for $6.3 billion of one $16.4 billion
-capacity auction. One household in the Consumer Reports story saw its bill go from about $100 to
-$281 in a month.
+It breathes out heat that has to be cooled. The cooling is water, and the
+water was yours.
 
-In Memphis, Elon Musk's xAI powered its Colossus 2 data centre with temporary
-gas turbines. MIT measured the pollution from space. In Ireland, data centres
-now use 23% of the country's electricity, more than in 2015 by a factor of
-four, and close to the 28% used by every home.
+At night the windows next door grow dimmer, and the letters that arrive at the
+end of the month grow longer. High above, an eye in orbit watches a haze rise
+over a city on a great river, where engines were left running in the open.
 
-"The cloud" is a name for something with no body. The work gives it one, and
-it is thirsty.
-
-**Who's in it:** Elon Musk's xAI (now SpaceXAI) in Memphis; Ireland's Central Statistics Office; PJM's market monitor; the households next door.
+We call it a cloud, as if it were weather, as if it weighed nothing and drank
+nothing. The work gives it a body, and the body is thirsty.
 
 ## The news
+
+**Who's in it:** Elon Musk's xAI (now SpaceXAI) in Memphis; Ireland's Central Statistics Office; PJM's market monitor; the households next door.
 
 - **Water and bills.** A 100 MW data centre uses as much electricity as
   100,000 homes and up to 5 million gallons of water a day. Phoenix-area use

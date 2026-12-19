@@ -8,26 +8,24 @@
 
 ## Story
 
-In September 2026 videos of Hollywood actors attacking the Democrats spread
-across social media with CNN's logo on them. None of them were real.
-Researchers linked them to Matryoshka, also called Operation Overload, a
-Kremlin-linked campaign. In Brazil, fact-checkers confirmed 920 AI-made
-political posts in six weeks. 554 were deepfakes, 29 of them posted by the
-candidates' or parties' own accounts.
+A familiar face looks into the camera and says something it never said. The
+voice is right and the light on the skin is right. Nobody was in the room.
 
-In January 2026 people used Grok, the AI built into Elon Musk's X, to make
-sexual deepfakes of real people, children among them. The UK regulator Ofcom
-opened an investigation. On 3 December Denmark passed a law that gives every
-person a copyright-style right over their own face and voice, from 1 January
-2027.
+Before every vote these faces multiply. They speak through borrowed mouths
+under borrowed names, and by the time anyone checks, they have already been
+believed.
 
-A deepfake is a face with no body behind it, the clearest example of a shape
-with no shadow. The work asks what is left to believe when a face no longer
-proves anyone was there.
+A face used to be proof that someone was there. Now it can be made, worn and
+thrown away, and the person it belonged to can't stop it. In a small northern
+country a law will soon say that your face belongs to you, as if that had ever
+needed saying.
 
-**Who's in it:** the Kremlin's Matryoshka / Operation Overload campaign; Hollywood actors used without consent; Elon Musk's X and Grok; Ofcom; Denmark's parliament; Brazil's Superior Electoral Court; Meta (fined BRL 7.5 million).
+A made-up face has no body behind it, so it casts no shadow. What is left to
+believe, when seeing is no longer evidence?
 
 ## The news
+
+**Who's in it:** the Kremlin's Matryoshka / Operation Overload campaign; Hollywood actors used without consent; Elon Musk's X and Grok; Ofcom; Denmark's parliament; Brazil's Superior Electoral Court; Meta (fined BRL 7.5 million).
 
 - **The US midterms.** Deepfake videos of celebrities attacking Democrats,
   branded with CNN's logo, spread from 10 September 2026. Researchers attribute

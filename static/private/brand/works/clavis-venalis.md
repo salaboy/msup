@@ -8,26 +8,23 @@
 
 ## Story
 
-Ransomware doesn't steal your files. It locks them where they are and sells
-you back the key. The Akira group did this to more than 12,000 victims, from
-hospitals and school districts to factories, and took an estimated €355 million.
-More than €224 million of that came in the 15 months to December 2026.
+Nothing has been taken. Your letters, your photographs and your plans are
+all still there, exactly where you left them. You just can't open them any
+more.
 
-On 9 December 2026 police in twelve countries took down over 300 of its servers
-and domains and arrested one suspect in Romania. They recovered €3 million.
-That is less than 1% of what was paid.
+Far away, someone holds the only key and has written a price on it. The key
+has no metal and no weight. It exists only as a number.
 
-It isn't only far away. In 2025 an attack switched off Marks & Spencer's online
-shop for weeks, and another stopped Jaguar Land Rover's production lines. The
-UK government had to guarantee a £1.5 billion loan to keep the carmaker going.
+The lights go out in a shop, then in a hospital, then in a factory where
+nothing moves for weeks. One winter morning a door is kicked in and a few of
+the locksmiths are caught. Most of them are not.
 
-A key that exists only as a price casts no shadow. The work asks what you
-actually own when the thing you own can be locked from the other side of the
-world.
-
-**Who's in it:** the Akira ransomware group; Europol and Eurojust; the FBI Cyber Branch; Marks & Spencer and Jaguar Land Rover; the UK government.
+A key that is only a price casts no shadow. What do you own, when what you own
+can be locked from the other side of the world?
 
 ## The news
+
+**Who's in it:** the Akira ransomware group; Europol and Eurojust; the FBI Cyber Branch; Marks & Spencer and Jaguar Land Rover; the UK government.
 
 - **The takedown.** On 9 December 2026, authorities in 12 countries hit Akira's
   infrastructure. Over 300 servers and domains were seized or disrupted, over

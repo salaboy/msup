@@ -8,18 +8,19 @@
 
 ## Story
 
-Nvidia invests in OpenAI. OpenAI buys computing from Oracle. Oracle buys chips
-from Nvidia. The money goes round once and comes back as revenue.
+A coin is passed from hand to hand around a table where everyone is a guest
+and no one is the host. Each hand that holds it counts it as its own.
 
-Draw the deals and you get a circle: no start, no end, and nothing underneath
-it. A circle like that casts no shadow, because nothing in it is solid yet. The
-data centres are still promises, and the same dollar is counted as growth at
-every stop. Nvidia even rents back its own chips from a cloud it helped to fund.
+It goes round once, and the room grows richer. It goes round again, and the
+room grows richer still, though nothing new has come in through the door.
 
-The IMF lists "circular financing arrangements" as a risk to the financial
-system. Analysts compare it to 2000. The question the work leaves open is the
-one the market can't answer yet: when the circle stops turning, which point on
-it was real?
+Somewhere, a house is being built for a mind that hasn't arrived yet, and it
+is paid for with the same coin.
+
+Look at the floor under the table. There is no shadow there. A circle with
+nothing inside it has nothing to throw on the ground.
+
+When the music stops, whose hand was holding it?
 
 ## The news
 

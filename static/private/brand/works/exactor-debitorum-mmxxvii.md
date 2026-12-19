@@ -8,20 +8,19 @@
 
 ## Story
 
-In 2027 the AI industry is expected to borrow $450 billion in the
-investment-grade bond market alone, on the way to $1.4 trillion of AI spending
-that year. Hyperscalers already borrowed about $279 billion in 2026, against an
-average of $25.5 billion a year in the decade before.
+They are raising cathedrals in the fields: windowless, humming, lit all
+night. Nobody asks who will pray in them.
 
-Data centres are the heaviest buildings of the decade, but the debt behind them
-weighs nothing on paper. Meta's Hyperion campus in Louisiana was paid for with
-$27.3 billion of bonds due in 2049. The bonds sit in a separate company called
-Beignet Investor LLC, so they don't show on Meta's books. The chips inside will be
-replaced several times before the bonds are repaid.
+Every stone is bought with a promise, and every promise is signed in a name
+that belongs to no one, a small house built beside the great one so the great
+one never has to carry the weight.
 
-A debt with no body casts no shadow. The debt collector is the one figure in
-this story who is certain to turn up. The work is named after him and dated
-for the year he's expected.
+The machines inside will grow old in a few winters. The promise will still be
+young.
+
+Paper weighs nothing, so it casts no shadow. But one figure in this story
+always comes. He keeps his ledger and he knows the date. He is already
+walking, and he is expected in the year written on the work.
 
 ## The news
 
