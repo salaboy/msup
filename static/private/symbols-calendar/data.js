@@ -48,7 +48,7 @@ CAL.works = {
     tag: 'AI debt', who: 'JPMorgan, Meta, Blue Owl',
     hook: 'The cloud has a due date.',
     ideas: {
-      A: 'The black stack grows unit by unit while a counter runs to $450 billion; the floor under it stays empty.',
+      A: 'The black stack grows unit by unit while a counter runs to $450 billion; the wall behind it stays empty.',
       B: '"The bonds are due in 2049. The chips will be replaced long before."',
       C: 'Process: building the stack as a ledger column, one row per borrowing.',
       D: 'Work → stack detail → JPMorgan\'s 2027 forecast → Meta\'s off-balance-sheet Hyperion bonds → lyric.',

@@ -17,8 +17,8 @@ room grows richer still, though nothing new has come in through the door.
 Somewhere, a house is being built for a mind that hasn't arrived yet, and it
 is paid for with the same coin.
 
-Look at the floor under the table. There is no shadow there. A circle with
-nothing inside it has nothing to throw on the ground.
+Look at the wall behind the table. There is no shadow there. A circle with
+nothing inside it has nothing to throw on the wall.
 
 When the music stops, whose hand was holding it?
 

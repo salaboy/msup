@@ -56,13 +56,13 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 >
 > Some things look enormous and have nothing solid behind them yet. They fill
 > the news, move fortunes and change the light in the room. But look at the
-> floor: there is no shadow.
+> wall: there is no shadow.
 >
 > Each work is one of those shapes: flat, black, shadowless, and named in
 > Latin, as if all of this had happened before.
 >
 > Tomorrow has not cast its shadow yet. Until it does, no one can say which of
-> these shapes are real. Keep reading the news. Keep watching the floor.
+> these shapes are real. Keep an eye out there, keep watching the wall.
 
 Still to write:
 
