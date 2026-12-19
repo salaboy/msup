@@ -61,10 +61,10 @@ CAL.works = {
     tag: 'cybersecurity', who: 'Akira, Europol, the FBI, M&S, Jaguar Land Rover',
     hook: 'Your files are still there. The key is for sale.',
     ideas: {
-      A: 'A keyhole cut into a flat black field; a price tag fills it, then disappears.',
+      A: 'A closed padlock on a flat black field; a price tag hangs from its shackle, then disappears.',
       B: '"Nothing was stolen. Everything was locked."',
-      C: 'Process: cutting the keyhole; screen text scrambling into ciphertext as B-roll.',
-      D: 'Work → keyhole detail → the Akira takedown → M&S and JLR, the UK cost → Chainalysis ransom numbers → lyric.',
+      C: 'Process: cutting the padlock; screen text scrambling into ciphertext as B-roll.',
+      D: 'Work → padlock detail → the Akira takedown → M&S and JLR, the UK cost → Chainalysis ransom numbers → lyric.',
       E: 'Poll: "Would you pay?"',
       F: 'The work page sources, including the UK government\'s £1.5bn loan guarantee for JLR.'
     }

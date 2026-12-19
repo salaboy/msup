@@ -101,8 +101,8 @@ of them.
 
 ## Shape (open)
 
-- A keyhole with no key and no shadow, cut into a flat black field. Its
-  outline is the shape of a price tag.
+- A padlock, flat and black, closed, with no shadow on the wall behind it.
+  Its keyhole is the shape of a price tag.
 
 ## Sound (open)
 

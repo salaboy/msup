@@ -12,7 +12,8 @@ Edit this file to refine them; the page updates on push.
   (Tue 22 Dec – Tue 26 Jan, wrap-up 2 Feb). The
   [dictionary](../symbols-with-no-shadows/) still describes the old concept
   and will be redone later.
-- **Works:** 2 drafted, 3 proposed.
+- **Works:** 2 drafted, 7 proposed. Works 6–9 are new ideas, not yet in the
+  launch calendar.
 
 ---
 
@@ -81,14 +82,18 @@ options and the Daniel test. Edit `brand/works/<work>.md`.
 | 3 | [Clavis Venalis](works/clavis-venalis.md) — *The key for sale* | Ransomware and the Akira takedown (cybersecurity) | Akira, Europol, the FBI, M&S, Jaguar Land Rover | proposed | "Your files are still there. The key is for sale." |
 | 4 | [Sitis Machinae](works/sitis-machinae.md) — *The machine's thirst* | The water and power AI data centres use | Elon Musk's xAI in Memphis, Ireland's grid, the households next door | proposed | "The cloud drinks from your tap." |
 | 5 | [Facies Ficta](works/facies-ficta.md) — *The made-up face* | Deepfakes in the 2026 elections | the Kremlin's Operation Overload, Grok on X, Denmark's parliament | proposed | "The face is real. It was never filmed." |
+| 6 | [Aurum Chartaceum](works/aurum-chartaceum.md) — *Paper gold* | The price of gold and the central banks buying it | the central banks of China, Poland, South Korea, the Netherlands and Australia; the Bank of England | proposed | "The gold never moves. Only its name does." |
+| 7 | [Esto Paratus](works/esto-paratus.md) — *Be ready* | The UK government's "Be Ready" campaign | the Cabinet Office, Maplin, Robert Dyas, poverty campaigners | proposed | "Three days. For what, they didn't say." |
+| 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | "A coin made of a secret. Someone may have learned it." |
+| 9 | [Terra Suspensa](works/terra-suspensa.md) — *The suspended earth* | China's paused rare-earth export controls | China's Ministry of Commerce, Xi Jinping, Donald Trump, Scott Bessent | proposed | "The ground under your phone is on pause until January." |
 
 ## Ideas
 
-- **A shape grammar.** The circle (1), the stack (2), the keyhole (3), the drop (4)
-  and the face (5). One shape per kind of
+- **A shape grammar.** The circle (1), the stack (2), the padlock (3), the drop (4),
+  the face (5), the ingot (6), the box (7), the coin (8) and the magnet (9). One shape per kind of
   nothing.
 - **The motto.** NIN's "I am just a shadow of a shadow of a shadow" ("Copy of
   A", *Hesitation Marks*) could open the collection page as well as close
   *Facies Ficta*.
-- **More news to watch:** rare-earth export controls, tariffs, the
+- **More news to watch:** tariffs, the
   Artemis II flight, Ebola in eastern Congo, record heat in 2026.
