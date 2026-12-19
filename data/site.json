@@ -18,7 +18,7 @@
       "on_home": true,
       "intro": "Huge things with nothing solid behind them cast no shadow.",
       "banner": "img/collections/shapes-with-no-shadows.svg",
-      "banner_alt": "Five flat pale shapes on near-black: a ring of arrows, a stack of bars, a keyhole, a drop and a polygon face. None of them casts a shadow.",
+      "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, a stack of bars, a padlock, a drop, a polygon face, a gold bar, a closed box, a coin and a horseshoe magnet. None of them casts a shadow.",
       "banner_width": 900,
       "banner_height": 600,
       "nav_label": "Shapes",
@@ -69,6 +69,46 @@
           "image": {
             "src": "img/placeholders/shapes-05.svg",
             "alt": "Placeholder for Facies Ficta.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Aurum Chartaceum",
+          "subtitle": "Paper gold",
+          "image": {
+            "src": "img/placeholders/shapes-06.svg",
+            "alt": "Placeholder for Aurum Chartaceum.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Esto Paratus",
+          "subtitle": "Be ready",
+          "image": {
+            "src": "img/placeholders/shapes-07.svg",
+            "alt": "Placeholder for Esto Paratus.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Nummus Fragilis",
+          "subtitle": "The fragile coin",
+          "image": {
+            "src": "img/placeholders/shapes-08.svg",
+            "alt": "Placeholder for Nummus Fragilis.",
+            "width": 600,
+            "height": 750
+          }
+        },
+        {
+          "title": "Terra Suspensa",
+          "subtitle": "The suspended earth",
+          "image": {
+            "src": "img/placeholders/shapes-09.svg",
+            "alt": "Placeholder for Terra Suspensa.",
             "width": 600,
             "height": 750
           }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+<rect width="600" height="750" fill="#eeeeec"/>
+<polygon points="210.0,252.0 390.0,252.0 438.0,348.0 162.0,348.0" fill="#111"/>
+<text x="300" y="590" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#333">Aurum Chartaceum</text>
+<text x="300" y="630" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3" fill="#888">PLACEHOLDER 06/09</text>
+</svg>
