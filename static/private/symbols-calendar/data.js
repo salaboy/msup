@@ -116,7 +116,7 @@ CAL.weeks = [
       { date: '2026-12-19', time: '', ch: 'website', what: 'Stage the Pecunia Circularis work page (unpublished) for Tue 22 Dec. Pick its lyric.' },
       { date: '2026-12-19', time: '', ch: 'studio', what: 'Film a shape under a moving light whose shadow never appears (teaser footage, reusable).' },
       { date: '2026-12-19', time: '', ch: 'studio', what: 'Cut the teaser reel (8–12 s, loopable) and the Pecunia Circularis reel.' },
-      { date: '2026-12-20', time: '18:30', ch: 'reel', big: true, what: 'TEASER REEL — a shape with no shadow on a loop. "Only a body casts a shadow." End card: "shapes with no shadows — Tuesdays."' },
+      { date: '2026-12-20', time: '18:30', ch: 'reel', big: true, what: 'TEASER REEL — a shape with no shadow on a loop. "Only matter casts a shadow." End card: "shapes with no shadows — Tuesdays."' },
       { date: '2026-12-20', time: '18:30', ch: 'website', what: 'Publish the landing page at the same time.' },
       { date: '2026-12-20', time: '18:30', ch: 'stories', what: 'Question sticker: "Name a headline with nothing behind it." Answers feed the 29 Dec explainer.' },
       { date: '2026-12-27', time: '18:30', ch: 'carousel', big: true, what: 'Pecunia Circularis carousel (moved from Christmas Eve).' }
@@ -124,7 +124,7 @@ CAL.weeks = [
   },
   {
     n: '—', label: 'Holiday', tue: '2026-12-29', rhythm: false,
-    title: 'Why the shapes have no shadow', hook: 'Only a body casts a shadow.',
+    title: 'Why the shapes have no shadow', hook: 'Only matter casts a shadow.',
     note: 'Reach is unpredictable 24 Dec – 1 Jan, so this slot holds evergreen content, not a work.',
     tasks: [
       { date: '2026-12-29', time: '19:00', ch: 'reel', big: true, what: 'Explainer reel — the idea: huge headlines with nothing solid behind them yet, using answers from the 20 Dec sticker.' },

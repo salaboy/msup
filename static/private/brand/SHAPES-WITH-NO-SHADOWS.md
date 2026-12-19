@@ -18,7 +18,7 @@ Edit this file to refine them; the page updates on push.
 
 ## The idea
 
-Only a body casts a shadow. Each work is a flat black shape with no shadow and a
+Only matter casts a shadow. Each work is a flat black shape with no shadow and a
 Latin name of two or three words that points at one story in the global news.
 The stories have one thing in common: something huge with nothing solid
 behind it yet. That makes every work a political statement, and it keeps the
@@ -52,7 +52,7 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 
 ### Statement (draft, Tier 2, short)
 
-> Only a body casts a shadow.
+> Only matter casts a shadow.
 >
 > Some things look enormous and have nothing solid behind them yet. They fill
 > the news, move fortunes and change the light in the room. But look at the
