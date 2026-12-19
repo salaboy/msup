@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+<rect width="600" height="750" fill="#eeeeec"/>
+<rect x="225.0" y="158.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="198.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="239.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="279.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="320.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="360.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="401.2" width="150.0" height="30.0" fill="#111"/>
+<text x="300" y="590" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#333">Exactor Debitorum MMXXVII</text>
+<text x="300" y="630" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3" fill="#888">PLACEHOLDER 02/05</text>
+</svg>

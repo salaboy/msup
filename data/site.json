@@ -12,113 +12,63 @@
   "google_analytics": "G-NLJQBVZD47",
   "collections": [
     {
-      "slug": "symbols-with-no-shadows",
-      "title": "Symbols with no shadows",
+      "slug": "shapes-with-no-shadows",
+      "title": "Shapes with no shadows",
       "in_nav": true,
       "on_home": true,
-      "intro": "Some symbols feel familiar. You just can't place them.",
-      "banner": "img/collections/symbols-with-no-shadows.svg",
-      "banner_alt": "A ten-pointed girih star drawn in pale lines on near-black, its centre a solid black decagon.",
+      "intro": "Huge things with nothing solid behind them cast no shadow.",
+      "banner": "img/collections/shapes-with-no-shadows.svg",
+      "banner_alt": "Five flat pale shapes on near-black: a ring of arrows, a stack of bars, a keyhole, a drop and a polygon face. None of them casts a shadow.",
       "banner_width": 900,
       "banner_height": 600,
-      "nav_label": "Symbols",
+      "nav_label": "Shapes",
       "placeholder_works": [
         {
-          "title": "Umbrae realitatem effugiunt",
-          "subtitle": "Shadows escape reality",
+          "title": "Pecunia Circularis",
+          "subtitle": "Circular money",
           "image": {
-            "src": "img/placeholders/symbols-01.svg",
-            "alt": "Placeholder for Umbrae realitatem effugiunt.",
+            "src": "img/placeholders/shapes-01.svg",
+            "alt": "Placeholder for Pecunia Circularis.",
             "width": 600,
             "height": 750
           }
         },
         {
-          "title": "Imago Altera",
-          "subtitle": "The Other Image",
+          "title": "Exactor Debitorum MMXXVII",
+          "subtitle": "Debt collector 2027",
           "image": {
-            "src": "img/placeholders/symbols-02.svg",
-            "alt": "Placeholder for Imago Altera.",
+            "src": "img/placeholders/shapes-02.svg",
+            "alt": "Placeholder for Exactor Debitorum MMXXVII.",
             "width": 600,
             "height": 750
           }
         },
         {
-          "title": "Fode Altius",
-          "subtitle": "Dig Deeper",
+          "title": "Clavis Venalis",
+          "subtitle": "The key for sale",
           "image": {
-            "src": "img/placeholders/symbols-03.svg",
-            "alt": "Placeholder for Fode Altius.",
+            "src": "img/placeholders/shapes-03.svg",
+            "alt": "Placeholder for Clavis Venalis.",
             "width": 600,
             "height": 750
           }
         },
         {
-          "title": "Quod Non Videmus",
-          "subtitle": "What We Do Not See",
+          "title": "Sitis Machinae",
+          "subtitle": "The machine's thirst",
           "image": {
-            "src": "img/placeholders/symbols-04.svg",
-            "alt": "Placeholder for Quod Non Videmus.",
+            "src": "img/placeholders/shapes-04.svg",
+            "alt": "Placeholder for Sitis Machinae.",
             "width": 600,
             "height": 750
           }
         },
         {
-          "title": "Clavis Absens",
-          "subtitle": "The Missing Key",
+          "title": "Facies Ficta",
+          "subtitle": "The made-up face",
           "image": {
-            "src": "img/placeholders/symbols-05.svg",
-            "alt": "Placeholder for Clavis Absens.",
-            "width": 600,
-            "height": 750
-          }
-        },
-        {
-          "title": "Sine Umbra",
-          "subtitle": "Without Shadow",
-          "image": {
-            "src": "img/placeholders/symbols-06.svg",
-            "alt": "Placeholder for Sine Umbra.",
-            "width": 600,
-            "height": 750
-          }
-        },
-        {
-          "title": "Signum in Strepitu",
-          "subtitle": "Signal in the Noise",
-          "image": {
-            "src": "img/placeholders/symbols-07.svg",
-            "alt": "Placeholder for Signum in Strepitu.",
-            "width": 600,
-            "height": 750
-          }
-        },
-        {
-          "title": "Memento Mori",
-          "subtitle": "Remember to die",
-          "image": {
-            "src": "img/placeholders/symbols-08.svg",
-            "alt": "Placeholder for Memento Mori.",
-            "width": 600,
-            "height": 750
-          }
-        },
-        {
-          "title": "Nemini Crede",
-          "subtitle": "Trust no one",
-          "image": {
-            "src": "img/placeholders/symbols-09.svg",
-            "alt": "Placeholder for Nemini Crede.",
-            "width": 600,
-            "height": 750
-          }
-        },
-        {
-          "title": "Angelus Ignotus",
-          "subtitle": "The unknown angel",
-          "image": {
-            "src": "img/placeholders/symbols-10.svg",
-            "alt": "Placeholder for Angelus Ignotus.",
+            "src": "img/placeholders/shapes-05.svg",
+            "alt": "Placeholder for Facies Ficta.",
             "width": 600,
             "height": 750
           }
