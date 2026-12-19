@@ -61,8 +61,8 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 > Each work is one of those shapes: flat, black, shadowless, and named in
 > Latin, as if all of this had happened before.
 >
-> No instructions included. If you keep digging when everyone else accepts the
-> easy answer, start here.
+> Tomorrow has not cast its shadow yet. Until it does, no one can say which of
+> these shapes are real. Keep reading the news. Keep watching the floor.
 
 Still to write:
 
