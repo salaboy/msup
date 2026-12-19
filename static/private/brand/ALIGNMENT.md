@@ -20,12 +20,15 @@ Keeps the artist brand, the collection and the avatar saying the same thing.
 - [ ] **Music with no work behind it.** NIN and Radiohead are in Daniel's extra
   references but have no dictionary terms. Battles, Don Caballero, toe and Covet are covered
   only by `math-rock`.
-- [ ] **Sine Umbra premieres on 22 Dec, but its glyph isn't picked yet**
-  (GLYPHS.md: Arago spot / dark fringes / light cone, recommendation S1).
+- [ ] **Website copy and dictionary still show the old collection.** The
+  collection is now *shapes with no shadows* (Latin phrases about global news).
+  The launch calendar is updated to the five new works. The website copy and the
+  dictionary still describe the old *symbols with no shadows* concept.
 
 ### Settled
 
-- [x] **Title:** *symbols with no shadows* everywhere (brand docs, website).
+- [x] **Title:** *shapes with no shadows* in the brand docs (renamed from
+  *symbols with no shadows*, Dec 2026). The website follows later (see the open conflict above).
 - [x] **One avatar:** Daniel is defined only in `AVATAR.md`. The prism and
   `symbols-with-no-shadows/DANIEL.md` link to it. Job: *software company or an
   AI lab*. The 90s references are extra references, not part of the definition.
@@ -39,7 +42,7 @@ Run every new bio line, caption, work or page through these:
 2. **Avatar:** would Daniel stop scrolling? Does it give him one idea he can
    explain to a guest, one reference from his own world, and one thing left
    unresolved?
-3. **Collection:** does it fit one of the three mechanisms (no body / the light
-   itself / already a shadow)? Do reels stay inside the five words: shadow,
-   dimension, hidden code, simulation, parallel universe?
+3. **Collection:** does it follow the [rules for every work](SHAPES-WITH-NO-SHADOWS.md#rules-for-every-work)?
+   A Latin title of 2–3 words, a current news story with linked sources, and
+   credited lines from Daniel's musicians.
 4. **Bio:** does it close by speaking to the seeker ("If you keep digging…")?

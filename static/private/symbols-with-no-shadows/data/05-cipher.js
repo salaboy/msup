@@ -264,7 +264,7 @@ window.SWNS.terms.push(
     'Scottish duo Michael Sandison and Marcus Eoin, on Warp. Music Has the Right to Children (1998) and Geogaddi (2002) are dense with half-heard voices, reversed speech and number patterns. Geogaddi\'s running time is usually quoted as 66:06 (verify). Fans have spent two decades transcribing and decoding them, and much of the decoding is certainly projection.\n\n' +
     'For Tomorrow\'s Harvest (2013), the announcement was a puzzle. Six fragments of a code appeared on a record-store 12", on radio and online, and together they unlocked the release (verify the details before print).\n\n' +
     'The interesting part is the split. Some of the hidden content is real and some is supplied by the listener. Nobody can say where the line falls, which is exactly the apophenia problem.',
-  tie: 'A real cipher and an imagined one in the same object. Clavis Absens: the key exists for some messages and the brain makes up the rest.',
+  tie: 'A real cipher and an imagined one in the same object: the key exists for some messages and the brain makes up the rest.',
   phrases: [
     { text: 'half of it is hidden and half of it is you', source: 'own' },
     { text: 'a release that had to be decoded', source: 'own' }

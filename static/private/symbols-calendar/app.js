@@ -70,9 +70,9 @@
         '<div class="w"><span class="ch ' + upcoming.ch + '">' + upcoming.ch + '</span> ' + esc(upcoming.what) + '</div>'
       : '<div class="t">Campaign complete</div>';
     document.getElementById('head').innerHTML =
-      '<h1>symbols with no shadows <em>launch calendar</em></h1>' +
+      '<h1>shapes with no shadows <em>launch calendar</em></h1>' +
       '<p class="sub">' + esc(fmt(C.meta.start)) + ' → ' + esc(fmt(C.meta.end)) +
-      ' · times ' + esc(C.meta.tz) + ' · one work every Tuesday · <a href="' + C.meta.dict + '">dictionary</a></p>' +
+      ' · times ' + esc(C.meta.tz) + ' · one work every Tuesday · <a href="' + C.meta.collection + '">collection</a></p>' +
       '<div class="top">' +
         '<div class="card next"><h3>Next post</h3>' + next + '</div>' +
         '<div class="card"><h3>Progress</h3><div class="bar"><i style="width:' + (100 * n / total).toFixed(1) + '%"></i></div>' +
@@ -114,7 +114,7 @@
         '<div class="hook">“' + esc(w.hook) + '”</div>' +
         (w.raw.note ? '<div class="note">' + esc(w.raw.note) + '</div>' : '') + '</div>' +
         '<div class="meta">premiere ' + esc(fmt(w.raw.tue)) + '<br>' +
-        (w.work ? '<span class="pill">' + esc(w.work.mech) + '</span> ' : '') +
+        (w.work ? '<span class="pill">' + esc(w.work.tag) + '</span> ' : '') +
         '<span class="pill">' + cnt + '/' + w.tasks.length + '</span></div></div>' +
         '<div class="wb">' + days + ideas + '</div></div>';
     }).join('');
@@ -156,14 +156,11 @@
     document.getElementById('works').innerHTML = weeks.filter(function (w) { return w.work; }).map(function (w) {
       var k = w.work;
       var id = 'work-' + k.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      return '<div class="work" id="' + id + '"><div class="small">week ' + esc(w.raw.n) + ' · ' + esc(fmt(w.raw.tue)) + ' · ' + esc(k.mech) + ' — ' +
-        esc(k.mech.split('/').map(function (m) { return C.mechanisms[m]; }).join(' / ')) + '</div>' +
+      return '<div class="work" id="' + id + '"><div class="small">week ' + esc(w.raw.n) + ' · ' + esc(fmt(w.raw.tue)) + ' · ' + esc(k.tag) + ' — ' + esc(k.who) + '</div>' +
         '<h4>' + esc(k.title) + '</h4><div class="en">' + esc(k.en) + '</div>' +
         '<div class="hook">“' + esc(k.hook) + '”</div>' +
         ideaBlock(k, ['A', 'B', 'C', 'D', 'E', 'F']) +
-        '<div class="anchors">' + k.anchors.map(function (a) {
-          return '<a href="' + C.meta.dict + '#' + encodeURIComponent(a) + '">#' + esc(a) + '</a>';
-        }).join('') + '</div></div>';
+        '<div class="anchors"><a href="' + C.meta.workPage + encodeURIComponent(k.slug) + '">story, sources &amp; lyrics →</a></div></div>';
     }).join('');
   }
 
@@ -200,7 +197,7 @@
   function downloadIcs() {
     var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//msup//swns-calendar//EN', 'CALSCALE:GREGORIAN',
-      'X-WR-CALNAME:symbols with no shadows'];
+      'X-WR-CALNAME:shapes with no shadows'];
     weeks.forEach(function (w) {
       w.tasks.forEach(function (t, i) {
         var d = t.date.replace(/-/g, '');
@@ -225,7 +222,7 @@
     var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'symbols-with-no-shadows-calendar.ics';
+    a.download = 'shapes-with-no-shadows-calendar.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }

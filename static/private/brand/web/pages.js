@@ -14,7 +14,7 @@
     'BIO.md':                      { page: 'bio.html',        section: 'bio' },
     'BRAND-PRISM.md':              { page: 'bio.html',        section: 'prism' },
     'AVATAR.md':                   { page: 'avatar.html',     section: 'avatar' },
-    'SYMBOLS-WITH-NO-SHADOWS.md':  { page: 'collection.html', section: 'collection' },
+    'SHAPES-WITH-NO-SHADOWS.md':   { page: 'collection.html', section: 'collection' },
     'COLLECTIONS.md':              { page: 'collection.html', section: 'how-to' }
   };
 

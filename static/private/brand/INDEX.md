@@ -14,13 +14,13 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 
 ## Collections
 
-### symbols with no shadows
+### shapes with no shadows
 
 | Page | What it's for | Edit |
 |---|---|---|
-| [Collection](collection.html) | Collection texts, the ten works and their pages, ideas, how to write a collection | `brand/SYMBOLS-WITH-NO-SHADOWS.md`, `brand/COLLECTIONS.md` |
-| [Launch calendar](../symbols-calendar/) | Weekly website + Instagram plan, ideas per work | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
-| [Dictionary](../symbols-with-no-shadows/) | 78 terms behind the collection: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
+| [Collection](collection.html) | Collection idea, the works and their pages, ideas, how to write a collection | `brand/SHAPES-WITH-NO-SHADOWS.md`, `brand/COLLECTIONS.md` |
+| [Launch calendar](../symbols-calendar/) | Weekly website + Instagram plan and ideas for the five *shapes with no shadows* works | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
+| [Dictionary](../symbols-with-no-shadows/) | 78 terms behind the old *symbols with no shadows* concept: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
 
 ## Others
 

@@ -19,9 +19,7 @@ Every collection should read like a finding, not a product listing.
 - [ ] No explaining the answer
 - [ ] Ends speaking to the seeker (Daniel)
 
-## Example: symbols with no shadows
+## Current collection: shapes with no shadows
 
-The collection's texts (brand version, thesis version, the ten works and open
-ideas) live in [SYMBOLS-WITH-NO-SHADOWS.md](SYMBOLS-WITH-NO-SHADOWS.md).
-
-Working files: [`../symbols-with-no-shadows/`](../symbols-with-no-shadows/)
+The collection's idea, rules, works and open ideas live in
+[SHAPES-WITH-NO-SHADOWS.md](SHAPES-WITH-NO-SHADOWS.md).

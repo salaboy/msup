@@ -1,165 +1,98 @@
-// Launch calendar for *symbols with no shadows*.
+// Launch calendar for *shapes with no shadows*.
 // Mirrors symbols-with-no-shadows/CALENDAR.md — update both together.
+// Works, stories and sources live in brand/works/<slug>.md; the titles, reel
+// lines and tags here must match those pages.
 // All times are UK. Every date here falls before BST starts (28 Mar 2027),
 // so UK time = UTC, which the .ics export relies on.
 
 window.CAL = {};
 
 CAL.meta = {
-  title: 'symbols with no shadows — launch calendar',
+  title: 'shapes with no shadows — launch calendar',
   start: '2026-12-19',
-  end: '2027-03-11',
+  end: '2027-02-04',
   tz: 'UK (GMT)',
-  dict: '../symbols-with-no-shadows/'
-};
-
-CAL.mechanisms = {
-  m1: 'no body to cast one',
-  m2: 'it is the light itself',
-  m3: 'it is already a shadow'
+  collection: '../brand/collection.html',
+  workPage: '../brand/work.html?w='
 };
 
 // Weekly rhythm. `d` = day offset from the premiere Tuesday.
 CAL.rhythm = [
-  { d: -3, time: '',      ch: 'studio',   key: 'prod',  what: 'Production day — film process clips, cut the premiere reel, write the Tier 3 label.' },
-  { d: -2, time: '18:30', ch: 'stories',  key: 'tease', what: '"Next Tuesday…" teaser — detail crop + question sticker ("What do you see?").' },
-  { d: -1, time: '',      ch: 'website',  key: 'stage', what: 'Stage the work page (unpublished), draft caption, queue the Trial Reel.' },
+  { d: -3, time: '',      ch: 'studio',   key: 'prod',  what: 'Production day — film the shape being made, cut the premiere reel, write the Tier 3 label.' },
+  { d: -2, time: '18:30', ch: 'stories',  key: 'tease', what: '"Next Tuesday…" teaser — the Latin title alone + question sticker ("What do you think it means?").' },
+  { d: -1, time: '',      ch: 'website',  key: 'stage', what: 'Stage the work page (unpublished), recheck every source link and number, draft caption, queue the Trial Reel.' },
   { d:  0, time: '19:00', ch: 'reel',     key: 'reel',  what: 'PREMIERE — reel (15–30 s) + work page live + link in bio → work page.', big: true },
   { d:  0, time: '19:00', ch: 'trial',    key: 'trial', what: 'Trial Reel with the alternative hook (non-followers only).' },
   { d:  1, time: 'eve',   ch: 'stories',  key: 'reply', what: 'Answer comments/DMs on camera, one poll, reshare the reel.' },
-  { d:  2, time: '18:30', ch: 'carousel', key: 'car',   what: 'Carousel — work → 3–4 detail crops → glyph/reference → dictionary term.', big: true },
+  { d:  2, time: '18:30', ch: 'carousel', key: 'car',   what: 'Carousel — work → detail crops → the headline and its source → the chosen lyric (credited).', big: true },
   { d:  3, time: '',      ch: 'review',   key: 'rev',   what: 'Insights: 3-s hold, completion, sends, saves. Note the winning hook.' }
 ];
 
+// Keyed by the work number on its page. `slug` = brand/works/<slug>.md.
 CAL.works = {
-  6: {
-    title: 'Sine Umbra', en: 'Without Shadow', mech: 'm2',
-    hook: 'The one tell that this is a simulation: nothing casts a shadow.',
-    anchors: ['shadowless-render', 'peter-schlemihl', 'umbra-penumbra', 'simulation-theory'],
-    ideas: {
-      A: 'A light sweeps across the work; the wall behind gets a shadow, the figure does not.',
-      B: '"In a video game you can switch shadows off. Look at this."',
-      C: 'Screen recording: a 3D render with the cast-shadow checkbox toggled on and off — engineer-turned-artist material.',
-      D: 'Work → details → Peter Schlemihl engraving (sold his shadow) → umbra/penumbra diagram.',
-      E: 'Poll: "Simulation or not?" on a shadowless photo.',
-      F: 'A short note on Chamisso\'s Peter Schlemihl (1814), the source of the idea.'
-    }
-  },
   1: {
-    title: 'Umbrae realitatem effugiunt', en: 'Shadows escape reality', mech: 'm3',
-    hook: 'What if the shadow is the one that gets out?',
-    anchors: ['platos-cave', 'projection', 'flatland', 'hiroshima-shadows'],
+    title: 'Pecunia Circularis', en: 'Circular money', slug: 'pecunia-circularis',
+    tag: 'AI finance', who: 'Nvidia, OpenAI, Oracle, AMD, CoreWeave',
+    hook: 'The money goes round once and comes back as revenue.',
     ideas: {
-      A: 'A figure stays still while its shadow walks out of frame (paper cut-out stop-motion).',
-      B: '"Plato got the direction wrong."',
-      C: 'Process: cutting or projecting the shadow form — ugly middle stage included.',
-      D: 'Work → Plato\'s cave diagram → Flatland illustration → Hiroshima "shadow" steps (plain, respectful caption).',
-      E: 'Quiz sticker: "Which is more real: you or your shadow?"',
-      F: 'Explain the Latin title literally, Riley-caption style (template §6).'
-    }
-  },
-  4: {
-    title: 'Quod Non Videmus', en: 'What We Do Not See', mech: 'm1/m3',
-    hook: 'You are looking at the shadow of a hidden dimension.',
-    anchors: ['extra-dimensions', 'tesseract', 'projection', 'steganography'],
-    ideas: {
-      A: 'A rotating tesseract collapses into the glyph in the work.',
-      B: '"This cube is a shadow of something you can\'t see."',
-      C: 'Screen capture of the 4D viewer + drawing the glyph (glyphs/quod-non-videmus.svg).',
-      D: 'Work → glyph alone → tesseract projection → dashed "hidden line" drafting convention → ensō/bindu references.',
-      E: '"How many dimensions do you see?" slider.',
-      F: 'Embed or link the interactive 4D viewer — the strongest website hook in the set.'
-    }
-  },
-  5: {
-    title: 'Clavis Absens', en: 'The Missing Key', mech: 'm1',
-    hook: 'Hidden code. No key. Your brain reads it anyway.',
-    anchors: ['voynich', 'asemic-writing', 'codex-seraphinianus', 'sigil', 'enochian'],
-    ideas: {
-      A: 'Fast montage of real scripts (Voynich, pigpen, Orkhon, rongorongo), ending on the work\'s unreadable script.',
-      B: '"Try to read this. You can\'t stop."',
-      C: 'Asemic writing process, hand in frame, real-time pen sound (keeps watch time high).',
-      D: 'Work → script close-ups → ankh/key forms from the round-2 glyph research → the "apophenia" term.',
-      E: 'Question: "What does it say?" — share the best answers on Wednesday.',
-      F: 'Credits list from glyphs/refs/clavis-absens/credits.json — showing provenance is on-brand.'
-    }
-  },
-  7: {
-    title: 'Signum in Strepitu', en: 'Signal in the Noise', mech: 'm2',
-    hook: 'Somewhere in the static there is a signal. Or a face.',
-    anchors: ['signal-to-noise', 'static-snow', 'shannon-entropy', 'pareidolia'],
-    ideas: {
-      A: 'TV static where a face surfaces for 6 frames and sinks again — rewards rewatching (completion + loops).',
-      B: '"Pause at 0:04."',
-      C: 'Glitch/noise process: datamoshing or scanning the work — the brand Physique.',
-      D: 'Work → noise details → the CMB fact (a small part of the snow is left over from the Big Bang) → pareidolia examples.',
-      E: '"Did you see it?" yes/no poll.',
-      F: 'A short Shannon signal-to-noise paragraph — science as language.'
+      A: 'The ring of arrows draws itself, one deal per arrow, and loops back to the start without a seam.',
+      B: '"Nvidia invests in OpenAI. OpenAI buys from Oracle. Oracle buys from Nvidia."',
+      C: 'Process: plotting the real deals as nodes, then deleting the labels until only the circle is left.',
+      D: 'Work → ring detail → the deal map with names → the IMF line on "circular financing arrangements" → lyric.',
+      E: 'Poll: "Which point on the circle is real?"',
+      F: 'The work page with every deal sourced — the numbers can be checked.'
     }
   },
   2: {
-    title: 'Imago Altera', en: 'The Other Image', mech: 'm1',
-    hook: 'Which one of you is the parallel universe?',
-    anchors: ['doppelganger', 'jung-shadow', 'parallel-universe', 'simulacrum'],
+    title: 'Exactor Debitorum MMXXVII', en: 'Debt collector 2027', slug: 'exactor-debitorum-mmxxvii',
+    tag: 'AI debt', who: 'JPMorgan, Meta, Blue Owl',
+    hook: 'The cloud has a due date.',
     ideas: {
-      A: 'Split-screen mirror where the "reflection" moves a beat late.',
-      B: '"Your double isn\'t a copy of you."',
-      C: 'Process of painting or building the two faces side by side.',
-      D: 'Work → left/right halves → doppelgänger folklore image → Jung\'s "shadow" (attributed: "what Jung called…").',
-      E: 'Quiz: "Which one is the original?" — no right answer; reveal that on Wednesday.',
-      F: 'Ambigram/mirror reference (imgs/collection-1.jpg, credit Basile Morin, CC BY-SA).'
+      A: 'The black stack grows unit by unit while a counter runs to $450 billion; the floor under it stays empty.',
+      B: '"The bonds are due in 2049. The chips will be replaced long before."',
+      C: 'Process: building the stack as a ledger column, one row per borrowing.',
+      D: 'Work → stack detail → JPMorgan\'s 2027 forecast → Meta\'s off-balance-sheet Hyperion bonds → lyric.',
+      E: 'Question: "Who turns up first in 2027 — the data centre or the collector?"',
+      F: 'Opening post of the new year: why the work is dated MMXXVII.'
     }
   },
   3: {
-    title: 'Fode Altius', en: 'Dig Deeper', mech: 'm3',
-    hook: 'Under the shadow there is another dimension.',
-    anchors: ['forty-six-and-two', 'nigredo', 'solve-et-coagula', 'extra-dimensions'],
+    title: 'Clavis Venalis', en: 'The key for sale', slug: 'clavis-venalis',
+    tag: 'cybersecurity', who: 'Akira, Europol, the FBI, M&S, Jaguar Land Rover',
+    hook: 'Your files are still there. The key is for sale.',
     ideas: {
-      A: 'Slow push into the black layers of the work, deeper and darker, then a cut to bright white.',
-      B: '"I keep digging when everyone else accepts the easy answer." (brand Self-Image line)',
-      C: 'Face-to-camera: the engineer → artist story in 30 s — grounds the occult material in biography.',
-      D: 'Work → layers → nigredo alchemical plate → solve et coagula.',
-      E: 'Question box: "What did you have to dig through?"',
-      F: 'The Tool reference (Forty Six & 2) as one concrete fact, without name-dropping.'
+      A: 'A keyhole cut into a flat black field; a price tag fills it, then disappears.',
+      B: '"Nothing was stolen. Everything was locked."',
+      C: 'Process: cutting the keyhole; screen text scrambling into ciphertext as B-roll.',
+      D: 'Work → keyhole detail → the Akira takedown → M&S and JLR, the UK cost → Chainalysis ransom numbers → lyric.',
+      E: 'Poll: "Would you pay?"',
+      F: 'The work page sources, including the UK government\'s £1.5bn loan guarantee for JLR.'
     }
   },
-  9: {
-    title: 'Nemini Crede', en: 'Trust no one', mech: 'm1',
-    hook: 'Trust no one — including the pattern.',
-    anchors: ['trust-no-one', 'truth-is-out-there', 'apophenia', 'seele', 'the-matrix'],
+  4: {
+    title: 'Sitis Machinae', en: 'The machine\'s thirst', slug: 'sitis-machinae',
+    tag: 'energy & water', who: 'Elon Musk\'s xAI in Memphis, Ireland\'s grid, the households next door',
+    hook: 'The cloud drinks from your tap.',
     ideas: {
-      A: 'A figure lowers a mask — the same face underneath.',
-      B: '"The truth is out there. That\'s the problem."',
-      C: 'Nazar/evil-eye glyph process (the GLYPHS.md candidate).',
-      D: 'Work → mask detail → nazar → X-Files-style "evidence board" made from the collection\'s own terms.',
-      E: '"Is this a pattern or a coincidence?" poll on two unrelated images.',
-      F: 'Link to the dictionary\'s Provoke tab: "generate your own conspiracy" — interactive and shareable.'
+      A: 'A drop shape built from server-rack units falls and never lands — no splash, no shadow.',
+      B: '"In Ireland, data centres use 23% of the electricity. Every home together uses 28%."',
+      C: 'Process: assembling the drop from rack-unit modules.',
+      D: 'Work → drop detail → Ireland\'s 23% → MIT\'s satellite view of Memphis pollution → lyric.',
+      E: 'Question: "Did your bill go up this year?"',
+      F: 'The work page with the "other view" source, so both sides are there.'
     }
   },
-  10: {
-    title: 'Angelus Ignotus', en: 'The unknown angel', mech: 'm2/m3',
-    hook: 'An angel is what a higher dimension looks like from here.',
-    anchors: ['enochian', 'evangelion', 'tree-of-life', 'metatrons-cube', 'seele'],
+  5: {
+    title: 'Facies Ficta', en: 'The made-up face', slug: 'facies-ficta',
+    tag: 'deepfakes', who: 'Operation Overload, Grok on X, Ofcom, Denmark\'s parliament',
+    hook: 'The face is real. It was never filmed.',
     ideas: {
-      A: 'Light pours through the work onto the camera, which is "the wall".',
-      B: '"We only ever see its projection."',
-      C: 'Building Metatron\'s Cube line by line (geometry timelapse).',
-      D: 'Work → Metatron\'s Cube → Enochian table (Dee & Kelley, 1580s, stated as provenance) → tree of life.',
-      E: '"Describe an angel in one word."',
-      F: 'Evangelion\'s angels as beings observed only by projection — attributed to the series.'
-    }
-  },
-  8: {
-    title: 'Memento Mori', en: 'Remember to die', mech: 'm3',
-    hook: 'A shadow remembers the body after it has gone.',
-    anchors: ['hiroshima-shadows', 'nigredo', 'thermodynamic-entropy', 'ouroboros'],
-    ideas: {
-      A: 'A skull form with no shadow; the light moves and the wall keeps the shadow after the object is removed.',
-      B: '"The skull is the symbol with the most shadow. So I removed it."',
-      C: 'Ouroboros drawn as one continuous line, looping the reel.',
-      D: 'Work → vanitas still-life reference → ouroboros → "10 / 10" card pointing to the full collection.',
-      E: '"Which of the ten stayed with you?" poll — feeds the 9 Mar wrap-up.',
-      F: 'Collection-complete page. Add the memento-mori dictionary term first.'
+      A: 'A polygon face resolves out of noise, holds for a beat, then falls apart into triangles.',
+      B: '"From 1 January 2027, in Denmark, your face is your copyright."',
+      C: 'Process: building the face from polygons; reducing the mesh until it stops being anyone.',
+      D: 'Work → face detail → election deepfakes → Ofcom\'s Grok investigation → Denmark\'s law → lyric.',
+      E: 'Quiz: "Real or made?" on two crops of the work.',
+      F: 'Finale page: all five works, with the collection motto.'
     }
   }
 };
@@ -174,69 +107,64 @@ CAL.ideaLabels = {
 // `skip` drops rhythm keys, `extra` adds one-off tasks.
 CAL.weeks = [
   {
-    n: 0, label: 'Launch', tue: '2026-12-22', work: 6,
-    note: 'Title piece goes before Christmas. Thu 24 Dec carousel moves to Sun 27 Dec.',
+    n: 0, label: 'Launch', tue: '2026-12-22', work: 1,
+    note: 'First work goes before Christmas. Thu 24 Dec carousel moves to Sun 27 Dec.',
     skip: ['prod', 'tease', 'stage', 'car', 'rev'],
     extra: [
       { date: '2026-12-19', time: '', ch: 'setup', what: 'IG profile: bio line mentions the collection, link in bio → landing page, Highlight cover "No Shadows".' },
-      { date: '2026-12-19', time: '', ch: 'website', what: 'Build the collection landing page: title, opening thesis line, one hero image (no full work yet), "one new work every Tuesday", IG handle.' },
-      { date: '2026-12-19', time: '', ch: 'website', what: 'Stage the Sine Umbra work page (unpublished) for Tue 22 Dec.' },
-      { date: '2026-12-19', time: '', ch: 'studio', what: 'Film a backlit hand/object with its shadow, then swap the light so the shadow disappears (teaser footage, reusable).' },
-      { date: '2026-12-19', time: '', ch: 'studio', what: 'Cut the teaser reel (8–12 s, loopable) and the Sine Umbra reel.' },
-      { date: '2026-12-20', time: '18:30', ch: 'reel', big: true, what: 'TEASER REEL — the shadow disappears on a loop. "A shadow is a projection. What has none?" End card: "symbols with no shadows — Tuesdays."' },
+      { date: '2026-12-19', time: '', ch: 'website', what: 'Build the collection landing page: title, tagline, one hero shape, "one new work every Tuesday", IG handle.' },
+      { date: '2026-12-19', time: '', ch: 'website', what: 'Stage the Pecunia Circularis work page (unpublished) for Tue 22 Dec. Pick its lyric.' },
+      { date: '2026-12-19', time: '', ch: 'studio', what: 'Film a shape under a moving light whose shadow never appears (teaser footage, reusable).' },
+      { date: '2026-12-19', time: '', ch: 'studio', what: 'Cut the teaser reel (8–12 s, loopable) and the Pecunia Circularis reel.' },
+      { date: '2026-12-20', time: '18:30', ch: 'reel', big: true, what: 'TEASER REEL — a shape with no shadow on a loop. "Only a body casts a shadow." End card: "shapes with no shadows — Tuesdays."' },
       { date: '2026-12-20', time: '18:30', ch: 'website', what: 'Publish the landing page at the same time.' },
-      { date: '2026-12-20', time: '18:30', ch: 'stories', what: 'Question sticker: "Name something that has no shadow." Answers feed the 29 Dec explainer.' },
-      { date: '2026-12-27', time: '18:30', ch: 'carousel', big: true, what: 'Sine Umbra carousel (moved from Christmas Eve).' }
+      { date: '2026-12-20', time: '18:30', ch: 'stories', what: 'Question sticker: "Name a headline with nothing behind it." Answers feed the 29 Dec explainer.' },
+      { date: '2026-12-27', time: '18:30', ch: 'carousel', big: true, what: 'Pecunia Circularis carousel (moved from Christmas Eve).' }
     ]
   },
   {
     n: '—', label: 'Holiday', tue: '2026-12-29', rhythm: false,
-    title: 'Three ways to have no shadow', hook: 'Three ways to have no shadow.',
+    title: 'Why the shapes have no shadow', hook: 'Only a body casts a shadow.',
     note: 'Reach is unpredictable 24 Dec – 1 Jan, so this slot holds evergreen content, not a work.',
     tasks: [
-      { date: '2026-12-29', time: '19:00', ch: 'reel', big: true, what: 'Explainer reel — the three mechanisms (no body / the light itself / already a shadow), using answers from the 20 Dec sticker.' },
-      { date: '2026-12-31', time: '18:30', ch: 'carousel', what: 'Optional: one slide per mechanism, with the works that belong to each.' },
-      { date: '2027-01-02', time: '', ch: 'studio', what: 'Production day for Umbrae realitatem effugiunt.' },
-      { date: '2027-01-03', time: '18:30', ch: 'stories', what: '"Next Tuesday…" teaser for work 1.' },
-      { date: '2027-01-04', time: '', ch: 'website', what: 'Deadline: landing page swaps to the full Tier 2 statement (150–290 w).' }
+      { date: '2026-12-29', time: '19:00', ch: 'reel', big: true, what: 'Explainer reel — the idea: huge headlines with nothing solid behind them yet, using answers from the 20 Dec sticker.' },
+      { date: '2026-12-31', time: '18:30', ch: 'carousel', what: 'Optional: the five Latin titles and their translations, one slide each.' },
+      { date: '2027-01-02', time: '', ch: 'studio', what: 'Production day for Exactor Debitorum MMXXVII.' },
+      { date: '2027-01-03', time: '18:30', ch: 'stories', what: '"Next Tuesday…" teaser for work 2.' },
+      { date: '2027-01-04', time: '', ch: 'website', what: 'Deadline: landing page swaps to the approved Tier 2 statement (150–290 w).' }
     ]
   },
-  { n: 1, tue: '2027-01-05', work: 1, skip: ['prod', 'tease'] },
-  { n: 2, tue: '2027-01-12', work: 4 },
-  { n: 3, tue: '2027-01-19', work: 5 },
-  { n: 4, tue: '2027-01-26', work: 7 },
-  { n: 5, tue: '2027-02-02', work: 2 },
-  { n: 6, tue: '2027-02-09', work: 3 },
-  { n: 7, tue: '2027-02-16', work: 9 },
-  { n: 8, tue: '2027-02-23', work: 10,
-    extra: [{ date: '2027-02-27', time: '', ch: 'website', what: 'Deadline: Tier 1 long text (550–780 w) for About/press, in time for the finale.' }] },
-  { n: 9, label: 'Finale', tue: '2027-03-02', work: 8,
-    note: 'Add the memento-mori / vanitas dictionary term before this week.' },
+  { n: 1, tue: '2027-01-05', work: 2, skip: ['prod', 'tease'],
+    note: 'First Tuesday of 2027 — the year in the title.' },
+  { n: 2, tue: '2027-01-12', work: 3 },
+  { n: 3, tue: '2027-01-19', work: 4,
+    extra: [{ date: '2027-01-23', time: '', ch: 'website', what: 'Deadline: Tier 1 long text (550–780 w) for About/press, in time for the finale.' }] },
+  { n: 4, label: 'Finale', tue: '2027-01-26', work: 5 },
   {
-    n: 10, label: 'Wrap-up', tue: '2027-03-09', rhythm: false,
-    title: 'All ten', hook: 'Ten symbols. None of them cast a shadow.',
+    n: 5, label: 'Wrap-up', tue: '2027-02-02', rhythm: false,
+    title: 'All five', hook: 'Five headlines. None of them cast a shadow.',
     tasks: [
-      { date: '2027-03-06', time: '', ch: 'studio', what: 'Cut the full-collection reel from the ten premieres.' },
-      { date: '2027-03-09', time: '19:00', ch: 'reel', big: true, what: 'Full-collection reel.' },
-      { date: '2027-03-09', time: '19:00', ch: 'website', what: 'Collection complete: all ten on one page, price list, reel embedded.' },
-      { date: '2027-03-11', time: '18:30', ch: 'carousel', big: true, what: '"All ten" carousel, built for saves.' }
+      { date: '2027-01-30', time: '', ch: 'studio', what: 'Cut the full-collection reel from the five premieres.' },
+      { date: '2027-02-02', time: '19:00', ch: 'reel', big: true, what: 'Full-collection reel.' },
+      { date: '2027-02-02', time: '19:00', ch: 'website', what: 'Collection complete: all five on one page, price list, reel embedded.' },
+      { date: '2027-02-04', time: '18:30', ch: 'carousel', big: true, what: '"All five" carousel, built for saves.' }
     ]
   }
 ];
 
 CAL.blockers = [
-  ['Collection statement (Tier 2)', 'Resolve the bio-vs-thesis contradiction ("Every piece hides a cryptic message" vs "the claim is not that meaning is hidden"). Add work count, dates, materials. Until then the teaser uses only the opening line.'],
-  ['Which works are finished?', 'Only #4 and #5 have their glyph chosen. If a work is late, swap it with the next finished one and keep the mechanisms alternating.'],
-  ['Dictionary gaps', 'memento-mori/vanitas (wk 9), mask/persona (wk 7), angel/messenger (wk 8), key/lock (wk 3).'],
-  ['Public dictionary?', 'Linking /private/symbols-with-no-shadows/ from public work pages makes it public in practice — decide on purpose.']
+  ['Collection statement (Tier 2)', 'The draft in SHAPES-WITH-NO-SHADOWS.md needs approval, plus work count, dates and materials. Until then the teaser uses only the tagline.'],
+  ['Shapes', 'No shape is made yet. Pecunia Circularis must be finished by Sat 19 Dec; if a work is late, swap it with the next finished one.'],
+  ['Lyrics', 'Pick one of the three lyric options on each work page before its stage day.'],
+  ['Works 3–5', 'Clavis Venalis, Sitis Machinae and Facies Ficta are still proposed. Approve their stories, and recheck the numbers the week before each premiere — the news moves.']
 ];
 
 CAL.website = [
   ['Sun 20 Dec', 'Collection landing page (teaser version).'],
-  ['Every Tue 19:00', 'New work page: images (full, details, framed), Tier 3 label (74–95 w), title etymology, materials/size, mechanism, 2–3 dictionary links, enquire/purchase link. Add to the landing grid.'],
-  ['By 5 Jan', 'Landing page → full Tier 2 statement (150–290 w).'],
-  ['By 2 Mar', 'Tier 1 long text (550–780 w) for About/press.'],
-  ['9 Mar', 'Collection complete page: all ten, price list, full-collection reel embedded.']
+  ['Every Tue 19:00', 'New work page: images (full, details, framed), Tier 3 label (74–95 w), Latin title and translation, the news with dated sources, the chosen lyric (credited), materials/size, enquire/purchase link. Add to the landing grid.'],
+  ['By 4 Jan', 'Landing page → full Tier 2 statement (150–290 w).'],
+  ['By 23 Jan', 'Tier 1 long text (550–780 w) for About/press.'],
+  ['2 Feb', 'Collection complete page: all five, price list, full-collection reel embedded.']
 ];
 
 CAL.research = [
@@ -250,9 +178,9 @@ CAL.research = [
 ];
 
 CAL.rules = [
-  'Reel text uses only: shadow, dimension, hidden code, simulation, parallel universe.',
+  'Reel text = the work\'s reel line. Name the news plainly; every number must match a dated source on the work page.',
   'Copy is cut from the canonical text, never rewritten. IG caption = Tier 3 label (74–95 w).',
-  'State provenance plainly; hedge the powers.',
+  'Lyrics: one or two lines at most, always with song, album and year.',
   '3–5 specific hashtags; searchable keywords in the caption\'s first line.'
 ];
 
