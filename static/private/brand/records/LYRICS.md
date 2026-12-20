@@ -14,11 +14,8 @@ finds under the right work.
 
 ## 1 · Pecunia Circularis
 
-26 matches.
+25 matches.
 
-- Aphrodite's Child, "Babylon" (*666*, 1972) · strength: strong
-  > "You don't need a coin, / I don't have to shine"
-  Why: the verse goes on "I need you madly and you need me too and we need each other": mutual dependence, sung in the fall of Babylon, the city of merchants. Source: https://genius.com/Aphrodites-child-babylon-lyrics
 - Pet Shop Boys, "Rent" (*Actually*, 1987; also the *Rent* 12") · strength: strong
   > "The currency we've spent / I love you, you pay my rent"
   Why: two partners who keep each other alive by passing the same money back and forth. Source: https://www.petshopboys.co.uk/lyrics/rent (already checked in brand/works/pecunia-circularis.md)
@@ -88,11 +85,8 @@ finds under the right work.
 
 ## 2 · Exactor Debitorum MMXXVII
 
-20 matches.
+19 matches.
 
-- Aphrodite's Child, "Babylon" (*666*, 1972) · strength: strong
-  > "Space is getting bounded / Time is getting late"
-  Why: the reckoning has a date, and it is near; the next line is "Masters fall and wonder". Source: https://genius.com/Aphrodites-child-babylon-lyrics
 - Beck, "Canceled Check" (*Mutations*, 1998) · strength: strong
   > "I thought you knew this / You're handing me a canceled check"
   Why: a promise on paper that turns out to be worth nothing; the same song warns "It's crystal clear, your time is nearly gone". Source: https://genius.com/Beck-canceled-check-lyrics
