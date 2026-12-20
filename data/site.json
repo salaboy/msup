@@ -36,7 +36,17 @@
           "story": [
             "A coin passes from hand to hand around a table where everyone is a guest and no one is the host. It goes round once, and the room grows richer. It goes round again, and the room grows richer still, though nothing new has come in through the door.",
             "A circle with nothing inside it has nothing to throw on the wall. When the music stops, whose hand will be holding it?"
-          ]
+          ],
+          "quote": {
+            "lines": [
+              "How come I end up where I started?",
+              "How come I end up where I went wrong?"
+            ],
+            "artist": "Radiohead",
+            "song": "15 Step",
+            "album": "In Rainbows",
+            "year": 2007
+          }
         },
         {
           "title": "Exactor Debitorum MMXXVII",

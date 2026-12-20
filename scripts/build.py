@@ -220,6 +220,14 @@ def placeholder_works(entry, slug):
         p["story"] = [s.strip() for s in story if s.strip()]
         if not isinstance(item.get("dimensions") or "", str):
             raise ValueError("collection %r: placeholder_works[%d] dimensions must be text" % (slug, i))
+        quote = item.get("quote")
+        if quote is not None:
+            fields = ("lines", "artist", "song", "album")
+            if (not isinstance(quote, dict) or not all(quote.get(f) for f in fields)
+                    or not isinstance(quote["lines"], list)
+                    or not all(isinstance(l, str) for l in quote["lines"])):
+                raise ValueError("collection %r: placeholder_works[%d] quote needs lines, "
+                                 "artist, song and album" % (slug, i))
         p["id"] = "work-%02d" % (i + 1)
         out.append(p)
     return out
@@ -780,6 +788,14 @@ class Site:
         if item.get("dimensions"):
             lines.append('      <p class="work-dialog-dimensions">%s</p>' % esc(item["dimensions"]))
         lines += ['      <p>%s</p>' % esc(s) for s in item.get("story", [])]
+        quote = item.get("quote")
+        if quote:
+            year = " (%s)" % esc(str(quote["year"])) if quote.get("year") else ""
+            lines += ['      <blockquote class="work-dialog-quote">',
+                      '        <p>%s</p>' % "<br>".join(esc(l) for l in quote["lines"]),
+                      '        <footer>%s, &ldquo;%s&rdquo;, from <cite>%s</cite>%s</footer>'
+                      % (esc(quote["artist"]), esc(quote["song"]), esc(quote["album"]), year),
+                      '      </blockquote>']
         lines += ['    </div>', '  </div>',
                   '  <form method="dialog"><button class="work-dialog-close" aria-label="Close">'
                   '&times;</button></form>',
