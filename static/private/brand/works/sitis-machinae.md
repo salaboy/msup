@@ -52,6 +52,8 @@ nothing. The work gives it a body, and the body is thirsty.
 
 ## Lyric options (choose one)
 
+More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+
 Three lines from Daniel's musicians that touch the topic sideways: none of them
 say ransomware, water or deepfake, but each one rhymes with the work. Pick one
 for the caption and collector note. Quote only the line, always with the song

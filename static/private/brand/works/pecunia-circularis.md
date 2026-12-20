@@ -55,6 +55,8 @@ When the music stops, whose hand was holding it?
 
 ## Lyric options (choose one)
 
+More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+
 Lines from records in the artist's own collection and references ([Records](../RECORDS.md)).
 Pick one for the caption and collector note. Quote only the line, always with
 the song and album. Wording checked against the published lyrics.

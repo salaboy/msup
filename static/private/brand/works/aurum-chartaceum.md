@@ -59,6 +59,8 @@ Council.
 
 ## Lyric options (choose one)
 
+More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+
 Three lines from Daniel's musicians that touch the topic sideways. Quote only
 the line, always with the song and album.
 

@@ -49,6 +49,8 @@ walking, and he is expected in the year written on the work.
 
 ## Lyric options (choose one)
 
+More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+
 Three lines from Daniel's musicians. Pick one for the caption and collector
 note. Quote only the line, always with the song and album.
 
