@@ -55,7 +55,7 @@ When the music stops, whose hand was holding it?
 
 ## Lyric options (choose one)
 
-Lines from records in the artist's own collection ([Records](../RECORDS.md)).
+Lines from records in the artist's own collection and references ([Records](../RECORDS.md)).
 Pick one for the caption and collector note. Quote only the line, always with
 the song and album. Wording checked against the published lyrics.
 
@@ -104,6 +104,16 @@ From *Homework* (1997) · in the collection as the *Around The World* 12"
 
 The whole song is one phrase going round and round, like the coin. It is the
 lightest option, and works best if the story already carries the weight.
+
+### Option F · Tool, "Lateralus"
+
+From *Lateralus* (2001) · [song](https://en.wikipedia.org/wiki/Lateralus_(song))
+
+> "We'll ride the spiral to the end / And may just go where no one's been"
+
+The song is built on the Fibonacci sequence: each turn needs a bigger turn
+after it. Everyone at the table rides the loop, sure it leads somewhere new,
+and nobody asks where the end is.
 
 ## The Daniel test
 

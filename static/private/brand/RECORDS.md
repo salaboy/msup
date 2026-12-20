@@ -9,6 +9,15 @@ Years are those of the pressing in the collection, which for reissues is not
 the original release year. Regenerate the list below with
 `scripts/discogs-records.py`; notes above the "All records" heading are kept.
 
+## Also references (not in the Discogs collection)
+
+Kept by hand; the regenerate script leaves this section alone.
+
+### Tool
+
+- *Lateralus* (2001)
+- *Fear Inoculum* (2019)
+
 ## All records
 
 273 records by 139 artists.
