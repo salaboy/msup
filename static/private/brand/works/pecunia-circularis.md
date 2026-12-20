@@ -53,75 +53,22 @@ When the music stops, whose hand was holding it?
   its IPO placement (Nov 2026). —
   [AI circular financing, mapped](https://ai-circular-economy.com/) (Dec 2026)
 
-## Lyric options (choose one)
+## Lyric
 
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+Radiohead, "15 Step", from *In Rainbows* (2007). Shown on the website after
+the story.
 
-Lines from records in the artist's own collection and references ([Records](../RECORDS.md)).
-Pick one for the caption and collector note. Quote only the line, always with
-the song and album. Wording checked against the published lyrics.
+> "How come I end up where I started? / How come I end up where I went wrong?"
 
-### Option A · Pet Shop Boys, "Rent" (recommended)
-
-From *Actually* (1987) · in the collection as the *Rent* 12" and *Actually*
-
-> "The currency we've spent / I love you, you pay my rent"
-
-Two partners who keep each other: one pays, the other gives it back as love,
-and the money goes round between them. "We never calculate" is the circle's
-only rule.
-
-### Option B · Pet Shop Boys, "Opportunities (Let's Make Lots of Money)"
-
-From *Please* (1986) · in the collection as the *Opportunities* 12"
-
-> "I've got the brains, you've got the looks / Let's make lots of money"
-
-A partnership that makes money out of the partnership itself. Nothing is
-built; the two just agree to be rich together.
-
-### Option C · Radiohead, "Electioneering"
-
-From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Electioneering_(song))
-
-> "When I go forwards, you go backwards / And somewhere we will meet"
-
-Two companies pass the same money in opposite directions until it meets
-itself, and both of them book it as growth.
-
-### Option D · Nine Inch Nails, "The Hand That Feeds"
-
-From *With Teeth* (2005) · [song](https://en.wikipedia.org/wiki/The_Hand_That_Feeds)
-
-> "Will you bite the hand that feeds?"
-
-In a circular deal every customer is fed by its supplier, so no one in the
-circle can afford to bite.
-
-### Option E · Daft Punk, "Around the World"
-
-From *Homework* (1997) · in the collection as the *Around The World* 12"
-
-> "Around the world, around the world"
-
-The whole song is one phrase going round and round, like the coin. It is the
-lightest option, and works best if the story already carries the weight.
-
-### Option F · Tool, "Lateralus"
-
-From *Lateralus* (2001) · [song](https://en.wikipedia.org/wiki/Lateralus_(song))
-
-> "We'll ride the spiral to the end / And may just go where no one's been"
-
-The song is built on the Fibonacci sequence: each turn needs a bigger turn
-after it. Everyone at the table rides the loop, sure it leads somewhere new,
-and nobody asks where the end is.
+The coin goes round the table, the room feels richer each time, and it ends
+up exactly where it began. The second line is the question for the moment
+the music stops.
 
 ## The Daniel test
 
 1. **An idea to explain to a guest:** vendor financing, or a feedback loop
    with gain above one and no damper. It grows as long as it turns.
-2. **A reference from his world:** the lyric you choose above. Pet Shop Boys' "Rent" is the closest fit.
+2. **A reference from his world:** Radiohead, "15 Step" (above).
 3. **Left unresolved:** which point on the circle is real?
 
 ## Shape (open)
