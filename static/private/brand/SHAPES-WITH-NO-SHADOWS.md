@@ -72,8 +72,8 @@ Still to write:
 
 ## The works
 
-Each work has its own page with its story, its news sources, three lyric
-options and the Daniel test. Edit `brand/works/<work>.md`.
+Every work is A1 (59.4 × 84.1 cm). Each work has its own page with its story,
+its news sources, lyric options and the Daniel test. Edit `brand/works/<work>.md`.
 
 | # | Work | The news | Who's in it | Status | Reel line |
 |---|---|---|---|---|---|

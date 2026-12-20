@@ -55,20 +55,30 @@ When the music stops, whose hand was holding it?
 
 ## Lyric options (choose one)
 
-Three lines from Daniel's musicians. Pick one for the caption and collector
-note. Quote only the line, always with the song and album.
+Lines from records in the artist's own collection ([Records](../RECORDS.md)).
+Pick one for the caption and collector note. Quote only the line, always with
+the song and album. Wording checked against the published lyrics.
 
-### Option A · Tool, "Lateralus"
+### Option A · Pet Shop Boys, "Rent" (recommended)
 
-From *Lateralus* (2001) · [song](https://en.wikipedia.org/wiki/Lateralus_(song))
+From *Actually* (1987) · in the collection as the *Rent* 12" and *Actually*
 
-> "Spiral out, keep going."
+> "The currency we've spent / I love you, you pay my rent"
 
-The song is built on the Fibonacci sequence (bars of 9, 8 and 7 → 987). Each
-turn of the money needs a bigger turn after it. The loop only works while it
-keeps going.
+Two partners who keep each other: one pays, the other gives it back as love,
+and the money goes round between them. "We never calculate" is the circle's
+only rule.
 
-### Option B · Radiohead, "Electioneering"
+### Option B · Pet Shop Boys, "Opportunities (Let's Make Lots of Money)"
+
+From *Please* (1986) · in the collection as the *Opportunities* 12"
+
+> "I've got the brains, you've got the looks / Let's make lots of money"
+
+A partnership that makes money out of the partnership itself. Nothing is
+built; the two just agree to be rich together.
+
+### Option C · Radiohead, "Electioneering"
 
 From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Electioneering_(song))
 
@@ -77,7 +87,7 @@ From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Electioneering
 Two companies pass the same money in opposite directions until it meets
 itself, and both of them book it as growth.
 
-### Option C · Nine Inch Nails, "The Hand That Feeds"
+### Option D · Nine Inch Nails, "The Hand That Feeds"
 
 From *With Teeth* (2005) · [song](https://en.wikipedia.org/wiki/The_Hand_That_Feeds)
 
@@ -86,18 +96,26 @@ From *With Teeth* (2005) · [song](https://en.wikipedia.org/wiki/The_Hand_That_F
 In a circular deal every customer is fed by its supplier, so no one in the
 circle can afford to bite.
 
+### Option E · Daft Punk, "Around the World"
+
+From *Homework* (1997) · in the collection as the *Around The World* 12"
+
+> "Around the world, around the world"
+
+The whole song is one phrase going round and round, like the coin. It is the
+lightest option, and works best if the story already carries the weight.
+
 ## The Daniel test
 
 1. **An idea to explain to a guest:** vendor financing, or a feedback loop
    with gain above one and no damper. It grows as long as it turns.
-2. **A reference from his world:** the lyric you choose above. Tool's spiral is the closest fit.
+2. **A reference from his world:** the lyric you choose above. Pet Shop Boys' "Rent" is the closest fit.
 3. **Left unresolved:** which point on the circle is real?
 
 ## Shape (open)
 
 - A perfect ring of arrows, flat and black, with no drop shadow. The nodes are
   unnamed, so the viewer has to work out who is who.
-- Hide the 987 of "Lateralus" in the ring, for example as segment counts.
 
 ## Sound (open)
 
