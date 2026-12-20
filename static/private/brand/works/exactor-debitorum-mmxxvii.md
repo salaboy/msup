@@ -47,43 +47,21 @@ walking, and he is expected any time now.
   [Global Financial Stability Report, October 2026](https://www.elibrary.imf.org/display/book/9798229055673/9798229055673.xml),
   IMF
 
-## Lyric options (choose one)
+## Lyric
 
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
-
-Three lines from Daniel's musicians. Pick one for the caption and collector
-note. Quote only the line, always with the song and album.
-
-### Option A · Nine Inch Nails, "Head Like a Hole"
-
-From *Pretty Hate Machine* (1989) · [song](https://en.wikipedia.org/wiki/Head_Like_a_Hole)
+Nine Inch Nails, "Head Like a Hole", from *Pretty Hate Machine* (1989). Shown
+on the website after the story.
 
 > "Bow down before the one you serve / You're going to get what you deserve"
 
-This is the collector's line, from the song that calls money "God money".
-
-### Option B · Radiohead, "Optimistic"
-
-From *Kid A* (2000) · [song](https://en.wikipedia.org/wiki/Optimistic_(song))
-
-> "The big fish eat the little ones"
-
-The largest companies on earth borrow the most, and the risk passes down to
-private credit funds and the pension money behind them.
-
-### Option C · Aphex Twin, "Come to Daddy"
-
-From *Come to Daddy (EP)* (1997) · [song](https://en.wikipedia.org/wiki/Come_to_Daddy_(song))
-
-> "I want your soul / I will eat your soul"
-
-The collector doesn't negotiate.
+The collector's line, from the song that calls money "God money". Everyone
+who borrowed to build the cathedrals will be paid a visit.
 
 ## The Daniel test
 
 1. **An idea to explain to a guest:** a duration mismatch. Debt due in 2049
    pays for chips that last about five years.
-2. **A reference from his world:** the lyric you choose above. NIN's "God money" is the closest fit.
+2. **A reference from his world:** Nine Inch Nails, "Head Like a Hole" (above).
 3. **Left unresolved:** when the collector comes, whose door does he knock on:
    the borrower's, the lender's, or the pension fund's behind the lender?
 
