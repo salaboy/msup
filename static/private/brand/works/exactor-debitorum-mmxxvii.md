@@ -20,7 +20,7 @@ young.
 
 Paper weighs nothing, so it casts no shadow. But one figure in this story
 always comes. He keeps his ledger and he knows the date. He is already
-walking, and he is expected in the year written on the work.
+walking, and he is expected any time now.
 
 ## The news
 
