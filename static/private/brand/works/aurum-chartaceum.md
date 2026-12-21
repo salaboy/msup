@@ -8,20 +8,25 @@
 
 ## Story
 
-Under a city there are rooms with no windows, and in them bars that never
-move. They belong to other countries. Most of their owners will never see
-them.
+We have trusted a digital currency that is not safe anymore. Even gold, the
+reserve that keeps nations safe, is in doubt.
 
-When a nation wants its gold closer to hand, it doesn't carry it home. It
-sells it in one city and buys it again in another, and the bars stay exactly
-where they were. Only the name on the paper changes.
+When you can't see the gold, and a piece of paper tells you who owns what, who
+are you going to make your claim to?
 
-This year the price climbed higher than it ever had, then lost a third, and
-the bars did not notice. They weighed the same on the best day as on the
-worst.
+Lines cut in the December 2026 revision, kept here in case they come back:
 
-Gold is the heaviest promise we have. But a promise kept in someone else's
-basement throws its shadow there, not here. Whose wall is it falling on?
+- Under a city there are rooms with no windows, and in them bars that never
+  move. They belong to other countries. Most of their owners will never see
+  them.
+- When a nation wants its gold closer to hand, it doesn't carry it home. It
+  sells it in one city and buys it again in another, and the bars stay exactly
+  where they were. Only the name on the paper changes.
+- This year the price climbed higher than it ever had, then lost a third, and
+  the bars did not notice. They weighed the same on the best day as on the
+  worst.
+- Gold is the heaviest promise we have. But a promise kept in someone else's
+  basement throws its shadow there, not here. Whose wall is it falling on?
 
 ## The news
 
@@ -57,7 +62,19 @@ Council.
   [Where Is the World's Gold Stored in 2026](https://www.dontdiewondering.com/where-is-the-worlds-gold-stored-2026/),
   Don't Die Wondering (Oct 2026)
 
-## Lyric options (choose one)
+## Lyric
+
+Faith No More, "Everything's Ruined", from *Angel Dust* (1992). Chosen in the
+December 2026 revision. Shown on the website after the story.
+
+> "We were like ink and paper / Numbers on a calculator"
+> …
+> "He made us rich / And how were we to know / He's counterfeit?"
+
+Wealth that exists as ink, paper and numbers, and turns out to be counterfeit.
+The two excerpts are from verse 1 and the bridge.
+
+## Lyric options (not used)
 
 More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
 
