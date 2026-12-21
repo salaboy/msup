@@ -110,9 +110,20 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "There is a thirst that doesn't live in a body. It sits in long, low rooms at the edge of town and drinks the river, and it is never full.",
-            "We call it a cloud, as if it were weather, as if it weighed nothing and drank nothing. This work gives it a body, and the body is thirsty."
-          ]
+            "There is a thirst that doesn't have a body. It drinks from the river that we never care about.",
+            "A group of people decides who can drink, and from where. They keep redirecting the flow.",
+            "Our bodies are thirsty."
+          ],
+          "quote": {
+            "lines": [
+              "Life is a waterfall",
+              "We drink from the river, then we turn around and put up our walls"
+            ],
+            "artist": "System of a Down",
+            "song": "Aerials",
+            "album": "Toxicity",
+            "year": 2001
+          }
         },
         {
           "title": "Facies Ficta",
