@@ -49,7 +49,7 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 
 ### Tagline (approved)
 
-> We can build huge things with no substance. They cast no shadows.
+> Stories, theories and symbols cast no shadows.
 
 ### Statement (approved, Tier 2, short)
 
