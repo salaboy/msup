@@ -161,9 +161,23 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "Under a city there are windowless rooms full of bars that never move. When a nation wants its gold back, it sells it in one city and buys it again in another. Only the name on the paper changes.",
-            "Gold is the heaviest promise we have. But a promise kept in someone else's basement throws its shadow there, not here. Whose wall is it falling on?"
-          ]
+            "We have trusted a digital currency that is not safe anymore. Even gold, the reserve that keeps nations safe, is in doubt.",
+            "When you can't see the gold, and a piece of paper tells you who owns what, who are you going to make your claim to?"
+          ],
+          "quote": {
+            "lines": [
+              "We were like ink and paper",
+              "Numbers on a calculator",
+              "…",
+              "He made us rich",
+              "And how were we to know",
+              "He's counterfeit?"
+            ],
+            "artist": "Faith No More",
+            "song": "Everything's Ruined",
+            "album": "Angel Dust",
+            "year": 1992
+          }
         },
         {
           "title": "Esto Paratus",
