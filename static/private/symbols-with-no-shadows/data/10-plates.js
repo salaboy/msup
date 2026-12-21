@@ -154,4 +154,21 @@
     '<path d="M52 38l42-12 46 18 36-14"/><path d="M94 26l10 34 36-16"/><path d="M104 60l54 20 30-14"/></g>' +
     '<text x="120" y="124" fill="currentColor" font-size="8" text-anchor="middle" font-family="monospace" opacity=".6">the lines are not in the dots</text></svg>',
     'The viewer manufactures the connection, reliably, because the equipment cannot be switched off. The feeling of revelation arrives whether or not anything was sent.');
+
+  // Seeded, so the plate is the same on every load.
+  add('schotter', (function () {
+    var seed = 7, s = 9, g = '';
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; }
+    for (var r = 0; r < 10; r++) {
+      for (var c = 0; c < 22; c++) {
+        var k = r / 9, x = 21 + c * 9 + rnd() * 6 * k, y = 10 + r * 9 + rnd() * 6 * k;
+        g += '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) +
+          '" width="' + s + '" height="' + s + '" transform="rotate(' + (rnd() * 90 * k).toFixed(1) +
+          ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+      }
+    }
+    return '<svg ' + O + '><g fill="none" stroke="currentColor" stroke-width=".8">' + g + '</g>' +
+      '<text x="120" y="126" fill="currentColor" font-size="8" text-anchor="middle" font-family="monospace" opacity=".6">row n: offset and rotation × n</text></svg>';
+  })(),
+    'The method behind Schotter: a strict grid, then one rule that lets disorder in a little more on every row. Order and noise, drawn by the same hand.');
 })();

@@ -146,7 +146,7 @@ window.SWNS.visuals = {
  "flatland": [
   {
    "kind": "img",
-   "file": "flatland-1.json",
+   "file": "flatland-1.png",
    "caption": "Abbott's own figures. A world where rank is the number of your sides.",
    "credit": ", Edwin Abbott Abbott, 1838-1926",
    "license": "Public domain",
@@ -157,7 +157,7 @@ window.SWNS.visuals = {
  "projection": [
   {
    "kind": "img",
-   "file": "projection-1.json",
+   "file": "projection-1.png",
    "caption": "The operation: n dimensions recorded in n−1.",
    "credit": "User:Raggle",
    "license": "Public domain",
@@ -168,7 +168,7 @@ window.SWNS.visuals = {
  "tesseract": [
   {
    "kind": "img",
-   "file": "tesseract-1.json",
+   "file": "tesseract-1.png",
    "caption": "Cube within a cube — the shadow a 4D hypercube throws into three dimensions.",
    "credit": "Maninthemasterplan",
    "license": "CC BY-SA 3.0",
@@ -177,7 +177,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "tesseract-2.json",
+   "file": "tesseract-2.png",
    "caption": "Unfolded: as a cube opens into six squares, a tesseract opens into eight cubes.",
    "credit": "AnonMoos, Byteemoz",
    "license": "Public domain",
@@ -206,7 +206,7 @@ window.SWNS.visuals = {
  "extra-dimensions": [
   {
    "kind": "img",
-   "file": "extra-dimensions-1.json",
+   "file": "extra-dimensions-1.png",
    "caption": "A Calabi–Yau: the extra directions folded into every point of space.",
    "credit": "derivative work: Polytope24 / Calabi yau.jpg: Jbourjai (using Mathematica output)",
    "license": "Public domain",
@@ -217,7 +217,7 @@ window.SWNS.visuals = {
  "parallel-universe": [
   {
    "kind": "img",
-   "file": "parallel-universe-1.json",
+   "file": "parallel-universe-1.png",
    "caption": "The many-worlds reading: every outcome realised, in branches that cannot reach each other.",
    "credit": "Christian Schirm",
    "license": "CC0",
@@ -236,7 +236,7 @@ window.SWNS.visuals = {
  "digital-rain": [
   {
    "kind": "img",
-   "file": "digital-rain-2.json",
+   "file": "digital-rain-2.png",
    "caption": "The actual source alphabet — readable, mundane, and not being read by anyone.",
    "credit": "TealComet",
    "license": "CC0",
@@ -262,6 +262,9 @@ window.SWNS.visuals = {
    "caption": "1998, in copyright. A world with no sun, so every shadow in it points wherever the architecture was last rewritten."
   }
  ],
+ "double-slit": [],
+ "hidden-variables": [],
+ "kriegspiel": [],
  "penrose-triangle": [
   {
    "kind": "img",
@@ -287,7 +290,7 @@ window.SWNS.visuals = {
  "penrose-stairs": [
   {
    "kind": "img",
-   "file": "penrose-stairs-1.json",
+   "file": "penrose-stairs-1.png",
    "caption": "Four flights, all ascending, arriving where they began.",
    "credit": "Sakurambo",
    "license": "Public domain",
@@ -328,7 +331,7 @@ window.SWNS.visuals = {
  "necker-cube": [
   {
    "kind": "img",
-   "file": "necker-cube-1.json",
+   "file": "necker-cube-1.png",
    "caption": "Twelve lines, two solids, never both. Add one shadow and the flip stops.",
    "credit": "BenFrantzDale",
    "license": "CC BY-SA 3.0",
@@ -339,7 +342,7 @@ window.SWNS.visuals = {
  "blivet": [
   {
    "kind": "img",
-   "file": "blivet-1.json",
+   "file": "blivet-1.png",
    "caption": "Cover either end and the rest is an ordinary drawing. It reads as a sigil before it reads as a trick.",
    "credit": "AnonMoos",
    "license": "Public domain",
@@ -378,7 +381,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "shannon-entropy-2.json",
+   "file": "shannon-entropy-2.png",
    "caption": "Source, transmitter, channel, noise source, receiver, destination. Noise is a labelled component.",
    "credit": "en:User:Wanderingstan, User:Stannered",
    "license": "Public domain",
@@ -423,7 +426,7 @@ window.SWNS.visuals = {
  "maxwells-demon": [
   {
    "kind": "img",
-   "file": "maxwells-demon-1.json",
+   "file": "maxwells-demon-1.png",
    "caption": "The sorter at the door. He loses once you charge him for forgetting.",
    "credit": "User:Htkym",
    "license": "CC BY 2.5",
@@ -454,7 +457,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "mandelbrot-set-2.json",
+   "file": "mandelbrot-set-2.png",
    "caption": "Deep detail: copies of the whole set, arbitrarily far in. It was not drawn, it was found.",
    "credit": "Aokoroko",
    "license": "CC0",
@@ -463,6 +466,8 @@ window.SWNS.visuals = {
   }
  ],
  "empty-vessels": [],
+ "autechre": [],
+ "math-rock": [],
  "voynich": [
   {
    "kind": "img",
@@ -504,7 +509,7 @@ window.SWNS.visuals = {
  "enochian": [
   {
    "kind": "img",
-   "file": "enochian-1.json",
+   "file": "enochian-1.png",
    "caption": "The angelic alphabet, received letter by letter — some of it dictated backwards.",
    "credit": "Лорд Алекс",
    "license": "CC BY-SA 4.0",
@@ -544,7 +549,7 @@ window.SWNS.visuals = {
  "steganography": [
   {
    "kind": "img",
-   "file": "steganography-1.json",
+   "file": "steganography-1.png",
    "caption": "LSB encoding: the image is unchanged to the eye and carries a payload. Unfalsifiable from outside.",
    "credit": "Unknown",
    "license": "CC0",
@@ -562,7 +567,7 @@ window.SWNS.visuals = {
  "bedlam-ouija": [
   {
    "kind": "img",
-   "file": "bedlam-ouija-1.json",
+   "file": "bedlam-ouija-1.png",
    "caption": "A machine for producing messages with no sender. The ideomotor explanation strengthens the material rather than weakening it.",
    "credit": "Elijah Bond (1847–1921) and Charles Kennard (1856–1925)",
    "license": "Public domain",
@@ -583,10 +588,12 @@ window.SWNS.visuals = {
    "h": 371
   }
  ],
+ "aphex-twin": [],
+ "boards-of-canada": [],
  "sacred-geometry": [
   {
    "kind": "img",
-   "file": "sacred-geometry-1.json",
+   "file": "sacred-geometry-1.png",
    "caption": "Genuine historical practice — exact, documented, and worth more than the modern syncretic version.",
    "credit": "Sebastian Hirnschall (planex2d.org)",
    "license": "CC BY-SA 4.0",
@@ -608,7 +615,7 @@ window.SWNS.visuals = {
  "flower-of-life": [
   {
    "kind": "img",
-   "file": "flower-of-life-1.json",
+   "file": "flower-of-life-1.png",
    "caption": "What you get when you have a compass and keep going. The six-fold family falls out as a by-product.",
    "credit": "Д.Ильин: vectorization",
    "license": "CC0",
@@ -617,7 +624,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "flower-of-life-2.json",
+   "file": "flower-of-life-2.png",
    "caption": "The vesica: two circles, each through the other's centre. Everything else follows.",
    "credit": "Tomruen",
    "license": "CC BY-SA 4.0",
@@ -628,7 +635,7 @@ window.SWNS.visuals = {
  "platonic-solids": [
   {
    "kind": "img",
-   "file": "platonic-solids-1.json",
+   "file": "platonic-solids-1.png",
    "caption": "Five, and provably only five. The one piece of sacred geometry that needs no defending.",
    "credit": "Drummyfish",
    "license": "CC0",
@@ -648,7 +655,7 @@ window.SWNS.visuals = {
  "metatrons-cube": [
   {
    "kind": "img",
-   "file": "metatrons-cube-1.json",
+   "file": "metatrons-cube-1.png",
    "caption": "Thirteen centres, every pair joined — all five solids present as flattened traces, none actually there.",
    "credit": "Deathlime (at en:)",
    "license": "Public domain",
@@ -659,7 +666,7 @@ window.SWNS.visuals = {
  "fibonacci": [
   {
    "kind": "img",
-   "file": "fibonacci-1.json",
+   "file": "fibonacci-1.png",
    "caption": "Real here, and measurable: the spiral counts are overwhelmingly Fibonacci numbers.",
    "credit": "Romain",
    "license": "CC BY-SA 4.0",
@@ -668,7 +675,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "fibonacci-2.json",
+   "file": "fibonacci-2.png",
    "caption": "The quarter-circle spiral — an approximation, not the golden spiral. Knowing the difference is the point.",
    "credit": "Romain",
    "license": "CC BY-SA 4.0",
@@ -679,7 +686,7 @@ window.SWNS.visuals = {
  "golden-ratio": [
   {
    "kind": "img",
-   "file": "golden-ratio-1.json",
+   "file": "golden-ratio-1.png",
    "caption": "φ = (1+√5)/2, whose continued fraction is all ones: the number least able to repeat itself.",
    "credit": "Joel Holdsworth (Joelholdsworth)",
    "license": "Public domain",
@@ -688,7 +695,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "golden-ratio-2.json",
+   "file": "golden-ratio-2.png",
    "caption": "Why plants use it — an irrational turn per seed means no two ever line up.",
    "credit": "User:Dicklyon",
    "license": "Public domain",
@@ -724,7 +731,7 @@ window.SWNS.visuals = {
   },
   {
    "kind": "img",
-   "file": "tree-of-life-2.json",
+   "file": "tree-of-life-2.png",
    "caption": "The husks: the same tree with nothing inside it. A diagram with an official shadow.",
    "credit": "User:AnonMoos",
    "license": "Public domain",
@@ -762,7 +769,7 @@ window.SWNS.visuals = {
  "alchemy": [
   {
    "kind": "img",
-   "file": "alchemy-1.json",
+   "file": "alchemy-1.png",
    "caption": "Genuine laboratory work. The apparatus and much of the method passed straight into chemistry.",
    "credit": "Unknown authorUnknown author",
    "license": "Public domain",
@@ -782,7 +789,7 @@ window.SWNS.visuals = {
  "solve-et-coagula": [
   {
    "kind": "img",
-   "file": "solve-et-coagula-1.json",
+   "file": "solve-et-coagula-1.webp",
    "caption": "Lévi's figure with the words on its forearms — dissolve, and bind.",
    "credit": "Unknown authorUnknown author",
    "license": "Public domain",
@@ -836,7 +843,7 @@ window.SWNS.visuals = {
  "ouroboros": [
   {
    "kind": "img",
-   "file": "ouroboros-1.json",
+   "file": "ouroboros-1.png",
    "caption": "The Chrysopoea drawing: half dark, half light, with ἕν τὸ πᾶν inside the circle.",
    "credit": "Unknown authorUnknown author",
    "license": "Public domain",
@@ -853,6 +860,7 @@ window.SWNS.visuals = {
    "source": "File:Ouroboros 1.jpg"
   }
  ],
+ "treadwells": [],
  "truth-is-out-there": [
   {
    "kind": "link",
@@ -889,7 +897,7 @@ window.SWNS.visuals = {
  "third-eye": [
   {
    "kind": "img",
-   "file": "third-eye-1.json",
+   "file": "third-eye-1.png",
    "caption": "Standard equipment, closed — so failure is always your fault. The easy answer that cannot fail.",
    "credit": "Atarax42",
    "license": "CC0",
@@ -946,6 +954,427 @@ window.SWNS.visuals = {
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Ambigram_Magic_Dream_-_mirror_symmetry_with_a_handheld_pattern_giving_a_reversed_shadow_on_a_blue_wall.jpg",
    "source": "File:Ambigram Magic Dream - mirror symmetry with a handheld pattern giving a reversed shadow on a blue wall.jpg"
+  }
+ ],
+ "fludd-black-square": [
+  {
+   "kind": "img",
+   "file": "fludd-black-square-1.jpg",
+   "caption": "Fludd, 1617: the darkness before creation as a black square, \"Et sic in infinitum\" on every side.",
+   "credit": "Robert Fludd",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Robert_Fludd_Utriusque_Cosmi_Tract1_Lib1_p26.jpg",
+   "source": "File:Robert Fludd Utriusque Cosmi Tract1 Lib1 p26.jpg"
+  }
+ ],
+ "black-square": [
+  {
+   "kind": "img",
+   "file": "black-square-1.png",
+   "caption": "Malevich, Black Square (1915): the zero of painting. No subject, no depth, no light source.",
+   "credit": "Kazimir Malevich",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9_%D1%81%D1%83%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82._1915._%D0%93%D0%A2%D0%93.png",
+   "source": "File:Чёрный супрематический квадрат. 1915. ГТГ.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Ad_Reinhardt",
+   "caption": "Ad Reinhardt's black paintings: near-black squares with a faint cross that appears as your eyes adjust."
+  }
+ ],
+ "kara-walker": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Kara_Walker",
+   "caption": "Cut-paper silhouettes at room scale. Study how much an outline alone can carry, and the scale."
+  }
+ ],
+ "isotype": [
+  {
+   "kind": "img",
+   "file": "isotype-1.jpg",
+   "caption": "Isotype: one figure equals a fixed amount, so more is more figures, never a bigger one.",
+   "credit": "Gastev",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Isotype-neurath.jpg",
+   "source": "File:Isotype-neurath.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Gerd_Arntz",
+   "caption": "Gerd Arntz's pictograms: flat linocut silhouettes of workers, factories and ships."
+  }
+ ],
+ "judd-stacks": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Donald_Judd",
+   "caption": "Judd's stacks: identical boxes cantilevered from the wall, standing on nothing."
+  }
+ ],
+ "monolith": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Monolith_(Space_Odyssey)",
+   "caption": "The monolith, 1 : 4 : 9. Stills are in copyright: note the lighting and how it sits in every scene."
+  }
+ ],
+ "madi": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Mad%C3%AD",
+   "caption": "Madí: canvases cut to the shape of the composition. The painting is the shape."
+  }
+ ],
+ "klein-immaterial": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Yves_Klein",
+   "caption": "Klein's immaterial zones: the receipt, and the gold thrown into the Seine."
+  }
+ ],
+ "boggs": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/J._S._G._Boggs",
+   "caption": "Boggs' hand-drawn notes, spent at face value. The receipt and change were the work."
+  }
+ ],
+ "klf-burn": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/K_Foundation_Burn_a_Million_Quid",
+   "caption": "£1 million in £50 notes, burned on Jura in 1994."
+  }
+ ],
+ "protect-and-survive": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Protect_and_Survive",
+   "caption": "Protect and Survive (1980): flat, calm graphics for the end of the world."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/When_the_Wind_Blows_(comics)",
+   "caption": "Raymond Briggs' answer: a couple who follow the leaflet exactly."
+  }
+ ],
+ "wannacry": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack",
+   "caption": "The WannaCry ransom window (2017): countdown, bitcoin address, files still on the disk. Screenshot is non-free; look it up."
+  }
+ ],
+ "trevor-paglen": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Trevor_Paglen",
+   "caption": "Paglen's photographs of cables, data centres and secret satellites: the cloud's body."
+  }
+ ],
+ "cv-dazzle": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Computer_vision_dazzle",
+   "caption": "CV Dazzle: make-up that makes a face invisible to detection and obvious to people."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Hito_Steyerl",
+   "caption": "Hito Steyerl, How Not to Be Seen (2013), shot on aerial calibration targets."
+  }
+ ],
+ "field-lines": [
+  {
+   "kind": "img",
+   "file": "field-lines-1.png",
+   "caption": "Iron filings around a bar magnet: a picture of a force nobody can see.",
+   "credit": "File:VFPt cylindrical coil.svg: Geek3 derivative work: MikeRun",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:VFPt_cylindrical_tightly-wound_coil-and-bar-magnet-comparison_stacked.svg",
+   "source": "File:VFPt cylindrical tightly-wound coil-and-bar-magnet-comparison stacked.svg"
+  }
+ ],
+ "syro-costs": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Syro",
+   "caption": "Syro (2014): the fold-out list of every cost of the pressing. Read it as a document."
+  }
+ ],
+ "aphex-logo": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Selected_Ambient_Works_85%E2%80%9392",
+   "caption": "Selected Ambient Works 85-92: the logo is the whole cover."
+  }
+ ],
+ "trojan-horse": [
+  {
+   "kind": "img",
+   "file": "trojan-horse-1.jpg",
+   "caption": "The Mykonos vase, c. 670 BC: the oldest horse, with warriors showing through its windows. The myth is free; the Damon Locks cover is not.",
+   "credit": "Travelling Runes",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mykonos_vase.jpg",
+   "source": "File:Mykonos vase.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Relationship_of_Command",
+   "caption": "At The Drive-In, Relationship of Command (2000): Damon Locks' horse."
+  }
+ ],
+ "tranquility-base": [
+  {
+   "kind": "img",
+   "file": "tranquility-base-1.jpg",
+   "caption": "The real Tranquility Base, July 1969: a place that did exist and left footprints.",
+   "credit": "NASA Neil A. Armstrong",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Aldrin_Looks_Back_at_Tranquility_Base_-_GPN-2000-001102.jpg",
+   "source": "File:Aldrin Looks Back at Tranquility Base - GPN-2000-001102.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Tranquility_Base_Hotel_%26_Casino",
+   "caption": "Arctic Monkeys (2018): the cardboard hotel on the tape machine."
+  }
+ ],
+ "korn-swing": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Korn_(album)",
+   "caption": "Korn (1994): the swing, and the shadow of a man who is not in the picture."
+  }
+ ],
+ "red-meter": [
+  {
+   "kind": "img",
+   "file": "red-meter-1.jpg",
+   "caption": "An analogue VU meter. Red is the zone past what the system was built for.",
+   "credit": "Gophi",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2008-01-22_Miniature_magnetoelectric_VU_meter.jpg",
+   "source": "File:2008-01-22 Miniature magnetoelectric VU meter.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Red_(King_Crimson_album)",
+   "caption": "King Crimson, Red (1974)."
+  }
+ ],
+ "donwood": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/OK_Computer",
+   "caption": "OK Computer (1997): safety pictograms half erased under white."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Kid_A",
+   "caption": "Kid A (2000): icy mountains painted on a computer, red sky."
+  }
+ ],
+ "nin-halo": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Downward_Spiral",
+   "caption": "The Downward Spiral (1994): Russell Mills' painting of plaster, paint and bandage."
+  }
+ ],
+ "thorgerson": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/De-Loused_in_the_Comatorium",
+   "caption": "De-Loused in the Comatorium (2003), Storm Thorgerson."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Frances_the_Mute",
+   "caption": "Frances the Mute (2005), Storm Thorgerson."
+  }
+ ],
+ "ratm-covers": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Battle_of_Los_Angeles",
+   "caption": "The Battle of Los Angeles (1999): the stencil figure."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Renegades_(Rage_Against_the_Machine_album)",
+   "caption": "Renegades (2000): the borrowed Pegasus."
+  }
+ ],
+ "paranoid-blur": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Paranoid_(album)",
+   "caption": "Paranoid (1970): the blurred warrior shot for War Pigs."
+  }
+ ],
+ "odelay-dog": [
+  {
+   "kind": "img",
+   "file": "odelay-dog-1.jpg",
+   "caption": "A Komondor: the coat hides every feature, which is why the Odelay cover reads as a flying mop.",
+   "credit": "Wiki.awal",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Komondor_dog_breed.jpg",
+   "source": "File:Komondor dog breed.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Odelay",
+   "caption": "Beck, Odelay (1996)."
+  }
+ ],
+ "one-shape-covers": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Xx_(album)",
+   "caption": "The xx, xx (2009): a white X on black."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/White_Pony",
+   "caption": "Deftones, White Pony (2000): one small figure on a plain ground."
+  }
+ ],
+ "slipknot-barcode": [
+  {
+   "kind": "img",
+   "file": "slipknot-barcode-1.png",
+   "caption": "A UPC barcode: a person reduced to a product number.",
+   "credit": "toguro",
+   "license": "CC0",
+   "page": "https://commons.wikimedia.org/wiki/File:UPC-A-036000291452.svg",
+   "source": "File:UPC-A-036000291452.svg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Slipknot_(album)",
+   "caption": "Slipknot (1999): masks, numbers and the barcode."
+  }
+ ],
+ "shape-of-punk": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Shape_of_Punk_to_Come",
+   "caption": "Refused, The Shape of Punk to Come (1998)."
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Shape_of_Jazz_to_Come",
+   "caption": "Ornette Coleman, The Shape of Jazz to Come (1959), where the title came from."
+  }
+ ],
+ "fontana": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Lucio_Fontana",
+   "caption": "Fontana's Concetti spaziali: one slash, black gauze behind it."
+  }
+ ],
+ "de-chirico": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Giorgio_de_Chirico",
+   "caption": "Mystery and Melancholy of a Street (1914): the girl, the hoop and the shadow of someone we never see."
+  }
+ ],
+ "reutersvard": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Oscar_Reutersv%C3%A4rd",
+   "caption": "Reutersvärd's 1934 triangle of cubes, drawn flat in isometric projection."
+  }
+ ],
+ "schotter": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Georg_Nees",
+   "caption": "Georg Nees, Schotter: the plotter drawing. Compare it with the sketch of the method below."
+  }
+ ],
+ "vera-molnar": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Vera_Moln%C3%A1r",
+   "caption": "Molnár's grids with a measured amount of disorder."
+  }
+ ],
+ "dazzle": [
+  {
+   "kind": "img",
+   "file": "dazzle-1.jpg",
+   "caption": "A dazzle-painted ship, 1918: in plain sight and impossible to read.",
+   "credit": "Burnell Poole (d. 1933)",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:B.Poole_2_American_Ships_in_Dazzle_Camouflage_(cropped).jpg",
+   "source": "File:B.Poole 2 American Ships in Dazzle Camouflage (cropped).jpg"
+  },
+  {
+   "kind": "img",
+   "file": "dazzle-2.jpg",
+   "caption": "Wadsworth's painting of dazzle ships in dock: artists designing noise.",
+   "credit": "Norman Wilkinson",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:%27Dazzle-painting%27_was_a_form_of_camouflage,_and_was_particularly_effective_in_moonlight._Wilkinson_was_responsible_for_the_introduction_of_the_%27dazzle%27_painted_effect._As_is_evident_in_this_image,_the_paint_des_Art.IWMART4029.jpg",
+   "source": "File:'Dazzle-painting' was a form of camouflage, and was particularly effective in moonlight. Wilkinson was responsible for the introduction of the 'dazzle' painted effect. As is evident in this image, the paint des Art.IWMART4029.jpg"
+  }
+ ],
+ "ryoji-ikeda": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Ryoji_Ikeda",
+   "caption": "Ikeda's test pattern installations: a room made only of data."
+  }
+ ],
+ "xul-solar": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Xul_Solar",
+   "caption": "Xul Solar, the Buenos Aires painter of invented scripts and his own chess. The watercolours are in copyright: look at the scripts and the ladders."
+  }
+ ],
+ "sol-lewitt": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Sol_LeWitt",
+   "caption": "A LeWitt wall drawing and its instruction side by side: the work is the program."
+  }
+ ],
+ "dee-mirror": [
+  {
+   "kind": "img",
+   "file": "dee-mirror-1.jpg",
+   "caption": "Dr Dee's mirror, Aztec obsidian, British Museum: a flat black shape you look into.",
+   "credit": "Museu Britânico",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Artefatos_de_Dee.jpg",
+   "source": "File:Artefatos de Dee.jpg"
+  }
+ ],
+ "monas-hieroglyphica": [
+  {
+   "kind": "img",
+   "file": "monas-hieroglyphica-1.jpg",
+   "caption": "Dee's Monas Hieroglyphica (1564): one glyph offered as the key to everything.",
+   "credit": "Unknown",
+   "license": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monas_hieroglyphica_Wellcome_L0068354.jpg",
+   "source": "File:Monas hieroglyphica Wellcome L0068354.jpg"
+  }
+ ],
+ "treachery-of-images": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Treachery_of_Images",
+   "caption": "Magritte, 1929: \"Ceci n'est pas une pipe\"."
   }
  ]
 };

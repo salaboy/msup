@@ -42,7 +42,8 @@ window.SWNS = {
     l4: { label: 'simulation',      text: 'Simulation — the world as render, with seams.' },
     l5: { label: 'impossible 3D',   text: 'Your brain tries to build an impossible 3D world.' },
     l6: { label: 'signal / noise',  text: 'Signal and noise — meaning competing with static.' },
-    l7: { label: 'engineer→artist', text: 'Engineer turned artist — transmutation, the About page.' }
+    l7: { label: 'engineer→artist', text: 'Engineer turned artist — transmutation, the About page.' },
+    l8: { label: 'no substance',    text: 'We can build huge things with no substance. They cast no shadows.' }
   },
 
   /* Where a phrase is safe to use. `reel` tier terms are the simple ones that
@@ -71,7 +72,15 @@ window.SWNS = {
     { id: 'occult',     label: 'Occult & alchemy',      color: '#c77dff',
       blurb: 'As above so below, transmutation, the blackening — the engineer-to-artist arc.' },
     { id: 'answer',     label: 'The easy answer',       color: '#2ec4b6',
-      blurb: 'Truth as a thing withheld by someone — and the pattern-hunger that sells it.' }
+      blurb: 'Truth as a thing withheld by someone — and the pattern-hunger that sells it.' },
+    /* Added December 2026 for *shapes with no shadows*: visual references taken
+     * from the artist bio, the collection's shape grammar and the record shelf. */
+    { id: 'shape',      label: 'Flat black shapes',     color: '#e6e6e6',
+      blurb: 'One flat shape on a plain ground, with no shadow: the form every work in the new collection takes.' },
+    { id: 'substance',  label: 'No substance',          color: '#bc8a5f',
+      blurb: 'Money, fear and faces that are huge and have nothing behind them — and the artists who showed it first.' },
+    { id: 'covers',     label: 'Record covers',         color: '#ff6ec7',
+      blurb: 'Visuals from the records on Daniel\'s shelf: the cover he already owns is the reference he recognises.' }
   ],
 
   terms: []
