@@ -13,20 +13,20 @@ email address. Every inquiry goes to an Instagram DM
 the artworks' data comes from.
 
 Pages: **Home** (hero, "As seen in", one band per series, the short bio),
-one page per **series** in the menu, **About** (the long bio, a facts block,
-studio photos) and **Contact** (a photo and one "DM me on Instagram" button).
+one page per **series** in the menu, **About** (the long bio, studio
+photos, and a "Let's connect" section with a photo and one "DM me on Instagram"
+button). `/contact/` redirects to that section.
 `/works/` is an unlisted archive of everything on Etsy: it is not in the menu
 or the sitemap, and it is marked `noindex`.
 
-### Home, About and Contact in `data/site.json`
+### Home and About in `data/site.json`
 
 | Key | Effect |
 |---|---|
 | `tagline` | The value line under your name. Keep it the same as on Instagram. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
-| `home.photo`, `contact.photo`, `about.photos[]` | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
-| `about.facts[]` | `{"label", "value"}` rows beside the bio (Born, Based, Shown…). |
+| `home.photo`, `about.photos[]`, `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
 
 The photos currently point at placeholders in `static/img/placeholders/`.

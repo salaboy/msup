@@ -1277,14 +1277,15 @@ class TestBuildCollections(unittest.TestCase):
                     self.assertNotIn("etsy.com", page, name)
                     self.assertNotIn("mailto:", page, name)
                     self.assertNotIn('"offers"', page, name)
-        with open(os.path.join(out, "contact", "index.html"), encoding="utf-8") as fh:
+        with open(os.path.join(out, "about", "index.html"), encoding="utf-8") as fh:
             self.assertIn('href="https://ig.me/m/marylandsupreme"', fh.read())
 
     def test_archive_is_unlisted(self):
         _, pages = self.render([self.collection()])
         self.assertIn('content="noindex', pages["works/index.html"])
         self.assertNotIn("https://example.com/works/</loc>", pages["sitemap.xml"])
-        self.assertIn("https://example.com/contact/", pages["sitemap.xml"])
+        self.assertIn("https://example.com/about/", pages["sitemap.xml"])
+        self.assertNotIn("https://example.com/contact/", pages["sitemap.xml"])
 
     def test_banner_src_is_depth_relative_on_every_page(self):
         """The one bug this feature invites: the home teaser renders at '' and

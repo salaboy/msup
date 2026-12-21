@@ -180,7 +180,7 @@ def spotlight(entry, slug):
 def photo(data, what):
     """Validate an image entry — {"src", "alt", "width", "height"} — or None.
 
-    Used for the artist's own photos (home, about, contact) and for
+    Used for the artist's own photos (home, about) and for
     placeholder works, which all live under static/ like a banner does.
     """
     if not data:
@@ -521,7 +521,6 @@ class Site:
         about = cfg.get("about") or {}
         self.about_photos = [photo(p, "about photos[%d]" % i)
                              for i, p in enumerate(about.get("photos") or [])]
-        self.about_facts = about.get("facts") or []
         self.contact_photo = photo((cfg.get("contact") or {}).get("photo"), "contact photo")
         self.press = []
         for i, item in enumerate(cfg.get("press") or []):
@@ -1533,19 +1532,13 @@ class Site:
             in_sitemap=False,
         )
 
-        facts_html = ""
-        if self.about_facts:
-            facts_html = '<dl class="facts">\n%s\n</dl>' % "\n".join(
-                '  <div><dt>%s</dt><dd>%s</dd></div>' % (esc(f.get("label", "")), esc(f.get("value", "")))
-                for f in self.about_facts
-            )
         about = template("about.html").safe_substitute(
             rel="../",
             about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
-            facts_html=facts_html,
             photos_html='<div class="about-photos">\n%s\n</div>' % "\n".join(
                 photo_html(p, "../", "about-photo") for p in self.about_photos
             ) if self.about_photos else "",
+            photo_html=photo_html(self.contact_photo, "../", "contact-photo"),
             inquire_html=self.inquire_button("DM me on Instagram"),
         )
         self.render_page(
@@ -1556,17 +1549,15 @@ class Site:
             active="about/", changefreq="yearly",
         )
 
-        contact = template("contact.html").safe_substitute(
-            rel="../",
-            photo_html=photo_html(self.contact_photo, "../", "contact-photo", lazy=False),
-            inquire_html=self.inquire_button("DM me on Instagram"),
-        )
-        self.render_page(
-            "contact/index.html", contact,
-            title="Contact — %s" % self.cfg["title"],
-            description="Get in touch with %s on Instagram." % self.cfg["title"],
-            active="contact/", changefreq="yearly",
-        )
+        # Contact was merged into About; keep the old URL working for links
+        # already out there.
+        self.write("contact/index.html", (
+            '<!doctype html>\n<meta charset="utf-8">\n<title>About — %s</title>\n'
+            '<meta name="robots" content="noindex">\n'
+            '<link rel="canonical" href="%s">\n'
+            '<meta http-equiv="refresh" content="0; url=../about/#connect">\n'
+            '<a href="../about/#connect">Let\'s connect</a>\n'
+        ) % (esc(self.cfg["title"]), esc(urllib.parse.urljoin(self.base_url, "about/"))))
 
         # 404 — base_path-absolute, never relative (see module docstring)
         self.write("404.html", template("404.html").safe_substitute(

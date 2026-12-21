@@ -265,10 +265,6 @@
     {
       "label": "About",
       "path": "about/"
-    },
-    {
-      "label": "Contact",
-      "path": "contact/"
     }
   ],
   "home": {
@@ -288,24 +284,6 @@
     }
   ],
   "about": {
-    "facts": [
-      {
-        "label": "Born",
-        "value": "Argentina"
-      },
-      {
-        "label": "Based",
-        "value": "London"
-      },
-      {
-        "label": "Shown",
-        "value": "London and Argentina"
-      },
-      {
-        "label": "Painting",
-        "value": "10+ years"
-      }
-    ],
     "photos": [
       {
         "src": "img/placeholders/about-studio.svg",
