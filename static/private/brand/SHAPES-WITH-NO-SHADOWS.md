@@ -53,8 +53,6 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 
 ### Statement (approved, Tier 2, short)
 
-> Only matter casts a shadow.
->
 > We collectively create our own beliefs. By repetition, we make them feel
 > real. They fill the news, move fortunes and change the light in the room.
 > But look around you, look at the walls: there are no shadows.
