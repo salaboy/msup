@@ -1,6 +1,6 @@
 # 5 · Facies Ficta
 
-*The made-up face* · the news: deepfakes in the 2026 elections · status: proposed · shape: not started · sound: not started
+*The made-up face* · the news: deepfakes in the 2026 elections · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The face is real. It was never filmed."
 
@@ -12,19 +12,6 @@ A familiar face looks into the camera and tells us the story we want to hear.
 A made-up face has no body behind it, so it casts no shadow.
 
 What is left to believe, when seeing is no longer evidence?
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- A familiar face looks into the camera and says something it never said.
-- The voice is right and the light on the skin is right. Nobody was in the
-  room.
-- Before every vote these faces multiply. They speak through borrowed mouths
-  under borrowed names, and by the time anyone checks, they have already been
-  believed.
-- A face used to be proof that someone was there. Now it can be made, worn and
-  thrown away, and the person it belonged to can't stop it.
-- In a small northern country a law will soon say that your face belongs to
-  you, as if that had ever needed saying.
 
 ## The news
 
@@ -58,50 +45,16 @@ Tool, "Culling Voices", from *Fear Inoculum* (2019). Chosen in the December
 
 > "Disembodied voices deepen my suspicious tendencies / Conversations we've never had"
 
-Voices with no body behind them, saying things that were never said. The next
-line in the song is "Without evidence", which echoes the story's ending.
-
-## Lyric options (not used)
-
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
-
-Three lines from Daniel's musicians that touch the topic sideways: none of them
-say ransomware, water or deepfake, but each one rhymes with the work. Pick one
-for the caption and collector note. Quote only the line, always with the song
-and album.
-
-### Option A · Radiohead, "There There"
-
-From *Hail to the Thief* (2003) · [song](https://en.wikipedia.org/wiki/There_There_(song))
-
-> "Just 'cause you feel it / Doesn't mean it's there"
-
-The whole problem with a perfect fake, in eight words.
-
-### Option B · Tool, "Forty Six & 2"
-
-From *Ænima* (1996) · [song](https://en.wikipedia.org/wiki/Forty_Six_%26_2)
-
-> "My shadow's shedding skin"
-
-A face peeled off a person and worn by someone else. It also puts the
-collection's shadow in the work.
-
-### Option C · Radiohead, "Fake Plastic Trees"
-
-From *The Bends* (1995) · [song](https://en.wikipedia.org/wiki/Fake_Plastic_Trees)
-
-> "She looks like the real thing / She tastes like the real thing"
-
-The song ends on "my fake plastic love": the copy is convincing, and that's
-the problem.
+Voices with no body behind them, saying things that were never said. Verse 3
+has "Without evidence", which echoes the story's ending.
+Lyrics checked against [Genius](https://genius.com/Tool-culling-voices-lyrics).
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 
 1. **An idea to explain to a guest:** a GAN, where one network forges and
    another judges until the judge can't tell the difference.
-2. **A reference from his world:** the lyric you choose above. "There There" is
-   the closest fit.
+2. **A reference from his world:** Tool, "Culling Voices" (above).
 3. **Left unresolved:** if your face is now your copyright, who owns the
    shadow it doesn't cast?
 

@@ -1,6 +1,6 @@
 # 9 · Terra Suspensa
 
-*The suspended earth* · the news: China's paused rare-earth export controls · status: proposed · shape: not started · sound: not started
+*The suspended earth* · the news: China's paused rare-earth export controls · status: proposed · shape: not started · sound: not started · text: to refine
 
 > "The ground under your phone is on pause until January."
 

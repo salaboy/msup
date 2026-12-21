@@ -1,6 +1,6 @@
 # 1 · Pecunia Circularis
 
-*Circular money* · the news: circular financing in the AI boom · shape: not started · sound: not started
+*Circular money* · the news: circular financing in the AI boom · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The money goes round once and comes back as revenue."
 
@@ -14,15 +14,6 @@ shadow falls on the wall.
 
 The guests start to ask: when the music stops, whose hand will be holding the
 coin?
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- Each hand that holds it counts it as its own.
-- It goes round once, and the room grows richer. It goes round again, and the
-  room grows richer still, though nothing new has come in through the door.
-- Somewhere, a house is being built for a mind that hasn't arrived yet, and it
-  is paid for with the same coin.
-- A circle with nothing inside it has nothing to throw on the wall.
 
 ## The news
 
@@ -65,6 +56,7 @@ the story.
 The coin goes round the table, the room feels richer each time, and it ends
 up exactly where it began. The second line is the question for the moment
 the music stops.
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 

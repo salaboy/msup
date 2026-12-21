@@ -1,6 +1,6 @@
 # 7 · Esto Paratus
 
-*Be ready* · the news: the UK government's "Be Ready" campaign · status: proposed · shape: not started · sound: not started
+*Be ready* · the news: the UK government's "Be Ready" campaign · status: proposed · shape: not started · sound: not started · text: to refine
 
 > "Three days. For what, they didn't say."
 

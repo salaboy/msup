@@ -1,6 +1,6 @@
 # 3 · Clavis Venalis
 
-*The key for sale* · the news: ransomware and the Akira takedown · status: proposed · shape: not started · sound: not started
+*The key for sale* · the news: ransomware and the Akira takedown · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "Your files are still there. The key is for sale."
 
@@ -13,18 +13,6 @@ anymore. Far away, someone holds the keys to unlock things that you depend on
 and has put a price on them.
 
 If everything you own requires a key to unlock it, you own nothing.
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- Nothing has been taken. Your letters, your photographs and your plans are
-  all still there, exactly where you left them. You just can't open them any
-  more.
-- The key has no metal and no weight. It exists only as a number.
-- The lights go out in a shop, then in a hospital, then in a factory where
-  nothing moves for weeks. One winter morning a door is kicked in and a few of
-  the locksmiths are caught. Most of them are not.
-- A key that is only a price casts no shadow. What do you own, when what you
-  own can be locked from the other side of the world?
 
 ## The news
 
@@ -70,42 +58,7 @@ The attacker gets past the lock with only part of the secret, and when you come
 back your own things are out of reach. "I'm in your area" was left out on
 purpose: it adds a location the story doesn't need.
 Lyrics checked against [Genius](https://genius.com/Death-grips-hacker-lyrics).
-
-## Lyric options (not used)
-
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
-
-Three lines from Daniel's musicians that touch the topic sideways: none of them
-say ransomware, water or deepfake, but each one rhymes with the work. Pick one
-for the caption and collector note. Quote only the line, always with the song
-and album.
-
-### Option A · Radiohead, "Climbing Up the Walls"
-
-From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Climbing_Up_the_Walls)
-
-> "I am the key to the lock in your house / That keeps your toys in the basement"
-
-Sung by fear itself, it fits the attacker who sits inside your network. He
-holds the key to your own house and decides what stays locked in the basement.
-
-### Option B · Tool, "Sober"
-
-From *Undertow* (1993) · [song](https://en.wikipedia.org/wiki/Sober_(Tool_song))
-
-> "There's a shadow just behind me / Shrouding every step I take"
-
-Attackers often sit unseen in a network for weeks before they lock
-anything. It is also the one shadow in a collection of shapes without one.
-
-### Option C · Tool, "Schism"
-
-From *Lateralus* (2001) · [song](https://en.wikipedia.org/wiki/Schism_(song))
-
-> "I know the pieces fit"
-
-Every file is still there and whole. The pieces fit, but you can't open any
-of them.
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 

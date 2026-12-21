@@ -1,6 +1,6 @@
 # 4 · Sitis Machinae
 
-*The machine's thirst* · the news: the water and power AI data centres use · status: proposed · shape: not started · sound: not started
+*The machine's thirst* · the news: the water and power AI data centres use · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The cloud drinks from your tap."
 
@@ -15,19 +15,6 @@ A group of people decides who can drink, and from where. They keep
 redirecting the flow.
 
 Our bodies are thirsty.
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- It sits in long, low rooms at the edge of town and drinks the river, and it
-  is never full.
-- It breathes out heat that has to be cooled. The cooling is water, and the
-  water was yours.
-- At night the windows next door grow dimmer, and the letters that arrive at
-  the end of the month grow longer.
-- High above, an eye in orbit watches a haze rise over a city on a great
-  river, where engines were left running in the open.
-- We call it a cloud, as if it were weather, as if it weighed nothing and
-  drank nothing. The work gives it a body, and the body is thirsty.
 
 ## The news
 
@@ -69,42 +56,7 @@ The halls drink the river, then wall themselves off from the town. The walls
 echo the collection statement ("look at the walls"). Also considered from the
 same song: "Aerials in the sky" (the cloud we imagine overhead).
 Lyrics checked against [Genius](https://genius.com/System-of-a-down-aerials-lyrics).
-
-## Lyric options (not used)
-
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
-
-Three lines from Daniel's musicians that touch the topic sideways: none of them
-say ransomware, water or deepfake, but each one rhymes with the work. Pick one
-for the caption and collector note. Quote only the line, always with the song
-and album.
-
-### Option A · Radiohead, "Exit Music (For a Film)"
-
-From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Exit_Music_(For_a_Film))
-
-> "Sing us a song / A song to keep us warm / There's such a chill"
-
-Read it backwards. The machines need a song to keep them cold, and the town
-next door pays for the chill.
-
-### Option B · Radiohead, "Pyramid Song"
-
-From *Amnesiac* (2001) · [song](https://en.wikipedia.org/wiki/Pyramid_Song)
-
-> "I jumped in the river and what did I see?"
-
-A dream of going under water. Here the river is the one that feeds the
-cooling towers.
-
-### Option C · Radiohead, "Idioteque"
-
-From *Kid A* (2000) · [song](https://en.wikipedia.org/wiki/Idioteque)
-
-> "We're not scaremongering / This is really happening"
-
-The answer to the "other view" source below, which says data centres explain
-only a small part of the bills.
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 

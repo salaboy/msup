@@ -1,6 +1,6 @@
 # 6 · Aurum Chartaceum
 
-*Paper gold* · the news: the price of gold and the central banks buying it · status: proposed · shape: not started · sound: not started
+*Paper gold* · the news: the price of gold and the central banks buying it · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The gold never moves. Only its name does."
 
@@ -13,20 +13,6 @@ reserve that keeps nations safe, is in doubt.
 
 When you can't see the gold, and a piece of paper tells you who owns what, who
 are you going to make your claim to?
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- Under a city there are rooms with no windows, and in them bars that never
-  move. They belong to other countries. Most of their owners will never see
-  them.
-- When a nation wants its gold closer to hand, it doesn't carry it home. It
-  sells it in one city and buys it again in another, and the bars stay exactly
-  where they were. Only the name on the paper changes.
-- This year the price climbed higher than it ever had, then lost a third, and
-  the bars did not notice. They weighed the same on the best day as on the
-  worst.
-- Gold is the heaviest promise we have. But a promise kept in someone else's
-  basement throws its shadow there, not here. Whose wall is it falling on?
 
 ## The news
 
@@ -73,41 +59,8 @@ December 2026 revision. Shown on the website after the story.
 
 Wealth that exists as ink, paper and numbers, and turns out to be counterfeit.
 The two excerpts are from verse 1 and the bridge.
-
-## Lyric options (not used)
-
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
-
-Three lines from Daniel's musicians that touch the topic sideways. Quote only
-the line, always with the song and album.
-
-### Option A · Radiohead, "Electioneering"
-
-From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/Electioneering_(song))
-
-> "Riot shields, voodoo economics / It's just business"
-
-A price that rises by half and falls by a third while nothing physical
-changes is the closest thing to voodoo the markets have. The same verse ends
-on "the IMF", the institution that watches every reserve.
-
-### Option B · Radiohead, "Dollars and Cents"
-
-From *Amnesiac* (2001) · [song](https://en.wikipedia.org/wiki/Amnesiac_(album))
-
-> "We are the dollars and cents and the pounds and pence"
-
-Gold is what countries hold when they stop trusting the dollars and the
-pounds. The line names every currency except the one in the vault.
-
-### Option C · Nine Inch Nails, "Head Like a Hole"
-
-From *Pretty Hate Machine* (1989) · [song](https://en.wikipedia.org/wiki/Head_Like_a_Hole)
-
-> "God money, I'll do anything for you"
-
-The oldest money there is, still worshipped, and in a record year still
-bought by the people who print the new kind.
+Lyrics checked against [Genius](https://genius.com/Faith-no-more-everythings-ruined-lyrics).
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 

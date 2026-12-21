@@ -1,6 +1,6 @@
 # 8 · Nummus Fragilis
 
-*The fragile coin* · the news: the bitcoin crash after the quantum warning · status: proposed · shape: not started · sound: not started
+*The fragile coin* · the news: the bitcoin crash after the quantum warning · status: proposed · shape: not started · sound: not started · text: to refine
 
 > "A coin made of a secret. Someone may have learned it."
 

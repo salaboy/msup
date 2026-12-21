@@ -1,6 +1,6 @@
 # 2 · Exactor Debitorum MMXXVII
 
-*Debt collector 2027* · the news: the debt raised to build AI data centres · shape: not started · sound: not started
+*Debt collector 2027* · the news: the debt raised to build AI data centres · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The cloud has a due date."
 
@@ -14,15 +14,6 @@ Every stone is bought with a promise signed in a name that belongs to no one.
 To keep things running, someone has to keep bringing new people in. Promises
 cast no shadow, but the collector keeps his ledger, and he is expected any
 time now.
-
-Lines cut in the December 2026 revision, kept here in case they come back:
-
-- Nobody asks who will pray in them.
-- …a small house built beside the great one so the great one never has to
-  carry the weight.
-- The machines inside will grow old in a few winters. The promise will still
-  be young.
-- He knows the date. He is already walking.
 
 ## The news
 
@@ -58,6 +49,7 @@ on the website after the story.
 
 The collector's line, from the song that calls money "God money". Everyone
 who borrowed to build the cathedrals will be paid a visit.
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 

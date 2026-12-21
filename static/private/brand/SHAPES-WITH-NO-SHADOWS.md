@@ -72,19 +72,21 @@ Still to write:
 ## The works
 
 Every work is A1 (59.4 × 84.1 cm). Each work has its own page with its story,
-its news sources, lyric options and the Daniel test. Edit `brand/works/<work>.md`.
+its news sources, its lyric and the Daniel test. **Text** tracks the December
+2026 text revision: refined works keep only the live story and lyric, their
+sources and the open notes. Edit `brand/works/<work>.md`.
 
-| # | Work | The news | Who's in it | Status | Reel line |
-|---|---|---|---|---|---|
-| 1 | [Pecunia Circularis](works/pecunia-circularis.md) — *Circular money* | Circular financing in the AI boom | Nvidia, OpenAI, Oracle, AMD, CoreWeave | drafted | "The money goes round once and comes back as revenue." |
-| 2 | [Exactor Debitorum MMXXVII](works/exactor-debitorum-mmxxvii.md) — *Debt collector 2027* | The debt raised to build AI data centres | JPMorgan, Meta, Blue Owl | drafted | "The cloud has a due date." |
-| 3 | [Clavis Venalis](works/clavis-venalis.md) — *The key for sale* | Ransomware and the Akira takedown (cybersecurity) | Akira, Europol, the FBI, M&S, Jaguar Land Rover | proposed | "Your files are still there. The key is for sale." |
-| 4 | [Sitis Machinae](works/sitis-machinae.md) — *The machine's thirst* | The water and power AI data centres use | Elon Musk's xAI in Memphis, Ireland's grid, the households next door | proposed | "The cloud drinks from your tap." |
-| 5 | [Facies Ficta](works/facies-ficta.md) — *The made-up face* | Deepfakes in the 2026 elections | the Kremlin's Operation Overload, Grok on X, Denmark's parliament | proposed | "The face is real. It was never filmed." |
-| 6 | [Aurum Chartaceum](works/aurum-chartaceum.md) — *Paper gold* | The price of gold and the central banks buying it | the central banks of China, Poland, South Korea, the Netherlands and Australia; the Bank of England | proposed | "The gold never moves. Only its name does." |
-| 7 | [Esto Paratus](works/esto-paratus.md) — *Be ready* | The UK government's "Be Ready" campaign | the Cabinet Office, Maplin, Robert Dyas, poverty campaigners | proposed | "Three days. For what, they didn't say." |
-| 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | "A coin made of a secret. Someone may have learned it." |
-| 9 | [Terra Suspensa](works/terra-suspensa.md) — *The suspended earth* | China's paused rare-earth export controls | China's Ministry of Commerce, Xi Jinping, Donald Trump, Scott Bessent | proposed | "The ground under your phone is on pause until January." |
+| # | Work | The news | Who's in it | Status | Text | Reel line |
+|---|---|---|---|---|---|---|
+| 1 | [Pecunia Circularis](works/pecunia-circularis.md) — *Circular money* | Circular financing in the AI boom | Nvidia, OpenAI, Oracle, AMD, CoreWeave | drafted | refined | "The money goes round once and comes back as revenue." |
+| 2 | [Exactor Debitorum MMXXVII](works/exactor-debitorum-mmxxvii.md) — *Debt collector 2027* | The debt raised to build AI data centres | JPMorgan, Meta, Blue Owl | drafted | refined | "The cloud has a due date." |
+| 3 | [Clavis Venalis](works/clavis-venalis.md) — *The key for sale* | Ransomware and the Akira takedown (cybersecurity) | Akira, Europol, the FBI, M&S, Jaguar Land Rover | proposed | refined | "Your files are still there. The key is for sale." |
+| 4 | [Sitis Machinae](works/sitis-machinae.md) — *The machine's thirst* | The water and power AI data centres use | Elon Musk's xAI in Memphis, Ireland's grid, the households next door | proposed | refined | "The cloud drinks from your tap." |
+| 5 | [Facies Ficta](works/facies-ficta.md) — *The made-up face* | Deepfakes in the 2026 elections | the Kremlin's Operation Overload, Grok on X, Denmark's parliament | proposed | refined | "The face is real. It was never filmed." |
+| 6 | [Aurum Chartaceum](works/aurum-chartaceum.md) — *Paper gold* | The price of gold and the central banks buying it | the central banks of China, Poland, South Korea, the Netherlands and Australia; the Bank of England | proposed | refined | "The gold never moves. Only its name does." |
+| 7 | [Esto Paratus](works/esto-paratus.md) — *Be ready* | The UK government's "Be Ready" campaign | the Cabinet Office, Maplin, Robert Dyas, poverty campaigners | proposed | to refine | "Three days. For what, they didn't say." |
+| 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | to refine | "A coin made of a secret. Someone may have learned it." |
+| 9 | [Terra Suspensa](works/terra-suspensa.md) — *The suspended earth* | China's paused rare-earth export controls | China's Ministry of Commerce, Xi Jinping, Donald Trump, Scott Bessent | proposed | to refine | "The ground under your phone is on pause until January." |
 
 ## Ideas
 
