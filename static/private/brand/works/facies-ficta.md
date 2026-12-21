@@ -8,20 +8,23 @@
 
 ## Story
 
-A familiar face looks into the camera and says something it never said. The
-voice is right and the light on the skin is right. Nobody was in the room.
+A familiar face looks into the camera and tells us the story we want to hear.
+A made-up face has no body behind it, so it casts no shadow.
 
-Before every vote these faces multiply. They speak through borrowed mouths
-under borrowed names, and by the time anyone checks, they have already been
-believed.
+What is left to believe, when seeing is no longer evidence?
 
-A face used to be proof that someone was there. Now it can be made, worn and
-thrown away, and the person it belonged to can't stop it. In a small northern
-country a law will soon say that your face belongs to you, as if that had ever
-needed saying.
+Lines cut in the December 2026 revision, kept here in case they come back:
 
-A made-up face has no body behind it, so it casts no shadow. What is left to
-believe, when seeing is no longer evidence?
+- A familiar face looks into the camera and says something it never said.
+- The voice is right and the light on the skin is right. Nobody was in the
+  room.
+- Before every vote these faces multiply. They speak through borrowed mouths
+  under borrowed names, and by the time anyone checks, they have already been
+  believed.
+- A face used to be proof that someone was there. Now it can be made, worn and
+  thrown away, and the person it belonged to can't stop it.
+- In a small northern country a law will soon say that your face belongs to
+  you, as if that had ever needed saying.
 
 ## The news
 
@@ -48,7 +51,17 @@ believe, when seeing is no longer evidence?
   [Denmark Deepfake Law 2026](https://globallawexperts.com/news/deepfake-law-denmark),
   Global Law Experts; [Dänemark: Deepfake-Gesetz](https://datenschutz-rv.de/daenemark-verschaerft-den-schutz-vor-ki-deepfakes-neues-gesetz-schuetzt-gesicht-stimme-und-persoenliche-identitaet/) (in German, Dec 2026)
 
-## Lyric options (choose one)
+## Lyric
+
+Tool, "Culling Voices", from *Fear Inoculum* (2019). Chosen in the December
+2026 revision. Shown on the website after the story.
+
+> "Disembodied voices deepen my suspicious tendencies / Conversations we've never had"
+
+Voices with no body behind them, saying things that were never said. The next
+line in the song is "Without evidence", which echoes the story's ending.
+
+## Lyric options (not used)
 
 More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
 
