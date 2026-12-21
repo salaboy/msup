@@ -178,7 +178,7 @@ window.SWNS.terms.push(
     { text: 'a logo is a shape people agree to believe in', source: 'own' }
   ],
   refs: [
-    { label: 'The Battle of Los Angeles', url: 'https://en.wikipedia.org/wiki/The_Battle_of_Los_Angeles' },
+    { label: 'The Battle of Los Angeles', url: 'https://en.wikipedia.org/wiki/The_Battle_of_Los_Angeles_(album)' },
     { label: 'Renegades (Rage Against the Machine album)', url: 'https://en.wikipedia.org/wiki/Renegades_(Rage_Against_the_Machine_album)' }
   ],
   related: ['kara-walker', 'one-shape-covers', 'sigil'] },
@@ -230,7 +230,7 @@ window.SWNS.terms.push(
     { text: 'one shape, centred, nothing else', source: 'own' }
   ],
   refs: [
-    { label: 'xx (album)', url: 'https://en.wikipedia.org/wiki/Xx_(album)' },
+    { label: 'xx (album)', url: 'https://en.wikipedia.org/wiki/Xx_(The_xx_album)' },
     { label: 'White Pony', url: 'https://en.wikipedia.org/wiki/White_Pony' }
   ],
   related: ['black-square', 'madi', 'ratm-covers', 'shadowless-render'] },

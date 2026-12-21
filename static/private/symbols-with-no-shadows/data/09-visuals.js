@@ -39,7 +39,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/%C3%86nima",
-   "caption": "Ænima (1996), where the track sits. Cover art in copyright — look, don't copy."
+   "caption": "Ænima (1996), where the track sits. Cover art in copyright — look, don't copy.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/2/2f/Aenima.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aenima.jpg"
   },
   {
    "kind": "img",
@@ -77,7 +79,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Twin_Peaks",
-   "caption": "Red drapes, chevron floor, no exterior. Stills are in copyright — study the lighting, note how few hard shadows exist in those scenes."
+   "caption": "Laura Palmer's homecoming portrait, the photograph that keeps returning in the Red Room. The stills are in copyright — study the drapes and the lighting, and note how few hard shadows those scenes have.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/04/Laura_Palmer_portrait.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Laura_Palmer_portrait.png"
   }
  ],
  "red-room": [],
@@ -119,7 +123,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://hpmmuseum.jp/?lang=eng",
-   "caption": "The Sumitomo Bank steps, Hiroshima Peace Memorial Museum. A shadow that is the absence of damage, with no body left. Handle with care."
+   "caption": "The Sumitomo Bank steps, Hiroshima Peace Memorial Museum. A shadow that is the absence of damage, with no body left. Handle with care.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Human_shadow_stone_Jan2025.jpg/960px-Human_shadow_stone_Jan2025.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Human_shadow_stone_Jan2025.jpg"
   }
  ],
  "shadowless-render": [],
@@ -200,7 +206,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://www.metmuseum.org/art/collection/search/488880",
-   "caption": "Dalí, Crucifixion (Corpus Hypercubus), 1954, The Met. In copyright. Go and look at how hard the cube shadows are, and how the body floats clear."
+   "caption": "Dalí, Crucifixion (Corpus Hypercubus), 1954, The Met. In copyright. Go and look at how hard the cube shadows are, and how the body floats clear.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/09/Dali_Crucifixion_hypercube.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Dali_Crucifixion_hypercube.jpg"
   }
  ],
  "extra-dimensions": [
@@ -230,7 +238,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Matrix",
-   "caption": "1999. In copyright. The useful object is the hollowed Baudrillard in the first act, not the sunglasses."
+   "caption": "1999. In copyright. The useful object is the hollowed Baudrillard in the first act, not the sunglasses.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/db/The_Matrix.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Matrix.png"
   }
  ],
  "digital-rain": [
@@ -259,12 +269,51 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Dark_City_(1998_film)",
-   "caption": "1998, in copyright. A world with no sun, so every shadow in it points wherever the architecture was last rewritten."
+   "caption": "1998, in copyright. A world with no sun, so every shadow in it points wherever the architecture was last rewritten.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9c/Dark_City_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Dark_City_poster.jpg"
   }
  ],
- "double-slit": [],
- "hidden-variables": [],
- "kriegspiel": [],
+ "double-slit": [
+  {
+   "kind": "img",
+   "file": "double-slit-1.png",
+   "caption": "Two slits, one source: the bands on the screen are the evidence of paths nobody saw.",
+   "credit": "Original: NekoJaNekoJa Vector: Johannes Kalliauer",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Double-slit.svg",
+   "source": "File:Double-slit.svg"
+  }
+ ],
+ "hidden-variables": [
+  {
+   "kind": "img",
+   "file": "hidden-variables-1.png",
+   "caption": "A Bell test: two analysers far apart, and correlations no hidden local instruction can explain.",
+   "credit": "CSTAR",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Bell-test-photon-analyer.svg",
+   "source": "File:Bell-test-photon-analyer.svg"
+  }
+ ],
+ "kriegspiel": [
+  {
+   "kind": "img",
+   "file": "kriegspiel-1.jpg",
+   "caption": "Täby church, c. 1480: Death playing chess. The opponent whose pieces you never see; Bergman took the image for The Seventh Seal.",
+   "credit": "Albertus Pictor",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Taby_kyrka_Death_playing_chess.jpg",
+   "source": "File:Taby kyrka Death playing chess.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Seventh_Seal",
+   "caption": "The Seventh Seal (1957): the knight's game against Death.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/69/Seventhsealposter.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Seventhsealposter.jpg"
+  }
+ ],
  "penrose-triangle": [
   {
    "kind": "img",
@@ -302,21 +351,27 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://mcescher.com/",
-   "caption": "The official archive. All Escher prints are in copyright — reproduce nothing, study the deadpan technical register that makes them land."
+   "caption": "The official archive. All Escher prints are in copyright — reproduce nothing, study the deadpan technical register that makes them land.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/33/Study_of_Regular_Division_of_the_Plane_with_Reptiles.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Study_of_Regular_Division_of_the_Plane_with_Reptiles.jpg"
   }
  ],
  "relativity-escher": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Relativity_(M._C._Escher)",
-   "caption": "1953, in copyright. Three gravities sharing one architecture — nothing in it is locally impossible."
+   "caption": "1953, in copyright. Three gravities sharing one architecture — nothing in it is locally impossible.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a3/Escher%27s_Relativity.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Escher's_Relativity.jpg"
   }
  ],
  "print-gallery": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Print_Gallery_(M._C._Escher)",
-   "caption": "1956, in copyright. The white patch at the centre is where Escher ran out of method; Lenstra's team filled it in 2003."
+   "caption": "1956, in copyright. The white patch at the centre is where Escher ran out of method; Lenstra's team filled it in 2003.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/02/Print_Gallery_by_M._C._Escher.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Print_Gallery_by_M._C._Escher.jpg"
   },
   {
    "kind": "img",
@@ -366,7 +421,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Bedlam_in_Goliath",
-   "caption": "The Bedlam in Goliath (2008). Cover in copyright. A simulacrum sitting inside a record about a channel with nothing at the far end."
+   "caption": "The Bedlam in Goliath (2008). Cover in copyright. A simulacrum sitting inside a record about a channel with nothing at the far end.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Bedlam_in_Goliath_%28The_Mars_Volta_album_-_cover_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Bedlam_in_Goliath_(The_Mars_Volta_album_-_cover_art).jpg"
   }
  ],
  "shannon-entropy": [
@@ -466,8 +523,35 @@ window.SWNS.visuals = {
   }
  ],
  "empty-vessels": [],
- "autechre": [],
- "math-rock": [],
+ "autechre": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Gantz_Graf",
+   "caption": "Gantz Graf (2002): Alex Rutterford's video, an object that rebuilds itself to the rhythm.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a6/AutechreGantzGraf.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:AutechreGantzGraf.png"
+  },
+  {
+   "kind": "img",
+   "file": "autechre-2.jpg",
+   "caption": "Autechre live: the room kept dark, the performers barely there.",
+   "credit": "Kowarisuki",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Autechre_SeOne.jpg",
+   "source": "File:Autechre SeOne.jpg"
+  }
+ ],
+ "math-rock": [
+  {
+   "kind": "img",
+   "file": "math-rock-1.jpg",
+   "caption": "Battles live: the loop pedal as a fourth player, the pulse hidden in plain sight.",
+   "credit": "Stuart Sevastos",
+   "license": "CC BY 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Battles_@_McCallum_Park_(5_2_2012)_(6971313879).jpg",
+   "source": "File:Battles @ McCallum Park (5 2 2012) (6971313879).jpg"
+  }
+ ],
  "voynich": [
   {
    "kind": "img",
@@ -503,7 +587,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Codex_Seraphinianus",
-   "caption": "Serafini, 1981, in copyright. The lesson is commitment to format: plate numbers, captions, an encyclopaedia all the way down."
+   "caption": "Serafini, 1981, in copyright. The lesson is commitment to format: plate numbers, captions, an encyclopaedia all the way down.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/0a/Codex-seraphinianus-2vol.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Codex-seraphinianus-2vol.jpg"
   }
  ],
  "enochian": [
@@ -561,7 +647,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Frances_the_Mute",
-   "caption": "2005, in copyright. A found diary, filtered through someone who is also gone — two removes from any author you could ask."
+   "caption": "2005, in copyright. A found diary, filtered through someone who is also gone — two removes from any author you could ask.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/06/Frances_the_Mute.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Frances_the_Mute.png"
   }
  ],
  "bedlam-ouija": [
@@ -588,8 +676,31 @@ window.SWNS.visuals = {
    "h": 371
   }
  ],
- "aphex-twin": [],
- "boards-of-canada": [],
+ "aphex-twin": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Windowlicker",
+   "caption": "Windowlicker: the spiral hidden in the B-side, visible only in a spectrogram.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/3/38/Windowlickerspiral.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Windowlickerspiral.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Windowlicker",
+   "caption": "The Windowlicker single cover (1999).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9b/WAP105.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:WAP105.jpeg"
+  }
+ ],
+ "boards-of-canada": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Tomorrow%27s_Harvest",
+   "caption": "Tomorrow's Harvest (2013): a skyline washed out until it reads as a memory. The release was announced through coded records and number broadcasts.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c5/Tomorrow%27s_Harvest_CD_cover.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tomorrow's_Harvest_CD_cover.png"
+  }
+ ],
  "sacred-geometry": [
   {
    "kind": "img",
@@ -707,14 +818,18 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Lateralus_(song)",
-   "caption": "2001, in copyright. Verse syllables step 1,1,2,3,5,8,5,3 — inaudible as arithmetic, audible as inevitability."
+   "caption": "2001, in copyright. Verse syllables step 1,1,2,3,5,8,5,3 — inaudible as arithmetic, audible as inevitability.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/56/Tool_lateralus.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_lateralus.png"
   }
  ],
  "alex-grey": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Alex_Grey",
-   "caption": "In copyright. Everything self-luminous, so nothing casts — a sustained shadowless visual world, built on dissection-level drawing."
+   "caption": "In copyright. Everything self-luminous, so nothing casts — a sustained shadowless visual world, built on dissection-level drawing.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alex_Grey_Painting_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Alex_Grey_Painting_1.jpg"
   }
  ],
  "tree-of-life": [
@@ -743,7 +858,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Neon_Genesis_Evangelion",
-   "caption": "1995, in copyright. The Tree of Life in the opening titles and on Gendo's ceiling — chosen partly because it looked exotic, and it works anyway."
+   "caption": "1995, in copyright. The Tree of Life in the opening titles and on Gendo's ceiling — chosen partly because it looked exotic, and it works anyway.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/72/Evangelion_retouched.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_retouched.png"
   }
  ],
  "as-above-so-below": [
@@ -860,12 +977,24 @@ window.SWNS.visuals = {
    "source": "File:Ouroboros 1.jpg"
   }
  ],
- "treadwells": [],
+ "treadwells": [
+  {
+   "kind": "img",
+   "file": "treadwells-1.jpg",
+   "caption": "Treadwell's, Store Street, Bloomsbury: an ordinary shopfront for occult history.",
+   "credit": "Free Man",
+   "license": "CC BY-SA 2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Treadwell%27s_Bookshop,_Store_Street,_Bloomsbury_-_geograph.org.uk_-_7906958.jpg",
+   "source": "File:Treadwell's Bookshop, Store Street, Bloomsbury - geograph.org.uk - 7906958.jpg"
+  }
+ ],
  "truth-is-out-there": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_X-Files",
-   "caption": "In copyright. The structure to steal: the truth asserted to be elsewhere, whole, and withheld."
+   "caption": "In copyright. The structure to steal: the truth asserted to be elsewhere, whole, and withheld.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_X-Files_original_title_screen.webp?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_X-Files_original_title_screen.webp"
   }
  ],
  "trust-no-one": [
@@ -883,7 +1012,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/10,000_Days",
-   "caption": "2006, in copyright. The screen as the cave wall, and the viewer choosing to stay seated."
+   "caption": "2006, in copyright. The screen as the cave wall, and the viewer choosing to stay seated.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f8/10000Days.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:10000Days.jpg"
   }
  ],
  "schism": [],
@@ -891,7 +1022,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/%C3%86nima",
-   "caption": "1996, in copyright. Apocalypse as wish fulfilment: one cleansing event that resolves everything."
+   "caption": "1996, in copyright. Apocalypse as wish fulfilment: one cleansing event that resolves everything.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/2/2f/Aenima.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aenima.jpg"
   }
  ],
  "third-eye": [
@@ -909,7 +1042,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Neon_Genesis_Evangelion",
-   "caption": "In copyright. Numbered black monoliths, lit from nowhere, casting nothing — a hidden hand with no body."
+   "caption": "In copyright. Numbered black monoliths, lit from nowhere, casting nothing — a hidden hand with no body.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/72/Evangelion_retouched.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_retouched.png"
   }
  ],
  "apophenia": [
@@ -980,14 +1115,18 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Ad_Reinhardt",
-   "caption": "Ad Reinhardt's black paintings: near-black squares with a faint cross that appears as your eyes adjust."
+   "caption": "Ad Reinhardt's black paintings: near-black squares with a faint cross that appears as your eyes adjust.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/95/Ad_Reinhardt.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Ad_Reinhardt.jpg"
   }
  ],
  "kara-walker": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Kara_Walker",
-   "caption": "Cut-paper silhouettes at room scale. Study how much an outline alone can carry, and the scale."
+   "caption": "Cut-paper silhouettes at room scale. Study how much an outline alone can carry, and the scale.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/fc/Kara_Walker_-_%27The_Means_to_an_End--A_Shadow_Drama_in_Five_Acts%27%2C_etching_and_aquatint%2C_5_panels%2C_1995%2C_HAA.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Kara_Walker_-_'The_Means_to_an_End--A_Shadow_Drama_in_Five_Acts'%2C_etching_and_aquatint%2C_5_panels%2C_1995%2C_HAA.JPG"
   }
  ],
  "isotype": [
@@ -1003,24 +1142,39 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Gerd_Arntz",
-   "caption": "Gerd Arntz's pictograms: flat linocut silhouettes of workers, factories and ships."
+   "caption": "Gerd Arntz's pictograms: flat linocut silhouettes of workers, factories and ships.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg/960px-Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg"
   }
  ],
  "judd-stacks": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Donald_Judd",
-   "caption": "Judd's stacks: identical boxes cantilevered from the wall, standing on nothing."
+   "caption": "Judd's stacks: identical boxes cantilevered from the wall, standing on nothing.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Donald_Judd_Untitled_Adelaide_MRD_01.jpg/960px-Donald_Judd_Untitled_Adelaide_MRD_01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Donald_Judd_Untitled_Adelaide_MRD_01.jpg"
   }
  ],
  "monolith": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Monolith_(Space_Odyssey)",
-   "caption": "The monolith, 1 : 4 : 9. Stills are in copyright: note the lighting and how it sits in every scene."
+   "caption": "The monolith, 1 : 4 : 9. Stills are in copyright: note the lighting and how it sits in every scene.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/ENS_2001_Monolith_below.jpg/960px-ENS_2001_Monolith_below.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:ENS_2001_Monolith_below.jpg"
   }
  ],
  "madi": [
+  {
+   "kind": "img",
+   "file": "madi-1.jpg",
+   "caption": "Arte Madí at the Salon des Réalités Nouvelles, Paris: the cut-out frames on the wall.",
+   "credit": "Unknown photographerUnknown photographer",
+   "license": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Arte_Mad%C3%AD_en_el_Salon_de_R%C3%A9alit%C3%A9s_Nouvelles.jpg",
+   "source": "File:Arte Madí en el Salon de Réalités Nouvelles.jpg"
+  },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Mad%C3%AD",
@@ -1031,47 +1185,61 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Yves_Klein",
-   "caption": "Klein's immaterial zones: the receipt, and the gold thrown into the Seine."
+   "caption": "Klein's immaterial zones: the receipt, and the gold thrown into the Seine.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/63/Le_Vide.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Le_Vide.jpg"
   }
  ],
  "boggs": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/J._S._G._Boggs",
-   "caption": "Boggs' hand-drawn notes, spent at face value. The receipt and change were the work."
+   "caption": "Boggs' hand-drawn notes, spent at face value. The receipt and change were the work.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/82/JSG_Boggs.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:JSG_Boggs.jpg"
   }
  ],
  "klf-burn": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/K_Foundation_Burn_a_Million_Quid",
-   "caption": "£1 million in £50 notes, burned on Jura in 1994."
+   "caption": "£1 million in £50 notes, burned on Jura in 1994.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e2/K_Foundation_Burn_a_Million_Quid_Guardian_advert.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:KF-yburn.jpg"
   }
  ],
  "protect-and-survive": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Protect_and_Survive",
-   "caption": "Protect and Survive (1980): flat, calm graphics for the end of the world."
+   "caption": "Protect and Survive (1980): flat, calm graphics for the end of the world.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/de/ProtectAndSurvive.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:ProtectAndSurvive.jpg"
   },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/When_the_Wind_Blows_(comics)",
-   "caption": "Raymond Briggs' answer: a couple who follow the leaflet exactly."
+   "caption": "Raymond Briggs' answer: a couple who follow the leaflet exactly.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/79/WhenTheWindBlowsBriggs.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:WhenTheWindBlowsBriggs.jpg"
   }
  ],
  "wannacry": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/WannaCry_ransomware_attack",
-   "caption": "The WannaCry ransom window (2017): countdown, bitcoin address, files still on the disk. Screenshot is non-free; look it up."
+   "caption": "The WannaCry ransom window (2017): countdown, bitcoin address, files still on the disk. Screenshot is non-free; look it up.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/18/Wana_Decrypt0r_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Wana_Decrypt0r_screenshot.png"
   }
  ],
  "trevor-paglen": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Trevor_Paglen",
-   "caption": "Paglen's photographs of cables, data centres and secret satellites: the cloud's body."
+   "caption": "Paglen's photographs of cables, data centres and secret satellites: the cloud's body.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/National_Security_Agency%2C_2013.jpg/960px-National_Security_Agency%2C_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:National_Security_Agency%2C_2013.jpg"
   }
  ],
  "cv-dazzle": [
@@ -1083,7 +1251,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Hito_Steyerl",
-   "caption": "Hito Steyerl, How Not to Be Seen (2013), shot on aerial calibration targets."
+   "caption": "Hito Steyerl, How Not to Be Seen (2013), shot on aerial calibration targets.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Future_Affairs_Berlin_2019_-_%E2%80%9EDigital_Revolution_Resetting_Global_Power_Politics%3F%E2%80%9C_%2847959578672%29.jpg/960px-Future_Affairs_Berlin_2019_-_%E2%80%9EDigital_Revolution_Resetting_Global_Power_Politics%3F%E2%80%9C_%2847959578672%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Future_Affairs_Berlin_2019_-_%E2%80%9EDigital_Revolution_Resetting_Global_Power_Politics%3F%E2%80%9C_(47959578672).jpg"
   }
  ],
  "field-lines": [
@@ -1101,14 +1271,18 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Syro",
-   "caption": "Syro (2014): the fold-out list of every cost of the pressing. Read it as a document."
+   "caption": "Syro (2014): the fold-out list of every cost of the pressing. Read it as a document.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/99/Aphex_twin_syro.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aphex_twin_syro.jpg"
   }
  ],
  "aphex-logo": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Selected_Ambient_Works_85%E2%80%9392",
-   "caption": "Selected Ambient Works 85-92: the logo is the whole cover."
+   "caption": "Selected Ambient Works 85-92: the logo is the whole cover.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/82/Selected_Ambient_Works_85-92.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Selected_Ambient_Works_85-92.png"
   }
  ],
  "trojan-horse": [
@@ -1124,7 +1298,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Relationship_of_Command",
-   "caption": "At The Drive-In, Relationship of Command (2000): Damon Locks' horse."
+   "caption": "At The Drive-In, Relationship of Command (2000): Damon Locks' horse.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/4/46/At_the_Drive-In_-_Relationship_of_Command_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:At_the_Drive-In_-_Relationship_of_Command_cover.jpg"
   }
  ],
  "tranquility-base": [
@@ -1140,14 +1316,18 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Tranquility_Base_Hotel_%26_Casino",
-   "caption": "Arctic Monkeys (2018): the cardboard hotel on the tape machine."
+   "caption": "Arctic Monkeys (2018): the cardboard hotel on the tape machine.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/38/Arctic_Monkeys_%E2%80%93_Tranquility_Base_Hotel_%26_Casino.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Arctic_Monkeys_%E2%80%93_Tranquility_Base_Hotel_%26_Casino.png"
   }
  ],
  "korn-swing": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Korn_(album)",
-   "caption": "Korn (1994): the swing, and the shadow of a man who is not in the picture."
+   "caption": "Korn (1994): the swing, and the shadow of a man who is not in the picture.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/16/Korn-Korn.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Korn-Korn.jpg"
   }
  ],
  "red-meter": [
@@ -1163,57 +1343,75 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Red_(King_Crimson_album)",
-   "caption": "King Crimson, Red (1974)."
+   "caption": "King Crimson, Red (1974).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/6c/Red%2C_King_Crimson.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Red%2C_King_Crimson.jpg"
   }
  ],
  "donwood": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/OK_Computer",
-   "caption": "OK Computer (1997): safety pictograms half erased under white."
+   "caption": "OK Computer (1997): safety pictograms half erased under white.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/b/ba/Radioheadokcomputer.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Radioheadokcomputer.png"
   },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Kid_A",
-   "caption": "Kid A (2000): icy mountains painted on a computer, red sky."
+   "caption": "Kid A (2000): icy mountains painted on a computer, red sky.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/02/Radioheadkida.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Radioheadkida.png"
   }
  ],
  "nin-halo": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Downward_Spiral",
-   "caption": "The Downward Spiral (1994): Russell Mills' painting of plaster, paint and bandage."
+   "caption": "The Downward Spiral (1994): Russell Mills' painting of plaster, paint and bandage.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3b/Official_Album_Cover_of_%22The_Downward_Spiral%22_by_Nine_Inch_Nails.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Official_Album_Cover_of_%22The_Downward_Spiral%22_by_Nine_Inch_Nails.png"
   }
  ],
  "thorgerson": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/De-Loused_in_the_Comatorium",
-   "caption": "De-Loused in the Comatorium (2003), Storm Thorgerson."
+   "caption": "De-Loused in the Comatorium (2003), Storm Thorgerson.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/2/29/De-Loused_in_the_Comatorium.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:De-Loused_in_the_Comatorium.jpeg"
   },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Frances_the_Mute",
-   "caption": "Frances the Mute (2005), Storm Thorgerson."
+   "caption": "Frances the Mute (2005), Storm Thorgerson.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/06/Frances_the_Mute.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Frances_the_Mute.png"
   }
  ],
  "ratm-covers": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/The_Battle_of_Los_Angeles",
-   "caption": "The Battle of Los Angeles (1999): the stencil figure."
+   "url": "https://en.wikipedia.org/wiki/The_Battle_of_Los_Angeles_(album)",
+   "caption": "The Battle of Los Angeles (1999): the stencil figure.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/51/RAtM-BattleofLosAngeles.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:RAtM-BattleofLosAngeles.jpeg"
   },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Renegades_(Rage_Against_the_Machine_album)",
-   "caption": "Renegades (2000): the borrowed Pegasus."
+   "caption": "Renegades (2000): the borrowed Pegasus.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Rage_Against_the_Machine_-_Renegades_cover.svg/960px-Rage_Against_the_Machine_-_Renegades_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Rage_Against_the_Machine_-_Renegades_cover.svg"
   }
  ],
  "paranoid-blur": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Paranoid_(album)",
-   "caption": "Paranoid (1970): the blurred warrior shot for War Pigs."
+   "caption": "Paranoid (1970): the blurred warrior shot for War Pigs.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/64/Black_Sabbath_-_Paranoid.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Black_Sabbath_-_Paranoid.jpg"
   }
  ],
  "odelay-dog": [
@@ -1229,19 +1427,25 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Odelay",
-   "caption": "Beck, Odelay (1996)."
+   "caption": "Beck, Odelay (1996).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f4/Odelay.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Odelay.jpg"
   }
  ],
  "one-shape-covers": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Xx_(album)",
-   "caption": "The xx, xx (2009): a white X on black."
+   "url": "https://en.wikipedia.org/wiki/Xx_(The_xx_album)",
+   "caption": "The xx, xx (2009): a white X on black.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Xx_album_cover.svg/960px-Xx_album_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Xx_album_cover.svg"
   },
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/White_Pony",
-   "caption": "Deftones, White Pony (2000): one small figure on a plain ground."
+   "caption": "Deftones, White Pony (2000): one small figure on a plain ground.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/16/Deftones_-_White_Pony-greycoverart.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Deftones_-_White_Pony-greycoverart.jpg"
   }
  ],
  "slipknot-barcode": [
@@ -1257,7 +1461,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Slipknot_(album)",
-   "caption": "Slipknot (1999): masks, numbers and the barcode."
+   "caption": "Slipknot (1999): masks, numbers and the barcode.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/4/44/Slipknot_-_Slipknot2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Slipknot_-_Slipknot2.jpg"
   }
  ],
  "shape-of-punk": [
@@ -1269,42 +1475,54 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Shape_of_Jazz_to_Come",
-   "caption": "Ornette Coleman, The Shape of Jazz to Come (1959), where the title came from."
+   "caption": "Ornette Coleman, The Shape of Jazz to Come (1959), where the title came from.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c9/ShapeOfJazzToCome.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:ShapeOfJazzToCome.jpg"
   }
  ],
  "fontana": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Lucio_Fontana",
-   "caption": "Fontana's Concetti spaziali: one slash, black gauze behind it."
+   "caption": "Fontana's Concetti spaziali: one slash, black gauze behind it.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Spatial_Concept_%27Waiting%27%2C_cut_canvas_by_Lucio_Fontana%2C_Tate_Modern.JPG/960px-Spatial_Concept_%27Waiting%27%2C_cut_canvas_by_Lucio_Fontana%2C_Tate_Modern.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Spatial_Concept_'Waiting'%2C_cut_canvas_by_Lucio_Fontana%2C_Tate_Modern.JPG"
   }
  ],
  "de-chirico": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Giorgio_de_Chirico",
-   "caption": "Mystery and Melancholy of a Street (1914): the girl, the hoop and the shadow of someone we never see."
+   "caption": "Mystery and Melancholy of a Street (1914): the girl, the hoop and the shadow of someone we never see.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/De_Chirico%27s_Love_Song.jpg/960px-De_Chirico%27s_Love_Song.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:De_Chirico's_Love_Song.jpg"
   }
  ],
  "reutersvard": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Oscar_Reutersv%C3%A4rd",
-   "caption": "Reutersvärd's 1934 triangle of cubes, drawn flat in isometric projection."
+   "caption": "Reutersvärd's 1934 triangle of cubes, drawn flat in isometric projection.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Oscar_Reutersv%C3%A4rd_1986.png/960px-Oscar_Reutersv%C3%A4rd_1986.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Oscar_Reutersv%C3%A4rd_1986.png"
   }
  ],
  "schotter": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Georg_Nees",
-   "caption": "Georg Nees, Schotter: the plotter drawing. Compare it with the sketch of the method below."
+   "caption": "Georg Nees, Schotter: the plotter drawing. Compare it with the sketch of the method below.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG/960px-Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG"
   }
  ],
  "vera-molnar": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Vera_Moln%C3%A1r",
-   "caption": "Molnár's grids with a measured amount of disorder."
+   "caption": "Molnár's grids with a measured amount of disorder.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Vera_Moln%C3%A1r_%281996%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Vera_Moln%C3%A1r_(1996).png"
   }
  ],
  "dazzle": [
@@ -1331,21 +1549,27 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Ryoji_Ikeda",
-   "caption": "Ikeda's test pattern installations: a room made only of data."
+   "caption": "Ikeda's test pattern installations: a room made only of data.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg/960px-Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg"
   }
  ],
  "xul-solar": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Xul_Solar",
-   "caption": "Xul Solar, the Buenos Aires painter of invented scripts and his own chess. The watercolours are in copyright: look at the scripts and the ladders."
+   "caption": "Xul Solar, the Buenos Aires painter of invented scripts and his own chess. The watercolours are in copyright: look at the scripts and the ladders.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e4/Xul_Solar%2C_Entierro%2C_1915.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Xul_Solar%2C_Entierro%2C_1915.jpeg"
   }
  ],
  "sol-lewitt": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Sol_LeWitt",
-   "caption": "A LeWitt wall drawing and its instruction side by side: the work is the program."
+   "caption": "A LeWitt wall drawing and its instruction side by side: the work is the program.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/70/Untitled_--lithograph--_by_--Sol_LeWitt--%2C_1992.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Untitled_--lithograph--_by_--Sol_LeWitt--%2C_1992.jpg"
   }
  ],
  "dee-mirror": [
@@ -1374,7 +1598,9 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Treachery_of_Images",
-   "caption": "Magritte, 1929: \"Ceci n'est pas une pipe\"."
+   "caption": "Magritte, 1929: \"Ceci n'est pas une pipe\".",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:MagrittePipe.jpg"
   }
  ]
 };

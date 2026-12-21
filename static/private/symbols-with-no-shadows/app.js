@@ -280,6 +280,13 @@
           '</a><figcaption>' + esc(v.caption) +
           '<span class="cred">' + esc(v.credit) + ' · ' + esc(v.license) + '</span>' +
           '</figcaption></figure>');
+      } else if (v.thumb) {
+        h.push('<figure class="viz viz-remote">' +
+          '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" title="Open the reference">' +
+          '<img src="' + esc(v.thumb) + '" alt="' + esc(v.caption) + '" loading="lazy" referrerpolicy="no-referrer">' +
+          '</a><figcaption>' + esc(v.caption) +
+          '<span class="cred">In copyright — shown from Wikipedia, not stored here</span>' +
+          '</figcaption></figure>');
       } else {
         h.push('<a class="viz viz-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
           '<span class="vl-mark">↗</span>' +
