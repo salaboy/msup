@@ -8,19 +8,21 @@
 
 ## Story
 
-They are raising cathedrals in the fields: windowless, humming, lit all
-night. Nobody asks who will pray in them.
+Cathedrals are rising in the fields: windowless, humming, lit all night.
+Every stone is bought with a promise signed in a name that belongs to no one.
 
-Every stone is bought with a promise, and every promise is signed in a name
-that belongs to no one, a small house built beside the great one so the great
-one never has to carry the weight.
+To keep things running, someone has to keep bringing new people in. Promises
+cast no shadow, but the collector keeps his ledger, and he is expected any
+time now.
 
-The machines inside will grow old in a few winters. The promise will still be
-young.
+Lines cut in the December 2026 revision, kept here in case they come back:
 
-Paper weighs nothing, so it casts no shadow. But one figure in this story
-always comes. He keeps his ledger and he knows the date. He is already
-walking, and he is expected any time now.
+- Nobody asks who will pray in them.
+- …a small house built beside the great one so the great one never has to
+  carry the weight.
+- The machines inside will grow old in a few winters. The promise will still
+  be young.
+- He knows the date. He is already walking.
 
 ## The news
 

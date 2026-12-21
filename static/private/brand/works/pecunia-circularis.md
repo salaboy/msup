@@ -8,19 +8,21 @@
 
 ## Story
 
-A coin is passed from hand to hand around a table where everyone is a guest
-and no one is the host. Each hand that holds it counts it as its own.
+A coin passes from hand to hand around a table. Everyone is a guest at this
+table, but no one is the host. The coin keeps changing hands, but no new
+shadow falls on the wall.
 
-It goes round once, and the room grows richer. It goes round again, and the
-room grows richer still, though nothing new has come in through the door.
+The guests start to ask: when the music stops, whose hand will be holding the
+coin?
 
-Somewhere, a house is being built for a mind that hasn't arrived yet, and it
-is paid for with the same coin.
+Lines cut in the December 2026 revision, kept here in case they come back:
 
-Look at the wall behind the table. There is no shadow there. A circle with
-nothing inside it has nothing to throw on the wall.
-
-When the music stops, whose hand was holding it?
+- Each hand that holds it counts it as its own.
+- It goes round once, and the room grows richer. It goes round again, and the
+  room grows richer still, though nothing new has come in through the door.
+- Somewhere, a house is being built for a mind that hasn't arrived yet, and it
+  is paid for with the same coin.
+- A circle with nothing inside it has nothing to throw on the wall.
 
 ## The news
 

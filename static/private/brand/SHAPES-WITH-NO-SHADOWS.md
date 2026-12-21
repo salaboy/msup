@@ -47,23 +47,24 @@ shadow in the title.
 Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure and
 `inventory/COLLECTION-DESCRIPTION-TEMPLATE.md` for the tiers.
 
-### Tagline (draft)
+### Tagline (approved)
 
-> Huge things with nothing solid behind them cast no shadow.
+> We can build huge things with no substance. They cast no shadows.
 
-### Statement (draft, Tier 2, short)
+### Statement (approved, Tier 2, short)
 
 > Only matter casts a shadow.
 >
-> Some things look enormous and have nothing solid behind them yet. They fill
-> the news, move fortunes and change the light in the room. But look at the
-> wall: there is no shadow.
+> We build huge stories, theories and symbols with our minds. They fill the
+> news, move fortunes and change the light in the room. But look around you,
+> look at the walls: there are no shadows.
 >
-> Each work is one of those shapes: flat, black, shadowless, and named in
-> Latin, as if all of this had happened before.
+> Each work pushes these stories and symbols to the front, against a chaotic
+> background that distracts us from what matters. Their names are in a dead
+> language, a reminder that this has happened before.
 >
-> Tomorrow has not cast its shadow yet. Until it does, no one can say which of
-> these shapes are real. Keep an eye out there, keep watching the wall.
+> Tomorrow has not cast its shadows yet. Until it does, no one can say which
+> stories are real. Keep an eye out, keep watching the walls.
 
 Still to write:
 
