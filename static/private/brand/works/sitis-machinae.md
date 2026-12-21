@@ -8,18 +8,26 @@
 
 ## Story
 
-There is a thirst that doesn't live in a body. It sits in long, low rooms at
-the edge of town and drinks the river, and it is never full.
+There is a thirst that doesn't have a body. It drinks from the river that we
+never care about.
 
-It breathes out heat that has to be cooled. The cooling is water, and the
-water was yours.
+A group of people decides who can drink, and from where. They keep
+redirecting the flow.
 
-At night the windows next door grow dimmer, and the letters that arrive at the
-end of the month grow longer. High above, an eye in orbit watches a haze rise
-over a city on a great river, where engines were left running in the open.
+Our bodies are thirsty.
 
-We call it a cloud, as if it were weather, as if it weighed nothing and drank
-nothing. The work gives it a body, and the body is thirsty.
+Lines cut in the December 2026 revision, kept here in case they come back:
+
+- It sits in long, low rooms at the edge of town and drinks the river, and it
+  is never full.
+- It breathes out heat that has to be cooled. The cooling is water, and the
+  water was yours.
+- At night the windows next door grow dimmer, and the letters that arrive at
+  the end of the month grow longer.
+- High above, an eye in orbit watches a haze rise over a city on a great
+  river, where engines were left running in the open.
+- We call it a cloud, as if it were weather, as if it weighed nothing and
+  drank nothing. The work gives it a body, and the body is thirsty.
 
 ## The news
 
@@ -50,7 +58,19 @@ nothing. The work gives it a body, and the body is thirsty.
   [Data centres account for 23% of electricity usage](https://www.rte.ie/news/business/2026/0707/1582175-cso-data-centre-energy-figures/),
   RTÉ, citing the CSO (Jul 2026)
 
-## Lyric options (choose one)
+## Lyric
+
+System of a Down, "Aerials", from *Toxicity* (2001). Chosen in the December
+2026 revision. Shown on the website after the story.
+
+> "Life is a waterfall / We drink from the river, then we turn around and put up our walls"
+
+The halls drink the river, then wall themselves off from the town. The walls
+echo the collection statement ("look at the walls"). Also considered from the
+same song: "Aerials in the sky" (the cloud we imagine overhead).
+Lyrics checked against [Genius](https://genius.com/System-of-a-down-aerials-lyrics).
+
+## Lyric options (not used)
 
 More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
 
