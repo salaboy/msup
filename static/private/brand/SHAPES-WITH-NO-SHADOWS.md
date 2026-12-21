@@ -55,9 +55,9 @@ Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure a
 
 > Only matter casts a shadow.
 >
-> We build huge stories, theories and symbols with our minds. They fill the
-> news, move fortunes and change the light in the room. But look around you,
-> look at the walls: there are no shadows.
+> We collectively create our own beliefs. By repetition, we make them feel
+> real. They fill the news, move fortunes and change the light in the room.
+> But look around you, look at the walls: there are no shadows.
 >
 > Each work pushes these stories and symbols to the front, against a chaotic
 > background that distracts us from what matters. Their names are in a dead
