@@ -136,9 +136,19 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "A familiar face looks into the camera and says something it never said. Before every vote these faces multiply, and by the time anyone checks, they have already been believed.",
-            "A made-up face has no body behind it, so it casts no shadow. What is left to believe, when seeing is no longer evidence?"
-          ]
+            "A familiar face looks into the camera and tells us the story we want to hear. A made-up face has no body behind it, so it casts no shadow.",
+            "What is left to believe, when seeing is no longer evidence?"
+          ],
+          "quote": {
+            "lines": [
+              "Disembodied voices deepen my suspicious tendencies",
+              "Conversations we've never had"
+            ],
+            "artist": "Tool",
+            "song": "Culling Voices",
+            "album": "Fear Inoculum",
+            "year": 2019
+          }
         },
         {
           "title": "Aurum Chartaceum",
