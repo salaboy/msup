@@ -84,9 +84,20 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "Nothing has been taken. Your letters, photographs and plans are all still there. You just can't open them any more. Far away, someone holds the only key and has written a price on it.",
-            "A key that is only a price casts no shadow. What do you own, when what you own can be locked from the other side of the world?"
-          ]
+            "Look around your room. Nothing is missing, but nothing works on its own anymore. Far away, someone holds the keys to unlock things that you depend on and has put a price on them.",
+            "If everything you own requires a key to unlock it, you own nothing."
+          ],
+          "quote": {
+            "lines": [
+              "I know the first three numbers, I'm in",
+              "When you come out",
+              "Your shit is gone"
+            ],
+            "artist": "Death Grips",
+            "song": "Hacker",
+            "album": "The Money Store",
+            "year": 2012
+          }
         },
         {
           "title": "Sitis Machinae",
