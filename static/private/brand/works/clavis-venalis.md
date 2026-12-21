@@ -8,19 +8,23 @@
 
 ## Story
 
-Nothing has been taken. Your letters, your photographs and your plans are
-all still there, exactly where you left them. You just can't open them any
-more.
+Look around your room. Nothing is missing, but nothing works on its own
+anymore. Far away, someone holds the keys to unlock things that you depend on
+and has put a price on them.
 
-Far away, someone holds the only key and has written a price on it. The key
-has no metal and no weight. It exists only as a number.
+If everything you own requires a key to unlock it, you own nothing.
 
-The lights go out in a shop, then in a hospital, then in a factory where
-nothing moves for weeks. One winter morning a door is kicked in and a few of
-the locksmiths are caught. Most of them are not.
+Lines cut in the December 2026 revision, kept here in case they come back:
 
-A key that is only a price casts no shadow. What do you own, when what you own
-can be locked from the other side of the world?
+- Nothing has been taken. Your letters, your photographs and your plans are
+  all still there, exactly where you left them. You just can't open them any
+  more.
+- The key has no metal and no weight. It exists only as a number.
+- The lights go out in a shop, then in a hospital, then in a factory where
+  nothing moves for weeks. One winter morning a door is kicked in and a few of
+  the locksmiths are caught. Most of them are not.
+- A key that is only a price casts no shadow. What do you own, when what you
+  own can be locked from the other side of the world?
 
 ## The news
 
@@ -55,7 +59,19 @@ can be locked from the other side of the world?
   [Crypto Ransomware: 2026 Crypto Crime Report](https://www.chainalysis.com/blog/crypto-ransomware-2026/),
   Chainalysis (Feb 2026)
 
-## Lyric options (choose one)
+## Lyric
+
+Death Grips, "Hacker", from *The Money Store* (2012). Chosen in the December
+2026 revision. Shown on the website after the story.
+
+> "I know the first three numbers, I'm in / When you come out / Your shit is gone"
+
+The attacker gets past the lock with only part of the secret, and when you come
+back your own things are out of reach. "I'm in your area" was left out on
+purpose: it adds a location the story doesn't need.
+Lyrics checked against [Genius](https://genius.com/Death-grips-hacker-lyrics).
+
+## Lyric options (not used)
 
 More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
 
@@ -96,8 +112,7 @@ of them.
 1. **An idea to explain to a guest:** asymmetric encryption. Locking takes
    one key and unlocking needs the other, so the attacker only has to hold one
    number.
-2. **A reference from his world:** the lyric you choose above. "Climbing Up the
-   Walls" is the closest fit.
+2. **A reference from his world:** Death Grips, "Hacker".
 3. **Left unresolved:** if you pay for the key, do you own your files again,
    or are you renting them?
 
