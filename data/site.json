@@ -241,9 +241,19 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "Inside every screen, motor and quiet engine there is a pinch of earth with a difficult name, and most of it comes from one place. That place has said: not yet. The pause has a date on it, and the date keeps moving.",
-            "A deadline casts no shadow until it arrives. What do we build on ground that can be switched off?"
-          ]
+            "When you depend on someone else to survive, there is a power struggle.",
+            "Like rare earth metals, a deadline casts a long shadow."
+          ],
+          "quote": {
+            "lines": [
+              "I see problems down the line",
+              "I know they're not mine"
+            ],
+            "artist": "José González",
+            "song": "Down the Line",
+            "album": "In Our Nature",
+            "year": 2007
+          }
         }
       ]
     },
