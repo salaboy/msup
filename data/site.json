@@ -215,9 +215,20 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "A coin was made of a secret, a number so long no one could ever guess it. The secret was the vault. Then a careful voice said machines had learned something about secrets, and in three days a third of the value was gone.",
-            "A coin with no metal casts no shadow. What is it worth on the day the secret might not be one?"
-          ]
+            "A vault built on a secret too hard to decipher. Only trust gave it value.",
+            "Then new machines became good at guessing secrets. There is no value left in a coin that lost all trust."
+          ],
+          "quote": {
+            "lines": [
+              "Man came to pick the lock",
+              "Empty the vault",
+              "And leave no trace"
+            ],
+            "artist": "Death Grips",
+            "song": "Blackjack",
+            "album": "The Money Store",
+            "year": 2012
+          }
         },
         {
           "title": "Terra Suspensa",
