@@ -1581,9 +1581,9 @@ class Site:
         )
         self.render_page(
             "signal/index.html", signal,
-            title="Get the signal first — %s" % self.cfg["title"],
-            description="New works by %s, the stories behind them and the hidden lyrics, "
-                        "by email before Instagram." % self.cfg["title"],
+            title="Newsletter — %s" % self.cfg["title"],
+            description="New artworks, events and random giveaways from %s, "
+                        "once a month by email." % self.cfg["title"],
             signup=False,
         )
 
