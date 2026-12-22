@@ -68,8 +68,9 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## Shape (open)
 
-- A closed box, flat and black, the size of a three-day kit. No lid line, no
-  handle and no shadow on the wall behind it.
+- A flat black box with a battery terminal on one side: the emergency kit
+  drawn as a battery. Being ready means being kept charged. No shadow, so
+  you can't tell how big it is.
 
 ## Sound (open)
 

@@ -69,8 +69,9 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## Shape (open)
 
-- A coin seen edge-on, so thin it is almost a line, flat and black, with no
-  shadow. Its face, when it turns, is made of noise.
+- A flat black coin with a thin inner rim, cracked by a geometric Z line that
+  runs through the rim and the face. Still in one piece, but it can no longer
+  hold: the secret has been guessed. No shadow.
 
 ## Sound (open)
 
