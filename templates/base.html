@@ -25,6 +25,7 @@ $nav_html
 <main id="main" tabindex="-1">
 $main_html
 </main>
+$signup_html
 $footer_html
 <script>
 /* Etsy images are hotlinked. If a listing is ever deleted its image 404s, so
@@ -47,6 +48,19 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
+});
+
+/* Until the newsletter backend exists the signup form sends nothing: say
+   thanks, point to the DM, and count the intent in analytics. */
+document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (!form.hasAttribute('data-pending')) return;
+  e.preventDefault();
+  var status = form.querySelector('.signup-status');
+  if (status) status.hidden = false;
+  form.querySelector('.signup-row').hidden = true;
+  form.querySelector('.fine-print').hidden = true;
+  if (window.gtag) gtag('event', 'newsletter_signup_intent');
 });
 </script>
 </body>

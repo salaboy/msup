@@ -16,6 +16,9 @@ Pages: **Home** (hero, "As seen in", one band per series, the short bio),
 one page per **series** in the menu, **About** (the long bio, studio
 photos, and a "Let's connect" section with a photo and one "DM me on Instagram"
 button). `/contact/` redirects to that section.
+**`/signal/`** is the newsletter page, the one the Instagram bio should link
+to, and every other page ends with the same signup band above the footer. The
+copy is in `templates/partials/signup.html`.
 `/works/` is an unlisted archive of everything on Etsy: it is not in the menu
 or the sitemap, and it is marked `noindex`.
 
@@ -25,6 +28,7 @@ or the sitemap, and it is marked `noindex`.
 |---|---|
 | `tagline` | The value line under your name. Keep it the same as on Instagram. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
+| `newsletter_action` | Where the email signup posts (`name="email"`, POST). Unset for now: the form sends nothing, thanks the visitor, points them to the Instagram DM and logs a `newsletter_signup_intent` event in Analytics. |
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
 | `home.photo`, `about.photos[]`, `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |

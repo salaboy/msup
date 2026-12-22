@@ -514,6 +514,10 @@ class Site:
         # directly, one tap fewer than the profile.
         self.dm_url = external_url(cfg.get("instagram_dm_url"), "instagram_dm_url") \
             or cfg["instagram_url"]
+        # Where the email signup posts. Unset until a backend exists: the form
+        # then has no name on its input (nothing to send) and the page script
+        # answers the submit itself with a pointer to the DM.
+        self.newsletter_action = external_url(cfg.get("newsletter_action"), "newsletter_action")
         # The artist's own photos and a press row. All optional, so a cfg
         # without them still builds — the page just leaves the slot out.
         home = cfg.get("home") or {}
@@ -570,12 +574,28 @@ class Site:
             instagram_url=esc(self.cfg["instagram_url"]),
         )
 
+    def signup(self, rel, page=False):
+        """The email signup: a band above the footer on every page, and the
+        body of /signal/, the page the Instagram bio links to."""
+        live = bool(self.newsletter_action)
+        return template("partials/signup.html").safe_substitute(
+            suffix="-page" if page else "",
+            signup_class=" signup-page" if page else "",
+            heading="h1" if page else "h2",
+            form_action=esc(self.newsletter_action if live else rel + "signal/"),
+            form_method="post" if live else "get",
+            name_attr=' name="email"' if live else "",
+            pending_attr="" if live else " data-pending",
+            dm_url=esc(self.dm_url),
+        )
+
     def inquire_button(self, label="Inquire on Instagram", cls="button"):
         return '<a class="%s" href="%s" rel="noopener">%s</a>' % (cls, esc(self.dm_url), esc(label))
 
     def render_page(self, out_path, main_html, title, description,
                     og_type="website", og_image=None, head_extra_html="",
-                    active=None, changefreq="monthly", in_sitemap=True):
+                    active=None, changefreq="monthly", in_sitemap=True,
+                    signup=True):
         rel = rel_prefix(out_path)
         url_path = out_path[: -len("index.html")] if out_path.endswith("index.html") else out_path
         canonical = urllib.parse.urljoin(self.base_url, url_path)
@@ -596,6 +616,7 @@ class Site:
             analytics_html=self.analytics_html,
             nav_html=self.nav(rel, active),
             footer_html=self.footer(rel),
+            signup_html=self.signup(rel) if signup else "",
             main_html=main_html,
         )
         self.write(out_path, page)
@@ -1547,6 +1568,23 @@ class Site:
             description="About %s (%s), artist and software engineer based in London."
                         % (self.cfg["title"], self.cfg["author"]),
             active="about/", changefreq="yearly",
+        )
+
+        # The newsletter landing page: the link in the Instagram bio. It is the
+        # signup itself, so it skips the band above the footer.
+        series = next((c for c in self.collections if c.get("in_nav")), None)
+        signal = template("signal.html").safe_substitute(
+            rel="../",
+            signup_html=self.signup("../", page=True),
+            series_html='<a href="../%s">%s</a>' % (esc(series["path"]), esc(series["title"]))
+                        if series else "the current series",
+        )
+        self.render_page(
+            "signal/index.html", signal,
+            title="Get the signal first — %s" % self.cfg["title"],
+            description="New works by %s, the stories behind them and the hidden lyrics, "
+                        "by email before Instagram." % self.cfg["title"],
+            signup=False,
         )
 
         # Contact was merged into About; keep the old URL working for links
