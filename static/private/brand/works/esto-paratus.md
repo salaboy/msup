@@ -1,6 +1,6 @@
 # 7 · Esto Paratus
 
-*Be ready* · the news: the UK government's "Be Ready" campaign · status: proposed · shape: not started · sound: not started · text: to refine
+*Be ready* · the news: the UK government's "Be Ready" campaign · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "Three days. For what, they didn't say."
 
@@ -8,20 +8,11 @@
 
 ## Story
 
-A leaflet comes through the door. It is polite. It asks you to keep water for
-three days, a torch, a radio you wind by hand, some tins, a little cash.
+You should be prepared. You don't know what for. It's only a government
+initiative, a recommendation, but it is easy to become a doomsday enthusiast.
 
-It doesn't say what for. Storms, perhaps. The lights going out. Something in
-the wires. The list is careful never to name the thing it is getting you
-ready for.
-
-So people buy torches, four times as many as the week before, put them in a
-cupboard and close the door. Now there is a box in the house, full and
-waiting.
-
-The box is real. What it waits for is not here yet. It has no shape, so it
-casts no shadow. Three days is a long time to listen to a radio you wound
-yourself.
+The radio, the batteries and a box that casts no shadow, so you don't really
+know how big it is.
 
 ## The news
 
@@ -53,47 +44,25 @@ Robert Dyas; poverty campaigners and low-income households.
   [UK Emergency Stockpile Advice: Sales Surge, 'Tone Deaf' Row](https://informedclearly.com/en/politics/67342/uk-emergency-stockpile-advice-sales-surge),
   Informed, Clearly (Dec 2026)
 
-## Lyric options (choose one)
+## Lyric
 
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+Arcade Fire, "The Suburbs", from *The Suburbs* (2010). Chosen in the December
+2026 revision. Shown on the website after the story.
 
-Three lines from Daniel's musicians that touch the topic sideways. Quote only
-the line, always with the song and album.
+> "By the time the first bombs fell / We were already bored"
 
-### Option A · Radiohead, "2 + 2 = 5"
-
-From *Hail to the Thief* (2003) · [song](https://en.wikipedia.org/wiki/2_%2B_2_%3D_5_(song))
-
-> "I'll lay down the tracks / Sandbag and hide"
-
-A song named after Orwell's slogan, about staying home while the world goes
-wrong outside. It is the leaflet's advice sung back as a fear.
-
-### Option B · Radiohead, "No Surprises"
-
-From *OK Computer* (1997) · [song](https://en.wikipedia.org/wiki/No_Surprises)
-
-> "No alarms and no surprises"
-
-What every household wants, and exactly what the box in the cupboard is there
-to make sure of. The song sounds like a lullaby and isn't one.
-
-### Option C · Tool, "Ænema"
-
-From *Ænima* (1996) · [song](https://en.wikipedia.org/wiki/%C3%86nema)
-
-> "Learn to swim"
-
-Tool's whole song is about people waiting for a disaster. Its answer is three
-words long, which is about as long as the government's advice.
+The box waits in the cupboard so long that the threat stops feeling real.
+Earlier in the verse: "You always seemed so sure / That one day we'd be
+fighting in a suburban war". The song line starts with "But", left out here.
+Lyrics checked against [Genius](https://genius.com/Arcade-fire-the-suburbs-lyrics).
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 
 1. **An idea to explain to a guest:** the 72-hour rule. Three days is roughly
    how long it takes to restore services after most disruptions, which is why
    countries across Europe chose it.
-2. **A reference from his world:** the lyric you choose above. "2 + 2 = 5" is
-   the closest fit.
+2. **A reference from his world:** Arcade Fire, "The Suburbs" (above).
 3. **Left unresolved:** a campaign that prepares you for something it
    won't name. Does it make you calmer, or does it give you the fear first?
 
