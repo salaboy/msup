@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
 <rect width="600" height="750" fill="#eeeeec"/>
-<rect x="225.0" y="158.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="198.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="239.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="279.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="320.2" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="360.8" width="150.0" height="30.0" fill="#111"/><rect x="225.0" y="401.2" width="150.0" height="30.0" fill="#111"/>
+<rect x="120.0" y="132" width="360" height="38" fill="#111"/><rect x="145.0" y="180" width="310" height="38" fill="#111"/><rect x="170.0" y="228" width="260" height="38" fill="#111"/><rect x="195.0" y="276" width="210" height="38" fill="#111"/><rect x="220.0" y="324" width="160" height="38" fill="#111"/><rect x="245.0" y="372" width="110" height="38" fill="#111"/><rect x="270.0" y="420" width="60" height="38" fill="#111"/>
 <text x="300" y="590" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" fill="#333">Exactor Debitorum MMXXVII</text>
 <text x="300" y="630" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" letter-spacing="3" fill="#888">PLACEHOLDER 02/09</text>
 </svg>
