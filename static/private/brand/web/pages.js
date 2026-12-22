@@ -16,7 +16,8 @@
     'AVATAR.md':                   { page: 'avatar.html',     section: 'avatar' },
     'RECORDS.md':                  { page: 'avatar.html',     section: 'records' },
     'SHAPES-WITH-NO-SHADOWS.md':   { page: 'collection.html', section: 'collection' },
-    'COLLECTIONS.md':              { page: 'collection.html', section: 'how-to' }
+    'COLLECTIONS.md':              { page: 'collection.html', section: 'how-to' },
+    'PROGRESS.md':                 { page: 'progress.html',   section: 'progress' }
   };
 
   var here = location.pathname.split('/').pop() || 'index.html';
@@ -54,6 +55,11 @@
   function rewrite(href) {
     if (!href || /^(https?:|mailto:|#)/.test(href)) return { href: href };
     href = resolve(href);
+    // Course material (ABL/) is paid content and is never published: cite it, don't link it.
+    if (/^(?:\.\.\/)+ABL\//.test(href)) {
+      try { href = decodeURI(href); } catch (e) {}
+      return { repo: href };
+    }
     var w = href.match(/^(?:\.\/)?works\/([a-z0-9-]+)\.md(#.*)?$/);
     if (w) return { href: 'work.html?w=' + w[1] + (w[2] || '') };
     if (/\.(m4a|mp3|wav|ogg)$/i.test(href)) return { audio: href };
@@ -101,6 +107,32 @@
       }).join('');
   }
 
+  // Pages with <body data-progress> count the task-list boxes under each h2
+  // and show done/total next to the heading, plus a total under the h1.
+  function progress() {
+    if (!document.body.hasAttribute('data-progress')) return;
+    function bar(done, total) {
+      var pct = total ? Math.round(done * 100 / total) : 0;
+      return '<span class="prog"><span class="bar"><i style="width:' + pct + '%"></i></span>' +
+        done + '/' + total + '</span>';
+    }
+    var all = 0, allDone = 0;
+    [].forEach.call(document.querySelectorAll('#content h2'), function (h) {
+      var done = 0, total = 0;
+      for (var el = h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling) {
+        [].forEach.call(el.querySelectorAll('input[type=checkbox]'), function (c) {
+          total++; if (c.checked) done++;
+        });
+      }
+      if (!total) return;
+      all += total; allDone += done;
+      h.insertAdjacentHTML('beforeend', ' ' + bar(done, total));
+    });
+    var h1 = document.querySelector('#content h1');
+    if (h1 && all) h1.insertAdjacentHTML('afterend',
+      '<p class="prog-total">' + bar(allDone, all) + ' tasks done</p>');
+  }
+
   function load(name) {
     return fetch(name, { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
@@ -130,6 +162,7 @@
           esc(img.getAttribute('data-src')) + '</code></span></div>';
       });
     });
+    progress();
     toc();
     var h1 = document.querySelector('#content h1');
     if (h1 && document.body.hasAttribute('data-work')) document.title = h1.textContent + ' · ∑ ∞! private';

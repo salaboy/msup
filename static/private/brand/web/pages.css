@@ -67,3 +67,9 @@ figure.img img{max-width:320px;width:100%;border-radius:10px;border:1px solid va
 .audio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:4px 0}
 .audio .lbl{min-width:14em}
 .audio audio{height:32px;max-width:100%}
+
+.prog{display:inline-flex;align-items:center;gap:8px;font:12px/1 var(--mono);color:var(--ink3);vertical-align:middle;margin-left:6px}
+.prog .bar{display:inline-block;width:70px;height:5px;background:var(--panel2);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--acc)}
+.prog-total .prog{margin-left:0;font-size:13px;color:var(--ink2)}
+.prog-total .bar{width:160px}

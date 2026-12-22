@@ -11,6 +11,7 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 | [Bio](bio.html) | Long bio, website short bio, Instagram bio, brand prism | `brand/BIO.md`, `brand/BRAND-PRISM.md` |
 | [Avatar](avatar.html) | Daniel: who every caption and work is for, plus extra references | `brand/AVATAR.md` |
 | [Alignment](alignment.html) | Open conflicts between brand, collection and avatar, checks for new copy, pending website changes | `brand/ALIGNMENT.md`, `brand/WEBSITE.md` |
+| [Progress](progress.html) | ABL course checklist: gaps for the website, the collection and Daniel, with what's done | `brand/PROGRESS.md` |
 
 ## Collections
 

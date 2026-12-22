@@ -11,6 +11,7 @@
     ['bio.html', 'Bio'],
     ['avatar.html', 'Avatar'],
     ['alignment.html', 'Alignment'],
+    ['progress.html', 'Progress'],
     ['collection.html', 'Collection'],
     ['../symbols-calendar/', 'Calendar'],
     ['../symbols-with-no-shadows/', 'Dictionary']
