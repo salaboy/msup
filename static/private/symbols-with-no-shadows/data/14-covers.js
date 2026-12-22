@@ -147,6 +147,27 @@ window.SWNS.terms.push(
   ],
   related: ['steganography', 'static-snow', 'glitch'] },
 
+{ id: 'rob-sheridan', label: 'Rob Sheridan, With Teeth', group: 'covers', kind: 'figure',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l6', 'l4', 'l3'],
+  use: ['about', 'dm', 'email'],
+  gloss: 'NIN\'s art director: the blocky pixel glitch of With Teeth (2005), built by hand from low-res scientific graphs.',
+  notes:
+    'Sheridan made the Nine Inch Nails artwork for most of the band\'s run (verify the years). For With Teeth (2005) he says the blocky digital glitching in the logo and across the artwork was a manual process with custom masks, not raw data corruption. Low-res medical and scientific images were sources and sometimes went into the art. The pixel font was one he made from text in scientific graph data found online, gel electrophoresis supplied textures, and the thin digital lines were drawn by hand, shrunk until they turned into pixels, and cleaned up pixel by pixel. Roy Bennett then built the tour\'s LED "teeth" screens from the same look.\n\n' +
+    'This matters for the collection: the With Teeth look is already science dressed as glitch. Pixel glitch plus formulas, on its own, will read as NIN. To be ours it needs what Sheridan did not do: one held error instead of a whole corrupted surface, paint instead of Photoshop, and a formula that can be checked.\n\n' +
+    'NIN is in Daniel\'s extra references (see nin-halo). In copyright: look, do not copy.',
+  tie: 'The glitch Daniel already knows from the shelf, and the proof that "science + glitch" is taken unless the formula itself carries the message.',
+  phrases: [
+    { text: 'a controlled glitch, drawn by hand and shrunk to pixels', source: 'own, after Sheridan' }
+  ],
+  refs: [
+    { label: 'Rob Sheridan', url: 'https://en.wikipedia.org/wiki/Rob_Sheridan' },
+    { label: 'With Teeth', url: 'https://en.wikipedia.org/wiki/With_Teeth' },
+    { label: 'Rob Sheridan on making the With Teeth artwork (thread, 2020)', url: 'https://threadreaderapp.com/thread/1257007886141517825.html' },
+    { label: 'Rob Sheridan, With Teeth portfolio', url: 'https://rob-sheridan.com/nine-inch-nails/with-teeth/3/thumbs' }
+  ],
+  related: ['nin-halo', 'glitch', 'ryoji-ikeda', 'donwood'] },
+
 { id: 'thorgerson', label: 'Storm Thorgerson', group: 'covers', kind: 'figure',
   tier: 'deep', priority: 0, status: 'todo',
   lines: ['l5', 'l4'],

@@ -1552,6 +1552,24 @@ window.SWNS.visuals = {
    "caption": "Ikeda's test pattern installations: a room made only of data.",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg/960px-Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Transmediale-2010-Ryoji_Ikeda-Data-Tron-1.jpg"
+  },
+  {
+   "kind": "img",
+   "file": "ryoji-ikeda-2.jpg",
+   "caption": "dataverse, Almine Rech, Brussels: thousands of computed trajectories, white on black, filling a wall.",
+   "credit": "9yz",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Ryoji_Ikeda_dataverse_exhibition.jpg",
+   "source": "File:Ryoji Ikeda dataverse exhibition.jpg"
+  },
+  {
+   "kind": "img",
+   "file": "ryoji-ikeda-3.jpg",
+   "caption": "data.tron, transmediale 2010: a wall of digits, every pixel calculated. The look that pixels plus maths gets compared to, a total system with no single clue.",
+   "credit": "Shervinafshar",
+   "license": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Transmediale-2010-Ryoji_Ikeda-Data-Tron-2.jpg",
+   "source": "File:Transmediale-2010-Ryoji Ikeda-Data-Tron-2.jpg"
   }
  ],
  "xul-solar": [
@@ -1601,6 +1619,39 @@ window.SWNS.visuals = {
    "caption": "Magritte, 1929: \"Ceci n'est pas une pipe\".",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:MagrittePipe.jpg"
+  }
+ ],
+ "rob-sheridan": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/With_Teeth",
+   "caption": "With Teeth (2005): the pixel glitch drawn by hand with masks, a font taken from scientific graphs.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e0/Nine_Inch_Nails_-_With_Teeth.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_With_Teeth.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Rob_Sheridan",
+   "caption": "Sheridan on stage with How to Destroy Angels, Coachella 2013, in front of an LED curtain. For the With Teeth series itself, see his portfolio in the refs.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/How_To_Destroy_Angels_-_Coachella_2013.jpg/960px-How_To_Destroy_Angels_-_Coachella_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:How_To_Destroy_Angels_-_Coachella_2013.jpg"
+  }
+ ],
+ "taher-jaoui": [
+  {
+   "kind": "link",
+   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer",
+   "caption": "The Hidden Layer: chalk formulas and # grids buried under gestural paint. Maths as texture, not as message."
+  },
+  {
+   "kind": "link",
+   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops",
+   "caption": "Infinite Loops: the black panel bottom centre reads like a painted-over blackboard."
+  },
+  {
+   "kind": "link",
+   "url": "https://www.taherjaoui.com",
+   "caption": "Official site. Compare the titles (Reality Is Scripted, Ghost Protocol) with the brand's vocabulary."
   }
  ]
 };

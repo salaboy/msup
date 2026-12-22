@@ -215,6 +215,20 @@ a:hover{color:#c3d4f4}
 .viz-plate svg{width:100%;height:auto;display:block;background:#0b0b10;color:#aeb4c6}
 .vizrow.one .viz-plate svg{max-height:210px}
 
+/* ---------- record covers from the shelf ---------- */
+.shelf-h{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:-8px 0 8px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.rec{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;display:flex;flex-direction:column}
+.rec a{display:block;line-height:0}
+.rec img,.rec .noart{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#07070a}
+.rec .noart{display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;
+  font:11px/1.35 var(--mono);color:var(--ink3);text-align:center;line-height:1.35}
+.rec figcaption{padding:7px 9px 8px;font:11px/1.42 var(--sans);color:var(--ink2);flex:1}
+.rec figcaption b{display:block;color:var(--ink);font-weight:600}
+.rec figcaption i{display:block;font-style:normal;color:var(--ink3);margin-bottom:4px}
+@media (max-width:700px){ .shelf{grid-template-columns:1fr 1fr} }
+
 /* ---------- combine tab ---------- */
 #combine{flex:1;min-width:0;padding:26px 28px 90px;max-width:1080px}
 #combine[hidden]{display:none}
@@ -484,6 +498,7 @@ a:hover{color:#c3d4f4}
 <script src="data/09-visuals.js"></script>
 <script src="data/10-plates.js"></script>
 <script src="data/11-combos.js"></script>
+<script src="data/16-shelf.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

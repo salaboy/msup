@@ -116,14 +116,41 @@ window.SWNS.terms.push(
   notes:
     'Ikeda\'s installations (test pattern, data.tron, datamatics) turn data streams into black-and-white patterns and clicks synchronised to the frame. They feel like standing inside the signal itself. He has shown at large scale in London more than once.\n\n' +
     'He is a reference Daniel may already know from gigs and festivals, and a clear one for the signal line: a room made only of information, with no picture in it.\n\n' +
+    'He is also the artist who already owns "pixels plus mathematics". In data.tron every pixel is calculated from mathematical principles. the transcendental (π) runs the digits of π. With mathematicians he made V≠L (Le Laboratoire, Paris, 2008), and the irreducible from it prints a number of 1,452,384 digits across ten panels (Museum of Contemporary Art Tokyo, +/- [the infinite between 0 and 1], 2009). An earlier performance piece is called formula (verify the year). Any work that pairs a pixel grid with real mathematics will be read against his first.\n\n' +
+    'What he does not do: paint by hand, use colour, glitch, or hide a message for one viewer to solve. His maths is shown as a total system, never as a clue. That is the gap.\n\n' +
     'In copyright: look, do not copy.',
+  tie: 'The nearest neighbour for pixels plus formulas. His data fills the whole room; the collection hides one formula and leaves it unsolved.',
   phrases: [
-    { text: 'standing inside the data', source: 'own' }
+    { text: 'standing inside the data', source: 'own' },
+    { text: 'the infinite between 0 and 1', source: 'Ryoji Ikeda, exhibition title, MOT Tokyo 2009' }
   ],
   refs: [
-    { label: 'Ryoji Ikeda', url: 'https://en.wikipedia.org/wiki/Ryoji_Ikeda' }
+    { label: 'Ryoji Ikeda', url: 'https://en.wikipedia.org/wiki/Ryoji_Ikeda' },
+    { label: 'Ryoji Ikeda, official site', url: 'https://www.ryojiikeda.com' },
+    { label: '+/- [the infinite between 0 and 1], works (MOT Tokyo)', url: 'https://www.mot-art-museum.jp/ryojiikeda/ja/works/' }
   ],
-  related: ['static-snow', 'digital-rain', 'autechre', 'slipknot-barcode'] },
+  related: ['static-snow', 'digital-rain', 'autechre', 'slipknot-barcode', 'rob-sheridan', 'taher-jaoui'] },
+
+{ id: 'taher-jaoui', label: 'Taher Jaoui', group: 'cipher', kind: 'figure',
+  tier: 'deep', priority: 0, status: 'todo',
+  lines: ['l7', 'l3'],
+  use: ['about', 'email'],
+  gloss: 'Tunisian-born software engineer turned self-taught painter in Brussels: gestural abstract canvases with formulas scribbled into the layers.',
+  notes:
+    'Jaoui studied computer science and engineering in France and started painting around 2013. The canvases are large and loose, close to CoBrA and Basquiat: oil, enamel, spray paint and charcoal in a grid of bright blocks, faces and scrawls. Equations, crosses and # grids appear half-buried under the paint, like a blackboard that was painted over (The Hidden Layer, Infinite Loops). Titles lean on code and simulation: Reality Is Scripted, Ghost Protocol, The Door Behind Reality. Represented by Guy Hepner, New York, among others.\n\n' +
+    'He is the closest match to this brand\'s story rather than its look: engineer turned artist, maths hidden in the paint, a simulation vocabulary. The press around him also mentions "digital glitches", but the paintings show none: no pixels, no hard edges, no readable formula.\n\n' +
+    'So the lesson is about the text, not the image. Avoid his framing ("the rational mind beneath the gesture", "engineer turned painter" as the headline). Keep the difference sharp: his formulas are texture you are not meant to read; here the formula is real, checkable, and points at one story.\n\n' +
+    'In copyright: look, do not copy. Images and dates come from his galleries; verify before quoting.',
+  tie: 'The same engineer-to-artist story with the opposite use of maths: his equations dissolve into the paint, ours are the hidden message.',
+  phrases: [
+    { text: 'a formula you are meant to solve, not to admire', source: 'own, against Jaoui' }
+  ],
+  refs: [
+    { label: 'Taher Jaoui, official site', url: 'https://www.taherjaoui.com' },
+    { label: 'Taher Jaoui, Guy Hepner', url: 'https://guyhepner.com/taher-jaoui/taher-jaoui-paintings' },
+    { label: 'Taher Jaoui: Engineer Turned Abstract Painter (Guy Hepner, Oct 2026)', url: 'https://guyhepner.com/news/taher-jaoui-engineer-turned-abstract-painter-chaos-order' }
+  ],
+  related: ['ryoji-ikeda', 'asemic-writing', 'fontana', 'steganography'] },
 
 { id: 'xul-solar', label: 'Xul Solar', group: 'cipher', kind: 'figure',
   tier: 'deep', priority: 0, status: 'todo',

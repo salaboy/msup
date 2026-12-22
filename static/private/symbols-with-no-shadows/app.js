@@ -260,6 +260,27 @@
     return out.join('');
   }
 
+  /* Records from Daniel's shelf related to the term. Covers are hotlinked. */
+  function renderShelf(t) {
+    var rs = (S.shelf && S.shelf[t.id]) || [];
+    if (!rs.length) return '';
+    var h = ['<h4 class="shelf-h">From the shelf</h4><div class="shelf">'];
+    rs.forEach(function (r) {
+      var art = r.cover
+        ? '<img src="' + esc(r.cover) + '" alt="' + esc(r.artist + ' — ' + r.title) + '" loading="lazy" referrerpolicy="no-referrer">'
+        : '<span class="noart">' + esc(r.title) + '</span>';
+      h.push('<figure class="rec">' +
+        '<a href="' + esc(r.discogs || '#') + '" target="_blank" rel="noopener" title="Open on Discogs">' + art + '</a>' +
+        '<figcaption><b>' + esc(r.title) + '</b><i>' + esc(r.artist) + ' · ' + r.year + '</i>' + esc(r.why) +
+        '<span class="cred">' + (r.cover ? 'Cover in copyright — loaded from ' +
+          (/wikipedia/.test(r.coverFrom || '') ? 'Wikipedia' : /apple\.com/.test(r.coverFrom || '') ? 'the iTunes Store' : 'the Cover Art Archive') + ', not stored here'
+          : 'No cover found') + '</span>' +
+        '</figcaption></figure>');
+    });
+    h.push('</div>');
+    return h.join('');
+  }
+
   function visualsFor(id) {
     return (S.visuals && S.visuals[id]) || [];
   }
@@ -340,6 +361,7 @@
     h.push('<div class="pan-body">');
     h.push(renderTieback(t, g.color));
     h.push(renderVisuals(t));
+    h.push(renderShelf(t));
     t.notes.split('\n\n').forEach(function (p) { h.push('<p>' + esc(p) + '</p>'); });
 
     if ((t.phrases || []).length) {
