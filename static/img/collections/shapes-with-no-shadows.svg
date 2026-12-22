@@ -8,5 +8,5 @@
 <g transform="translate(71.01,301.01) scale(0.4133)"><polygon points="210.0,252.0 390.0,252.0 438.0,348.0 162.0,348.0" fill="#e8e2d0"/><polygon points="195.2,228.0 404.8,228.0 476.8,372.0 123.2,372.0" fill="none" stroke="#e8e2d0" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 22"/></g>
 <polygon points="313.3,391.9 407.6,391.9 407.6,412.6 416.7,412.6 416.7,437.4 407.6,437.4 407.6,458.1 313.3,458.1" fill="#e8e2d0"/>
 <g transform="translate(411.01,301.01) scale(0.4133)"><circle cx="300" cy="300" r="140" fill="#e8e2d0"/><circle cx="300" cy="300" r="116" fill="none" stroke="#0d0d12" stroke-width="11"/><polyline points="300,140 300,190 268,250 332,350 300,410 300,460" fill="none" stroke="#0d0d12" stroke-width="15" stroke-linejoin="miter" stroke-linecap="square"/></g>
-<path d="M672.8,378.5 V428.1 A32.2,32.2 0 0 0 737.2,428.1 V378.5" fill="none" stroke="#e8e2d0" stroke-width="22.3"/><rect x="660.6" y="392.1" width="24.3" height="3.1" fill="#0d0d12"/><rect x="725.1" y="392.1" width="24.3" height="3.1" fill="#0d0d12"/>
+<g transform="translate(606.00,326.00) scale(0.33)"><polygon points="200,150 400,150 300,300 400,450 200,450 300,300" fill="#e8e2d0"/><rect x="180" y="130" width="240" height="16" fill="#e8e2d0"/><rect x="180" y="454" width="240" height="16" fill="#e8e2d0"/></g>
 </svg>
