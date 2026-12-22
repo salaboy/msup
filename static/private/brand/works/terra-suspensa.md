@@ -61,8 +61,9 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## Shape (open)
 
-- A horseshoe magnet, flat and black, with no shadow. The space between its
-  poles is where the field would be, and it is empty.
+- An hourglass, flat and black, with no shadow: the deadline. Deadlines come
+  back again and again to say how critical things are, and whoever controls
+  the supply sets the clock.
 
 ## Sound (open)
 
