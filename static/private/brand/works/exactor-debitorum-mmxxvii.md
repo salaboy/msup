@@ -61,10 +61,10 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## Shape (open)
 
-- A tall stack, like a server rack or a ledger column, flat and black, with no
-  shadow under it. It looks heavy but stands on nothing.
-- Hide *MMXXVII* in the stack, for example in the rack units or as a
-  count.
+- An upside-down pyramid of seven flat black bars, each one wider than the one
+  below, resting on a single small block, with no shadow. Promises stacked on
+  promises; the whole weight depends on new people at the bottom. Seven
+  layers for the VII in MMXXVII. Placeholder drawn in December 2026.
 
 ## Sound (open)
 

@@ -75,8 +75,9 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 ## Shape (open)
 
 - A single gold bar drawn as a flat black trapezoid, the standard ingot
-  profile, with no shadow on the wall behind it. The stamp on its face is
-  blank.
+  profile, with no shadow, surrounded by a dotted outline of itself: the line
+  you cut along, the shape on the paper. The gold and the claim to it, never
+  quite the same thing. Placeholder drawn in December 2026.
 
 ## Sound (open)
 
