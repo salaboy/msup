@@ -85,7 +85,7 @@ sources and the open notes. Edit `brand/works/<work>.md`.
 | 5 | [Facies Ficta](works/facies-ficta.md) — *The made-up face* | Deepfakes in the 2026 elections | the Kremlin's Operation Overload, Grok on X, Denmark's parliament | proposed | refined | "The face is real. It was never filmed." |
 | 6 | [Aurum Chartaceum](works/aurum-chartaceum.md) — *Paper gold* | The price of gold and the central banks buying it | the central banks of China, Poland, South Korea, the Netherlands and Australia; the Bank of England | proposed | refined | "The gold never moves. Only its name does." |
 | 7 | [Esto Paratus](works/esto-paratus.md) — *Be ready* | The UK government's "Be Ready" campaign | the Cabinet Office, Maplin, Robert Dyas, poverty campaigners | proposed | refined | "Three days. For what, they didn't say." |
-| 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | to refine | "A coin made of a secret. Someone may have learned it." |
+| 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | refined | "A coin made of a secret. Someone may have learned it." |
 | 9 | [Terra Suspensa](works/terra-suspensa.md) — *The suspended earth* | China's paused rare-earth export controls | China's Ministry of Commerce, Xi Jinping, Donald Trump, Scott Bessent | proposed | to refine | "The ground under your phone is on pause until January." |
 
 ## Ideas
