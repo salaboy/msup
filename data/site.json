@@ -322,12 +322,7 @@
       "height": 1000
     }
   },
-  "press": [
-    {
-      "name": "The Holy Art",
-      "logo": "img/press/the-holy-art.png"
-    }
-  ],
+  "press": [],
   "about": {
     "photo": {
       "src": "img/placeholders/about-studio.svg",
