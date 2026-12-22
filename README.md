@@ -13,8 +13,8 @@ email address. Every inquiry goes to an Instagram DM
 the artworks' data comes from.
 
 Pages: **Home** (hero, "As seen in", one band per series, the short bio),
-one page per **series** in the menu, **About** (the long bio, studio
-photos, and a "Let's connect" section with a photo and one "DM me on Instagram"
+one page per **series** in the menu, **About** (the long bio with a studio
+photo beside it, and a "Let's connect" section with a photo and one "DM me on Instagram"
 button). `/contact/` redirects to that section.
 **`/signal/`** is the newsletter page, the one the Instagram bio should link
 to, and every other page ends with the same signup band above the footer. The
@@ -30,7 +30,7 @@ or the sitemap, and it is marked `noindex`.
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
 | `newsletter_action` | Where the email signup posts (`name="email"`, POST). Unset for now: the form sends nothing, thanks the visitor, points them to the Instagram DM and logs a `newsletter_signup_intent` event in Analytics. |
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
-| `home.photo`, `about.photos[]`, `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
+| `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
 
 The photos currently point at placeholders in `static/img/placeholders/`.

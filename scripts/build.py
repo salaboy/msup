@@ -523,8 +523,7 @@ class Site:
         home = cfg.get("home") or {}
         self.hero_photo = photo(home.get("photo"), "home photo")
         about = cfg.get("about") or {}
-        self.about_photos = [photo(p, "about photos[%d]" % i)
-                             for i, p in enumerate(about.get("photos") or [])]
+        self.about_photo = photo(about.get("photo"), "about photo")
         self.contact_photo = photo((cfg.get("contact") or {}).get("photo"), "contact photo")
         self.press = []
         for i, item in enumerate(cfg.get("press") or []):
@@ -1556,9 +1555,7 @@ class Site:
         about = template("about.html").safe_substitute(
             rel="../",
             about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
-            photos_html='<div class="about-photos">\n%s\n</div>' % "\n".join(
-                photo_html(p, "../", "about-photo") for p in self.about_photos
-            ) if self.about_photos else "",
+            about_photo_html=photo_html(self.about_photo, "../", "about-photo"),
             photo_html=photo_html(self.contact_photo, "../", "contact-photo"),
             inquire_html=self.inquire_button("DM me on Instagram"),
         )

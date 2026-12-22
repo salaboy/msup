@@ -329,20 +329,12 @@
     }
   ],
   "about": {
-    "photos": [
-      {
-        "src": "img/placeholders/about-studio.svg",
-        "alt": "Placeholder: painting in the studio.",
-        "width": 800,
-        "height": 1000
-      },
-      {
-        "src": "img/placeholders/about-movement.svg",
-        "alt": "Placeholder: at work, in movement.",
-        "width": 800,
-        "height": 1000
-      }
-    ]
+    "photo": {
+      "src": "img/placeholders/about-studio.svg",
+      "alt": "Placeholder: painting in the studio.",
+      "width": 800,
+      "height": 1000
+    }
   },
   "contact": {
     "photo": {
