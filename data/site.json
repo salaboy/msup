@@ -190,9 +190,19 @@
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
           "story": [
-            "A polite leaflet comes through the door: water for three days, a torch, a wind-up radio, some tins, a little cash. It never names the thing it is getting you ready for.",
-            "So there is a box in the house, full and waiting. The box is real. What it waits for has no shape yet, so it casts no shadow."
-          ]
+            "You should be prepared. You don't know what for. It's only a government initiative, a recommendation, but it is easy to become a doomsday enthusiast.",
+            "The radio, the batteries and a box that casts no shadow, so you don't really know how big it is."
+          ],
+          "quote": {
+            "lines": [
+              "By the time the first bombs fell",
+              "We were already bored"
+            ],
+            "artist": "Arcade Fire",
+            "song": "The Suburbs",
+            "album": "The Suburbs",
+            "year": 2010
+          }
         },
         {
           "title": "Nummus Fragilis",
