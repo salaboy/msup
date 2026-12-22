@@ -1,6 +1,6 @@
 # 9 · Terra Suspensa
 
-*The suspended earth* · the news: China's paused rare-earth export controls · status: proposed · shape: not started · sound: not started · text: to refine
+*The suspended earth* · the news: China's paused rare-earth export controls · status: proposed · shape: not started · sound: not started · text: refined (Dec 2026)
 
 > "The ground under your phone is on pause until January."
 
@@ -8,19 +8,9 @@
 
 ## Story
 
-Inside every screen, every motor and every quiet engine there is a pinch of
-earth with a difficult name. Most of it comes from one place, out of the
-ground and through hands that know how to separate it.
+When you depend on someone else to survive, there is a power struggle.
 
-That place has said: not yet. Then: not until January. Then: we'll see. The
-ground has been put on pause, the pause has a date on it, and the date keeps
-moving.
-
-Factories far away count what they have left. Nothing has stopped. Everything
-is waiting.
-
-A deadline casts no shadow until it arrives. What do we build on ground that
-can be switched off?
+Like rare earth metals, a deadline casts a long shadow.
 
 ## The news
 
@@ -47,47 +37,25 @@ downstream.
   [China rare-earth export controls, status at 13 Dec 2026](https://0523.tw/china-rare-earth-export-control?lang=en),
   0523.tw (13 Dec 2026)
 
-## Lyric options (choose one)
+## Lyric
 
-More candidates from the record collection, ranked by fit: [Lyrics index](../records/LYRICS.md).
+José González, "Down the Line", from *In Our Nature* (2007). Chosen in the
+December 2026 revision. Shown on the website after the story.
 
-Three lines from Daniel's musicians that touch the topic sideways. Quote only
-the line, always with the song and album.
+> "I see problems down the line / I know they're not mine"
 
-### Option A · Tool, "Right in Two"
-
-From *10,000 Days* (2006) · [song](https://en.wikipedia.org/wiki/Right_in_Two)
-
-> "Monkey killing monkey killing monkey / Over pieces of the ground"
-
-Two superpowers in a tug of war over a few tonnes of very particular dirt.
-
-### Option B · Radiohead, "Street Spirit (Fade Out)"
-
-From *The Bends* (1995) · [song](https://en.wikipedia.org/wiki/Street_Spirit_(Fade_Out))
-
-> "This machine will, will not communicate"
-
-Without the magnets, the motors stop and the screens go dark. The machine
-won't talk until the ground lets it.
-
-### Option C · Radiohead, "Sit Down. Stand Up."
-
-From *Hail to the Thief* (2003) · [song](https://en.wikipedia.org/wiki/Hail_to_the_Thief)
-
-> "We can wipe you out / Anytime"
-
-That is the quiet message of a pause with an end date. Sit down, stand up:
-the controls go on, off and on again.
+The trouble sits far down the supply line, in someone else's ground, until it
+isn't someone else's. Later in the song: "I see darkness down the line / I know
+it's not fine" and "Don't wash the dirt off of your hands".
+Lyrics checked against [Genius](https://genius.com/Jose-gonzalez-down-the-line-lyrics).
+Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 
 ## The Daniel test
 
 1. **An idea to explain to a guest:** rare earths aren't rare. They are hard
    to separate. The bottleneck is the know-how, and the know-how is the part
    that stays banned from export.
-2. **A reference from his world:** alchemy again. Separating one element from
-   its near-identical neighbours is the old art of purification, done with
-   solvents instead of fire.
+2. **A reference from his world:** José González, "Down the Line".
 3. **Left unresolved:** what happens on 10 January? The work premieres
    without knowing.
 
