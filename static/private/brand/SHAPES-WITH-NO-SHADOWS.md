@@ -1,6 +1,6 @@
-# shapes with no shadows — collection texts & ideas
+# shapes with no shadows — collection texts
 
-The working copy of the collection's texts, its works and the ideas still open.
+The working copy of the collection's texts and its works.
 Edit this file to refine them; the page updates on push.
 
 - **Title:** *shapes with no shadows*. Use this exact title everywhere: site,
@@ -44,8 +44,8 @@ shadow in the title.
 
 ## Collection texts
 
-Drafts for approval. Follow [COLLECTIONS.md](COLLECTIONS.md) for the structure and
-`inventory/COLLECTION-DESCRIPTION-TEMPLATE.md` for the tiers.
+Drafts for approval. Each work page has the structure and checklist to follow;
+`inventory/COLLECTION-DESCRIPTION-TEMPLATE.md` has the tiers.
 
 ### Tagline (approved)
 
@@ -71,8 +71,9 @@ Still to write:
 
 ## The works
 
-Every work is A1 (59.4 × 84.1 cm). Each work has its own page with its story,
-its news sources, its lyric and the Daniel test. **Text** tracks the December
+Every work is A1 (59.4 × 84.1 cm). Each work has its own page with the image
+live on the site, its story, its news sources, its lyric, the Daniel test, and
+the structure and checklist every work must pass. **Text** tracks the December
 2026 text revision: refined works keep only the live story and lyric, their
 sources and the open notes. Edit `brand/works/<work>.md`.
 
@@ -87,14 +88,3 @@ sources and the open notes. Edit `brand/works/<work>.md`.
 | 7 | [Esto Paratus](works/esto-paratus.md) — *Be ready* | The UK government's "Be Ready" campaign | the Cabinet Office, Maplin, Robert Dyas, poverty campaigners | proposed | refined | "Three days. For what, they didn't say." |
 | 8 | [Nummus Fragilis](works/nummus-fragilis.md) — *The fragile coin* | The bitcoin crash after the quantum warning | the NSA, CISA, Strategy | proposed | refined | "A coin made of a secret. Someone may have learned it." |
 | 9 | [Terra Suspensa](works/terra-suspensa.md) — *The suspended earth* | China's paused rare-earth export controls | China's Ministry of Commerce, Xi Jinping, Donald Trump, Scott Bessent | proposed | refined | "The ground under your phone is on pause until January." |
-
-## Ideas
-
-- **A shape grammar.** The circle (1), the stack (2), the padlock (3), the drop (4),
-  the face (5), the ingot (6), the box (7), the coin (8) and the magnet (9). One shape per kind of
-  nothing.
-- **The motto.** NIN's "I am just a shadow of a shadow of a shadow" ("Copy of
-  A", *Hesitation Marks*) could open the collection page as well as close
-  *Facies Ficta*.
-- **More news to watch:** tariffs, the
-  Artemis II flight, Ebola in eastern Congo, record heat in 2026.

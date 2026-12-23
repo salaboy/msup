@@ -26,8 +26,10 @@
     return u.replace(/[?#].*$/, '').replace(/\/index\.html$/, '/');
   }
   var path = norm(location.pathname);
-  // Work pages belong to the Collection tab, the OP-XY sheet to the Dictionary.
+  // Work pages belong to the Collection tab, Records to the Avatar tab, the
+  // OP-XY sheet to the Dictionary.
   if (/\/brand\/work\.html$/.test(path)) path = norm(new URL('collection.html', brand).pathname);
+  if (/\/brand\/records\.html$/.test(path)) path = norm(new URL('avatar.html', brand).pathname);
   if (/\/symbols-with-no-shadows\/[^/]+$/.test(path)) path = path.replace(/[^/]+$/, '');
 
   var html = '<a class="mark" href="' + new URL('index.html', brand).href + '">∑ ∞!</a>' +

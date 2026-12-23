@@ -1,4 +1,4 @@
-/* app.js — collection header, the term table, filters and the detail drawer. */
+/* app.js — the term table, filters and the detail drawer. */
 
 (function () {
   var S = window.SWNS;
@@ -15,7 +15,7 @@
   var GORDER = {};
   S.groups.forEach(function (g, i) { GORDER[g.id] = i; });
 
-  /* The thesis node is rendered as the page header, never as a table row. */
+  /* The thesis node is never a table row; the page header is static HTML. */
   var COLLECTION = 'collection';
   function listable(t) { return t.id !== COLLECTION; }
 
@@ -100,33 +100,6 @@
     });
   }
 
-  /* ---------- collection header ---------- */
-
-  function renderHeader() {
-    var c = byId[COLLECTION];
-    if (c) {
-      var paras = c.notes.split('\n\n');
-      /* The first two paragraphs are the description proper; anything after is
-       * working guidance (which words are reel-safe, and so on) and starts
-       * folded so the table stays above the fold. */
-      var lead = paras.slice(0, 2), rest = paras.slice(2);
-      var h = lead.map(function (p) { return '<p class="thesis">' + esc(p) + '</p>'; });
-      if (rest.length) {
-        h.push('<div id="thesis-rest" hidden>' +
-          rest.map(function (p) { return '<p class="thesis">' + esc(p) + '</p>'; }).join('') +
-          '</div>');
-        h.push('<button class="more" id="thesis-more" aria-expanded="false">' +
-          'show the rest of the description +</button>');
-      }
-      $('#thesis').innerHTML = h.join('');
-    }
-
-    $('#mechs').innerHTML = Object.keys(S.mechanisms).map(function (k) {
-      var m = S.mechanisms[k];
-      return '<div class="mech"><b>' + esc(m.label) + '</b><span>' + esc(m.text) + '</span></div>';
-    }).join('');
-  }
-
   /* ---------- filtering ---------- */
 
   function matches(t) {
@@ -163,8 +136,6 @@
     { key: 'group',  label: 'Group',      cls: 'c-group',  sort: true },
     { key: null,     label: 'Gloss',      cls: 'c-gloss',  sort: false },
     { key: null,     label: 'Supports',   cls: 'c-lines',  sort: false },
-    { key: null,     label: 'Use in',     cls: 'c-use',    sort: false },
-    { key: 'queue',  label: 'Queue',      cls: 'c-queue',  sort: true },
     { key: null,     label: 'References', cls: 'c-refs',   sort: false }
   ];
 
@@ -174,15 +145,6 @@
       var r = 0;
       if (k === 'term') r = a.label.localeCompare(b.label);
       else if (k === 'group') r = (GORDER[a.group] - GORDER[b.group]) || a.label.localeCompare(b.label);
-      else if (k === 'queue') {
-        /* Backlog (priority 0) always sorts last, in both directions — an
-         * unprioritised term has no position, rather than position zero. */
-        var ap = a.priority || Infinity, bp = b.priority || Infinity;
-        if (ap === Infinity && bp === Infinity) return a.label.localeCompare(b.label);
-        if (ap === Infinity) return 1;
-        if (bp === Infinity) return -1;
-        r = ap - bp;
-      }
       return r * d;
     });
   }
@@ -221,14 +183,6 @@
       h.push('<td class="c-lines">' + (t.lines || []).map(function (l) {
         return '<span class="mini-chip">' + esc(S.lines[l].label) + '</span>';
       }).join('') + '</td>');
-
-      h.push('<td class="c-use">' + (t.use || []).map(function (u) {
-        return '<span class="mini-chip">' + esc(S.uses[u]) + '</span>';
-      }).join('') + '</td>');
-
-      h.push('<td class="c-queue"><span class="refcount">' +
-        (t.priority ? '#' + t.priority : '—') +
-        (t.status === 'done' ? ' done' : '') + '</span></td>');
 
       /* Reference links are live: clicking one must open the source, not the
        * row, so the row handler skips clicks that land on an anchor. */
@@ -1149,19 +1103,6 @@
       var tab = e.target.closest('.tab');
       if (tab) { setTab(tab.dataset.tab); return; }
 
-      if (e.target.closest('#thesis-more')) {
-        var rest = $('#thesis-rest'), btn = $('#thesis-more');
-        rest.hidden = !rest.hidden;
-        /* Below 860px the same toggle reveals paragraph two onward and the
-         * mechanism cards, which are collapsed to keep the table reachable. */
-        document.body.classList.toggle('hdr-open', !rest.hidden);
-        btn.setAttribute('aria-expanded', String(!rest.hidden));
-        btn.textContent = rest.hidden
-          ? 'show the rest of the description +'
-          : 'hide the rest of the description −';
-        measureControls();
-        return;
-      }
       if (e.target.closest('#pclose')) { closePanel(); return; }
 
       /* --- combine --- */
@@ -1285,7 +1226,6 @@
 
   document.title = S.title + ' — term dictionary';
   applyTags();
-  renderHeader();
   buildControls();
   wire();
   applyFilters();

@@ -30,17 +30,15 @@ header{border-bottom:1px solid var(--line);background:var(--panel);
 h1{font:400 27px/1.15 var(--serif);margin:0 0 14px;letter-spacing:.015em}
 h1 em{font-style:normal;color:var(--ink3);font-size:.62em}
 .thesis{margin:0 0 11px;color:#c9c9d4;font:15px/1.6 var(--serif);max-width:74ch}
-.thesis:last-of-type{margin-bottom:0}
-.mechs{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));
-  gap:10px;margin-top:20px;max-width:1000px}
-.mech{background:var(--panel2);border:1px solid var(--line);border-radius:8px;
-  border-top:2px solid #4a4a60;padding:12px 14px}
-.mech b{display:block;font:600 11px/1.3 var(--mono);color:var(--ink);
-  letter-spacing:.02em;margin-bottom:6px}
-.mech span{font:12.5px/1.52 var(--sans);color:var(--ink2)}
-.more{appearance:none;background:none;border:0;color:var(--ink3);cursor:pointer;
-  font:11px var(--mono);padding:8px 0 0;letter-spacing:.06em}
-.more:hover{color:var(--ink2)}
+.kicker{font:600 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 10px}
+.kicker a{color:var(--ink2)}
+.thesis + .kicker{margin-top:22px}
+.reels{list-style:none;margin:0;padding:0;display:grid;gap:8px 28px;max-width:1100px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.reels li{font:13px/1.5 var(--sans);color:var(--ink2);padding-left:12px;
+  border-left:2px solid #4a4a60}
+.reels b{color:var(--ink);font-weight:600}
 
 /* ---------- toolbar ---------- */
 /* Tabs, toolbar and legend scroll with the description, then pin. The drawer
@@ -104,14 +102,12 @@ table.dict{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fix
 .c-group{width:168px}
 .c-gloss{width:auto}
 .c-lines{width:146px}
-.c-use{width:152px}
-.c-queue{width:68px}
 .c-refs{width:196px}
 /* With the drawer open the table loses 430px, which a fixed layout takes out of
-   the only flexible column. Use-in and References are both shown in full in the
-   drawer, so drop them here rather than starve the gloss. Container-dependent,
-   so it is a class rather than a media query. */
-main.has-panel .c-use,main.has-panel .c-refs{display:none}
+   the only flexible column. References are shown in full in the drawer, so
+   drop them here rather than starve the gloss. Container-dependent, so it is a
+   class rather than a media query. */
+main.has-panel .c-refs{display:none}
 main.has-panel .c-group{width:150px}
 main.has-panel .c-lines{width:132px}
 .dict thead th.sortable{cursor:pointer;user-select:none}
@@ -313,7 +309,6 @@ a:hover{color:#c3d4f4}
 
 @media (max-width:1180px){
   #panel{width:370px}
-  .dict td.c-use,.dict th.c-use{display:none}
 }
 @media (max-width:980px){
   .dict td.c-refs,.dict th.c-refs{display:none}
@@ -347,12 +342,7 @@ a:hover{color:#c3d4f4}
   #count{width:100%;margin-left:0}
   #q{max-width:none}
 
-  /* The description is the point of the page but it is ~760px tall here, so
-     everything after the first paragraph folds behind the existing toggle. */
-  #thesis .thesis:not(:first-of-type){display:none}
-  .mechs{display:none}
-  body.hdr-open #thesis .thesis{display:block}
-  body.hdr-open .mechs{display:grid}
+  .reels{grid-template-columns:1fr}
 
   /* Full-screen drawer. An explicit height beats relying on inset:0 — iOS
      resolves 100vh against the toolbar-hidden viewport, so dvh is what keeps
@@ -382,9 +372,8 @@ a:hover{color:#c3d4f4}
   .dict td.c-gloss,.dict th.c-gloss{display:block;font:13.5px/1.5 var(--serif);
     color:var(--ink2);max-width:none;padding-bottom:6px}
   .dict td.c-group{padding-bottom:6px}
-  .dict td.c-queue{display:inline-block;margin-right:8px}
   .dict td.c-lines{display:inline-block}
-  .dict td.c-use,.dict td.c-refs{display:none}
+  .dict td.c-refs{display:none}
   .empty{padding:30px 18px}
 }
 </style>
@@ -395,8 +384,23 @@ a:hover{color:#c3d4f4}
 <header>
   <div class="hwrap">
     <h1>symbols with no shadows <em>— term dictionary</em></h1>
-    <div id="thesis"></div>
-    <div class="mechs" id="mechs"></div>
+    <!-- Copied from the live site: salaboy/msup content/collections/shapes-with-no-shadows.txt. Keep in sync. -->
+    <p class="kicker">Live collection description ·
+      <a href="https://www.marylandsupreme.com/collections/shapes-with-no-shadows/" target="_blank" rel="noopener">Shapes with no shadows</a></p>
+    <p class="thesis">We collectively create our own beliefs. By repetition, we make them feel real. They fill the news, move fortunes and change the light in the room. But look around you, look at the walls: there are no shadows.</p>
+    <p class="thesis">Each work pushes these stories and symbols to the front, against a chaotic background that distracts us from what matters. Their names are in a dead language, a reminder that this has happened before.</p>
+    <p class="thesis">Tomorrow has not cast its shadows yet. Until it does, no one can say which stories are real. Keep an eye out, keep watching the walls.</p>
+
+    <p class="kicker">Reels · from ABL Instagram 101 and the hooks &amp; retention masterclass</p>
+    <ul class="reels">
+      <li><b>Open on the reveal.</b> The first 2 seconds are the hook: show the work in 8–12 s, the work's reel line as on-screen text, low on the screen. One signature reveal format for all nine works.</li>
+      <li><b>Relatable + emotional + curiosity.</b> On screen, only Reel-safe words: shadow, dimension, hidden code, simulation, parallel universe (tick <i>Reel-safe</i> below). The rest of the dictionary goes in captions.</li>
+      <li><b>Mystery box.</b> Open a loop with a question, hold the reveal back, close the loop, and cut before full satisfaction so it replays.</li>
+      <li><b>Speak to Daniel's world.</b> Pop culture he recognises makes a hook relatable: Tool, Aphex Twin, the double slit, kriegspiel. Search the terms below.</li>
+      <li><b>Three reveal reels a week.</b> Reels and Trial Reels find new people; stories (7 a week) and one carousel build trust and sell.</li>
+      <li><b>Test hooks with Trial Reels.</b> Same video, two hooks, 2–3 a day a few hours apart, shown to non-followers only. Keep the winner.</li>
+      <li><b>Read "chose to watch".</b> Post the reel as a YouTube Short too. Under 60% in the first 3 s, rewrite the hook; 70–80% means it works.</li>
+    </ul>
   </div>
 </header>
 

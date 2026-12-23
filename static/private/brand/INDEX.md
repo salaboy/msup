@@ -10,6 +10,7 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 |---|---|---|
 | [Bio](bio.html) | Long bio, website short bio, Instagram bio, brand prism | `brand/BIO.md`, `brand/BRAND-PRISM.md` |
 | [Avatar](avatar.html) | Daniel: who every caption and work is for, plus extra references | `brand/AVATAR.md` |
+| [Records](records.html) | Daniel's record shelf: every record, artist tracklists, lyric matches | `brand/RECORDS.md` |
 | [Alignment](alignment.html) | Open conflicts between brand, collection and avatar, checks for new copy, pending website changes | `brand/ALIGNMENT.md`, `brand/WEBSITE.md` |
 | [Progress](progress.html) | ABL course checklist: gaps for the website, the collection and Daniel, with what's done | `brand/PROGRESS.md` |
 
@@ -19,9 +20,9 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 
 | Page | What it's for | Edit |
 |---|---|---|
-| [Collection](collection.html) | Collection idea, the works and their pages, ideas, how to write a collection | `brand/SHAPES-WITH-NO-SHADOWS.md`, `brand/COLLECTIONS.md` |
+| [Collection](collection.html) | Collection idea, texts, and the works. Each work page has its live image, story, sources, structure and checklist | `brand/SHAPES-WITH-NO-SHADOWS.md`, `brand/works/` |
 | [Launch calendar](../symbols-calendar/) | Weekly website + Instagram plan and ideas for the five *shapes with no shadows* works | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
-| [Dictionary](../symbols-with-no-shadows/) | 78 terms behind the old *symbols with no shadows* concept: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
+| [Dictionary](../symbols-with-no-shadows/) | The live collection description, Reels recommendations, and 78 terms behind the old *symbols with no shadows* concept: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
 
 ## Others
 

@@ -6,6 +6,8 @@
 
 [← All works](../SHAPES-WITH-NO-SHADOWS.md#the-works)
 
+![Terra Suspensa, as shown on the site](https://www.marylandsupreme.com/img/placeholders/shapes-09.svg "Live on marylandsupreme.com/collections/shapes-with-no-shadows")
+
 ## Story
 
 When you depend on someone else to survive, there is a power struggle.
@@ -68,3 +70,20 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 ## Sound (open)
 
 Not started.
+
+## Structure
+
+1. **Hook** — one line about something almost familiar.
+2. **Question** — a scientific/occult question that frames the work.
+3. **Answer (partial)** — why the work looks the way it does.
+4. **Process** — materials and technique (noise, polygons, collage, geometry, cryptic messages).
+5. **Impossible space** — perspective is off; the brain tries to build a 3D world and never finishes.
+6. **Close** — "No instructions included." + the digging line.
+
+## Checklist
+
+- [ ] Hides at least one cryptic message
+- [ ] Uses noise / polygons / off perspective
+- [ ] Science as language, occult as mystery — knowledge over decoration
+- [ ] No explaining the answer
+- [ ] Ends speaking to the seeker (Daniel)

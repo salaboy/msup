@@ -15,7 +15,7 @@ This is the only definition of Daniel. Other docs link here instead of copying i
 - **Household income:** $250K+
 - **Interests:** chess, science, quantum physics on weekends, a passing obsession with the occult and ancient knowledge
 - **Music:** Tool, Battles, Don Caballero, Toe, Covet, Aphex Twin, Autechre, Boards of Canada. Goes to gigs often.
-- **Records:** his shelf is the artist's own vinyl collection, listed in [Records](RECORDS.md): 273 records, mostly alternative, experimental and math rock, with The Mars Volta, Beck, John Frusciante, Radiohead and Aphex Twin collected most.
+- **Records:** his shelf is the artist's own vinyl collection, listed on its own page, [Records](RECORDS.md): 273 records, mostly alternative, experimental and math rock, with The Mars Volta, Beck, John Frusciante, Radiohead and Aphex Twin collected most.
 - **Buying behavior:**
   - Pays £200+ for a gig by a band he loves.
   - Buys experiences and objects tied to who he is, not to decorate.
