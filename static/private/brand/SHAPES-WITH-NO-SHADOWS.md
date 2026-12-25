@@ -72,7 +72,8 @@ Still to write:
 ## The works
 
 Every work is A1 (59.4 × 84.1 cm). Each work has its own page with the image
-live on the site, its story, its news sources, its lyric, the Daniel test, and
+live on the site, its story, its news sources, its lyric, the Daniel test, five
+reel story / script options, and
 the structure and checklist every work must pass. **Text** tracks the December
 2026 text revision: refined works keep only the live story and lyric, their
 sources and the open notes. Edit `brand/works/<work>.md`.

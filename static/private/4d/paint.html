@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tesseract Paint Study</title>
 <script src="4d-core.js"></script>
+<script src="4d-overlay.js"></script>
 <link rel="stylesheet" href="4d-ui.css">
 <style>
   /* Plain 2D canvas, no WebGL — flat fills, crisp edges, exportable. */
@@ -98,6 +99,8 @@
         <button data-v="paper" aria-pressed="false">Paper</button>
       </div>
     </section>
+
+    <div data-overlay-panel></div>
 
     <section>
       <h2>The eight cubes</h2>
@@ -274,24 +277,44 @@ cv.addEventListener('wheel', e => {
 // ---- geometry -> flat shapes ----------------------------------------------
 // One pass builds every polygon with its final colour; the screen painter and
 // the SVG writer both consume this, so the file you export is the thing you saw.
-function buildShapes(w, h) {
+// The pose as functions, shared by the cells and the overlay: rotate in all
+// six planes, 4D -> 3D, and 3D -> 2D. Canvas y grows downward, so y is negated
+// in to2 and nowhere else.
+function pose(w, h) {
   const angs = PLANE_KEYS.map(k => +$(k).value * Math.PI / 180);
   const d4 = +$('d4').value, d3 = +$('d3').value;
   const S = 0.21 * Math.min(w, h) * +$('zoom').value;
   const cx = w / 2, cy = h / 2;
-
-  // Rotate in all six planes, then 4D -> 3D.
-  const p3 = VERTS.map(v => {
+  const rot = v => {
     const p = v.slice();
     PLANE_KEYS.forEach((k, i) => { const [a, b] = PLANES[k]; D4.rot4(p, a, b, angs[i]); });
+    return p;
+  };
+  const to3 = p => {
     const k = mode4 === 'ortho' ? 1 : d4 / Math.max(d4 - p[3], 0.2);
     return { x: p[0] * k, y: p[1] * k, z: p[2] * k };
-  });
-  // 3D -> 2D. Canvas y grows downward, so y is negated here and nowhere else.
-  const p2 = p3.map(q => {
+  };
+  const to2 = q => {
     const k = mode3 === 'ortho' ? 1 : d3 / Math.max(d3 - q.z, 0.2);
     return [cx + q.x * k * S, cy - q.y * k * S];
-  });
+  };
+  return { rot, to3, to2 };
+}
+
+// Circles and lattice as 2D polylines, drawn as strokes over the fills.
+function buildOverlay(w, h) {
+  if (!D4O.active()) return [];
+  const { rot, to3, to2 } = pose(w, h);
+  return D4O.paths(rot, p => to2(to3(p))).map(path => ({
+    pts: path.pts, closed: path.closed,
+    color: D4O.color(path.kind, groundMode), alpha: D4O.alpha,
+  }));
+}
+
+function buildShapes(w, h) {
+  const { rot, to3, to2 } = pose(w, h);
+  const p3 = VERTS.map(v => to3(rot(v)));
+  const p2 = p3.map(to2);
 
   const alpha = +$('alpha').value / 100, sh = +$('shade').value / 100;
   const out = [];
@@ -321,6 +344,8 @@ function tint(hex, amt) {
 }
 
 // ---- paint ----------------------------------------------------------------
+const OVERLAY_W = 1.25;
+
 function paint(c2, w, h) {
   c2.fillStyle = GROUND[groundMode];
   c2.fillRect(0, 0, w, h);
@@ -341,6 +366,16 @@ function paint(c2, w, h) {
       c2.strokeStyle = s.fill;
       c2.stroke();
     }
+  }
+  c2.lineWidth = OVERLAY_W;
+  for (const o of buildOverlay(w, h)) {
+    c2.beginPath();
+    c2.moveTo(o.pts[0][0], o.pts[0][1]);
+    for (let i = 1; i < o.pts.length; i++) c2.lineTo(o.pts[i][0], o.pts[i][1]);
+    if (o.closed) c2.closePath();
+    c2.globalAlpha = o.alpha;
+    c2.strokeStyle = o.color;
+    c2.stroke();
   }
   c2.globalAlpha = 1;
 }
@@ -391,16 +426,22 @@ $('svgBtn').addEventListener('click', () => {
       : '';
     return `  <path d="${d}" fill="${s.fill}" fill-opacity="${s.alpha}"${st}/>`;
   }).join('\n');
+  const lines = buildOverlay(W, H).map(o => {
+    const d = 'M' + o.pts.map(p => `${esc(p[0])},${esc(p[1])}`).join('L') + (o.closed ? 'Z' : '');
+    return `  <path d="${d}" fill="none" stroke="${o.color}" stroke-opacity="${o.alpha}" stroke-width="${OVERLAY_W}" stroke-linejoin="round"/>`;
+  }).join('\n');
   const svg =
 `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="${GROUND[groundMode]}"/>
 ${body}
+${lines}
 </svg>
 `;
   download(new Blob([svg], { type:'image/svg+xml' }), `tesseract-${stamp()}.svg`);
 });
 
+D4O.mount(render);
 syncVisibility();
 resize();
 </script>

@@ -68,6 +68,52 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** a campaign that prepares you for something it
    won't name. Does it make you calmer, or does it give you the fear first?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** the UK government's "Be Ready" campaign, launched on 22 October 2026. It asks households to be self-sufficient for three days: water, a torch, a radio, batteries. Within days Maplin reported torch sales up 284%, and poverty campaigners asked who can afford the kit.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> You should be prepared. You don't know what for. It's only a government
+> initiative, a recommendation, but it is easy to become a doomsday enthusiast.
+>
+> The radio, the batteries and a box that casts no shadow, so you don't really
+> know how big it is.
+
+- **What it means to me now:** A campaign that prepares you for something it won't name. Does it make you calmer, or does it give you the fear first?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+When the UK government told us to be ready to last three days on our own, I laughed at first. I grew up in Argentina, where a crisis didn't come with a leaflet. Then I caught myself looking at torches online. Within days, Maplin said torch sales were up 284%. Nobody said what we were getting ready for. I painted the box we all bought, full and waiting. It casts no shadow, so you can't tell how big it is.
+
+### Option 2 · Raw and bold
+
+Three days. For what, they didn't say. Water, a torch, a radio, batteries. The government calls it being ready. The shops call it a good month. I call it fear in a friendly font. I painted the box.
+
+### Option 3 · Hero journey
+
+I don't think of myself as a worried person. I'm an engineer. I like plans and checklists. So when the Be Ready campaign came out, I made the list: water, batteries, radio. Halfway through, I stopped and asked what the list was for. Nobody had said. That's when the fear arrived, after the checklist, not before it. This painting is that box in the corner of the room, calm on the outside.
+
+### Option 4 · Poetic
+
+A polite leaflet comes through the door. Three days of water. A torch. A radio that works without the internet. It never says what the dark will be. So we fill a box and put it by the stairs. It sits there, full and waiting. It casts no shadow, so nobody knows how big it really is.
+
+### Option 5 · Journaling
+
+Does being told to prepare calm you down, or does it give you the fear first? I've been asking myself that for weeks. The advice is reasonable. Three days is roughly how long it takes to fix most things. But a plan without a reason feels strange in your hands. I painted the box I keep looking at. Sharing it in case you've got one by your stairs too.
+
 ## Shape (open)
 
 - A flat black box with a battery terminal on one side: the emergency kit

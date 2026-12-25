@@ -7,6 +7,7 @@
 <title>Tesseract Viewer</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 <script src="4d-core.js"></script>
+<script src="4d-overlay.js"></script>
 <link rel="stylesheet" href="4d-ui.css">
 </head>
 <body>
@@ -92,6 +93,8 @@
       </select>
     </section>
 
+    <div data-overlay-panel></div>
+
     <section>
       <h2>Presets</h2>
       <div class="btns">
@@ -166,6 +169,8 @@ const $ = id => document.getElementById(id);
 const ui = {};
 ['planeA','angleA','speedA','planeB','angleB','speedB','dist','sep','spin',
  'showInner','showOuter','showLinks','showVerts','showAxes','colorMode'].forEach(k => ui[k] = $(k));
+
+D4O.mount();
 
 let playing = true;
 let viewRotX = -0.42, viewRotY = 0.6, viewSpin = 0, zoom = 1, dragging = false;
@@ -292,6 +297,15 @@ function draw() {
     line(p.x, p.y, p.z, q.x, q.y, q.z);
   }
 
+  // --- circles & cross-edge lattice ---
+  if (D4O.active()) {
+    const paths = D4O.paths(v => D4.rotate(v, A, angA, B, angB), p => {
+      const o = D4.proj.perspective(p, d4, sep);
+      return { x: o.x * S, y: o.y * S, z: o.z * S, k: o.k };
+    });
+    drawOverlay(paths);
+  }
+
   // --- vertices ---
   if (ui.showVerts.checked) {
     noStroke();
@@ -318,6 +332,21 @@ function draw() {
   }
 
   syncReadouts();
+}
+
+// Overlay polylines, weighted like the edges: nearer in w reads heavier.
+function drawOverlay(paths) {
+  noFill();
+  const a = D4O.alpha;
+  for (const path of paths) {
+    const [r, g, b] = D4O.rgb(path.kind);
+    const k = path.pts.reduce((s, p) => s + p.k, 0) / path.pts.length;
+    stroke(r, g, b, constrain(60 + k * 90, 40, 230) * a);
+    strokeWeight(constrain(k * (path.kind === 'circle' ? 1.1 : 1.2), 0.7, 4));
+    beginShape();
+    for (const p of path.pts) vertex(p.x, p.y, p.z);
+    endShape(path.closed ? CLOSE : undefined);
+  }
 }
 
 function syncReadouts() {

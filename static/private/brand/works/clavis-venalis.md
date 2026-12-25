@@ -71,6 +71,52 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** if you pay for the key, do you own your files again,
    or are you renting them?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** ransomware and the Akira takedown. On 9 December 2026 police in 12 countries hit Akira, a group with more than 12,000 victims. In 2025 ransomware cost M&S about £300 million and left Jaguar Land Rover, with no cyber insurance, facing about £200 million.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> Look around your room. Nothing is missing, but nothing works on its own
+> anymore. Far away, someone holds the keys to unlock things that you depend on
+> and has put a price on them.
+>
+> If everything you own requires a key to unlock it, you own nothing.
+
+- **What it means to me now:** If you pay for the key, do you own your files again, or are you renting them?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I've spent my whole career building software, so I know how many locks are hidden inside it. Most of them you never see. Last year, M&S and Jaguar Land Rover woke up to find their locks had changed. Nothing was stolen. Everything was still there. But someone far away had the key, and a price on it. I painted a padlock for that feeling. If everything you own needs a key, do you really own it?
+
+### Option 2 · Raw and bold
+
+Nothing is missing. Nothing works. That's ransomware. Your photos, your plans, your company: all still there, all locked. And the key is for sale. If everything you own needs a key to open it, you own nothing.
+
+### Option 3 · Hero journey
+
+I've been locked out of my own files before. They were right there on the screen and I couldn't open a single one. It was a small thing, but I remember the feeling of standing outside my own house. This year that feeling hit more than 12,000 victims of one group, Akira. In December, police in twelve countries finally went after them. I painted this padlock to keep that feeling somewhere I can look at it. Maybe you've stood outside your own door too.
+
+### Option 4 · Poetic
+
+Look around your room. Every light still turns on. Every photo is still on the wall. But tomorrow the door might ask for a password you never set. Somewhere far away, someone holds the key and has written a price on it. A key that is only a price casts no shadow. I painted the lock, not the thief.
+
+### Option 5 · Journaling
+
+I keep thinking about keys today. As an engineer, I trust them. They keep things safe. But the same maths that locks your door can lock you out. One key closes, the other opens, and the attacker only needs to hold one number. That idea scared me more than any film. So it became a painting. Sharing it with anyone who has ever been locked out of their own life.
+
 ## Shape (open)
 
 - A padlock, flat and black, closed, with no shadow on the wall behind it.

@@ -7,6 +7,7 @@
 <title>4D Projections &amp; Styles</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
 <script src="4d-core.js"></script>
+<script src="4d-overlay.js"></script>
 <link rel="stylesheet" href="4d-ui.css">
 </head>
 <body>
@@ -81,6 +82,8 @@
       </div>
     </section>
 
+    <div data-overlay-panel></div>
+
     <section>
       <h2>Rotation</h2>
       <select id="planeA">
@@ -131,7 +134,7 @@
       </div>
       <p class="note">
         Every mode here draws the <b>same 16 vertices and 32 edges</b> under the same
-        rotation. All that changes is how the fourth coordinate is spent — on size,
+        rotation — and the same circles and lattice, if you switch them on. All that changes is how the fourth coordinate is spent — on size,
         on nothing, on curvature, or on time.
       </p>
     </section>
@@ -183,6 +186,8 @@ const ui = {};
 ['proj','style','dist','sep','slice','sweep','arc','trail','spin',
  'planeA','angleA','speedA','planeB','angleB','speedB',
  'showInner','showOuter','showLinks','showVerts','colorMode'].forEach(k => ui[k] = $(k));
+
+D4O.mount();
 
 let playing = true;
 let viewRotX = -0.42, viewRotY = 0.6, viewSpin = 0, zoom = 1, dragging = false;
@@ -332,30 +337,40 @@ function draw() {
   rotateX(camX);
   rotateY(camY);
 
+  const rotFn = v => D4.rotate(v, A, angA, B, angB);
+
   if (mode === 'section') {
-    drawSection(rot, advanceSlice(dt), S, solid, camX, camY);
+    const c = advanceSlice(dt);
+    drawSection(rot, c, S, solid, camX, camY);
+    if (D4O.active()) drawSectionOverlay(rot, rotFn, c, S, A, angA, B, angB);
   } else {
     const pts = project(rot, mode, S);
     if (+ui.trail.value > 0) pushTrails(pts);
     drawTrails(S);
     if (solid) drawSolid(rot, pts, mode, S, camX, camY);
     else       drawWire(rot, pts, mode, S);
+    const ov = D4O.active() ? D4O.paths(rotFn, projector(mode, S), mode === 'stereo' ? +ui.arc.value : 1) : null;
+    if (ov) drawOverlay(ov);
     if (ui.showVerts.checked) drawVerts(pts);
-    if (mode === 'shadow') drawShadow(rot, pts, S);
+    if (mode === 'shadow') drawShadow(rot, pts, S, ov);
   }
 
   syncReadouts();
 }
 
 // ---- projection -----------------------------------------------------------
-function project(rot, mode, S) {
+function projector(mode, S) {
   const d4 = +ui.dist.value, sep = +ui.sep.value;
-  return rot.map(p => {
+  return p => {
     const o = mode === 'ortho'  ? D4.proj.orthographic(p)
             : mode === 'stereo' ? D4.proj.stereographic(p)
             :                     D4.proj.perspective(p, d4, sep);  // persp + shadow
     return { x: o.x * S, y: o.y * S, z: o.z * S, w: o.w, k: o.k };
-  });
+  };
+}
+
+function project(rot, mode, S) {
+  return rot.map(projector(mode, S));
 }
 
 // ---- colour ---------------------------------------------------------------
@@ -531,11 +546,59 @@ function drawSection(rot, c, S, solid, camX, camY) {
   }
 }
 
+// ---- circles & lattice ----------------------------------------------------
+// Same polylines in every projection mode; only the projector handed to
+// D4O.paths() changes, so circles bend and swell exactly as the edges do.
+function drawOverlay(paths) {
+  noFill();
+  const a = D4O.alpha;
+  for (const path of paths) {
+    const [r, g, b] = D4O.rgb(path.kind);
+    const k = path.pts.reduce((s, p) => s + p.k, 0) / path.pts.length;
+    stroke(r, g, b, constrain(60 + k * 90, 40, 230) * a);
+    strokeWeight(constrain(k * (path.kind === 'circle' ? 1.1 : 1.2), 0.7, 4));
+    beginShape();
+    for (const p of path.pts) vertex(p.x, p.y, p.z);
+    endShape(path.closed ? CLOSE : undefined);
+  }
+}
+
+// Under the cut, a lattice line leaves a point and a circle (as a disc) a
+// chord — the same one-dimension-down rule the tesseract slice follows.
+function drawSectionOverlay(rot, rotFn, c, S, A, angA, B, angB) {
+  const P = D4O.prims(), a = D4O.alpha;
+  const circles = P.circles.map(o => D4.rotateCircle(o, A, angA, B, angB));
+  const cut = D4.sliceOverlay(rot, P.lines, circles, c);
+
+  const [cr, cg, cb] = D4O.rgb('circle');
+  stroke(cr, cg, cb, 230 * a);
+  strokeWeight(1.8);
+  for (const [p, q] of cut.chords) line(p.x*S, p.y*S, p.z*S, q.x*S, q.y*S, q.z*S);
+
+  noStroke();
+  for (const p of cut.points) {
+    const [r, g, b] = D4O.rgb(p.kind);
+    fill(r, g, b, 235 * a);
+    push(); translate(p.x*S, p.y*S, p.z*S); sphere(2.4, 8, 6); pop();
+  }
+
+  // Faint ghost of the whole overlay, as with the tesseract itself.
+  noFill();
+  for (const path of D4O.paths(rotFn, projector('ortho', S))) {
+    const [r, g, b] = D4O.rgb(path.kind);
+    stroke(r, g, b, 26 * a);
+    strokeWeight(1);
+    beginShape();
+    for (const p of path.pts) vertex(p.x, p.y, p.z);
+    endShape(path.closed ? CLOSE : undefined);
+  }
+}
+
 // ---- shadow ---------------------------------------------------------------
 // A second, flatter projection one dimension down: the 3D form keeps its
 // height, the shadow does not. Fixed floor so it does not jitter frame to
 // frame as the figure breathes.
-function drawShadow(rot, pts, S) {
+function drawShadow(rot, pts, S, ov) {
   const floorY = 2.5 * S, half = 2.4 * S;
 
   noFill();
@@ -551,6 +614,16 @@ function drawShadow(rot, pts, S) {
     const e = EDGES[i], p = pts[e.a], q = pts[e.b];
     strokeOf(C.vert, 90, 1.4);
     line(p.x, floorY, p.z, q.x, floorY, q.z);
+  }
+
+  if (ov) {
+    noFill();
+    strokeOf(C.vert, 55 * D4O.alpha, 1);
+    for (const path of ov) {
+      beginShape();
+      for (const p of path.pts) vertex(p.x, floorY, p.z);
+      endShape(path.closed ? CLOSE : undefined);
+    }
   }
 
   // Faint droppers, so you can see which point casts which.

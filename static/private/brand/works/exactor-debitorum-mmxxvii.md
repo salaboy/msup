@@ -61,6 +61,53 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** when the collector comes, whose door does he knock on:
    the borrower's, the lender's, or the pension fund's behind the lender?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** the debt raised to build AI data centres. JPMorgan expects $450 billion of AI borrowing in 2027 alone. Meta's Hyperion campus is paid for with $27.3 billion of notes due in 2049, owned mostly by Blue Owl funds, while the chips inside last about five years.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> Cathedrals are rising in the fields: windowless, humming, lit all night.
+> Every stone is bought with a promise signed in a name that belongs to no one.
+>
+> To keep things running, someone has to keep bringing new people in. Promises
+> cast no shadow, but the collector keeps his ledger, and he is expected any
+> time now.
+
+- **What it means to me now:** When the collector comes, whose door does he knock on: the borrower's, the lender's, or the pension fund's behind the lender?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I've spent years building software that runs inside those big humming buildings we call the cloud. I never once asked who paid for the building. This year I found out: mostly borrowed money, a lot of it, and some of it due in 2049. The chips inside will be old in five years. The debt will still be young. So I painted a debt collector. He hasn't knocked yet. But he keeps a very tidy ledger.
+
+### Option 2 · Raw and bold
+
+The cloud has a due date. Every new AI data centre is built on a promise to pay later. 450 billion dollars of promises, in 2027 alone. The machines wear out in about five years. The loans run for more than twenty. Someone signed for that gap. This piece is for the day the collector comes to ask who.
+
+### Option 3 · Hero journey
+
+I used to think debt was simple. You borrow, you pay it back, you sleep fine. Then I watched the AI boom borrow like there's no tomorrow. Fields turning into windowless buildings, lit all night, paid for with promises in names that belong to no one. Part of me was excited, because this is my industry. Part of me felt uneasy, because I know how fast those machines get old. Painting it was my way of writing that feeling down. The collector is in the title so I don't forget he's coming.
+
+### Option 4 · Poetic
+
+Cathedrals are rising in the fields. No windows. Just a hum, and lights that never go out. Every stone was bought with a promise. Promises don't cast shadows, so nobody worries yet. But somewhere a man is writing every promise in his book. He is expected any time now.
+
+### Option 5 · Journaling
+
+I've been reading about debt all day, and the numbers keep getting bigger. JPMorgan thinks AI will borrow around 450 billion dollars in 2027. I can't picture that number, so I pictured a person instead. Someone patient, with a ledger, waiting at the end of the road. That became this painting. I'm not sure if he's the villain or just the one who does the maths. I'll let you decide.
+
 ## Shape (open)
 
 - An upside-down pyramid of seven flat black bars, each one wider than the one

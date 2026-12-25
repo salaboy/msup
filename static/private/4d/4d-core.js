@@ -197,6 +197,118 @@ function norm3(a) {
   return m < 1e-9 ? null : [a[0]/m, a[1]/m, a[2]/m];
 }
 
+// ---- overlays: circles and the cross-edge lattice -------------------------
+// Extra figures that live in the same 4D model space as the tesseract, so the
+// rotation and every projection treat them exactly like its edges.
+
+// Metatron's cube joins every centre to every other centre. The tesseract
+// analogue joins every vertex to every other: C(16,2) = 120 lines. Two
+// vertices differ in 1-4 coordinates, which sorts those lines into classes —
+// 1 is an ordinary edge, 2 a face diagonal, 3 a cell (cube) diagonal and 4 a
+// long diagonal through the 4D centre.
+const LATTICE_KIND = { 2: 'face', 3: 'cell', 4: 'long' };
+const LATTICE = [];
+for (let i = 0; i < 16; i++) {
+  for (let j = i + 1; j < 16; j++) {
+    let d = i ^ j, n = 0;
+    while (d) { n += d & 1; d >>= 1; }
+    if (n > 1) LATTICE.push({ a: i, b: j, kind: LATTICE_KIND[n] });
+  }
+}
+
+const unitAxis = i => { const v = [0, 0, 0, 0]; v[i] = 1; return v; };
+const faceCentre = f => [0, 1, 2, 3].map(k =>
+  f.v.reduce((s, i) => s + VERTS[i][k], 0) / 4);
+
+// Circle families. Each circle is { c, u, v, r }: centre, two orthonormal 4D
+// directions spanning its plane, and radius. `scale` multiplies every radius.
+//   vertex — one circle per vertex in each of its 6 coordinate planes, radius 1
+//            so neighbours kiss at edge midpoints: the fruit-of-life packing.
+//   face   — inscribed in each of the 24 squares.
+//   circum — through the four corners of each square.
+//   great  — the 6 coordinate great circles of the circumscribed 3-sphere.
+function circleSet(kind, scale = 1) {
+  const out = [];
+  if (kind === 'vertex') {
+    for (const p of VERTS) {
+      for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++)
+        out.push({ c: p.slice(), u: unitAxis(a), v: unitAxis(b), r: scale });
+    }
+  } else if (kind === 'face' || kind === 'circum') {
+    const r = (kind === 'face' ? 1 : Math.SQRT2) * scale;
+    for (const f of FACES)
+      out.push({ c: faceCentre(f), u: unitAxis(f.axes[0]), v: unitAxis(f.axes[1]), r });
+  } else if (kind === 'great') {
+    for (let a = 0; a < 4; a++) for (let b = a + 1; b < 4; b++)
+      out.push({ c: [0, 0, 0, 0], u: unitAxis(a), v: unitAxis(b), r: 2 * scale });
+  }
+  return out;
+}
+
+// A closed ring of n+1 4D points around a circle (first point repeated).
+function circlePoints(o, n) {
+  const pts = [];
+  for (let s = 0; s <= n; s++) {
+    const t = (s / n) * Math.PI * 2, cs = Math.cos(t) * o.r, sn = Math.sin(t) * o.r;
+    pts.push([0, 1, 2, 3].map(k => o.c[k] + o.u[k] * cs + o.v[k] * sn));
+  }
+  return pts;
+}
+
+// Everything an overlay setting asks for, as 4D primitives in model space.
+// opts: { circles: 'off'|'vertex'|'face'|'circum'|'great', scale,
+//         lattice: { face, cell, long } }
+function overlay(opts) {
+  const L = opts.lattice || {};
+  return {
+    lines: LATTICE.filter(l => L[l.kind]),
+    circles: opts.circles && opts.circles !== 'off' ? circleSet(opts.circles, opts.scale) : [],
+  };
+}
+
+// Rotate a circle rigidly: the centre and both plane directions turn alike.
+function rotateCircle(o, A, angA, B, angB) {
+  return {
+    c: rotate(o.c, A, angA, B, angB),
+    u: rotate(o.u, A, angA, B, angB),
+    v: rotate(o.v, A, angA, B, angB),
+    r: o.r,
+  };
+}
+
+// Cut an already-rotated overlay with the hyperplane w = c, one dimension down
+// just as slice() does for the tesseract: a 1D line gives a point, and a circle,
+// taken as the flat disc it bounds, gives a chord.
+function sliceOverlay(pts, lines, circles, c) {
+  const points = [];
+  for (const l of lines) {
+    const a = pts[l.a], b = pts[l.b];
+    const da = a[3] - c, db = b[3] - c;
+    if ((da > 0) === (db > 0)) continue;
+    const t = da / (da - db);
+    points.push({ kind: l.kind, x: a[0] + (b[0]-a[0])*t, y: a[1] + (b[1]-a[1])*t, z: a[2] + (b[2]-a[2])*t });
+  }
+  // Disc = c + a·u + b·v with a²+b² ≤ r². Its w is linear in (a, b), so the
+  // cut is the line a·u_w + b·v_w = c − c_w clipped to the disc.
+  const chords = [];
+  for (const o of circles) {
+    const gx = o.u[3], gy = o.v[3], m = Math.hypot(gx, gy);
+    if (m < 1e-9) continue;                     // disc parallel to the cut
+    const d = (c - o.c[3]) / m;
+    if (Math.abs(d) > o.r) continue;
+    const h = Math.sqrt(o.r * o.r - d * d);
+    const nx = gx / m, ny = gy / m;             // toward rising w, in-plane
+    const end = sgn => {
+      const a = d * nx - sgn * h * ny, b = d * ny + sgn * h * nx;
+      return { x: o.c[0] + o.u[0]*a + o.v[0]*b,
+               y: o.c[1] + o.u[1]*a + o.v[1]*b,
+               z: o.c[2] + o.u[2]*a + o.v[2]*b };
+    };
+    chords.push([end(1), end(-1)]);
+  }
+  return { points, chords };
+}
+
 // ---- camera-space depth ---------------------------------------------------
 // The pages orbit with rotateX(camX) then rotateY(camY), so a model point ends
 // up at Rx·Ry·v. Translucent faces must be sorted by that z before drawing,
@@ -220,8 +332,9 @@ const AXIS_COL = ['#ff7a6b', '#8ae86b', '#9b8cff'];
 const AXIS_CH  = ['X', 'Y', 'Z'];
 
 global.D4 = {
-  VERTS, EDGES, FACES, CELLS, PLANES, GLYPHS, AXIS_COL, AXIS_CH,
+  VERTS, EDGES, FACES, CELLS, PLANES, GLYPHS, AXIS_COL, AXIS_CH, LATTICE,
   rot4, rotate, slerp, slice, viewZ, edgeBetween,
+  circleSet, circlePoints, overlay, rotateCircle, sliceOverlay,
   proj: { perspective, orthographic, stereographic },
 };
 

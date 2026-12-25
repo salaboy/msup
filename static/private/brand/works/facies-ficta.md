@@ -60,6 +60,51 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** if your face is now your copyright, who owns the
    shadow it doesn't cast?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** deepfakes in the 2026 elections. Fake celebrity videos in the US midterms, 920 AI-made posts confirmed in Brazil, Ofcom investigating X over Grok, and the Kremlin's Operation Overload. Denmark is making your face your copyright.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> A familiar face looks into the camera and tells us the story we want to hear.
+> A made-up face has no body behind it, so it casts no shadow.
+>
+> What is left to believe, when seeing is no longer evidence?
+
+- **What it means to me now:** If your face is now your copyright, who owns the shadow it doesn't cast?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I watched a video of someone I trust saying something they would never say. It took me a full minute to realise it was fake. That minute scared me. This year, elections all over the world were full of faces like that: real faces, saying words nobody ever said. I painted a face with no body behind it, so it can't cast a shadow. What is left to believe when seeing is no longer proof?
+
+### Option 2 · Raw and bold
+
+The face is real. It was never filmed. Every election this year had them. Familiar faces telling people exactly what they wanted to hear. Seeing used to be evidence. Now it's just a story.
+
+### Option 3 · Hero journey
+
+I grew up believing my eyes. If you saw it, it happened. As an engineer, I watched the tools for faking a face get better every month, and I thought it was a clever trick. Then the trick showed up in real elections: in the US, in Brazil, everywhere. That's when it stopped feeling clever. Denmark decided your face should be your copyright, which sounds strange until you think about it. I painted this face to remind myself to keep asking who is really talking.
+
+### Option 4 · Poetic
+
+A familiar face looks into the camera. It smiles at the right moment. It tells us the story we've been waiting for. There is no body behind it. No light touches it, so no shadow falls. And still, we believe.
+
+### Option 5 · Journaling
+
+One idea has stayed with me all day. Two machines play a game. One makes fake faces, the other tries to catch them. They keep playing until the judge can't tell anymore. That's how many deepfakes are made. It's beautiful maths, and it scares me. This painting came out of that feeling. Sharing it with anyone who has had to watch something twice.
+
 ## Shape (open)
 
 - A face outline made of polygons, flat and black, with no shadow. Up close the

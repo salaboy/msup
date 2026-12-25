@@ -67,6 +67,53 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 2. **A reference from his world:** Radiohead, "15 Step" (above).
 3. **Left unresolved:** which point on the circle is real?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** circular financing in the AI boom. Nvidia invests in OpenAI, OpenAI buys Nvidia chips, and the money comes back as revenue. Seven loops like this add up to more than $1.4 trillion of commitments, and the IMF warns a fall could spread.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> A coin passes from hand to hand around a table. Everyone is a guest at this
+> table, but no one is the host. The coin keeps changing hands, but no new
+> shadow falls on the wall.
+>
+> The guests start to ask: when the music stops, whose hand will be holding the
+> coin?
+
+- **What it means to me now:** Which point on the circle is real?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I've worked in software my whole career, and I've never seen money move like this. One company invests in another. That company uses the money to buy the first company's chips. Then it shows up as revenue, and everyone calls it growth. Every time I tried to draw it, I drew a circle. So I painted the circle: a coin going round a table where nobody is the host. I'm not saying it will break. I just keep wondering who will be holding the coin when the music stops.
+
+### Option 2 · Raw and bold
+
+The money goes round once and comes back as revenue. That's the whole trick. Nvidia invests in OpenAI. OpenAI buys Nvidia chips. The number goes up, and the room feels richer. Nobody is lying, exactly. But nothing new was made either. This painting is that table: a coin, a lot of hands, and no shadow on the wall.
+
+### Option 3 · Hero journey
+
+Growing up in Argentina, I learned that money can look real right up until it isn't. For years I forgot that lesson. I moved to London, built cloud software, and believed the numbers on the screen. Then I read how the AI boom pays for itself, and the old feeling came back. Money leaves one company and returns to it as a sale. It looks like growth, but it is a loop. I painted it to get it out of my head. Maybe you'll see something in it that I can't.
+
+### Option 4 · Poetic
+
+A coin passes from hand to hand around a table. Every guest smiles, because every guest just got paid. Nobody asks who invited them. Nobody notices the host's chair is empty. The coin keeps moving, and the wall stays bare. When the music stops, whose hand will be holding it?
+
+### Option 5 · Journaling
+
+I tried to explain circular financing to a friend and got lost halfway. It sounded like a magic trick told badly. So I picked up a brush instead. A circle is the oldest shape we have, with no start and no end. That felt right for money that never lands anywhere. I don't know where this one ends. I just wanted to share it while it's still going round.
+
 ## Shape (open)
 
 - A perfect ring of arrows, flat and black, with no drop shadow. The nodes are

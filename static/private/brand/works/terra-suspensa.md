@@ -61,6 +61,50 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** what happens on 10 January? The work premieres
    without knowing.
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** China's paused rare-earth export controls. After the Xi and Trump summit, China extended its pause on the controls by two months, to 10 January 2027. Rare earths aren't rare: they are hard to separate, and that know-how stays banned from export.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> When you depend on someone else to survive, there is a power struggle.
+>
+> Like rare earth metals, a deadline casts a long shadow.
+
+- **What it means to me now:** What happens on 10 January? The work premieres without knowing.
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+Inside my phone there's a pinch of metal with a name I can't pronounce. It's in my laptop too, in cars, in the wind turbines on the way to the airport. Most of it is processed in one country. This year China paused its rare-earth limits, but only until January. So the ground under all our machines is on pause. I painted an hourglass for that. As this piece goes live, I still don't know what happens on 10 January.
+
+### Option 2 · Raw and bold
+
+The ground under your phone is on pause until January. Rare earths aren't rare. They're hard to separate, and one country really knows how. When you depend on someone else to survive, there's a power struggle. And a deadline casts a long shadow.
+
+### Option 3 · Hero journey
+
+As an engineer, I used to think about software, never about what it runs on. Then I learned that nearly every chip, motor and magnet I rely on depends on metals mostly processed in China. And China had paused its new rules, but only for two months. It felt like finding out the floor of your house is rented. That feeling turned into this hourglass. I still don't know how it ends, and neither does anyone else.
+
+### Option 4 · Poetic
+
+When you depend on someone else to survive, every promise has a date on it. The sand falls slowly. The talks go on. A deadline moves, then moves again. Like the metals hidden in our machines, the date is small and heavy. It casts a long shadow.
+
+### Option 5 · Journaling
+
+I'm writing this without knowing what happens next month. On 10 January a pause ends, and the rules for the metals inside our phones might change again. I could have waited to see. But I liked the idea of putting a painting out into a question with no answer yet. So here it is: an hourglass, still running. I'll tell you when the sand stops.
+
 ## Shape (open)
 
 - An hourglass, flat and black, with no shadow: the deadline. Deadlines come

@@ -68,6 +68,54 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** the "other view" source says data centres explain only a
    small part of the bill rise. Is the thirst real or a scapegoat?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** the water and power AI data centres use. Data centres used 23% of Ireland's metered electricity. In Memphis, xAI ran its new data centre on gas turbines parked on trailers, with pollution visible from space. Household bills keep rising, although one study says data centres explain only a small part of it.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> There is a thirst that doesn't have a body. It drinks from the river that we
+> never care about.
+>
+> A group of people decides who can drink, and from where. They keep
+> redirecting the flow.
+>
+> Our bodies are thirsty.
+
+- **What it means to me now:** Is the thirst real, or a scapegoat? And I may be one of the people asking the machines for more.
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I've always said "the cloud" like it floats somewhere above us. I build software for it, so I should know better. The cloud is buildings. The buildings get hot, and the cheapest way to cool them is water. In Ireland, data centres now use almost a quarter of the country's electricity. I painted a drop of water with no body around it. A thirst, without anyone being thirsty.
+
+### Option 2 · Raw and bold
+
+The cloud drinks from your tap. Every question you type becomes heat. Heat needs water to go away. A few people decide whose river that is. Our bodies are thirsty too.
+
+### Option 3 · Hero journey
+
+For years I didn't think about where my code actually ran. It was just the cloud: fast, clean and somewhere else. Then I read about the families living next to the new AI data centres. Bills going up. Rivers being counted. Turbines on trailers in Memphis, their pollution seen from space. To be honest, I felt a bit guilty, because I'm one of the people asking the machines for more. This painting is my way of facing that. It's a thirst without a body, and I'm part of it.
+
+### Option 4 · Poetic
+
+There is a thirst that doesn't have a body. It sits at the edge of town, humming. It drinks from the river nobody looked at before. A few people move the water around, deciding who drinks and from where. Meanwhile, our own bodies are thirsty. I painted the drop it keeps asking for.
+
+### Option 5 · Journaling
+
+Some studies say data centres are only a small part of why bills are rising. Others say they're the whole story. I honestly don't know who's right, and I work in this industry. What I do know is that every watt turns into heat, and heat needs somewhere to go. I painted this one while I was still undecided. Maybe that's the point. I'd like to know which side you'd stand on.
+
 ## Shape (open)
 
 - A drop shape built from a grid of server-rack units, flat and black, with no

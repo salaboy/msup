@@ -74,6 +74,52 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** if the gold never moves, what exactly did the
    Netherlands bring closer to home?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** the price of gold and the central banks buying it. Gold hit its highest price ever on 29 January, central banks added 321 tonnes in one quarter, and about 5,782 tonnes sit under the Bank of England. The Dutch central bank "moved" its gold to London mostly on paper: it sold in New York and bought the same amount in London.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> We have trusted a digital currency that is not safe anymore. Even gold, the
+> reserve that keeps nations safe, is in doubt.
+>
+> When you can't see the gold, and a piece of paper tells you who owns what, who
+> are you going to make your claim to?
+
+- **What it means to me now:** If the gold never moves, what exactly did the Netherlands bring closer to home?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+In Argentina, a lot of people don't trust banks. Families keep their savings in dollars, or in gold, at home. I used to find that strange. Then I moved to London and learned that thousands of tonnes of other countries' gold sit under the Bank of England. It almost never moves. When it's sold, only the name on a piece of paper changes. I painted a gold bar inside an outline, because for most of us the outline is all we ever see.
+
+### Option 2 · Raw and bold
+
+The gold never moves. Only its name does. Central banks are buying it faster than ever. Gold just hit its highest price in history. And most of it sits in someone else's basement. If a piece of paper tells you what you own, who do you go to when you want it back?
+
+### Option 3 · Hero journey
+
+When digital money started to wobble this year, I thought what everyone thinks: at least gold is real. Then I read how gold is actually owned. A bar sits in a vault in another country. It gets bought and sold again and again without moving an inch. The Netherlands even moved its gold to London, and most of it never crossed the ocean. That's when I realised even the safest thing we have is a story on paper. This painting came out of that moment.
+
+### Option 4 · Poetic
+
+For centuries, alchemists tried to make gold out of nothing. They never managed it. Today we do the opposite. We turn gold into paper. The bars sleep under the city, in rooms with no windows. Only their names change hands. I painted the outline of a bar, so you can decide what's inside.
+
+### Option 5 · Journaling
+
+I was reading about gold this morning and laughing a bit at myself. I've always thought of it as the one solid thing: heavy, shiny, real. But almost nobody who owns gold ever touches it. They own a promise that it exists somewhere. That's fine, until people start doubting the promise. This is the painting I made from that thought. Sharing it in case you've ever wondered where your safe thing actually is.
+
 ## Shape (open)
 
 - A single gold bar drawn as a flat black trapezoid, the standard ingot

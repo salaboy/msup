@@ -69,6 +69,51 @@ Other candidates from the records: [Lyrics index](../records/LYRICS.md).
 3. **Left unresolved:** if a coin's value is its secret, who owns it once the
    secret is guessable: you, or whoever guesses first?
 
+## Reel story / script
+
+Five options for the reel's voice-over or on-screen text, written with the
+ABL storytelling prompt ([Storytelling for Artists](../../ABL/README.md)). Personal moments are drafted
+from the [bio](../BIO.md): keep only what is true, swap the rest for a real
+memory, and read each one out loud before using it. Post one as the premiere
+and test the others as Trial Reels.
+
+<details><summary>Prompt inputs (Part 1)</summary>
+
+- **The backstory:** the bitcoin crash after the quantum warning. On 2 December 2026 the NSA, CISA and the White House cyber office said AI companies had made discoveries affecting some cryptography in use. They never named bitcoin, but bitcoin fell about 30% in a month. Strategy still holds 853,500 BTC.
+- **Who it might resonate with:** Daniel, see [Avatar](../AVATAR.md).
+- **The type of person or emotion it speaks to:** mystery, understanding.
+- **What I was going through: the text I wrote to describe the artwork:**
+
+> A vault built on a secret too hard to decipher. Only trust gave it value.
+>
+> Then new machines became good at guessing secrets. There is no value left in
+> a coin that lost all trust.
+
+- **What it means to me now:** If a coin's value is its secret, who owns it once the secret can be guessed: you, or whoever guesses first?
+- **Where it will be posted:** Instagram reel (premiere), with the other options as Trial Reels and YouTube Shorts.
+
+</details>
+
+### Option 1 · Talking to a friend
+
+I've worked with encryption my whole career. It's the maths that keeps secrets secret. Bitcoin is built on one of those secrets, a number so big no machine could ever guess it. On 2 December, the NSA said AI companies had made discoveries that affect some of that maths. They never said the word bitcoin. Bitcoin fell anyway, about 30% in a month. I painted a coin with a crack through it: still in one piece, but it can no longer hold.
+
+### Option 2 · Raw and bold
+
+A coin made of a secret. Someone may have learned it. That's all it took. One warning, no names, and almost a third of the value gone in weeks. Trust was the only metal it ever had. Who owns it now: you, or whoever guesses first?
+
+### Option 3 · Hero journey
+
+Growing up in Argentina, I saw money lose its value more than once. So when bitcoin came along, I understood why people loved it. No government, no bank, just maths. A vault nobody could open. Then this December, the people who know most about secrets said the maths might not be as safe as we thought. That old feeling came back. I painted this coin cracked but still standing, because that's exactly how it feels.
+
+### Option 4 · Poetic
+
+A vault was built on a secret too hard to guess. Nobody could open it, so everybody trusted it. Then new machines learned to guess. They didn't break the door. They didn't leave a trace. They just made us wonder. And a coin that loses its trust has nothing left inside.
+
+### Option 5 · Journaling
+
+Today I tried to explain public and private keys to someone. Anyone can see the lock. Only you have the key. The whole system works because no machine can work one out from the other. Then I stopped, because I'm not sure that's true anymore. That doubt is what this painting is made of. Sharing it while the coin still holds.
+
 ## Shape (open)
 
 - A flat black coin with a thin inner rim, cracked by a geometric Z line that
