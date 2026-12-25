@@ -386,11 +386,9 @@ main.has-panel .board{columns:4 220px}
 .bc-plate{padding:14px;background:var(--panel2)}
 .bc-plate svg{width:100%;height:auto;display:block}
 .bc-body{padding:12px 14px 14px;border-top:2px solid var(--gc)}
-.bc-body h3{font:400 19px/1.2 var(--serif);margin:8px 0 6px;display:flex;
+.bc-body h3{font:400 18px/1.2 var(--serif);margin:7px 0 0;display:flex;
   align-items:baseline;gap:8px;flex-wrap:wrap}
-.bc-body p{margin:0;color:var(--ink2);font:13.5px/1.5 var(--serif)}
-.bc-more{display:block;margin-top:9px;font:10.5px var(--mono);color:var(--ink3)}
 .bc-text .bc-body{border-top:0;border-left:3px solid var(--gc);padding:18px 16px}
 .bc-text .bc-body h3{font-size:23px}
 @media (max-width:860px){ .board{padding:14px 18px 32px;column-gap:12px} .bcard{margin-bottom:12px} }
-@media (max-width:520px){ .board{columns:2 150px;column-gap:10px;padding:12px} .bc-body p{display:none} .bc-body h3{font-size:16px} }
+@media (max-width:520px){ .board{columns:2 150px;column-gap:10px;padding:12px} .bc-body h3{font-size:16px} }

@@ -209,10 +209,10 @@
   /* The card image is the term's first picture: a local Commons file, a
    * hotlinked thumb, or a drawn plate. Text-only references have no picture,
    * so those terms get a type-only card. */
-  function cardArt(t) {
-    var vs = visualsFor(t.id);
-    for (var i = 0; i < vs.length; i++) {
-      var v = vs[i];
+  /* Every picture a term has — local Commons file, hotlinked thumb or drawn
+   * plate — as card art. Text-only references have no picture and no card. */
+  function cardArts(t) {
+    return visualsFor(t.id).map(function (v) {
       if (v.kind === 'img') {
         return '<div class="bc-art"><img data-src="imgs/' + esc(v.file) + '" alt="' + esc(v.caption) + '"></div>';
       }
@@ -221,8 +221,8 @@
         return '<div class="bc-art"><img data-src="' + esc(cardThumb(v.thumb)) + '" alt="' + esc(v.caption) +
           '" referrerpolicy="no-referrer"></div>';
       }
-    }
-    return '';
+      return '';
+    }).filter(Boolean);
   }
 
   /* A board asks for dozens of pictures at once, and upload.wikimedia.org
@@ -241,22 +241,26 @@
       return;
     }
     var h = ['<div class="board">'];
+    /* One card per picture. A term with several is numbered — "M. C. Escher 2"
+     * is its second picture, in drawer order. A term with none still gets a
+     * type-only card so the filters never hide it. */
     sorted(vis).forEach(function (t) {
       var g = GROUP[t.group];
-      var art = cardArt(t);
-      var n = visualsFor(t.id).length;
-      h.push('<article class="bcard' + (art ? '' : ' bc-text') + (t.id === state.selected ? ' is-sel' : '') +
-        '" data-goto="' + t.id + '" style="--gc:' + g.color + '" tabindex="0" role="button" aria-label="' +
-        esc(t.label) + '">' + art +
-        '<div class="bc-body">' +
-        '<span class="gtag"><i></i>' + esc(g.label) + '</span>' +
-        '<h3>' + esc(t.label) + (t.tier === 'reel' ? '<span class="reelmark">REEL</span>' : '') + '</h3>' +
-        '<p>' + esc(t.gloss) + '</p>' +
-        (n > 1 ? '<span class="bc-more">+' + (n - 1) + ' more</span>' : '') +
-        '</div></article>');
+      var arts = cardArts(t);
+      (arts.length ? arts : ['']).forEach(function (art, i) {
+        var name = t.label + (arts.length > 1 ? ' ' + (i + 1) : '');
+        h.push('<article class="bcard' + (art ? '' : ' bc-text') + (t.id === state.selected ? ' is-sel' : '') +
+          '" data-goto="' + t.id + '" style="--gc:' + g.color + '" tabindex="0" role="button" aria-label="' +
+          esc(name) + '">' + art +
+          '<div class="bc-body">' +
+          '<span class="gtag"><i></i>' + esc(g.label) + '</span>' +
+          '<h3>' + esc(name) + '</h3>' +
+          '</div></article>');
+      });
     });
     h.push('</div>');
     wrap.innerHTML = h.join('');
+    $('#count').textContent += ' · ' + wrap.querySelectorAll('.bcard').length + ' cards';
     queueArt(wrap);
   }
 
