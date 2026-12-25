@@ -1,0 +1,396 @@
+/* symbols with no shadows — shared by index.html (table) and board.html */
+:root{
+  --bg:#0a0a0d; --panel:#111116; --panel2:#16161d; --line:#242430;
+  --ink:#e9e9ee; --ink2:#a7a7b4; --ink3:#6f6f7e;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);
+  font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column}
+/* Set from script while the mobile drawer is open. iOS Safari ignores
+   overflow:hidden on body, so the scroll position is pinned with position:fixed
+   and restored on close. */
+body.locked{position:fixed;width:100%;overflow:hidden}
+
+/* ---------- collection header ---------- */
+header{border-bottom:1px solid var(--line);background:var(--panel);
+  padding:26px 28px 22px;flex:none}
+.hwrap{max-width:1180px}
+h1{font:400 27px/1.15 var(--serif);margin:0 0 14px;letter-spacing:.015em}
+h1 em{font-style:normal;color:var(--ink3);font-size:.62em}
+.thesis{margin:0 0 11px;color:#c9c9d4;font:15px/1.6 var(--serif);max-width:74ch}
+.kicker{font:600 10px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 10px}
+.kicker a{color:var(--ink2)}
+.thesis + .kicker{margin-top:22px}
+.reels{list-style:none;margin:0;padding:0;display:grid;gap:8px 28px;max-width:1100px;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.reels li{font:13px/1.5 var(--sans);color:var(--ink2);padding-left:12px;
+  border-left:2px solid #4a4a60}
+.reels b{color:var(--ink);font-weight:600}
+
+/* ---------- toolbar ---------- */
+/* Tabs, toolbar and legend scroll with the description, then pin. The drawer
+   pins directly below them, so --ctrl-h is measured in app.js rather than
+   guessed — both rows wrap at narrow widths, the toolbar and legend hide on the
+   Combine tab, and a hard-coded height goes wrong in all three cases. */
+.controls{position:sticky;top:0;z-index:5;background:var(--bg);flex:none}
+.tabs{display:flex;gap:2px;padding:9px 28px 0}
+.tab{appearance:none;border:0;background:none;color:var(--ink3);
+  font:500 12.5px/1 var(--sans);padding:9px 14px;border-radius:7px 7px 0 0;
+  cursor:pointer;letter-spacing:.02em;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink2)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:#8d8dff;
+  background:var(--panel)}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  padding:11px 28px;border-bottom:1px solid var(--line)}
+/* A class with `display` out-specifies the UA's [hidden]{display:none}, so the
+   attribute does nothing without this. Applies to every display-setting class
+   that is ever hidden from script. */
+.toolbar[hidden],.legendbar[hidden]{display:none}
+#q{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+  font:14px var(--sans);padding:8px 12px;width:280px;outline:none;flex:1;min-width:180px;max-width:360px}
+#q:focus{border-color:#3b3b4d}
+#q::placeholder{color:var(--ink3)}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:7px;
+  color:var(--ink);font:13px var(--sans);padding:7px 9px;outline:none;max-width:190px}
+.check{display:flex;align-items:center;gap:7px;color:var(--ink2);font-size:12.5px;
+  cursor:pointer;white-space:nowrap}
+.check input{accent-color:#8d8dff}
+.mini{appearance:none;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);
+  font:12px var(--sans);padding:7px 11px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.mini:hover{color:var(--ink);border-color:#3b3b4d}
+#count{color:var(--ink3);font:12px var(--mono);white-space:nowrap;margin-left:auto}
+.grow{flex:1}
+
+/* ---------- group legend ---------- */
+.legendbar{display:flex;flex-wrap:wrap;gap:4px;padding:0 28px 11px;
+  border-bottom:1px solid var(--line)}
+.leg{display:inline-flex;align-items:center;gap:7px;appearance:none;
+  background:var(--panel);border:1px solid var(--line);color:var(--ink2);
+  font:12px var(--sans);padding:5px 10px;border-radius:999px;cursor:pointer}
+.leg i{width:8px;height:8px;border-radius:50%;background:var(--gc);flex:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--gc) 18%,transparent)}
+.leg:hover{background:var(--panel2);color:var(--ink)}
+.leg.off{opacity:.34}
+
+/* ---------- layout ---------- */
+/* The page scrolls as one document, so the description reads as the top of the
+   page rather than as a frozen banner. The drawer pins itself instead. */
+main{flex:1;display:flex;align-items:flex-start}
+#tablewrap{flex:1;min-width:0}
+
+/* ---------- the table ---------- */
+table.dict{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.dict th,.dict td{text-align:left;vertical-align:top;padding:11px 14px;
+  border-bottom:1px solid var(--line);overflow-wrap:break-word}
+.dict thead th{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);background:var(--bg);position:sticky;top:var(--ctrl-h,82px);z-index:2;
+  box-shadow:inset 0 -1px 0 var(--line);white-space:nowrap}
+.c-term{width:184px}
+.c-group{width:168px}
+.c-gloss{width:auto}
+.c-lines{width:146px}
+.c-refs{width:196px}
+/* With the drawer open the table loses 430px, which a fixed layout takes out of
+   the only flexible column. References are shown in full in the drawer, so
+   drop them here rather than starve the gloss. Container-dependent, so it is a
+   class rather than a media query. */
+main.has-panel .c-refs{display:none}
+main.has-panel .c-group{width:150px}
+main.has-panel .c-lines{width:132px}
+.dict thead th.sortable{cursor:pointer;user-select:none}
+.dict thead th.sortable:hover{color:var(--ink2)}
+.dict thead th .ar{font:10px var(--mono);color:var(--ink3);margin-left:4px;opacity:0}
+.dict thead th[aria-sort] .ar{opacity:1;color:var(--ink)}
+.dict tbody tr{cursor:pointer}
+.dict tbody tr:hover{background:var(--panel)}
+.dict tbody tr.is-sel{background:var(--panel2)}
+.dict tbody tr.is-sel td:first-child{box-shadow:inset 2px 0 0 var(--gc)}
+.tm{display:flex;align-items:baseline;gap:7px}
+.tm strong{font:500 14px var(--sans);color:var(--ink)}
+.dict td.c-gloss{color:var(--ink2);font:13.5px/1.5 var(--serif);max-width:42ch}
+.gtag{display:inline-flex;align-items:center;gap:6px;font:11px var(--mono);
+  color:var(--ink2);white-space:nowrap}
+.gtag i{width:7px;height:7px;border-radius:50%;background:var(--gc);flex:none}
+.mini-chip{display:inline-block;font:10px/1.35 var(--mono);padding:3px 6px;border-radius:4px;
+  border:1px solid var(--line);color:var(--ink3);background:var(--panel2);
+  margin:0 3px 3px 0;max-width:100%}
+.reelmark{font:9.5px var(--mono);color:var(--ink3);letter-spacing:.08em}
+.refcount{font:11px var(--mono);color:var(--ink3);white-space:nowrap}
+.refcount a{color:#9fb8e8;text-decoration:none}
+.refcount a:hover{text-decoration:underline}
+.empty{color:var(--ink3);padding:40px 28px}
+
+/* ---------- detail drawer ---------- */
+/* Sticky, not scrolled-to: the drawer pins under the controls and stays in the
+   viewport however far down the table you are. */
+#panel{flex:none;width:430px;border-left:1px solid var(--line);background:var(--panel);
+  position:sticky;top:var(--ctrl-h,82px);max-height:calc(100vh - var(--ctrl-h,82px));
+  overflow-y:auto;align-self:flex-start;overscroll-behavior:contain}
+@supports (height:100dvh){
+  #panel{max-height:calc(100dvh - var(--ctrl-h,82px))}
+}
+#panel[hidden]{display:none}
+.pan-head{padding:20px 24px 18px;border-bottom:1px solid var(--line);position:relative;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 9%,transparent),transparent)}
+.pan-group{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gc);margin-bottom:11px;padding-right:30px}
+.reel{color:var(--ink3)}
+#panel h2{font:400 25px/1.2 var(--serif);margin:0 0 9px;letter-spacing:.01em}
+.gloss{margin:0 0 14px;color:var(--ink2);font:16px/1.45 var(--serif);font-style:italic}
+.pclose{position:absolute;top:16px;right:16px;appearance:none;background:none;border:0;
+  color:var(--ink3);font:17px var(--sans);cursor:pointer;line-height:1;padding:4px 7px;
+  border-radius:6px}
+.pclose:hover{color:var(--ink);background:var(--panel2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font:11px/1 var(--mono);padding:4px 7px;border-radius:5px;border:1px solid var(--line);
+  color:var(--ink2);background:var(--panel2)}
+.chip-line{cursor:pointer}
+.chip-line:hover{color:var(--ink);border-color:#3b3b4d}
+.chip-use{color:var(--ink3)}
+.pan-body{padding:20px 24px 60px}
+.pan-body p{margin:0 0 13px;color:#c9c9d4;font-size:14.5px;line-height:1.62}
+#panel h3{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:26px 0 11px}
+
+/* how this ties back */
+.tieback{background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+  border-left:2px solid var(--gc);padding:14px 16px 4px;margin:0 0 20px}
+.tieback h3{margin:0 0 12px!important}
+.tieback .tb-mech{font:600 11px/1.35 var(--mono);color:var(--ink);margin:0 0 10px;
+  letter-spacing:.02em}
+.tieback .tb-tie{color:#c9c9d4;font:14px/1.6 var(--sans);margin:0 0 13px}
+.tb-line{margin:0 0 12px}
+.tb-line b{display:block;font:11px/1 var(--mono);color:var(--gc);margin-bottom:4px;
+  letter-spacing:.02em}
+.tb-line span{font:13.5px/1.55 var(--sans);color:var(--ink2)}
+
+.phrases{list-style:none;margin:0;padding:0}
+.phrases li{border-left:2px solid var(--line);padding:2px 0 2px 13px;margin-bottom:13px}
+.phrases q{display:block;font:15px/1.5 var(--serif);color:var(--ink);quotes:'"' '"'}
+.src{display:block;font:11px var(--mono);color:var(--ink3);margin-top:4px}
+.refs{margin:0;padding-left:17px;color:var(--ink2);font-size:13.5px}
+.refs li{margin-bottom:6px}
+a{color:#9fb8e8}
+a:hover{color:#c3d4f4}
+.rel{display:flex;flex-wrap:wrap;gap:5px}
+.relbtn{appearance:none;background:var(--panel2);border:1px solid var(--line);
+  border-left:2px solid var(--gc);color:var(--ink2);font:12.5px var(--sans);
+  padding:5px 9px;border-radius:5px;cursor:pointer}
+.relbtn:hover{color:var(--ink);background:#1e1e27}
+.prio{margin-top:24px!important;font:11px var(--mono)!important;color:var(--ink3)!important}
+
+/* ---------- visual references ---------- */
+.vizrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 22px}
+.vizrow.one{grid-template-columns:1fr}
+.viz{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;display:flex;flex-direction:column}
+.viz img{width:100%;height:118px;object-fit:cover;display:block;background:#07070a;
+  filter:saturate(.88) contrast(1.02)}
+.vizrow.one .viz img{height:188px;object-fit:contain;padding:8px}
+.viz a{display:block;line-height:0}
+.viz figcaption{padding:8px 10px 9px;font:11.5px/1.42 var(--sans);color:var(--ink2);flex:1}
+.cred{display:block;font:9.5px/1.4 var(--mono);color:var(--ink3);margin-top:5px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.viz-link{text-decoration:none;padding:11px 12px;gap:3px;border-left:2px solid #4a4a60}
+.viz-link:hover{background:#1c1c25;border-color:#3b3b4d;border-left-color:#7a7a9a}
+.vl-mark{font:12px var(--mono);color:var(--ink3)}
+.vl-cap{font:11.5px/1.45 var(--sans);color:var(--ink2)}
+.viz-plate svg{width:100%;height:auto;display:block;background:#0b0b10;color:#aeb4c6}
+.vizrow.one .viz-plate svg{max-height:210px}
+
+/* ---------- record covers from the shelf ---------- */
+.shelf-h{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:-8px 0 8px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.rec{margin:0;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;display:flex;flex-direction:column}
+.rec a{display:block;line-height:0}
+.rec img,.rec .noart{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#07070a}
+.rec .noart{display:flex;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;
+  font:11px/1.35 var(--mono);color:var(--ink3);text-align:center;line-height:1.35}
+.rec figcaption{padding:7px 9px 8px;font:11px/1.42 var(--sans);color:var(--ink2);flex:1}
+.rec figcaption b{display:block;color:var(--ink);font-weight:600}
+.rec figcaption i{display:block;font-style:normal;color:var(--ink3);margin-bottom:4px}
+@media (max-width:700px){ .shelf{grid-template-columns:1fr 1fr} }
+
+/* ---------- combine tab ---------- */
+#combine{flex:1;min-width:0;padding:26px 28px 90px;max-width:1080px}
+#combine[hidden]{display:none}
+.cmb-intro{color:var(--ink2);font:14px/1.6 var(--sans);margin:0 0 20px;max-width:70ch}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  border-left:2px solid var(--gc,var(--line));padding:12px 14px;min-height:76px;
+  display:flex;flex-direction:column;gap:5px;position:relative}
+.slot.empty-slot{border-left-color:var(--line);border-style:dashed}
+.slot .sn{font:9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3)}
+.slot strong{font:500 15px var(--sans);color:var(--ink)}
+.slot .sg{font:11px var(--mono);color:var(--ink2)}
+.slot .sx{position:absolute;top:8px;right:9px;appearance:none;background:none;
+  border:0;color:var(--ink3);cursor:pointer;font:14px var(--sans);padding:3px 6px;
+  border-radius:5px;line-height:1}
+.slot .sx:hover{color:var(--ink);background:var(--panel2)}
+.slot select{width:100%;margin:0}
+.cmb-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+.cmb-res{border-top:1px solid var(--line);padding-top:22px}
+#combine h3{font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink3);margin:0 0 12px}
+#combine h3:not(:first-child){margin-top:28px}
+/* The qualifier after a heading must not inherit the heading's caps and
+   tracking, or the two read as one run-on title. */
+#combine h3 .smeta{font:400 10.5px var(--mono);letter-spacing:0;text-transform:none;
+  color:var(--ink3);margin-left:8px}
+.paths{display:flex;flex-direction:column;gap:14px}
+.path .plabel{font:11px var(--mono);color:var(--ink3);margin-bottom:6px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.chain .arrow{color:var(--ink3);font:12px var(--mono)}
+.hop{appearance:none;background:var(--panel2);border:1px solid var(--line);
+  border-left:2px solid var(--gc);color:var(--ink2);font:12.5px var(--sans);
+  padding:5px 9px;border-radius:5px;cursor:pointer}
+.hop:hover{color:var(--ink);background:#1e1e27}
+.hop.is-pick{color:var(--ink);background:#1e1e27;font-weight:500}
+.hop.is-bridge{border-color:#8d8dff;color:var(--ink)}
+.direct{color:#a3e635;font:11px var(--mono)}
+.bridgerow{display:flex;flex-wrap:wrap;gap:6px}
+.shared{display:flex;flex-wrap:wrap;gap:6px}
+.nothing{color:var(--ink3);font:13px var(--sans);margin:0}
+#cmb-note{width:100%;max-width:70ch;background:var(--panel2);border:1px solid var(--line);
+  border-radius:8px;color:var(--ink);font:14px/1.55 var(--sans);padding:11px 13px;
+  outline:none;resize:vertical;min-height:76px}
+#cmb-note:focus{border-color:#3b3b4d}
+.saved{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.saved li{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.saved .st{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.saved .sttl{font:500 14px var(--sans);color:var(--ink)}
+.saved .snote{color:var(--ink2);font:13.5px/1.5 var(--serif);margin:0}
+.saved .smeta{font:10.5px var(--mono);color:var(--ink3);display:flex;gap:10px;
+  align-items:center;flex-wrap:wrap}
+.saved .lock{color:#ffd166}
+.linkbtn{appearance:none;background:none;border:0;color:var(--ink3);cursor:pointer;
+  font:10.5px var(--mono);padding:0;text-decoration:underline}
+.linkbtn:hover{color:var(--ink)}
+.warn{color:#ff8c42;font:12px var(--mono);margin:10px 0 0}
+
+/* ---------- provoke tab ---------- */
+#provoke{flex:1;min-width:0;padding:26px 28px 90px;max-width:1080px}
+#provoke[hidden]{display:none}
+.deckbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.deckbar .mini[aria-pressed=true]{color:var(--ink);border-color:#8d8dff;background:#1e1e27}
+.card-big{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  border-top:2px solid var(--gc,#8d8dff);padding:30px 32px;max-width:720px;
+  min-height:290px;display:flex;flex-direction:column;gap:16px}
+.card-deck{font:600 9.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--ink3)}
+.card-main{font:400 26px/1.3 var(--serif);color:var(--ink);margin:0}
+.card-main em{font-style:normal;color:var(--ink3)}
+.card-x{display:block;font:400 17px/1 var(--serif);color:var(--ink3);margin:9px 0}
+.card-why{color:var(--ink2);font:13.5px/1.6 var(--sans);margin:0}
+.card-ask{color:#c9c9d4;font:15px/1.55 var(--serif);font-style:italic;margin:0;
+  padding-left:13px;border-left:2px solid var(--gc,#8d8dff)}
+.card-terms{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.card-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.kbd{font:10px var(--mono);background:var(--panel2);border:1px solid var(--line);
+  border-radius:4px;padding:2px 5px;color:var(--ink3)}
+.mechpick{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pool{font:10.5px var(--mono);color:var(--ink3);margin:14px 0 0}
+
+@media (max-width:1180px){
+  #panel{width:370px}
+}
+@media (max-width:980px){
+  .dict td.c-refs,.dict th.c-refs{display:none}
+  .dict td.c-gloss,.dict th.c-gloss{display:none}
+}
+
+/* iOS zooms the page in when a focused field is under 16px. Applies to touch
+   devices only, so the desktop control sizes are untouched. */
+@media (pointer:coarse){
+  #q,select,#cmb-note,textarea{font-size:16px}
+}
+
+@media (max-width:860px){
+  header{padding:20px 18px 18px}
+  .toolbar,.legendbar{padding-left:18px;padding-right:18px}
+  .tabs{padding-left:18px;padding-right:18px}
+  #combine{padding:20px 18px 80px}
+  #provoke{padding:20px 18px 80px}
+  .card-big{padding:22px 20px;min-height:0}
+  .card-main{font-size:22px}
+  .slots{grid-template-columns:1fr}
+  h1{font-size:23px}
+
+  /* A 300px sticky control block leaves no room for results on a phone, and the
+     sticky table header would pin to the wrong offset. Both scroll away. */
+  .controls{position:static}
+  .dict thead th{position:static}
+
+  /* Exporting a CSV on a phone is not a thing anyone does. */
+  #csv-terms,#csv-phrases{display:none}
+  #count{width:100%;margin-left:0}
+  #q{max-width:none}
+
+  .reels{grid-template-columns:1fr}
+
+  /* Full-screen drawer. An explicit height beats relying on inset:0 — iOS
+     resolves 100vh against the toolbar-hidden viewport, so dvh is what keeps
+     the bottom of the panel reachable, and overscroll-behavior stops the drag
+     from chaining to the page behind. */
+  #panel{position:fixed;inset:0;top:0;width:auto;max-height:none;
+    height:100vh;z-index:10;border-left:0;
+    overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom)}
+}
+@supports (height:100dvh){
+  @media (max-width:860px){ #panel{height:100dvh} }
+}
+
+/* Below this the table cannot fit its columns, so each row becomes a card.
+   Fixed column widths totalled 566px, which is wider than any phone. */
+@media (max-width:700px){
+  table.dict{table-layout:auto}
+  .dict thead{display:none}
+  .dict,.dict tbody,.dict tr,.dict td{display:block;width:auto}
+  .dict tbody tr{border-bottom:1px solid var(--line);padding:13px 18px;
+    border-left:2px solid var(--gc)}
+  .dict tbody tr.is-sel td:first-child{box-shadow:none}
+  .dict td{border:0;padding:2px 0;max-width:none}
+  .dict td.c-term{padding-bottom:4px}
+  .dict td.c-gloss,.dict th.c-gloss{display:block;font:13.5px/1.5 var(--serif);
+    color:var(--ink2);max-width:none;padding-bottom:6px}
+  .dict td.c-group{padding-bottom:6px}
+  .dict td.c-lines{display:inline-block}
+  .dict td.c-refs{display:none}
+  .empty{padding:30px 18px}
+}
+
+/* ---------- board (board.html) ---------- */
+a.tab{text-decoration:none;display:inline-block}
+.board{columns:5 230px;column-gap:16px;padding:18px 28px 40px}
+main.has-panel .board{columns:4 220px}
+.bcard{break-inside:avoid;margin:0 0 16px;display:block;background:var(--panel);
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;
+  transition:border-color .15s,transform .15s}
+.bcard:hover{border-color:#3a3a4a;transform:translateY(-2px)}
+.bcard:focus-visible{outline:2px solid #8d8dff;outline-offset:2px}
+.bcard.is-sel{border-color:var(--gc);box-shadow:0 0 0 1px var(--gc)}
+.bc-art{background:#060608;line-height:0}
+.bc-art img{width:100%;height:auto;display:block;min-height:60px}
+.bc-art img[data-src]{visibility:hidden;min-height:180px}
+.bc-plate{padding:14px;background:var(--panel2)}
+.bc-plate svg{width:100%;height:auto;display:block}
+.bc-body{padding:12px 14px 14px;border-top:2px solid var(--gc)}
+.bc-body h3{font:400 19px/1.2 var(--serif);margin:8px 0 6px;display:flex;
+  align-items:baseline;gap:8px;flex-wrap:wrap}
+.bc-body p{margin:0;color:var(--ink2);font:13.5px/1.5 var(--serif)}
+.bc-more{display:block;margin-top:9px;font:10.5px var(--mono);color:var(--ink3)}
+.bc-text .bc-body{border-top:0;border-left:3px solid var(--gc);padding:18px 16px}
+.bc-text .bc-body h3{font-size:23px}
+@media (max-width:860px){ .board{padding:14px 18px 32px;column-gap:12px} .bcard{margin-bottom:12px} }
+@media (max-width:520px){ .board{columns:2 150px;column-gap:10px;padding:12px} .bc-body p{display:none} .bc-body h3{font-size:16px} }

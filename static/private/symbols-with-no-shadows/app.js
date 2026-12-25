@@ -1,7 +1,10 @@
-/* app.js — the term table, filters and the detail drawer. */
+/* app.js — the term table, filters and the detail drawer. board.html loads it
+ * too, with <body data-view="board">: same filters and drawer, a card board in
+ * place of the table, and no Combine or Provoke tabs. */
 
 (function () {
   var S = window.SWNS;
+  var BOARD = document.body.dataset.view === 'board';
   var T = S.terms;
   var byId = {};
   T.forEach(function (t) { byId[t.id] = t; });
@@ -126,7 +129,7 @@
     var vis = visible();
     var total = T.filter(listable).length;
     $('#count').textContent = vis.length + ' / ' + total + ' terms';
-    renderTable(vis);
+    if (BOARD) renderBoard(vis); else renderTable(vis);
   }
 
   /* ---------- the table ---------- */
@@ -201,6 +204,109 @@
     wrap.innerHTML = h.join('');
   }
 
+  /* ---------- the board ---------- */
+
+  /* The card image is the term's first picture: a local Commons file, a
+   * hotlinked thumb, or a drawn plate. Text-only references have no picture,
+   * so those terms get a type-only card. */
+  function cardArt(t) {
+    var vs = visualsFor(t.id);
+    for (var i = 0; i < vs.length; i++) {
+      var v = vs[i];
+      if (v.kind === 'img') {
+        return '<div class="bc-art"><img data-src="imgs/' + esc(v.file) + '" alt="' + esc(v.caption) + '"></div>';
+      }
+      if (v.kind === 'svg') return '<div class="bc-art bc-plate">' + v.svg + '</div>';
+      if (v.thumb) {
+        return '<div class="bc-art"><img data-src="' + esc(cardThumb(v.thumb)) + '" alt="' + esc(v.caption) +
+          '" referrerpolicy="no-referrer"></div>';
+      }
+    }
+    return '';
+  }
+
+  /* A board asks for dozens of pictures at once, and upload.wikimedia.org
+   * answers a burst of full-size originals with 429. Its scaled thumbnails are
+   * the hotlink path it caches, so cards ask for those. */
+  function cardThumb(u) {
+    var m = /^(https:\/\/upload\.wikimedia\.org\/wikipedia\/[^\/]+\/)(?!thumb\/)([0-9a-f]\/[0-9a-f]{2}\/([^\/?#]+))(?:[?#].*)?$/.exec(u || '');
+    if (!m) return u;
+    return m[1] + 'thumb/' + m[2] + '/500px-' + m[3] + (/\.svg$/i.test(m[3]) ? '.png' : '');
+  }
+
+  function renderBoard(vis) {
+    var wrap = $('#tablewrap');
+    if (!vis.length) {
+      wrap.innerHTML = '<p class="empty">Nothing matches those filters.</p>';
+      return;
+    }
+    var h = ['<div class="board">'];
+    sorted(vis).forEach(function (t) {
+      var g = GROUP[t.group];
+      var art = cardArt(t);
+      var n = visualsFor(t.id).length;
+      h.push('<article class="bcard' + (art ? '' : ' bc-text') + (t.id === state.selected ? ' is-sel' : '') +
+        '" data-goto="' + t.id + '" style="--gc:' + g.color + '" tabindex="0" role="button" aria-label="' +
+        esc(t.label) + '">' + art +
+        '<div class="bc-body">' +
+        '<span class="gtag"><i></i>' + esc(g.label) + '</span>' +
+        '<h3>' + esc(t.label) + (t.tier === 'reel' ? '<span class="reelmark">REEL</span>' : '') + '</h3>' +
+        '<p>' + esc(t.gloss) + '</p>' +
+        (n > 1 ? '<span class="bc-more">+' + (n - 1) + ' more</span>' : '') +
+        '</div></article>');
+    });
+    h.push('</div>');
+    wrap.innerHTML = h.join('');
+    queueArt(wrap);
+  }
+
+  /* Even thumbnails get a 429 when fifty arrive at once, so card pictures load
+   * only as they near the viewport, a few at a time, and a failure is retried
+   * with a back-off before the card gives up and goes type-only. */
+  var ART_MAX = 4, artBusy = 0, artQueue = [], artSeen = null;
+
+  function queueArt(root) {
+    var imgs = Array.prototype.slice.call(root.querySelectorAll('.bc-art img[data-src]'));
+    artQueue = [];
+    if (artSeen) artSeen.disconnect();
+    if (!('IntersectionObserver' in window)) { imgs.forEach(function (i) { artQueue.push(i); }); pumpArt(); return; }
+    artSeen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        artSeen.unobserve(e.target);
+        artQueue.push(e.target);
+      });
+      pumpArt();
+    }, { rootMargin: '800px 0px' });
+    imgs.forEach(function (i) { artSeen.observe(i); });
+  }
+
+  function pumpArt() {
+    while (artBusy < ART_MAX && artQueue.length) {
+      var img = artQueue.shift();
+      if (!img.isConnected || !img.dataset.src) continue;
+      artBusy++;
+      loadArt(img);
+    }
+  }
+
+  function loadArt(img) {
+    var tries = Number(img.dataset.tries || 0);
+    img.onload = function () { img.removeAttribute('data-src'); artBusy--; pumpArt(); };
+    img.onerror = function () {
+      artBusy--;
+      if (tries < 3 && img.isConnected) {
+        img.dataset.tries = tries + 1;
+        setTimeout(function () { artQueue.push(img); pumpArt(); }, 1500 * Math.pow(2, tries));
+      } else {
+        var art = img.closest('.bc-art');
+        if (art) { art.parentNode.classList.add('bc-text'); art.remove(); }
+      }
+      pumpArt();
+    };
+    img.src = img.dataset.src + (tries ? (img.dataset.src.indexOf('?') < 0 ? '?' : '&') + 'r=' + tries : '');
+  }
+
   /* ---------- detail drawer ---------- */
 
   function chips(t) {
@@ -239,6 +345,11 @@
     return (S.visuals && S.visuals[id]) || [];
   }
 
+  function hostOf(u) {
+    var h = (/^https?:\/\/([^\/?#]+)/.exec(u || '') || [])[1] || '';
+    return /wiki(media|pedia)\.org$/.test(h) ? 'Wikipedia' : h.replace(/^www\./, '');
+  }
+
   function renderVisuals(t) {
     var vs = visualsFor(t.id);
     if (!vs.length) return '';
@@ -260,7 +371,7 @@
           '<a href="' + esc(v.url) + '" target="_blank" rel="noopener" title="Open the reference">' +
           '<img src="' + esc(v.thumb) + '" alt="' + esc(v.caption) + '" loading="lazy" referrerpolicy="no-referrer">' +
           '</a><figcaption>' + esc(v.caption) +
-          '<span class="cred">In copyright — shown from Wikipedia, not stored here</span>' +
+          '<span class="cred">Linked from ' + esc(hostOf(v.url || v.thumb)) + ', not stored here</span>' +
           '</figcaption></figure>');
       } else {
         h.push('<a class="viz viz-link" href="' + esc(v.url) + '" target="_blank" rel="noopener">' +
@@ -399,7 +510,7 @@
   }
 
   function markSelectedRow() {
-    $$('.dict tbody tr').forEach(function (tr) {
+    $$('.dict tbody tr, .bcard').forEach(function (tr) {
       tr.classList.toggle('is-sel', tr.dataset.goto === state.selected);
     });
   }
@@ -426,9 +537,9 @@
 
     /* `#combine` and `#combine=a,b,c` select the tab and restore the picks, so
      * a brainstorm is linkable. Anything else is a term id. */
-    if (id === 'provoke') { setTab('provoke', true); return; }
+    if (!BOARD && id === 'provoke') { setTab('provoke', true); return; }
 
-    if (id === 'combine' || id.indexOf('combine=') === 0) {
+    if (!BOARD && (id === 'combine' || id.indexOf('combine=') === 0)) {
       if (id.indexOf('=') > 0) {
         state.picks = id.slice(id.indexOf('=') + 1).split(',')
           .filter(function (x) { return byId[x] && x !== COLLECTION; })
@@ -438,7 +549,7 @@
       return;
     }
 
-    if (state.tab !== 'dict') setTab('dict', true);
+    if (!BOARD && state.tab !== 'dict') setTab('dict', true);
 
     if (id && byId[id] && id !== COLLECTION) {
       if (id !== state.selected) showTerm(id);
@@ -1094,19 +1205,25 @@
     });
     $('#tablewrap').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('.bcard');
+      if (card) { e.preventDefault(); goTo(card.dataset.goto); return; }
       var th = e.target.closest('th[data-sort]'); if (!th) return;
       e.preventDefault();
       sortBy(th.dataset.sort);
     });
 
     document.addEventListener('click', function (e) {
-      var tab = e.target.closest('.tab');
+      var tab = e.target.closest('button.tab');
       if (tab) { setTab(tab.dataset.tab); return; }
 
       if (e.target.closest('#pclose')) { closePanel(); return; }
 
       /* --- combine --- */
       var add = e.target.closest('[data-addcombine]');
+      if (add && BOARD) {
+        location.href = 'index.html#combine=' + encodeURIComponent(add.dataset.addcombine);
+        return;
+      }
       if (add) {
         var free = [0, 1, 2].filter(function (i) { return !state.picks[i]; })[0];
         if (state.picks.indexOf(add.dataset.addcombine) >= 0) { cmbMsg('Already picked.'); return; }
@@ -1167,6 +1284,12 @@
       if (p) setPick(Number(p.dataset.pick), p.value);
     });
 
+    if (!BOARD) wireTabs();
+    wireCommon();
+  }
+
+  /* Combine and Provoke controls exist only on index.html. */
+  function wireTabs() {
     $('#pv-deal').addEventListener('click', deal);
     $('#pv-keep').addEventListener('click', keepCard);
     $('#cmb-save').addEventListener('click', saveCombo);
@@ -1197,6 +1320,9 @@
         download('combos.md', md, 'text/markdown');
       }
     });
+  }
+
+  function wireCommon() {
 
     window.addEventListener('hashchange', syncFromHash);
 
@@ -1224,7 +1350,7 @@
 
   /* ---------- boot ---------- */
 
-  document.title = S.title + ' — term dictionary';
+  document.title = S.title + (BOARD ? ' — board' : ' — term dictionary');
   applyTags();
   buildControls();
   wire();

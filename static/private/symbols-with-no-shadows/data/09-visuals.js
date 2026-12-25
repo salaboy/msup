@@ -26,13 +26,11 @@ window.SWNS.visuals = {
  ],
  "jung-shadow": [
   {
-   "kind": "img",
-   "file": "jung-shadow-1.jpg",
-   "caption": "Jung around the period the concept formed.",
-   "credit": "Unknown authorUnknown author",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:Jung_1910-cropped.jpg",
-   "source": "File:Jung 1910-cropped.jpg"
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Red_Book_(Jung)",
+   "caption": "The Red Book (Liber Novus): Jung's painted record of meeting his own shadow, kept private until 2009.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/The_Red_Book_-_Liber_Novus.jpg/960px-The_Red_Book_-_Liber_Novus.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Red_Book_-_Liber_Novus.jpg"
   }
  ],
  "forty-six-and-two": [
@@ -193,13 +191,25 @@ window.SWNS.visuals = {
  ],
  "charles-hinton": [
   {
-   "kind": "img",
-   "file": "charles-hinton-1.jpg",
-   "caption": "Hinton, who coined 'tesseract' and tried to train four-dimensional sight with coloured blocks.",
-   "credit": "Studio of K. Yoshida in Kanazawa, Japan",
-   "license": "Public domain",
-   "page": "https://commons.wikimedia.org/wiki/File:Hintonportrait.jpg",
-   "source": "File:Hintonportrait.jpg"
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Charles_Howard_Hinton",
+   "caption": "Hinton's own plates, 1904: the faces of the tesseract as coloured cubes, to be memorised until the fourth dimension shows.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Hinton-1904-Views_of_the_Tessaract-aka_Tesseract.jpg/960px-Hinton-1904-Views_of_the_Tessaract-aka_Tesseract.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Hinton-1904-Views_of_the_Tessaract-aka_Tesseract.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://kentfineart.net/artworks/67-paul-laffoley-thanaton-iii-1989/",
+   "caption": "Paul Laffoley, The Thanaton III (1989): a painting built as a device. Raise your hands to the hands and stare into the eye.",
+   "thumb": "https://static-assets.artlogic.net/w_600,h_600,c_limit,f_jpg,q_auto/artlogicstorage/1985kent/images/view/35560231017ea52b39c21f9e195dd82e/kentfineart-paul-laffoley-thanaton-iii-1989.jpg",
+   "thumbPage": "https://kentfineart.net/artworks/67-paul-laffoley-thanaton-iii-1989/"
+  },
+  {
+   "kind": "link",
+   "url": "https://kentfineart.net/artworks/44-paul-laffoley-dimensionality_-the-manifestation-of-fate-1992/",
+   "caption": "Laffoley, Dimensionality: The Manifestation of Fate (1992): the dimensions take over from the Fates, drawn as a chart from absolute life to absolute death.",
+   "thumb": "https://static-assets.artlogic.net/w_600,h_600,c_limit,f_jpg,q_auto/artlogicstorage/1985kent/images/view/071a3020bce8b767a4be7921c269fadf/kentfineart-paul-laffoley-dimensionality_-the-manifestation-of-fate-1992.jpg",
+   "thumbPage": "https://kentfineart.net/artworks/44-paul-laffoley-dimensionality_-the-manifestation-of-fate-1992/"
   }
  ],
  "corpus-hypercubus": [
@@ -354,6 +364,13 @@ window.SWNS.visuals = {
    "caption": "The official archive. All Escher prints are in copyright — reproduce nothing, study the deadpan technical register that makes them land.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/3/33/Study_of_Regular_Division_of_the_Plane_with_Reptiles.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Study_of_Regular_Division_of_the_Plane_with_Reptiles.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Waterfall_(M._C._Escher)",
+   "caption": "Waterfall (1961): the Penroses' impossible triangle built into a mill that runs forever.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e8/Escher_Waterfall.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Escher_Waterfall.jpg"
   }
  ],
  "relativity-escher": [
@@ -408,13 +425,11 @@ window.SWNS.visuals = {
  "simulacrum": [],
  "baudrillard": [
   {
-   "kind": "img",
-   "file": "baudrillard-1.jpg",
-   "caption": "Baudrillard, who said The Matrix had misunderstood him.",
-   "credit": "en:User:Europeangraduateschool, cropped by Marcel Douwe Dekker",
-   "license": "CC BY-SA 2.5",
-   "page": "https://commons.wikimedia.org/wiki/File:Jean_Baudrillard_portret.jpg",
-   "source": "File:Jean Baudrillard portret.jpg"
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Simulacra_and_Simulation",
+   "caption": "Simulacres et Simulation, Galilée, 1981. In The Matrix, Neo keeps his contraband in a hollowed-out copy.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/17/Simulacres_et_Simulation.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Simulacres_et_Simulation.jpg"
   }
  ],
  "wax-simulacra": [
@@ -826,10 +841,17 @@ window.SWNS.visuals = {
  "alex-grey": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Alex_Grey",
-   "caption": "In copyright. Everything self-luminous, so nothing casts — a sustained shadowless visual world, built on dissection-level drawing.",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alex_Grey_Painting_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Alex_Grey_Painting_1.jpg"
+   "url": "https://www.alexgrey.com/art/paintings/sacred-mirrors",
+   "caption": "Sacred Mirrors, Psychic Energy System (1980): the body drawn from the inside, every line lit from within, so nothing casts.",
+   "thumb": "https://www.alexgrey.com/img/presets/open-graph/art-images/sacred-mirrors/14-Psychic-Energy-System-1980-Alex-Grey-watermarked.jpg",
+   "thumbPage": "https://www.alexgrey.com/art/paintings/sacred-mirrors"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.alexgrey.com/art/paintings/sacred-mirrors",
+   "caption": "Sacred Mirrors, Universal Mind Lattice (1981): the figure dissolved into a grid of light. The body is gone; only the structure is left.",
+   "thumb": "https://www.alexgrey.com/img/presets/open-graph/art-images/sacred-mirrors/16-Universal-Mind-Lattice-1981-Alex-Grey-watermarked.jpg",
+   "thumbPage": "https://www.alexgrey.com/art/paintings/sacred-mirrors"
   }
  ],
  "tree-of-life": [
@@ -1114,10 +1136,10 @@ window.SWNS.visuals = {
   },
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Ad_Reinhardt",
+   "url": "https://www.tate.org.uk/art/artworks/reinhardt-abstract-painting-no-5-t01582",
    "caption": "Ad Reinhardt's black paintings: near-black squares with a faint cross that appears as your eyes adjust.",
-   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/95/Ad_Reinhardt.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Ad_Reinhardt.jpg"
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_3Da9z2l.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/reinhardt-abstract-painting-no-5-t01582"
   }
  ],
  "kara-walker": [
@@ -1141,10 +1163,10 @@ window.SWNS.visuals = {
   },
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Gerd_Arntz",
-   "caption": "Gerd Arntz's pictograms: flat linocut silhouettes of workers, factories and ships.",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg/960px-Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Gerd_Arntz_1982_photo_by_Robert_Scheers_%E2%80%94_HGA001000184.jpg"
+   "url": "https://www.gerdarntz.org/node/723/index.html",
+   "caption": "Arntz, Gesellschaft und Wirtschaft (1930): a hat for each region of the world, a bow, a hammer or a cogwheel for its industry. Read the count, not the drawing.",
+   "thumb": "https://www.gerdarntz.org/sites/gerdarntz.org/files/GMDH02_50019.jpg",
+   "thumbPage": "https://www.gerdarntz.org/node/723/index.html"
   }
  ],
  "judd-stacks": [
@@ -1193,10 +1215,17 @@ window.SWNS.visuals = {
  "boggs": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/J._S._G._Boggs",
-   "caption": "Boggs' hand-drawn notes, spent at face value. The receipt and change were the work.",
-   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/82/JSG_Boggs.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:JSG_Boggs.jpg"
+   "url": "https://spencerart.ku.edu/art/collections-online/object/29000",
+   "caption": "Adornment (1990): the hand-drawn $500 note he spent on a necklace. The museum keeps the note, the necklace and the receipt together: the deal is the work.",
+   "thumb": "https://sma-search-api.ku.edu/ea4208842c08996bda056e641cd793b4b74066379b42086fda0a837d677233f8/1996.0187.b.jpg",
+   "thumbPage": "https://spencerart.ku.edu/art/collections-online/object/29000"
+  },
+  {
+   "kind": "link",
+   "url": "https://spencerart.ku.edu/art/collections-online/object/18860",
+   "caption": "Life Size & In Colour!: a one-dollar FUN note of the 'United States of Florida'. Close enough to pass, wrong enough to be legal.",
+   "thumb": "https://sma-search-api.ku.edu/ea4208842c08996bda056e641cd793b4b74066379b42086fda0a837d677233f8/1996.0184.jpg",
+   "thumbPage": "https://spencerart.ku.edu/art/collections-online/object/18860"
   }
  ],
  "klf-burn": [
@@ -1501,10 +1530,24 @@ window.SWNS.visuals = {
  "reutersvard": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Oscar_Reutersv%C3%A4rd",
-   "caption": "Reutersvärd's 1934 triangle of cubes, drawn flat in isometric projection.",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Oscar_Reutersv%C3%A4rd_1986.png/960px-Oscar_Reutersv%C3%A4rd_1986.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Oscar_Reutersv%C3%A4rd_1986.png"
+   "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard",
+   "caption": "Cubic space division, coloured pen: Escher's lattice of beams redrawn so that it can only exist on paper.",
+   "thumb": "https://storagezoomaprd.blob.core.windows.net/escher-production-silverstripe-assets-public/Uploads/ImageBlock/reutersvard_kubische-ruimteverdeling.jpg",
+   "thumbPage": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard",
+   "caption": "An impossible frame in acrylic: every corner is correct, the whole thing cannot be built.",
+   "thumb": "https://storagezoomaprd.blob.core.windows.net/escher-production-silverstripe-assets-public/Uploads/ImageBlock/reutersvard_acrylverf.jpg",
+   "thumbPage": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard",
+   "caption": "Impossible figure in oil. Isometric, flat colour, no vanishing point and no cast shadow anywhere.",
+   "thumb": "https://storagezoomaprd.blob.core.windows.net/escher-production-silverstripe-assets-public/Uploads/ImageBlock/reutersvard_olieverf.jpg",
+   "thumbPage": "https://www.escherinhetpaleis.nl/en/about-escher/escher-today/oscar-reutersvard"
   }
  ],
  "schotter": [
@@ -1519,10 +1562,24 @@ window.SWNS.visuals = {
  "vera-molnar": [
   {
    "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Vera_Moln%C3%A1r",
-   "caption": "Molnár's grids with a measured amount of disorder.",
-   "thumb": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Vera_Moln%C3%A1r_%281996%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Vera_Moln%C3%A1r_(1996).png"
+   "url": "https://collections.vam.ac.uk/item/O1193781",
+   "caption": "(Des)Ordres (1974), plotter drawing: concentric squares with the order randomly disturbed until they vibrate.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2011EY3129/full/!600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O1193781"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O1193775",
+   "caption": "Interruptions (1969): a field of short lines with holes punched in it by chance.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2011EY6963/full/!600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O1193775"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O239558",
+   "caption": "Random Polygons (1965): one line, drawn by rules, that never settles into a shape.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2009BX6035/full/!600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O239558"
   }
  ],
  "dazzle": [
@@ -1641,12 +1698,16 @@ window.SWNS.visuals = {
   {
    "kind": "link",
    "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer",
-   "caption": "The Hidden Layer: chalk formulas and # grids buried under gestural paint. Maths as texture, not as message."
+   "caption": "The Hidden Layer: chalk formulas and # grids buried under gestural paint. Maths as texture, not as message.",
+   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-the-hidden-layer-1778789578994.webp",
+   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer"
   },
   {
    "kind": "link",
    "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops",
-   "caption": "Infinite Loops: the black panel bottom centre reads like a painted-over blackboard."
+   "caption": "Infinite Loops: the black panel bottom centre reads like a painted-over blackboard.",
+   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-infinite-loops.webp",
+   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops"
   },
   {
    "kind": "link",
