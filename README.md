@@ -32,7 +32,7 @@ or the sitemap, and it is marked `noindex`.
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
 | `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
-| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown under its banner (the Sabiduría Universal booklet). |
+| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown after the works (the Sabiduría Universal booklet). |
 
 The photos currently point at placeholders in `static/img/placeholders/`.
 Swap in the real files and update `src`, `width` and `height`.
@@ -150,8 +150,8 @@ The banner is the one image that doesn't come from Etsy: put the file in
 usual Etsy photo. Members also stay in the `/works/` archive.
 
 **To link an outside write-up**, add a `spotlight` block to the collection. It
-renders between the statement and the grid — where someone who has just read
-your own words is most likely to want somebody else's:
+renders after the works, followed by the collection's `book` if it has one,
+just above the "Interested in a piece" line:
 
 ```json
 "spotlight": {

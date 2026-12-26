@@ -994,9 +994,8 @@ class Site:
         )
 
     def collection_spotlight(self, coll, rel):
-        """An outside write-up about the collection, linked between the
-        foreword and the grid — where someone who has just read the artist's
-        own words is most likely to want somebody else's.
+        """An outside write-up about the collection, linked after the works,
+        for someone who has seen the pieces and wants somebody else's words on them.
 
         The source's logo is decorative: its name is set in text beside it, so
         the credit survives the image failing to load, and a screen reader is

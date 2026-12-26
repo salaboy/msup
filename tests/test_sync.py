@@ -1491,12 +1491,12 @@ class TestBuildCollections(unittest.TestCase):
         "image_alt": "The two of them talking.",
     }
 
-    def test_spotlight_sits_between_the_foreword_and_the_grid(self):
-        """Where someone who has just read the artist's own words is most
-        likely to want somebody else's."""
+    def test_spotlight_sits_after_the_works_before_the_inquiry(self):
+        """The works come first; the write-up follows, above the DM line."""
         _, pages = self.render([self.collection(spotlight=self.SPOTLIGHT)])
         page = pages["collections/winter/index.html"]
-        self.assertLess(page.index("spotlight"), page.index("work-grid"))
+        self.assertLess(page.index("work-grid"), page.index("spotlight"))
+        self.assertLess(page.index("spotlight"), page.index("series-inquire"))
         self.assertIn("Read the interview", page)
         self.assertIn("The Holy Art", page)
         self.assertIn('href="https://example.org/journal/two-artists"', page)
