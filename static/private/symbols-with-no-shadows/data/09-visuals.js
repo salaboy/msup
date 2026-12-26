@@ -51,6 +51,13 @@ window.SWNS.visuals = {
    "source": "File:Human karyotype (259 33) Karyotype Human 46,XX (woman).jpg",
    "w": 520,
    "h": 333
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Red_Book_(Jung)",
+   "caption": "Carl Jung's Red Book (Liber Novus), written and painted by hand between about 1914 and 1930, published in 2009. The shadow work that 46 & 2 sings about, as Jung drew it himself.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/The_Red_Book_-_Liber_Novus.jpg/960px-The_Red_Book_-_Liber_Novus.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Red_Book_-_Liber_Novus.jpg"
   }
  ],
  "doppelganger": [
@@ -80,9 +87,73 @@ window.SWNS.visuals = {
    "caption": "Laura Palmer's homecoming portrait, the photograph that keeps returning in the Red Room. The stills are in copyright — study the drapes and the lighting, and note how few hard shadows those scenes have.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/0/04/Laura_Palmer_portrait.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Laura_Palmer_portrait.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Twin_Peaks:_Fire_Walk_with_Me",
+   "caption": "Twin Peaks: Fire Walk with Me (1992), the theatrical poster. Lynch's prequel film, the last seven days of Laura Palmer, and the deepest trip into the Lodge before The Return.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3d/Twin_Peaks_-_Fire_Walk_with_Me.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Twin_Peaks_-_Fire_Walk_with_Me.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Twin_Peaks_(2017_TV_series)",
+   "caption": "Twin Peaks: The Return (2017), the poster. Lynch and Frost come back after twenty-five years, as Laura promised in the Red Room.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/eb/Twin_Peaks_2017_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Twin_Peaks_2017_Poster.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Part_8_(Twin_Peaks)",
+   "caption": "The Trinity test explosion from Part 8 of Twin Peaks (2017), directed by David Lynch and shot largely in black and white. The Lodge's origin told as pure light and smoke — a bright source with no surface left to cast a shadow on.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f5/Part_8_%28Twin_Peaks%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Part_8_(Twin_Peaks).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Part_3_(Twin_Peaks)",
+   "caption": "Cooper and the eyeless Naido on top of a metal box floating in space, Twin Peaks Part 3 (2017). The Lodge's in-between space rebuilt as a flat purple void: one hard-edged volume, no ground, no horizon.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/03/Cooper_and_Naido_on_the_Structure.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Cooper_and_Naido_on_the_Structure.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Part_1_(Twin_Peaks)",
+   "caption": "The glass box in an empty New York loft, watched by cameras and spotlights, Twin Peaks Part 1 (2017). A transparent container waiting for something to appear in it; look at how the lighting rig, not the box, makes the space.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a2/Sam_Colby_observes_the_Glass_Box.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Sam_Colby_observes_the_Glass_Box.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/David_Lynch",
+   "caption": "So This Is Love (1992), a painting by David Lynch. The same hand as the Lodge: dark ground, crude figure, words written into the picture.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/ee/Lynch%27s_So_This_is_Love_painting.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Lynch's_So_This_is_Love_painting.jpg"
   }
  ],
- "red-room": [],
+ "red-room": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Episode_2_(Twin_Peaks)",
+   "caption": "Cooper's dream in Episode 2 (1990, dir. David Lynch): the Man from Another Place and Laura Palmer facing him among red curtains over the zigzag floor. The scene Lynch first built for the European ending of the pilot; note the flat, shadowless light.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a3/Sometimes_my_arms_bend_back.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Sometimes_my_arms_bend_back.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Part_2_(Twin_Peaks)",
+   "caption": "Laura Palmer leans in to whisper to Cooper in the Red Room, Twin Peaks Part 2 (2017). Twenty-seven years on, the same black armchair, curtains and chevron floor — the room is the one thing in the series that doesn't age.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/93/Laura_Palmer_whispers_into_Coopers_ear.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Laura_Palmer_whispers_into_Coopers_ear.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Episode_16_(Twin_Peaks)",
+   "caption": "Leland Palmer dying among three men in Twin Peaks Episode 16 (1990), after BOB has left him. The Lodge arriving in an ordinary room — told, not shown.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/d8/Twin_Peaks_-_Episode_16.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Twin_Peaks_-_Episode_16.jpg"
+  }
+ ],
  "backwards-speech": [],
  "peter-schlemihl": [
   {
@@ -273,6 +344,27 @@ window.SWNS.visuals = {
    "license": "CC BY 2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Glitch_Art.jpg",
    "source": "File:Glitch Art.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Rosa_Menkman_visuals_for_Nils_Frahm.jpg",
+   "caption": "Rosa Menkman, live glitch visuals for Nils Frahm at Nova Festival, São Paulo (2012). Corrupted video projected as a stage image.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Rosa_Menkman_visuals_for_Nils_Frahm.jpg/960px-Rosa_Menkman_visuals_for_Nils_Frahm.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Rosa_Menkman_visuals_for_Nils_Frahm.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Kodak_Moment_(2013)_sample_animation.gif",
+   "caption": "Michael Betancourt, Kodak Moment (2013). A 1922 Kodachrome test of Mae Murray, broken up by datamoshing.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Kodak_Moment_%282013%29_sample_animation.gif?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Kodak_Moment_(2013)_sample_animation.gif"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Daala_Rainbow_Vomit_Tiger.png",
+   "caption": "A white tiger photograph with a heavy encoding glitch, used by the Daala video-codec team in place of a logo. The engineers' own failure, kept as their emblem.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Daala_Rainbow_Vomit_Tiger.png/960px-Daala_Rainbow_Vomit_Tiger.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Daala_Rainbow_Vomit_Tiger.png"
   }
  ],
  "dark-city": [
@@ -439,6 +531,13 @@ window.SWNS.visuals = {
    "caption": "The Bedlam in Goliath (2008). Cover in copyright. A simulacrum sitting inside a record about a channel with nothing at the far end.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Bedlam_in_Goliath_%28The_Mars_Volta_album_-_cover_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:The_Bedlam_in_Goliath_(The_Mars_Volta_album_-_cover_art).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Wax_Simulacra",
+   "caption": "Wax Simulacra (2007), the single sleeve. The first song released from The Bedlam in Goliath; it won the Grammy for Best Hard Rock Performance.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/5c/Wax_simulacra.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Wax_simulacra.JPG"
   }
  ],
  "shannon-entropy": [
@@ -515,6 +614,34 @@ window.SWNS.visuals = {
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Fractal_Broccoli.jpg",
    "source": "File:Fractal Broccoli.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg",
+   "caption": "Katsushika Hokusai, The Great Wave off Kanagawa (c. 1830–32). Look at the crest: claws of foam breaking into smaller claws.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg/960px-Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Katsushika_Hokusai_-_Thirty-Six_Views_of_Mount_Fuji-_The_Great_Wave_Off_the_Coast_of_Kanagawa_-_Google_Art_Project.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Mandel_zoom_00_mandelbrot_set.jpg",
+   "caption": "The Mandelbrot set, rendered by Wolfgang Beyer with Ultra Fractal 3. The first frame of a zoom sequence that never reaches a bottom.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Mandel_zoom_00_mandelbrot_set.jpg/960px-Mandel_zoom_00_mandelbrot_set.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Mandel_zoom_00_mandelbrot_set.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Electricsheep-14525.jpg",
+   "caption": "A frame from Electric Sheep, Scott Draves's project (1999) that evolves fractal flames on volunteers' idle computers.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Electricsheep-14525.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Electricsheep-14525.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:FWF_Samuel_Monnier_d%C3%A9tail.jpg",
+   "caption": "Samuel Monnier, detail of a work based on the Fibonacci word fractal (2009). A pattern with no way to tell its size.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/99/FWF_Samuel_Monnier_d%C3%A9tail.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:FWF_Samuel_Monnier_d%C3%A9tail.jpg"
   }
  ],
  "mandelbrot-set": [
@@ -554,6 +681,48 @@ window.SWNS.visuals = {
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Autechre_SeOne.jpg",
    "source": "File:Autechre SeOne.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Incunabula_(album)",
+   "caption": "Incunabula (1993), Autechre's first album on Warp.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/ad/Autechre_-_Incunabula_Cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Autechre_-_Incunabula_Cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Amber_(Autechre_album)",
+   "caption": "Amber (1994): a landscape photograph instead of a graphic. The only warm, soft sleeve in the run.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/59/Autechre_-_Amber_cover_art.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Autechre_-_Amber_cover_art.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Tri_Repetae",
+   "caption": "Tri Repetae (1995), the third album.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/19/Tri_Repetae_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tri_Repetae_cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Chiastic_Slide",
+   "caption": "Chiastic Slide (1997).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/19/AutechreChiasticSlide.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:AutechreChiasticSlide.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Confield",
+   "caption": "Confield (2001): the music turns generative, the sleeve goes with it into abstraction.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/92/Autechre_Confield.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Autechre_Confield.jpeg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Draft_7.30",
+   "caption": "Draft 7.30 (2003).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a8/AutechreDraft730.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:AutechreDraft730.jpeg"
   }
  ],
  "math-rock": [
@@ -565,6 +734,34 @@ window.SWNS.visuals = {
    "license": "CC BY 2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Battles_@_McCallum_Park_(5_2_2012)_(6971313879).jpg",
    "source": "File:Battles @ McCallum Park (5 2 2012) (6971313879).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Mirrored",
+   "caption": "Battles, Mirrored (2007). The cover shows the band's gear set up inside a room of mirrors, the loops-on-loops idea as a picture.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/ed/Battlesmirrored.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Battlesmirrored.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Spiderland",
+   "caption": "Slint, Spiderland (1991). Will Oldham's black-and-white photograph of the four band members treading water in a quarry lake in Utica, Indiana.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/af/Slint_-_Spiderland_album_cover.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Slint_-_Spiderland_album_cover.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/American_Football_(1999_album)",
+   "caption": "American Football, American Football (1999). Chris Strong's photograph of the top of a house in Urbana, Illinois, one upstairs light on.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e6/American_football_band_lp_cover.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:American_football_band_lp_cover.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Don_Caballero_2",
+   "caption": "Don Caballero, Don Caballero 2 (Touch and Go, 1995). A grid of twelve photographs of smoke plumes: the same event repeated, each frame slightly different.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/2/23/Doncab2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Doncab2.jpg"
   }
  ],
  "voynich": [
@@ -596,6 +793,43 @@ window.SWNS.visuals = {
    "license": "CC BY 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Asemic_graffiti.jpg",
    "source": "File:Asemic graffiti.jpg"
+  },
+  {
+   "kind": "img",
+   "file": "asemic-writing-2.jpg",
+   "caption": "Four thousand invented characters, years of carving, saying nothing.",
+   "credit": "Meikowkmeomi Othumddroa",
+   "license": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:HK_%E5%B0%96%E6%B2%99%E5%92%80_TST_HKMOA_%E9%A6%99%E6%B8%AF%E8%97%9D%E8%A1%93%E9%A4%A8_Hong_Kong_Museum_of_Art_exhibition_%E5%81%BD%E6%96%87%E5%AD%97_fake_book_from_the_Hell_by_Xu_Bing_October_2020_SS2_07.jpg",
+   "source": "File:HK 尖沙咀 TST HKMOA 香港藝術館 Hong Kong Museum of Art exhibition 偽文字 fake book from the Hell by Xu Bing October 2020 SS2 07.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/michaux-untitled-chinese-ink-drawing-t00577",
+   "caption": "Henri Michaux, Untitled Chinese Ink Drawing (1961), Tate. A page-sized field of ink marks with the density and rhythm of script and no words.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_pjwfpTH.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/michaux-untitled-chinese-ink-drawing-t00577"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/michaux-no-title-p03250",
+   "caption": "Henri Michaux, [no title] (1975–6), Tate. A print in which the marks lean and run like lines of handwriting.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_7oCrhGH.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/michaux-no-title-p03250"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/A_Book_from_the_Sky",
+   "caption": "Xu Bing, title page of A Book from the Sky (printed 1987–91). Woodblock-printed in about 4,000 invented characters that look Chinese and mean nothing.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/69/Title_page_of_Tianshu_%28A_Book_from_the_Sky%29_by_Xu_Bing.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Title_page_of_Tianshu_(A_Book_from_the_Sky)_by_Xu_Bing.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Mirtha_Dermisache",
+   "caption": "Mirtha Dermisache, a page of her 'Newsletter' writing. Two kinds of illegible script side by side: dense scribbled lines and spaced brush strokes.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/14/MirthaDermisacheNewsletter.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:MirthaDermisacheNewsletter.jpg"
   }
  ],
  "codex-seraphinianus": [
@@ -645,6 +879,27 @@ window.SWNS.visuals = {
    "license": "CC BY-SA 4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Goetia_seals.jpg",
    "source": "File:Goetia seals.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Austin_Osman_Spare",
+   "caption": "Austin Osman Spare, the Alphabet of Desire. Spare's personal set of letters for building sigils.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/37/Alphabet-of-Desire.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Alphabet-of-Desire.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Austin_Osman_Spare",
+   "caption": "Austin Osman Spare, Ascension of the Ego from Ecstasy to Ecstasy, from The Book of Pleasure (1913). The book in which he set out the sigil method.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/85/Austin_Osman_Spare%27s_artwork_%22Ascension_of_the_ego_from_ecstasy_to_ecstasy%22.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Austin_Osman_Spare's_artwork_%22Ascension_of_the_ego_from_ecstasy_to_ecstasy%22.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:The_Golden_Hind_cover_issue_01_1922.png",
+   "caption": "The Golden Hind, issue 1 (October 1922). The quarterly of art and literature Spare co-edited in London.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f0/The_Golden_Hind_cover_issue_01_1922.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Golden_Hind_cover_issue_01_1922.png"
   }
  ],
  "steganography": [
@@ -665,6 +920,13 @@ window.SWNS.visuals = {
    "caption": "2005, in copyright. A found diary, filtered through someone who is also gone — two removes from any author you could ask.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/0/06/Frances_the_Mute.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Frances_the_Mute.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Widow_(song)",
+   "caption": "The Widow (2005), the single from Frances the Mute. The album's art world, carried onto the single sleeve.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f7/Marsvolta-thewidow.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Marsvolta-thewidow.jpg"
   }
  ],
  "bedlam-ouija": [
@@ -676,6 +938,13 @@ window.SWNS.visuals = {
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Ouija_board_-_Kennard_Novelty_Company.png",
    "source": "File:Ouija board - Kennard Novelty Company.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Bedlam_in_Goliath",
+   "caption": "The Bedlam in Goliath (2008): the record the talking board haunted. Its sleeve is the album the board story became.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3b/The_Bedlam_in_Goliath_%28The_Mars_Volta_album_-_cover_art%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Bedlam_in_Goliath_(The_Mars_Volta_album_-_cover_art).jpg"
   }
  ],
  "owls-not-what-they-seem": [
@@ -689,6 +958,20 @@ window.SWNS.visuals = {
    "source": "File:2286 barn owl munsel odfw (15034193405).jpg",
    "w": 520,
    "h": 371
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Episode_8_(Twin_Peaks)",
+   "caption": "The Giant appears over the wounded Cooper in Episode 8, 'May the Giant Be with You' (1990, dir. David Lynch) — the scene in which he says 'the owls are not what they seem'. A clue delivered as a spotlit apparition in a dark hotel room.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/81/Twin_Peaks_-_Episode_8.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Twin_Peaks_-_Episode_8.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Giant_(Twin_Peaks)",
+   "caption": "Cooper meeting the Giant (Carel Struycken). The messenger staged like a figure from a dream, oversized and gentle, handing over riddles in place of information.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a9/Twinpeaksonearmedgiant.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Twinpeaksonearmedgiant.jpg"
   }
  ],
  "aphex-twin": [
@@ -705,6 +988,34 @@ window.SWNS.visuals = {
    "caption": "The Windowlicker single cover (1999).",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9b/WAP105.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:WAP105.jpeg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Richard_D._James_Album",
+   "caption": "Richard D. James Album (1996): his own grinning face, close and lit too bright. From here the face becomes the logo.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3f/Richard_d_james_album_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Richard_d_james_album_cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/...I_Care_Because_You_Do",
+   "caption": "...I Care Because You Do (1995): a painted self-portrait on the sleeve, the first time the face takes over the cover.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/54/AphexTwinICareBecauseYouDo.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:AphexTwinICareBecauseYouDo.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Drukqs",
+   "caption": "Drukqs (2001), the double album: thirty tracks, from prepared piano to drill'n'bass, the last Aphex Twin album for thirteen years.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f0/Drukqs_%28Front_Cover%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Drukqs_(Front_Cover).png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Rubber_Johnny",
+   "caption": "Rubber Johnny (2005), Chris Cunningham's short film set to Aphex Twin music. The director of the Come to Daddy and Windowlicker videos, taking the distorted face to the end.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f8/Rubber_Johnny.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Rubber_Johnny.jpg"
   }
  ],
  "boards-of-canada": [
@@ -714,6 +1025,48 @@ window.SWNS.visuals = {
    "caption": "Tomorrow's Harvest (2013): a skyline washed out until it reads as a memory. The release was announced through coded records and number broadcasts.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c5/Tomorrow%27s_Harvest_CD_cover.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Tomorrow's_Harvest_CD_cover.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Music_Has_the_Right_to_Children",
+   "caption": "Music Has the Right to Children (1998): a faded family photo with the faces gone. The whole Boards of Canada look in one picture: home-movie colour, something missing.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e9/Musichastherighttochildren.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Musichastherighttochildren.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Geogaddi",
+   "caption": "Geogaddi (2002): the same washed-out photography, mirrored into a kaleidoscope. Nature photography folded into sacred geometry.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/86/Geogaddi.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Geogaddi.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Campfire_Headphase",
+   "caption": "The Campfire Headphase (2005): sun-bleached film stock, the colours of an old photo left in a window.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e6/The_Campfire_Headphase.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_Campfire_Headphase.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Twoism",
+   "caption": "Twoism (1995), the self-released EP from before Warp.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c9/Boardsofcanadatwoism.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Boardsofcanadatwoism.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Hi_Scores",
+   "caption": "Hi Scores (1996), their first release for Skam.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/89/Boardsofcanadahiscores.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Boardsofcanadahiscores.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/In_a_Beautiful_Place_Out_in_the_Country",
+   "caption": "In a Beautiful Place Out in the Country (2000): an EP built around a cult commune; the sleeve keeps the faded photo look.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3c/Inabeautifulplaceoutinthecountry.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Inabeautifulplaceoutinthecountry.jpg"
   }
  ],
  "sacred-geometry": [
@@ -736,6 +1089,34 @@ window.SWNS.visuals = {
    "source": "File:Cathédrale de Tours - rosace et orgue.jpg",
    "w": 520,
    "h": 780
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_%E2%80%93_Codex_Atlanticus_folio_307v.jpg",
+   "caption": "Leonardo da Vinci, Codex Atlanticus, folio 307v. Leonardo's studies of the overlapping-circles figure now sold as the 'Flower of Life'.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Leonardo_da_Vinci_%E2%80%93_Codex_Atlanticus_folio_307v.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Leonardo_da_Vinci_%E2%80%93_Codex_Atlanticus_folio_307v.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Kepler-solar-system-2.png",
+   "caption": "Johannes Kepler, model of the solar system from Mysterium Cosmographicum (1596). The planets' orbits nested between the five Platonic solids.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/25/Kepler-solar-system-2.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Kepler-solar-system-2.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Darb-i_Imam_shrine_spandrel.JPG",
+   "caption": "Girih tilework on a spandrel of the Darb-i Imam shrine, Isfahan (1453). The pattern subdivides into a quasi-crystalline tiling.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Darb-i_Imam_shrine_spandrel.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Darb-i_Imam_shrine_spandrel.JPG"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Hildegard_von_Bingen_Liber_Divinorum_Operum.jpg",
+   "caption": "Hildegard of Bingen, Universal Man, Liber Divinorum Operum (13th-century copy). The human figure set inside the concentric rings of the cosmos.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Hildegard_von_Bingen_Liber_Divinorum_Operum.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Hildegard_von_Bingen_Liber_Divinorum_Operum.jpg"
   }
  ],
  "flower-of-life": [
@@ -836,6 +1217,27 @@ window.SWNS.visuals = {
    "caption": "2001, in copyright. Verse syllables step 1,1,2,3,5,8,5,3 — inaudible as arithmetic, audible as inevitability.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/5/56/Tool_lateralus.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_lateralus.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Lateralus",
+   "caption": "The Lateralus album sleeve (2001), by Alex Grey: clear overlays that strip the figure layer by layer, from skin to the spiral of energy inside.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/63/Tool_-_Lateralus.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_-_Lateralus.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Fear_Inoculum",
+   "caption": "Fear Inoculum (2019), Alex Grey again, eighteen years later. The same visionary anatomy, now built around the eye and a seven-pointed geometry.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/d6/Tool_-_Fear_Inoculum.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_-_Fear_Inoculum.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Chapel_of_Sacred_Mirrors",
+   "caption": "Chapel of Sacred Mirrors (CoSM), Alex and Allyson Grey's sanctuary in New York State, home of the Sacred Mirrors series: the body shown as systems, from skeleton to spirit.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Chapel_of_Sacred_Mirrors.jpg/960px-Chapel_of_Sacred_Mirrors.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Chapel_of_Sacred_Mirrors.jpg"
   }
  ],
  "alex-grey": [
@@ -883,6 +1285,48 @@ window.SWNS.visuals = {
    "caption": "1995, in copyright. The Tree of Life in the opening titles and on Gendo's ceiling — chosen partly because it looked exotic, and it works anyway.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/7/72/Evangelion_retouched.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_retouched.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_End_of_Evangelion",
+   "caption": "The End of Evangelion (1997), the film that replaces the last two episodes. Instrumentality at full scale, in images the series could not show.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9e/Eoeposter.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Eoeposter.JPG"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Evangelion:_1.0_You_Are_(Not)_Alone",
+   "caption": "Evangelion: 1.0 You Are (Not) Alone (2007), first of the Rebuild films: the same story redrawn, with Anno retelling his own work.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/75/Evangelion_1.0_You_Are_Not_Alone_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_1.0_You_Are_Not_Alone_Poster.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/A_Cruel_Angel%27s_Thesis",
+   "caption": "Robert Fludd's Kabbalistic Tree of Life (17th century), the diagram traced in blue outline in Evangelion's opening titles. An engraving borrowed as pure graphic: circles, paths, lettering.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Tree_of_Life_Fludd.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tree_of_Life_Fludd.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:NGE_title_card_ep05_en.png",
+   "caption": "An episode title card from Neon Genesis Evangelion (Gainax/Tatsunoko, 1995–96). Hideaki Anno's typographic signature: heavy white serif text on black, compressed and set in stepped, right-angled blocks.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/NGE_title_card_ep05_en.png/960px-NGE_title_card_ep05_en.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:NGE_title_card_ep05_en.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Beast_(Neon_Genesis_Evangelion)",
+   "caption": "Shinji staring at an unfamiliar hospital ceiling in episode 2 (1995), a shot the series keeps returning to. Anno's held frame: almost nothing moves, the geometry of the room does the work.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/61/Evangelion_Unfamiliar_Ceiling.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_Unfamiliar_Ceiling.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Evangelion_(mecha)",
+   "caption": "The Evangelion units, designed by Ikuto Yamashita. Elongated, horned, armoured giants that read more as bodies than machines — colour-coded silhouettes rather than hardware.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/04/Evangelion_units.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_units.jpg"
   }
  ],
  "as-above-so-below": [
@@ -923,6 +1367,34 @@ window.SWNS.visuals = {
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Raimundus_Lullus_alchemic_page.jpg",
    "source": "File:Raimundus Lullus alchemic page.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Harley_3469,_f.10.jpg",
+   "caption": "Splendor Solis, British Library Harley 3469, f.10 (1582). A king in flames under a red sun, a queen on the moon under a silver one.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Harley_3469%2C_f.10.jpg/960px-Harley_3469%2C_f.10.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Harley_3469%2C_f.10.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Atalanta_Fugiens_14_Ouroboros.jpg",
+   "caption": "Michael Maier and Johann Theodor de Bry, Atalanta Fugiens, emblem 14 (1618). The dragon that eats its own tail.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Atalanta_Fugiens_14_Ouroboros.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Atalanta_Fugiens_14_Ouroboros.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Michael_Maier_Atalanta_Fugiens_Emblem_39.jpeg",
+   "caption": "Michael Maier, Atalanta Fugiens, emblem 39 (1617–18). Oedipus and the Sphinx, a myth read as a chemical process.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/68/Michael_Maier_Atalanta_Fugiens_Emblem_39.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Michael_Maier_Atalanta_Fugiens_Emblem_39.jpeg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Mutus_Liber_cover.jpg",
+   "caption": "Mutus Liber, the 'silent book' (La Rochelle, privilege granted 1676). The whole hermetic work told in plates with almost no text.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Mutus_Liber_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Mutus_Liber_cover.jpg"
   }
  ],
  "solve-et-coagula": [
@@ -955,6 +1427,34 @@ window.SWNS.visuals = {
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:Waite%E2%80%93Smith_Tarot_Roses_and_Lilies_cropped.jpg",
    "source": "File:Waite–Smith Tarot Roses and Lilies cropped.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-fool.jpg",
+   "caption": "Bonifacio Bembo, the Fool, Visconti-Sforza deck (c. 1460–70). Painted for the dukes of Milan, when tarot was still a card game.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Bembo-Visconti-tarot-arcanum-fool.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Bembo-Visconti-tarot-arcanum-fool.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Jean_Dodal_Tarot_trump_01.jpg",
+   "caption": "Jean Dodal, the Magician, Tarot of Marseilles, Lyon (1701–15). Woodcut and stencil colour: the standard pattern before the occultists.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Jean_Dodal_Tarot_trump_01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Jean_Dodal_Tarot_trump_01.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_01_Magician.jpg",
+   "caption": "Pamela Colman Smith, the Magician, Rider-Waite-Smith deck (1909–10). Compare it with Dodal's: same card, now loaded with symbols.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/RWS_Tarot_01_Magician.jpg/960px-RWS_Tarot_01_Magician.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:RWS_Tarot_01_Magician.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:RWS_Tarot_16_Tower.jpg",
+   "caption": "Pamela Colman Smith, the Tower, Rider-Waite-Smith deck (1909–10). Specific enough to feel addressed to you, open enough to fit anything.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/RWS_Tarot_16_Tower.jpg/960px-RWS_Tarot_16_Tower.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:RWS_Tarot_16_Tower.jpg"
   }
  ],
  "moon-card": [
@@ -1017,6 +1517,41 @@ window.SWNS.visuals = {
    "caption": "In copyright. The structure to steal: the truth asserted to be elsewhere, whole, and withheld.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_X-Files_original_title_screen.webp?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:The_X-Files_original_title_screen.webp"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_X-Files_(film)",
+   "caption": "The X-Files: Fight the Future (1998), the poster. The series goes to the cinema with the mythology at full scale.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/6c/XFilesMoviePoster.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:XFilesMoviePoster.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_X-Files_(season_8)",
+   "caption": "A frame from the reworked X-Files opening sequence that debuted with the season 8 premiere 'Within' (2000). The title sequence is where the tagline lives, under images that promise evidence.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9f/Opening_Sequence_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Opening_Sequence_TXF.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Jose_Chung%27s_From_Outer_Space",
+   "caption": "Scully performing an autopsy on an apparent grey alien in 'Jose Chung's From Outer Space' (1996), shot in the style of the 1995 Alien Autopsy footage. The show staging its own 'truth' as found footage — and joking about it.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/66/Jose_Chung_alien_autopsy_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Jose_Chung_alien_autopsy_screenshot.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Paper_Clip",
+   "caption": "Mulder beneath an alien spacecraft in 'Paper Clip' (1995). The show's recurring image of revelation: a craft overhead, a man below, look at where the light comes from.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/69/Paper_Clip_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Paper_Clip_TXF.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Posters_%22I_want_to_believe%22_from_X-Files_series.jpg",
+   "caption": "Comparison chart of the successive 'I Want to Believe' posters on Mulder's office wall across the series. A flat saucer over trees and three words — the whole grammar of the show in one cheap print.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Posters_%22I_want_to_believe%22_from_X-Files_series.jpg",
+   "thumbPage": "https://commons.wikimedia.org/wiki/File:Posters_%22I_want_to_believe%22_from_X-Files_series.jpg"
   }
  ],
  "trust-no-one": [
@@ -1028,6 +1563,20 @@ window.SWNS.visuals = {
    "license": "GFDL 1.2",
    "page": "https://commons.wikimedia.org/wiki/File:Gdansk_Airport_terminal_Idaszak-2_(blacked_out).jpg",
    "source": "File:Gdansk Airport terminal Idaszak-2 (blacked out).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Musings_of_a_Cigarette_Smoking_Man",
+   "caption": "The Cigarette Smoking Man assassinating John F. Kennedy in 'Musings of a Cigarette Smoking Man' (1996). Self-sealing epistemics made visual: every famous image gets a hidden figure added behind it.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a0/Musings_of_a_Cigarette_Smoking_Man_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Musings_of_a_Cigarette_Smoking_Man_TXF.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Anasazi_(The_X-Files)",
+   "caption": "Dead aliens in a buried rail car in 'Anasazi' (1995). The proof found at last, in the dark — and then set on fire before it can be shown to anyone.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/92/Anasazi_2x25.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Anasazi_2x25.jpg"
   }
  ],
  "vicarious": [
@@ -1037,9 +1586,38 @@ window.SWNS.visuals = {
    "caption": "2006, in copyright. The screen as the cave wall, and the viewer choosing to stay seated.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f8/10000Days.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:10000Days.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Vicarious_(song)",
+   "caption": "Vicarious (2006), the single sleeve. The lead track of 10,000 Days, about watching suffering on screen from a safe distance.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/88/Vicarious_Single1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Vicarious_Single1.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Pot",
+   "caption": "The Pot (2007), the next single from 10,000 Days. Same record, same packaging world.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/16/Tool_The_Pot.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_The_Pot.jpg"
   }
  ],
- "schism": [],
+ "schism": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Lateralus",
+   "caption": "Lateralus (2001), the album Schism opens the campaign for. Alex Grey's transparent sleeve: layered prints that peel the body back to nerves, organs and light.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/63/Tool_-_Lateralus.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_-_Lateralus.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Parabola_(song)",
+   "caption": "Parabola (2002), the next single from Lateralus. The same Alex Grey anatomy, carried from the album into the single sleeve.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/ea/PARABOLABIG.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:PARABOLABIG.jpg"
+  }
+ ],
  "aenema": [
   {
    "kind": "link",
@@ -1047,6 +1625,20 @@ window.SWNS.visuals = {
    "caption": "1996, in copyright. Apocalypse as wish fulfilment: one cleansing event that resolves everything.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/2/2f/Aenima.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Aenima.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Stinkfist",
+   "caption": "Stinkfist (1996), the first single from Ænima. Same period, same art department: the band's visuals were run in-house by guitarist Adam Jones.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9d/Tool_stinkfist.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool_stinkfist.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Undertow_(Tool_album)",
+   "caption": "Undertow (1993), the record before Ænima. A ribcage sculpture on the sleeve: Tool already treating the body as raw material for the cover.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/82/Tool-Undertow.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Tool-Undertow.jpg"
   }
  ],
  "third-eye": [
@@ -1067,6 +1659,34 @@ window.SWNS.visuals = {
    "caption": "In copyright. Numbered black monoliths, lit from nowhere, casting nothing — a hidden hand with no body.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/7/72/Evangelion_retouched.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Evangelion_retouched.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Seele_01_Keel_monolyth.jpg",
+   "caption": "A fan-made reproduction (2018) of the SEELE 01 monolith that stands in for Keel Lorenz. A black slab, a number, 'SOUND ONLY': authority reduced to a label.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Seele_01_Keel_monolyth.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Seele_01_Keel_monolyth.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Agnus_Dei_St._Climent_de_Tah%C3%BCll_(cropped).jpg",
+   "caption": "The seven-eyed Agnus Dei from the Romanesque frescoes of Sant Climent de Taüll (MNAC, Barcelona), given on Commons as the original of SEELE's mark. Flat, frontal, outlined — a medieval sign lifted whole into a logo.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Agnus_Dei_St._Climent_de_Tah%C3%BCll_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Agnus_Dei_St._Climent_de_Tah%C3%BCll_(cropped).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/List_of_Angels_in_Neon_Genesis_Evangelion",
+   "caption": "Lilith crucified on the red cross in Terminal Dogma, Neon Genesis Evangelion. The giant wears a white mask carrying SEELE's emblem — the committee signs the body it keeps underground.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c7/Lilith_Evangelion.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Lilith_Evangelion.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:NGE_title_card_ep17_jp.png",
+   "caption": "A Japanese episode title card (episode 17, 1996). The same black-ground, white-type language as the monoliths: text as the only body on screen.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/NGE_title_card_ep17_jp.png/960px-NGE_title_card_ep17_jp.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:NGE_title_card_ep17_jp.png"
   }
  ],
  "apophenia": [
@@ -1140,6 +1760,34 @@ window.SWNS.visuals = {
    "caption": "Ad Reinhardt's black paintings: near-black squares with a faint cross that appears as your eyes adjust.",
    "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_3Da9z2l.jpg",
    "thumbPage": "https://www.tate.org.uk/art/artworks/reinhardt-abstract-painting-no-5-t01582"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:0.10_Exhibition.jpg",
+   "caption": "The 0,10 exhibition, Petrograd (1915). Malevich's Suprematist works shown for the first time, the Black Square high in the corner.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/0.10_Exhibition.jpg/960px-0.10_Exhibition.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:0.10_Exhibition.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Supremus_55_(Malevich,_1916).jpg",
+   "caption": "Kazimir Malevich, Supremus No. 55 (1916). Flat coloured bars on white: no ground, no light source, no shadow.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Supremus_55_%28Malevich%2C_1916%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Supremus_55_(Malevich%2C_1916).jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/malevich-dynamic-suprematism-t02319",
+   "caption": "Kazimir Malevich, Dynamic Suprematism (1915 or 1916), Tate. Shapes set at angles against a tilted triangle, flat and weightless.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_FfEEESL.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/malevich-dynamic-suprematism-t02319"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Klinom_Krasnym_Bej_Belych.JPG",
+   "caption": "El Lissitzky, Beat the Whites with the Red Wedge (1919–20). Suprematist shapes turned into a political poster.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Klinom_Krasnym_Bej_Belych.JPG/960px-Klinom_Krasnym_Bej_Belych.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Klinom_Krasnym_Bej_Belych.JPG"
   }
  ],
  "kara-walker": [
@@ -1167,6 +1815,13 @@ window.SWNS.visuals = {
    "caption": "Arntz, Gesellschaft und Wirtschaft (1930): a hat for each region of the world, a bow, a hammer or a cogwheel for its industry. Read the count, not the drawing.",
    "thumb": "https://www.gerdarntz.org/sites/gerdarntz.org/files/GMDH02_50019.jpg",
    "thumbPage": "https://www.gerdarntz.org/node/723/index.html"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Basic_by_Isotype.jpg",
+   "caption": "Otto Neurath, Basic by Isotype (1937), photographed at the V&A. Neurath's book explaining the picture language, with its rows of flat figures.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Basic_by_Isotype.jpg/960px-Basic_by_Isotype.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Basic_by_Isotype.jpg"
   }
  ],
  "judd-stacks": [
@@ -1176,6 +1831,34 @@ window.SWNS.visuals = {
    "caption": "Judd's stacks: identical boxes cantilevered from the wall, standing on nothing.",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Donald_Judd_Untitled_Adelaide_MRD_01.jpg/960px-Donald_Judd_Untitled_Adelaide_MRD_01.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Donald_Judd_Untitled_Adelaide_MRD_01.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/judd-untitled-t03087",
+   "caption": "Donald Judd, Untitled (1980), Tate. Ten steel-and-blue-Perspex boxes cantilevered from the wall; the lowest stops short of the floor.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_t0BriHK.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/judd-untitled-t03087"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/andre-equivalent-viii-t01534",
+   "caption": "Carl Andre, Equivalent VIII (1966), Tate. 120 firebricks in a low rectangle on the floor: the opposite answer to Judd's, all weight and no lift.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_bAqaV8U.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/andre-equivalent-viii-t01534"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/martin-morning-t01866",
+   "caption": "Agnes Martin, Morning (1965), Tate. A pale square canvas carrying a fine ruled grid and nothing else.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_2RN0c7L.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/martin-morning-t01866"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/lewitt-wall-drawing-1136-ar00165",
+   "caption": "Sol LeWitt, Wall Drawing #1136 (2004). Bands of flat colour painted straight onto the wall from written instructions.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_MrG187b.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/lewitt-wall-drawing-1136-ar00165"
   }
  ],
  "monolith": [
@@ -1201,6 +1884,27 @@ window.SWNS.visuals = {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/Mad%C3%AD",
    "caption": "Madí: canvases cut to the shape of the composition. The painting is the shape."
+  },
+  {
+   "kind": "link",
+   "url": "https://www.tate.org.uk/art/artworks/arden-quin-carres-l03598",
+   "caption": "Carmelo Arden Quin, Carrés (1951), Tate. The panel is cut to an irregular polygon, so the edge of the painting is part of the composition.",
+   "thumb": "https://media.tate.org.uk/aztate-prd-ew-dg-wgtail-st1-ctr-data/images/.width-600_XAvGVp2.jpg",
+   "thumbPage": "https://www.tate.org.uk/art/artworks/arden-quin-carres-l03598"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Kosice_junto_a_R%C3%B6yi.jpg",
+   "caption": "Gyula Kosice beside his Röyi, at the first Madí exhibition (1946). An articulated wooden sculpture meant to be moved and rearranged.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Kosice_junto_a_R%C3%B6yi.jpg/960px-Kosice_junto_a_R%C3%B6yi.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Kosice_junto_a_R%C3%B6yi.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Gyula_kosice,_modellino_di_citt%C3%A0_idro-spaziale,_1947.JPG",
+   "caption": "Gyula Kosice, model for his Hydrospatial City, photographed at the Musée national d'art moderne, Paris. Kosice's later project: shaped forms floating free of the ground.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gyula_kosice%2C_modellino_di_citt%C3%A0_idro-spaziale%2C_1947.JPG/960px-Gyula_kosice%2C_modellino_di_citt%C3%A0_idro-spaziale%2C_1947.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Gyula_kosice%2C_modellino_di_citt%C3%A0_idro-spaziale%2C_1947.JPG"
   }
  ],
  "klein-immaterial": [
@@ -1303,6 +2007,27 @@ window.SWNS.visuals = {
    "caption": "Syro (2014): the fold-out list of every cost of the pressing. Read it as a document.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/9/99/Aphex_twin_syro.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Aphex_twin_syro.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Syro",
+   "caption": "The equipment graphic from inside the Syro packaging: every piece of gear used on the album, set against the track list. Information as the picture.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/78/Syro_equipment_graphic.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Syro_equipment_graphic.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Syro",
+   "caption": "The alternate Syro cover used for digital release.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e1/Aphex_Twin_-_Syro_alt_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aphex_Twin_-_Syro_alt_cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Designers_Republic",
+   "caption": "A Designers Republic poster for the video game Wipeout 3 (1999). The studio behind the Syro sleeve, in its earlier style of logos and corporate signs.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/76/Wip3out_poster_I.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Wip3out_poster_I.jpg"
   }
  ],
  "aphex-logo": [
@@ -1312,6 +2037,27 @@ window.SWNS.visuals = {
    "caption": "Selected Ambient Works 85-92: the logo is the whole cover.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/8/82/Selected_Ambient_Works_85-92.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Selected_Ambient_Works_85-92.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Aphex_Twin",
+   "caption": "The Aphex Twin logo on its own, as a flat vector mark. Look at how little it needs: rounded strokes, mirror symmetry, no name.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/40/Aphex_Twin_logo.svg/960px-Aphex_Twin_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aphex_Twin_logo.svg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Syro",
+   "caption": "The logo painted on a New York pavement in September 2014, part of the promotion for Syro. No words, no date: the mark alone was the announcement.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Syro_street_art.jpg/960px-Syro_street_art.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Syro_street_art.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Selected_Ambient_Works_Volume_II",
+   "caption": "Selected Ambient Works Volume II (1994). The same sign comes back as the whole cover, this time as a worn, textured object instead of a flat print.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/12/Selected_Ambient_Works_Volume_II_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Selected_Ambient_Works_Volume_II_cover.jpg"
   }
  ],
  "trojan-horse": [
@@ -1330,6 +2076,27 @@ window.SWNS.visuals = {
    "caption": "At The Drive-In, Relationship of Command (2000): Damon Locks' horse.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/4/46/At_the_Drive-In_-_Relationship_of_Command_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:At_the_Drive-In_-_Relationship_of_Command_cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Vergilius_Romanus",
+   "caption": "Folio 101r of the Vergilius Romanus, a 5th-century manuscript of Virgil: Sinon, the Greek who talked the Trojans into taking the horse in, brought before Priam. The myth is free to use; the Locks artwork is not.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/RomanVirgilFolio101r.jpg/960px-RomanVirgilFolio101r.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:RomanVirgilFolio101r.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/One_Armed_Scissor",
+   "caption": "One Armed Scissor (2000), the first single from Relationship of Command, one of the sleeves that carried the album's theme.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/3/32/At_the_Drive-In_-_One_Armed_Scissor_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:At_the_Drive-In_-_One_Armed_Scissor_cover.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/In%C2%B7ter_a%C2%B7li%C2%B7a",
+   "caption": "in•ter a•li•a (2017), At the Drive-In's return album, again with artwork by Damon Locks.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/b/b0/In%E2%80%A2ter_a%E2%80%A2li%E2%80%A2a.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:In%E2%80%A2ter_a%E2%80%A2li%E2%80%A2a.jpg"
   }
  ],
  "tranquility-base": [
@@ -1348,6 +2115,27 @@ window.SWNS.visuals = {
    "caption": "Arctic Monkeys (2018): the cardboard hotel on the tape machine.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/3/38/Arctic_Monkeys_%E2%80%93_Tranquility_Base_Hotel_%26_Casino.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Arctic_Monkeys_%E2%80%93_Tranquility_Base_Hotel_%26_Casino.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Tranquility_Base",
+   "caption": "The real Tranquility Base, July 1969: Buzz Aldrin looks back towards the lunar module. The place that existed, against the hotel that never will.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Aldrin_Looks_Back_at_Tranquility_Base_-_GPN-2000-001102.jpg/960px-Aldrin_Looks_Back_at_Tranquility_Base_-_GPN-2000-001102.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Aldrin_Looks_Back_at_Tranquility_Base_-_GPN-2000-001102.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Tranquility_Base",
+   "caption": "Buzz Aldrin's bootprint in the lunar dust, Apollo 11 (1969). The footprint the model hotel will never have.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg/960px-Buzz_Aldrin%27s_bootprint_on_the_Moon%2C_AS11-40-5877.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Buzz_Aldrin's_bootprint_on_the_Moon%2C_AS11-40-5877.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Revox",
+   "caption": "A Revox A77 reel-to-reel tape recorder. Turner set his cardboard hotel on a Revox machine for the cover; this shows the kind of deck, not the one he used.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Revox_A77_tape_recorder_%283501832489%29.jpg/960px-Revox_A77_tape_recorder_%283501832489%29.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Revox_A77_tape_recorder_(3501832489).jpg"
   }
  ],
  "korn-swing": [
@@ -1357,6 +2145,27 @@ window.SWNS.visuals = {
    "caption": "Korn (1994): the swing, and the shadow of a man who is not in the picture.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/1/16/Korn-Korn.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Korn-Korn.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Human_Shadow_Etched_in_Stone",
+   "caption": "Steps of the Sumitomo Bank, Hiroshima, filmed by the US military in 1946. The shadow left by a person sitting there when the bomb fell: a shadow with no body, for real.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Human_Shadow_Etched_Position_-_shadow.jpg/960px-Human_Shadow_Etched_Position_-_shadow.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Human_Shadow_Etched_Position_-_shadow.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Peter_Schlemihl",
+   "caption": "First edition of Chamisso's Peter Schlemihl (Nuremberg, 1814), with an engraved frontispiece by Franz Joseph Leopold. The man who sold his shadow: the opposite story to the Korn sleeve.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Chamisso_Peter_Schlemihl_1814.jpg/960px-Chamisso_Peter_Schlemihl_1814.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Chamisso_Peter_Schlemihl_1814.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Follow_the_Leader_(Korn_album)",
+   "caption": "Follow the Leader (1998): Korn put a child in danger on the sleeve again, a girl playing hopscotch towards the edge of a cliff.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/52/Korn_follow_the_leader.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Korn_follow_the_leader.jpg"
   }
  ],
  "red-meter": [
@@ -1375,6 +2184,13 @@ window.SWNS.visuals = {
    "caption": "King Crimson, Red (1974).",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/6/6c/Red%2C_King_Crimson.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Red%2C_King_Crimson.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/VU_meter",
+   "caption": "A VU audio level meter. The red zone at the top end of the scale is where the needles on the Red sessions kept crashing.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/f/f2/VU_Meter.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:VU_Meter.jpg"
   }
  ],
  "donwood": [
@@ -1391,6 +2207,34 @@ window.SWNS.visuals = {
    "caption": "Kid A (2000): icy mountains painted on a computer, red sky.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/0/02/Radioheadkida.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Radioheadkida.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Hail_to_the_Thief",
+   "caption": "Hail to the Thief (2003): Donwood's road map of Hollywood, filled with words taken from Los Angeles roadside advertising. Slogans cut loose from what they were selling.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/61/Radioheadhailtothethief.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Radioheadhailtothethief.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Amnesiac_(album)",
+   "caption": "Amnesiac (2001), by Donwood and Thom Yorke: a book cover with a crying Minotaur, the motif that runs through the album's artwork.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/8c/Radiohead_-_Amnesiac_cover.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Radiohead_-_Amnesiac_cover.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Kid_A",
+   "caption": "The \"modified bear\", by Donwood and Yorke, first used for the Kid A campaign (2000). A grinning flat figure that became the band's mark.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/65/RHbear.svg/960px-RHbear.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:RHbear.svg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Bends_(album)",
+   "caption": "The Bends (1995), Donwood's first Radiohead cover: a CPR training dummy, filmed and re-photographed from a screen. A face that is not a face.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/55/Radioheadthebends.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Radioheadthebends.png"
   }
  ],
  "nin-halo": [
@@ -1400,6 +2244,57 @@ window.SWNS.visuals = {
    "caption": "The Downward Spiral (1994): Russell Mills' painting of plaster, paint and bandage.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/3/3b/Official_Album_Cover_of_%22The_Downward_Spiral%22_by_Nine_Inch_Nails.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Official_Album_Cover_of_%22The_Downward_Spiral%22_by_Nine_Inch_Nails.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Pretty_Hate_Machine",
+   "caption": "Pretty Hate Machine (1989), the first Nine Inch Nails album, where the halo-numbered catalogue starts.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f1/Nine_Inch_Nails_-_Pretty_Hate_Machine.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_Pretty_Hate_Machine.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Hesitation_Marks",
+   "caption": "Hesitation Marks (2013). Russell Mills made the cover, returning to the band almost twenty years after The Downward Spiral.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/8/83/Nine_Inch_Nails_-_Hesitation_Marks.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_Hesitation_Marks.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Nine_Inch_Nails",
+   "caption": "The NIN logo: three letters, the second N reversed. It appears across the band's releases and does the work of the name.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Nine_Inch_Nails_logo.svg/960px-Nine_Inch_Nails_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_logo.svg"
+  }
+ ],
+ "rob-sheridan": [
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/With_Teeth",
+   "caption": "With Teeth (2005): the pixel glitch drawn by hand with masks, a font taken from scientific graphs.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e0/Nine_Inch_Nails_-_With_Teeth.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_With_Teeth.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Rob_Sheridan",
+   "caption": "Sheridan on stage with How to Destroy Angels, Coachella 2013, in front of an LED curtain. For the With Teeth series itself, see his portfolio in the refs.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/How_To_Destroy_Angels_-_Coachella_2013.jpg/960px-How_To_Destroy_Angels_-_Coachella_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:How_To_Destroy_Angels_-_Coachella_2013.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Year_Zero_(album)",
+   "caption": "Year Zero (2007), Nine Inch Nails, artwork by Rob Sheridan. The cover was part of a wider world of fake documents and websites around the album.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/02/Nine_Inch_Nails_-_Year_Zero.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_Year_Zero.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Year_Zero_(album)",
+   "caption": "The Year Zero CD, black when cool and white when warm. The thermochromic print hides a message that only appears with heat.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/9/9f/Nine_inch_nails_year_zero_cd_face.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_inch_nails_year_zero_cd_face.jpg"
   }
  ],
  "thorgerson": [
@@ -1416,6 +2311,27 @@ window.SWNS.visuals = {
    "caption": "Frances the Mute (2005), Storm Thorgerson.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/0/06/Frances_the_Mute.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Frances_the_Mute.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Wish_You_Were_Here_(Pink_Floyd_album)",
+   "caption": "Hipgnosis, Wish You Were Here (1975): two businessmen shaking hands, one of them on fire. Shot for real, with a stuntman, as Thorgerson preferred.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/a/a4/Pink_Floyd%2C_Wish_You_Were_Here_%281975%29.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Pink_Floyd%2C_Wish_You_Were_Here_(1975).png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Animals_(Pink_Floyd_album)",
+   "caption": "Hipgnosis for Pink Floyd, Animals (1977): a pig over Battersea Power Station. A real inflatable pig was flown over the station for the shoot.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/74/Pink_Floyd-Animals-Frontal.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Pink_Floyd-Animals-Frontal.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Absolution_(album)",
+   "caption": "Storm Thorgerson for Muse, Absolution (2003): a man looks up while the shadows of flying people cross the ground. Shadows with no visible bodies, made with real cut-outs on poles.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/b/b4/Muse_-_Absolution_Cover_UK.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Muse_-_Absolution_Cover_UK.jpg"
   }
  ],
  "ratm-covers": [
@@ -1432,6 +2348,34 @@ window.SWNS.visuals = {
    "caption": "Renegades (2000): the borrowed Pegasus.",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Rage_Against_the_Machine_-_Renegades_cover.svg/960px-Rage_Against_the_Machine_-_Renegades_cover.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Rage_Against_the_Machine_-_Renegades_cover.svg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Rage_Against_the_Machine_(album)",
+   "caption": "Thích Quảng Đức burning himself in Saigon, 11 June 1963, photographed by Malcolm Browne for AP. Rage Against the Machine used Browne's picture for their 1992 debut.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c_self-immolation.jpg/960px-Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c_self-immolation.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c_self-immolation.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Guerrillero_Heroico",
+   "caption": "Alberto Korda's Guerrillero Heroico (1960), the Che Guevara photograph used on the sleeve of the band's Bombtrack single (1993). A photo that became a flat sign.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/CheHigh.jpg/960px-CheHigh.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:CheHigh.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Renegades_(Rage_Against_the_Machine_album)",
+   "caption": "The Mobil Pegasus on a wall in New York. The flying red horse that the Renegades sleeve takes and turns.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Mobil_Oil_Pegasus_logo.JPG/960px-Mobil_Oil_Pegasus_logo.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Mobil_Oil_Pegasus_logo.JPG"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Evil_Empire_(album)",
+   "caption": "Evil Empire (1996): adapted from Mel Ramos's painting Crimebuster, itself based on a 1940s comic hero, with the C on his chest changed to a small e.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/4/45/Rage_Against_the_Machine_-_Evil_Empire.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Rage_Against_the_Machine_-_Evil_Empire.png"
   }
  ],
  "paranoid-blur": [
@@ -1441,6 +2385,20 @@ window.SWNS.visuals = {
    "caption": "Paranoid (1970): the blurred warrior shot for War Pigs.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/6/64/Black_Sabbath_-_Paranoid.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Black_Sabbath_-_Paranoid.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Black_Sabbath_(album)",
+   "caption": "Black Sabbath (1970), the band's first album: a figure in a black cloak at a watermill, in eerie, washed-out colour. Same year, same way of almost showing someone.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/da/Black_Sabbath_debut_album.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Black_Sabbath_debut_album.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Black_Sabbath_(album)",
+   "caption": "Mapledurham Watermill, Oxfordshire, the real place behind the debut cover, seen in ordinary daylight.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Mapledurham_Watermill_3.JPG/960px-Mapledurham_Watermill_3.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Mapledurham_Watermill_3.JPG"
   }
  ],
  "odelay-dog": [
@@ -1459,6 +2417,27 @@ window.SWNS.visuals = {
    "caption": "Beck, Odelay (1996).",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/f/f4/Odelay.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Odelay.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Komondor",
+   "caption": "A Komondor standing still. With the dog at rest you can find the head; in the leaping photo on Odelay you cannot.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Komondor_delvin.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Komondor_delvin.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Komondor",
+   "caption": "Another Komondor, showing the corded coat that hides eyes, legs and outline.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Komondor_male_03.jpg/960px-Komondor_male_03.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Komondor_male_03.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Odelay",
+   "caption": "Cover of the Odelay Deluxe Edition (2008), the later reissue of the album.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/d4/Odelay-deluxe-cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Odelay-deluxe-cover.jpg"
   }
  ],
  "one-shape-covers": [
@@ -1475,6 +2454,34 @@ window.SWNS.visuals = {
    "caption": "Deftones, White Pony (2000): one small figure on a plain ground.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/1/16/Deftones_-_White_Pony-greycoverart.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Deftones_-_White_Pony-greycoverart.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Coexist_(album)",
+   "caption": "The xx, Coexist (2012). The same X again, now in a field of colour: the shape carries over from the first album.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/d/d6/The_xx_-_Coexist.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:The_xx_-_Coexist.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/AM_(Arctic_Monkeys_album)",
+   "caption": "Arctic Monkeys, AM (2013): the title drawn as one white line, like a sound wave, on black. A single flat shape is the whole cover.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/04/Arctic_Monkeys_-_AM.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Arctic_Monkeys_-_AM.png"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/The_Velvet_Underground_%26_Nico",
+   "caption": "The Velvet Underground & Nico (1967): Andy Warhol's banana on a white ground. An early case of one object, centred, standing for the record.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/0/0c/Velvet_Underground_and_Nico.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Velvet_Underground_and_Nico.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Unknown_Pleasures",
+   "caption": "Joy Division, Unknown Pleasures (1979), Peter Saville's sleeve: one block of stacked lines on black, with no band name or title on the front.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/5/5a/UnknownPleasuresVinyl.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:UnknownPleasuresVinyl.jpg"
   }
  ],
  "slipknot-barcode": [
@@ -1493,13 +2500,36 @@ window.SWNS.visuals = {
    "caption": "Slipknot (1999): masks, numbers and the barcode.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/4/44/Slipknot_-_Slipknot2.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Slipknot_-_Slipknot2.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Slipknot_(band)",
+   "caption": "The Slipknot logo as a flat graphic. Compare it with the barcode on the jumpsuits: both make the band read like a label.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Slipknot_logo.svg/960px-Slipknot_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Slipknot_logo.svg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Slipknot_(band)",
+   "caption": "Slipknot on stage at the Mayhem Festival, 2008: masks and jumpsuits instead of faces and clothes.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Slipknot_at_Mayhem_1.jpg/960px-Slipknot_at_Mayhem_1.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Slipknot_at_Mayhem_1.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Iowa_(album)",
+   "caption": "Iowa (2001), Slipknot's second album, from the same masked, numbered period.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/1/1d/Slipknot_Iowa.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Slipknot_Iowa.jpg"
   }
  ],
  "shape-of-punk": [
   {
    "kind": "link",
    "url": "https://en.wikipedia.org/wiki/The_Shape_of_Punk_to_Come",
-   "caption": "Refused, The Shape of Punk to Come (1998)."
+   "caption": "Refused, The Shape of Punk to Come (1998).",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/7/7e/TheShapeOfPunkToCome.jpeg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:TheShapeOfPunkToCome.jpeg"
   },
   {
    "kind": "link",
@@ -1507,6 +2537,13 @@ window.SWNS.visuals = {
    "caption": "Ornette Coleman, The Shape of Jazz to Come (1959), where the title came from.",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/c/c9/ShapeOfJazzToCome.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:ShapeOfJazzToCome.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://en.wikipedia.org/wiki/Free_Jazz:_A_Collective_Improvisation",
+   "caption": "Ornette Coleman, Free Jazz (1961), the record after The Shape of Jazz to Come. The sleeve frames a Jackson Pollock painting, The White Light.",
+   "thumb": "https://upload.wikimedia.org/wikipedia/en/6/6c/Free_Jazz_-_A_Collective_Improvisation.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Free_Jazz_-_A_Collective_Improvisation.jpg"
   }
  ],
  "fontana": [
@@ -1557,6 +2594,34 @@ window.SWNS.visuals = {
    "caption": "Georg Nees, Schotter: the plotter drawing. Compare it with the sketch of the method below.",
    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG/960px-Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "thumbPage": "https://en.wikipedia.org/wiki/File:Automatisches_Zeichengeraet_ZUSE_Z64_ubt.JPG"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O221321/",
+   "caption": "Georg Nees, Schotter (1968–70), lithograph, V&A. The grid holds at the top and comes apart row by row towards the bottom.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2009CE0997/full/600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O221321/"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O211685/",
+   "caption": "Frieder Nake, Hommage à Paul Klee, 13/9/65 Nr.2 (1965), screenprint from a plotter drawing, V&A. A program's reading of Klee's High Roads and Byroads.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2009CT0393/full/600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O211685/"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O1193775/",
+   "caption": "Vera Molnár, Interruptions (1969), plotter drawing, V&A. A field of short rotated lines with random gaps punched in it.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2011EY6963/full/600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O1193775/"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O152154/",
+   "caption": "Manfred Mohr, P-18 (random walk) (1970), screenprint of a plotter drawing, V&A. One white line wandering by program across a black square.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2008BT4867/full/600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O152154/"
   }
  ],
  "vera-molnar": [
@@ -1600,6 +2665,27 @@ window.SWNS.visuals = {
    "license": "Public domain",
    "page": "https://commons.wikimedia.org/wiki/File:%27Dazzle-painting%27_was_a_form_of_camouflage,_and_was_particularly_effective_in_moonlight._Wilkinson_was_responsible_for_the_introduction_of_the_%27dazzle%27_painted_effect._As_is_evident_in_this_image,_the_paint_des_Art.IWMART4029.jpg",
    "source": "File:'Dazzle-painting' was a form of camouflage, and was particularly effective in moonlight. Wilkinson was responsible for the introduction of the 'dazzle' painted effect. As is evident in this image, the paint des Art.IWMART4029.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Dazzle-ships_in_Drydock_at_Liverpool.jpg",
+   "caption": "Edward Wadsworth, Dazzle-ships in Drydock at Liverpool (1919). The Vorticist who supervised dazzle painting, painting it from below.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Dazzle-ships_in_Drydock_at_Liverpool.jpg/960px-Dazzle-ships_in_Drydock_at_Liverpool.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Dazzle-ships_in_Drydock_at_Liverpool.jpg"
+  },
+  {
+   "kind": "link",
+   "url": "https://collections.vam.ac.uk/item/O549542/",
+   "caption": "Edward Wadsworth, Dazzle Ship in Dry Dock (1918), woodcut, V&A. Black and white stripes until the hull and the dock stop being separable.",
+   "thumb": "https://framemark.vam.ac.uk/collections/2008BU0136/full/600,/0/default.jpg",
+   "thumbPage": "https://collections.vam.ac.uk/item/O549542/"
+  },
+  {
+   "kind": "link",
+   "url": "https://commons.wikimedia.org/wiki/File:Arthur_Lismer_-_Olympic_with_Returned_Soldiers.jpg",
+   "caption": "Arthur Lismer, Olympic with Returned Soldiers (1919). The troopship Olympic in her dazzle scheme, coming into Halifax harbour.",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Arthur_Lismer_-_Olympic_with_Returned_Soldiers.jpg/960px-Arthur_Lismer_-_Olympic_with_Returned_Soldiers.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "thumbPage": "https://en.wikipedia.org/wiki/File:Arthur_Lismer_-_Olympic_with_Returned_Soldiers.jpg"
   }
  ],
  "ryoji-ikeda": [
@@ -1627,6 +2713,27 @@ window.SWNS.visuals = {
    "license": "CC BY-SA 3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Transmediale-2010-Ryoji_Ikeda-Data-Tron-2.jpg",
    "source": "File:Transmediale-2010-Ryoji Ikeda-Data-Tron-2.jpg"
+  }
+ ],
+ "taher-jaoui": [
+  {
+   "kind": "link",
+   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer",
+   "caption": "The Hidden Layer: chalk formulas and # grids buried under gestural paint. Maths as texture, not as message.",
+   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-the-hidden-layer-1778789578994.webp",
+   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer"
+  },
+  {
+   "kind": "link",
+   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops",
+   "caption": "Infinite Loops: the black panel bottom centre reads like a painted-over blackboard.",
+   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-infinite-loops.webp",
+   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops"
+  },
+  {
+   "kind": "link",
+   "url": "https://www.taherjaoui.com",
+   "caption": "Official site. Compare the titles (Reality Is Scripted, Ghost Protocol) with the brand's vocabulary."
   }
  ],
  "xul-solar": [
@@ -1676,43 +2783,6 @@ window.SWNS.visuals = {
    "caption": "Magritte, 1929: \"Ceci n'est pas une pipe\".",
    "thumb": "https://upload.wikimedia.org/wikipedia/en/b/b9/MagrittePipe.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "thumbPage": "https://en.wikipedia.org/wiki/File:MagrittePipe.jpg"
-  }
- ],
- "rob-sheridan": [
-  {
-   "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/With_Teeth",
-   "caption": "With Teeth (2005): the pixel glitch drawn by hand with masks, a font taken from scientific graphs.",
-   "thumb": "https://upload.wikimedia.org/wikipedia/en/e/e0/Nine_Inch_Nails_-_With_Teeth.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:Nine_Inch_Nails_-_With_Teeth.png"
-  },
-  {
-   "kind": "link",
-   "url": "https://en.wikipedia.org/wiki/Rob_Sheridan",
-   "caption": "Sheridan on stage with How to Destroy Angels, Coachella 2013, in front of an LED curtain. For the With Teeth series itself, see his portfolio in the refs.",
-   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/How_To_Destroy_Angels_-_Coachella_2013.jpg/960px-How_To_Destroy_Angels_-_Coachella_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "thumbPage": "https://en.wikipedia.org/wiki/File:How_To_Destroy_Angels_-_Coachella_2013.jpg"
-  }
- ],
- "taher-jaoui": [
-  {
-   "kind": "link",
-   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer",
-   "caption": "The Hidden Layer: chalk formulas and # grids buried under gestural paint. Maths as texture, not as message.",
-   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-the-hidden-layer-1778789578994.webp",
-   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-the-hidden-layer"
-  },
-  {
-   "kind": "link",
-   "url": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops",
-   "caption": "Infinite Loops: the black panel bottom centre reads like a painted-over blackboard.",
-   "thumb": "https://guyhepner.com/cdn-cgi/image/width=600,format=auto,quality=90/media/artworks/taher-jaoui/taher-jaoui-infinite-loops.webp",
-   "thumbPage": "https://guyhepner.com/taher-jaoui/taher-jaoui-paintings/taher-jaoui-infinite-loops"
-  },
-  {
-   "kind": "link",
-   "url": "https://www.taherjaoui.com",
-   "caption": "Official site. Compare the titles (Reality Is Scripted, Ghost Protocol) with the brand's vocabulary."
   }
  ]
 };

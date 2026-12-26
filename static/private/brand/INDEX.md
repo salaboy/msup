@@ -28,6 +28,9 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 
 Experiments. Not part of the brand or any collection.
 
+### Geometry
+
 | Page | What it's for | Edit |
 |---|---|---|
 | [4D tesseract](../4d/tesseract.html) · [projections](../4d/projections.html) · [paint](../4d/paint.html) | 4D viewer and drawing tools | `4d/` |
+| [Glitch pyramids](../pyramids/) | 3D pyramid editor: a colour per plane, move each plane on its own, geometry and pixel glitches, PNG export | `pyramids/index.html` |
