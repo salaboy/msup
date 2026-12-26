@@ -324,8 +324,8 @@ $('controls').innerHTML = `
     (jitter, drift, colour swap, echo) are real geometry. Every pixel glitch is
     redrawn as plain shapes too, so it opens in Figma, Illustrator or Inkscape:
     slices and datamosh blocks are cut-and-moved pieces of the planes, pixel sort
-    becomes sorted colour bars, RGB split red and blue ghost layers, noise grain
-    dots, scanlines lines, and crush reduces every colour. They are close to the
+    becomes sorted colour bars, RGB split red and blue fringes on the edges,
+    noise grain dots on the planes, scanlines lines, and crush reduces every colour. They are close to the
     screen, not pixel-exact; use PNG for that.
     <b>Planes only</b> leaves the pixel glitches out, for cutting, plotting or tracing.</p>
 </section>`;
@@ -1218,7 +1218,7 @@ function buildSVG(withGlitch) {
   polys.forEach(p => add(p, 1));
 
   const used = [], defs = [];
-  let red = [], blue = [], grain = '', scan = '';
+  let red = [], blue = [], knock = [], grain = '', scan = '';
   if (withGlitch) {
     const full = [0, 0, w, h];
     if (S.blocks) {
@@ -1316,21 +1316,36 @@ function buildSVG(withGlitch) {
       const real = items.filter(it => !it.bg && it.k !== 'g');
       red = clipItems(real, -1e5, -1e5, 1e5, 1e5, dx, dy, mapRgb(c => [c[0], 0, 0]));
       blue = clipItems(real, -1e5, -1e5, 1e5, 1e5, -dx, -dy, mapRgb(c => [0, 0, c[2]]));
+      // The planes are see-through, so without this the whole ghost shapes
+      // would show through them. A ground-coloured silhouette of everything
+      // filled hides the ghosts under the planes and leaves only the fringe
+      // poking out past the edges, as on screen.
+      knock = items.filter(it => it.k !== 'l').map(it => it.k === 'f'
+        ? { k:'f', pts:it.pts, c:S.ground, a:1 }
+        : { k:'f', pts:[[it.x, it.y], [it.x + it.w, it.y], [it.x + it.w, it.y + it.h], [it.x, it.y + it.h]], c:S.ground, a:1 });
     }
     if (S.crush) used.push('colour crush');
     if (S.noise && S.noiseAmt > 0) {
-      // Static as light and dark grain squares.
+      // Static as light and dark grain squares, only on the planes: on screen
+      // it is invisible on the dark ground, so dots there read as stars.
       used.push('noise');
       const r = rng(seed * 17 + 4);
+      const shapes = items.filter(it => !it.bg && it.k !== 'l').map(it => {
+        const pts = it.k === 'f' ? it.pts : [[it.x, it.y], [it.x + it.w, it.y], [it.x + it.w, it.y + it.h], [it.x, it.y + it.h]];
+        const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+        return { pts, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) };
+      });
+      const onShape = (x, y) => shapes.some(sh => x >= sh.x0 && x <= sh.x1 && y >= sh.y0 && y <= sh.y1 && inside(sh.pts, x, y));
       const count = Math.min(30000, Math.round(w * h * 0.05));
       let lt = '', dk = '';
       for (let i = 0; i < count; i++) {
-        const x = Math.floor(r() * w), y = Math.floor(r() * h), sz = r() < 0.75 ? 1 : 2;
+        const x = Math.floor(r() * w), y = Math.floor(r() * h), sz = r() < 0.75 ? 1 : 2, lightDot = r() < 0.5;
+        if (!onShape(x + sz / 2, y + sz / 2)) continue;
         const d = `M${x},${y}h${sz}v${sz}h-${sz}z`;
-        if (r() < 0.5) lt += d; else dk += d;
+        if (lightDot) lt += d; else dk += d;
       }
       const op = n2(Math.min(0.8, S.noiseAmt / 100 * 1.6));
-      grain = `<g id="noise">\n  <path d="${lt}" fill="#ffffff" fill-opacity="${op}"/>\n  <path d="${dk}" fill="#000000" fill-opacity="${op}"/>\n</g>`;
+      if (lt || dk) grain = `<g id="noise">${lt ? `\n  <path d="${lt}" fill="#ffffff" fill-opacity="${op}"/>` : ''}${dk ? `\n  <path d="${dk}" fill="#000000" fill-opacity="${op}"/>` : ''}\n</g>`;
     }
     if (S.scan && S.scanAmt > 0) {
       used.push('scanlines');
@@ -1358,7 +1373,7 @@ function buildSVG(withGlitch) {
 
   const body = [
     `<rect id="ground" width="${w}" height="${h}" fill="${col(S.ground)}"/>`,
-    group('rgb-red', red), group('rgb-blue', blue),
+    group('rgb-red', red), group('rgb-blue', blue), group('rgb-knockout', knock),
     group('planes', items), grain, scan,
   ].filter(Boolean);
   const desc = withGlitch && used.length ? `\n<desc>Glitch pyramids — glitches drawn as shapes: ${used.join(', ')}</desc>` : '';
