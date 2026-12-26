@@ -324,7 +324,7 @@ $('controls').innerHTML = `
     (jitter, drift, colour swap, echo) are real geometry. Every pixel glitch is
     redrawn as plain shapes too, so it opens in Figma, Illustrator or Inkscape:
     slices and datamosh blocks are cut-and-moved pieces of the planes, pixel sort
-    becomes sorted colour bars, RGB split red and blue fringes on the edges,
+    is worked out row by row and drawn as solid sorted shapes, RGB split red and blue fringes on the edges,
     noise grain dots on the planes, scanlines lines, and crush reduces every colour. They are close to the
     screen, not pixel-exact; use PNG for that.
     <b>Planes only</b> leaves the pixel glitches out, for cutting, plotting or tracing.</p>
@@ -1172,7 +1172,7 @@ function clipSeg(a, b, x0, y0, x1, y1) {
   return [[a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy]];
 }
 // Items: fills {k:'f', pts, c, a}, outlines {k:'l', segs, c, a, w} and sort
-// bars {k:'g', x, y, w, h, v, stops}. A colour map f(rgb) can ride along.
+// A colour map f(rgb) can ride along.
 function clipItems(items, x0, y0, x1, y1, dx = 0, dy = 0, map = null) {
   const out = [], mv = q => [q[0] + dx, q[1] + dy];
   for (const it of items) {
@@ -1182,14 +1182,6 @@ function clipItems(items, x0, y0, x1, y1, dx = 0, dy = 0, map = null) {
     } else if (it.k === 'l') {
       const segs = it.segs.map(([a, b]) => clipSeg(a, b, x0, y0, x1, y1)).filter(Boolean);
       if (segs.length) out.push({ ...it, segs:segs.map(sg => sg.map(mv)), c:map ? map(it.c) : it.c });
-    } else {
-      const gx0 = Math.max(x0, it.x), gy0 = Math.max(y0, it.y);
-      const gx1 = Math.min(x1, it.x + it.w), gy1 = Math.min(y1, it.y + it.h);
-      if (gx1 <= gx0 || gy1 <= gy0) continue;
-      // Keep the gradient where it was, only show the clipped part of the bar.
-      out.push({ ...it, x:gx0 + dx, y:gy0 + dy, w:gx1 - gx0, h:gy1 - gy0,
-        g0:(it.g0 ?? (it.v ? it.y : it.x)) + (it.v ? dy : dx), gl:it.gl ?? (it.v ? it.h : it.w),
-        stops:map ? it.stops.map(([o, c]) => [o, map(c)]) : it.stops });
     }
   }
   return out;
@@ -1217,7 +1209,7 @@ function buildSVG(withGlitch) {
   }
   polys.forEach(p => add(p, 1));
 
-  const used = [], defs = [];
+  const used = [];
   let red = [], blue = [], knock = [], grain = '', scan = '';
   if (withGlitch) {
     const full = [0, 0, w, h];
@@ -1259,53 +1251,90 @@ function buildSVG(withGlitch) {
       items = next;
     }
     if (S.sort) {
-      // Same bands as the canvas. Each sorted band is sampled along its middle
-      // line (what is actually visible there, planes blended over the ground),
-      // sorted exactly like a canvas row, and every run that changed becomes
-      // a bar with hard colour stops, darkest first.
+      // Same bands as the canvas, sorted one pixel row (or column) at a time
+      // like the canvas does. Each row is cut into exact spans where the planes
+      // cross it, every span gets its visible colour (planes blended over the
+      // ground), and each bright run is sorted darkest first. Spans of the same
+      // colour in neighbouring rows are joined into one shape, so the result is
+      // solid shapes that stay inside the pyramids instead of thousands of rects.
       used.push('pixel sort');
       const r = rng(seed * 17 + 3), thr = S.sortThresh / 100 * 255, cover = S.sortAmt / 100;
       const v = S.sortDir !== 'rows', len = v ? w : h, span = v ? h : w, g = hexRgb(S.ground);
-      const fills = items.filter(it => it.k === 'f').map(it => ({ pts:it.pts, c:hexRgb(it.c), a:it.a }));
+      const T = q => v ? [q[1], q[0]] : q;   // work as if sorting rows; T undoes itself
       const L = c => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
-      const bars = [];
+      const fills = items.filter(it => it.k === 'f').map(it => {
+        const pts = it.pts.map(T), ys = pts.map(q => q[1]);
+        return { pts, c:hexRgb(it.c), a:it.a, y0:Math.min(...ys), y1:Math.max(...ys) };
+      });
+      const rows = [];
       for (let o = 0; o < len;) {
         const bs = Math.max(1, Math.round(3 + r() * 40));
-        if (r() < cover) {
-          const m = Math.min(len - 1, o + bs / 2);
-          const here = fills.filter(f => f.pts.some(q => (v ? q[0] : q[1]) <= m) && f.pts.some(q => (v ? q[0] : q[1]) >= m));
-          const line = [];
-          for (let t = 0; t < span; t++) {
-            const x = v ? m : t + 0.5, y = v ? t + 0.5 : m;
-            let c = g;
-            for (const f of here) if (inside(f.pts, x, y)) c = c.map((ch, i) => ch * (1 - f.a) + f.c[i] * f.a);
-            line.push(rgbHex(c));
-          }
-          for (let i = 0; i < span;) {
-            while (i < span && L(hexRgb(line[i])) < thr) i++;
-            let j = i;
-            while (j < span && L(hexRgb(line[j])) >= thr) j++;
-            if (j - i > 1) {
-              const run = line.slice(i, j), sorted = run.slice().sort((p, q) => L(hexRgb(p)) - L(hexRgb(q)));
-              if (sorted.some((c, k) => c !== run[k])) {
-                const stops = [];
-                for (let k = 0; k < sorted.length;) {
-                  let e = k;
-                  while (e < sorted.length && sorted[e] === sorted[k]) e++;
-                  stops.push([k / sorted.length, sorted[k]], [e / sorted.length, sorted[k]]);
-                  k = e;
-                }
-                const x0 = o, x1 = Math.min(len, o + bs);
-                bars.push(v ? { k:'g', v, x:x0, y:i, w:x1 - x0, h:j - i, a:1, stops }
-                            : { k:'g', v, x:i, y:x0, w:j - i, h:x1 - x0, a:1, stops });
-              }
-            }
-            i = j + 1;
-          }
-        }
+        if (r() < cover) for (let k = o; k < Math.min(len, o + bs); k++) rows.push(k);
         o += bs;
       }
-      items.push(...bars);
+      const half = x => Math.round(x * 2) / 2;
+      const strips = [];
+      let open = [], prev = -2;
+      for (const y of rows) {
+        if (y !== prev + 1) { strips.push(...open); open = []; }
+        prev = y;
+        const yc = y + 0.5, iv = [];
+        for (const f of fills) {
+          if (yc < f.y0 || yc > f.y1) continue;
+          const xs = [];
+          for (let i = 0; i < f.pts.length; i++) {
+            const a = f.pts[i], b = f.pts[(i + 1) % f.pts.length];
+            if ((a[1] <= yc) !== (b[1] <= yc)) xs.push(a[0] + (yc - a[1]) * (b[0] - a[0]) / (b[1] - a[1]));
+          }
+          xs.sort((p, q) => p - q);
+          for (let i = 0; i + 1 < xs.length; i += 2) iv.push({ x0:xs[i], x1:xs[i + 1], f });
+        }
+        if (!iv.length) { strips.push(...open); open = []; continue; }
+        const bp = [...new Set([0, span, ...iv.flatMap(t => [half(t.x0), half(t.x1)])])]
+          .filter(x => x >= 0 && x <= span).sort((p, q) => p - q);
+        // Visible colour of every piece of the row, neighbours of one colour merged.
+        const segs = [];
+        for (let i = 0; i + 1 < bp.length; i++) {
+          const a = bp[i], b = bp[i + 1], m = (a + b) / 2;
+          let c = g;
+          for (const t of iv) if (m > t.x0 && m < t.x1) c = c.map((ch, k) => ch * (1 - t.f.a) + t.f.c[k] * t.f.a);
+          const hex = rgbHex(c), last = segs[segs.length - 1];
+          if (last && last.c === hex) last.b = b;
+          else segs.push({ a, b, c:hex, l:L(hexRgb(hex)) });
+        }
+        // Sort every bright run; keep only the runs the sort actually changed.
+        const out = [];
+        for (let i = 0; i < segs.length;) {
+          if (segs[i].l < thr) { i++; continue; }
+          let j = i;
+          while (j < segs.length && segs[j].l >= thr) j++;
+          const run = segs.slice(i, j), sorted = run.slice().sort((p, q) => p.l - q.l);
+          if (sorted.some((sg, k) => sg !== run[k])) {
+            let x = run[0].a;
+            for (const sg of sorted) { out.push({ a:x, b:x + sg.b - sg.a, c:sg.c }); x += sg.b - sg.a; }
+          }
+          i = j;
+        }
+        const next = [];
+        for (const sg of out) {
+          const k = open.findIndex(o => o.c === sg.c && o.x0 < sg.b && sg.a < o.x1);
+          const o = k >= 0 ? open.splice(k, 1)[0] : { c:sg.c, L:[], R:[] };
+          o.L.push([sg.a, y], [sg.a, y + 1]); o.R.push([sg.b, y], [sg.b, y + 1]);
+          o.x0 = sg.a; o.x1 = sg.b;
+          next.push(o);
+        }
+        strips.push(...open);
+        open = next;
+      }
+      strips.push(...open);
+      for (const st of strips) {
+        const ring = [...st.L, ...st.R.reverse()];
+        const pts = ring.filter((q, i) => {
+          const a = ring[(i + ring.length - 1) % ring.length], b = ring[(i + 1) % ring.length];
+          return (q[0] - a[0]) * (b[1] - a[1]) - (q[1] - a[1]) * (b[0] - a[0]) !== 0;
+        });
+        if (pts.length >= 3) items.push({ k:'f', pts:pts.map(T), c:st.c, a:1 });
+      }
     }
     if (S.rgb && S.rgbAmt > 0) {
       // Red and blue channel ghosts, offset either way and drawn under the
@@ -1313,16 +1342,14 @@ function buildSVG(withGlitch) {
       used.push('rgb split');
       const a = S.rgbAngle * RAD;
       const dx = Math.round(Math.cos(a) * S.rgbAmt), dy = Math.round(Math.sin(a) * S.rgbAmt);
-      const real = items.filter(it => !it.bg && it.k !== 'g');
+      const real = items.filter(it => !it.bg);
       red = clipItems(real, -1e5, -1e5, 1e5, 1e5, dx, dy, mapRgb(c => [c[0], 0, 0]));
       blue = clipItems(real, -1e5, -1e5, 1e5, 1e5, -dx, -dy, mapRgb(c => [0, 0, c[2]]));
       // The planes are see-through, so without this the whole ghost shapes
       // would show through them. A ground-coloured silhouette of everything
       // filled hides the ghosts under the planes and leaves only the fringe
       // poking out past the edges, as on screen.
-      knock = items.filter(it => it.k !== 'l').map(it => it.k === 'f'
-        ? { k:'f', pts:it.pts, c:S.ground, a:1 }
-        : { k:'f', pts:[[it.x, it.y], [it.x + it.w, it.y], [it.x + it.w, it.y + it.h], [it.x, it.y + it.h]], c:S.ground, a:1 });
+      knock = items.filter(it => it.k === 'f').map(it => ({ k:'f', pts:it.pts, c:S.ground, a:1 }));
     }
     if (S.crush) used.push('colour crush');
     if (S.noise && S.noiseAmt > 0) {
@@ -1330,8 +1357,8 @@ function buildSVG(withGlitch) {
       // it is invisible on the dark ground, so dots there read as stars.
       used.push('noise');
       const r = rng(seed * 17 + 4);
-      const shapes = items.filter(it => !it.bg && it.k !== 'l').map(it => {
-        const pts = it.k === 'f' ? it.pts : [[it.x, it.y], [it.x + it.w, it.y], [it.x + it.w, it.y + it.h], [it.x, it.y + it.h]];
+      const shapes = items.filter(it => !it.bg && it.k === 'f').map(it => {
+        const pts = it.pts;
         const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
         return { pts, x0:Math.min(...xs), x1:Math.max(...xs), y0:Math.min(...ys), y1:Math.max(...ys) };
       });
@@ -1359,15 +1386,9 @@ function buildSVG(withGlitch) {
   // Colour crush posterises every colour that goes into the file.
   const step = 255 / (S.crushLevels - 1);
   const col = withGlitch && S.crush ? mapRgb(c => c.map(v => Math.round(v / step) * step)) : c => c;
-  let gid = 0;
   const emit = it => {
     if (it.k === 'f') return `<path d="M${it.pts.map(q => `${n2(q[0])},${n2(q[1])}`).join('L')}Z" fill="${col(it.c)}"${it.a < 1 ? ` fill-opacity="${n2(it.a)}"` : ''}/>`;
-    if (it.k === 'l') return `<path d="${it.segs.map(([a, b]) => `M${n2(a[0])},${n2(a[1])}L${n2(b[0])},${n2(b[1])}`).join('')}" fill="none" stroke="${col(it.c)}" stroke-width="${it.w}" stroke-opacity="${n2(it.a)}" stroke-linecap="round"/>`;
-    const id = `sort-${gid++}`, g0 = it.g0 ?? (it.v ? it.y : it.x), gl = it.gl ?? (it.v ? it.h : it.w);
-    defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${it.v
-      ? `x1="0" y1="${n2(g0)}" x2="0" y2="${n2(g0 + gl)}"` : `x1="${n2(g0)}" y1="0" x2="${n2(g0 + gl)}" y2="0"`}>${
-      it.stops.map(([o, c]) => `<stop offset="${n2(o)}" stop-color="${col(c)}"/>`).join('')}</linearGradient>`);
-    return `<rect x="${n2(it.x)}" y="${n2(it.y)}" width="${n2(it.w)}" height="${n2(it.h)}" fill="url(#${id})"/>`;
+    return `<path d="${it.segs.map(([a, b]) => `M${n2(a[0])},${n2(a[1])}L${n2(b[0])},${n2(b[1])}`).join('')}" fill="none" stroke="${col(it.c)}" stroke-width="${it.w}" stroke-opacity="${n2(it.a)}" stroke-linecap="round"/>`;
   };
   const group = (id, list) => list.length ? `<g id="${id}">\n${list.map(it => '  ' + emit(it)).join('\n')}\n</g>` : '';
 
@@ -1379,7 +1400,7 @@ function buildSVG(withGlitch) {
   const desc = withGlitch && used.length ? `\n<desc>Glitch pyramids — glitches drawn as shapes: ${used.join(', ')}</desc>` : '';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${desc}
-${defs.length ? `<defs>\n${defs.join('\n')}\n</defs>\n` : ''}${body.join('\n')}
+${body.join('\n')}
 </svg>
 `;
 }
