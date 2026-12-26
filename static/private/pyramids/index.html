@@ -80,7 +80,8 @@ const STORE = 'msup-glitch-pyramids-v1';
 let S, faces, sel = 0, palette = 'neon';
 
 function faceColor(i, n, pal = palette) {
-  const p = PALETTES[pal];
+  // After a hand-picked colour the palette is 'custom'; new sides then take neon.
+  const p = PALETTES[pal] || PALETTES.neon;
   return i === n ? p.base : p.sides[i % p.sides.length];
 }
 function makeFaces(n, old = []) {
@@ -91,15 +92,38 @@ function makeFaces(n, old = []) {
     return keep || { ...FACE0, color:faceColor(i, n) };
   });
 }
+// Turn a saved object (from localStorage or a settings file) into state.
+// Only known keys with the right type get through, so an old or hand-edited
+// file can't break the page; anything missing falls back to the default.
+const HEX = /^#[0-9a-f]{6}$/i;
+function fromSaved(raw) {
+  if (!raw || typeof raw.S !== 'object') return false;
+  const next = { ...DEF };
+  for (const k in DEF) {
+    const v = raw.S[k];
+    if (typeof v !== typeof DEF[k]) continue;
+    if (typeof v === 'number' && !Number.isFinite(v)) continue;
+    if (k === 'ground' && !HEX.test(v)) continue;
+    next[k] = v;
+  }
+  next.sides = Math.min(8, Math.max(3, Math.round(next.sides)));
+  next.count = Math.min(9, Math.max(1, Math.round(next.count)));
+  const old = (Array.isArray(raw.faces) ? raw.faces : []).map(f => {
+    const face = { ...FACE0, color:'#888888' };
+    if (f && typeof f === 'object') {
+      for (const k in FACE0) if (typeof f[k] === typeof FACE0[k] && (typeof f[k] !== 'number' || Number.isFinite(f[k]))) face[k] = f[k];
+      if (HEX.test(f.color)) face.color = f.color;
+    }
+    return face;
+  });
+  S = next;
+  faces = makeFaces(S.sides, old);
+  palette = raw.palette in PALETTES || raw.palette === 'custom' ? raw.palette : 'neon';
+  return true;
+}
 function load() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORE));
-    if (raw && raw.S) {
-      S = { ...DEF, ...raw.S };
-      faces = makeFaces(S.sides, (raw.faces || []).map(f => ({ ...FACE0, ...f })));
-      palette = raw.palette in PALETTES ? raw.palette : 'neon';
-      return;
-    }
+    if (fromSaved(JSON.parse(localStorage.getItem(STORE)))) return;
   } catch (e) { /* bad or missing save: fall through to defaults */ }
   S = { ...DEF }; faces = makeFaces(S.sides);
 }
@@ -237,6 +261,18 @@ $('controls').innerHTML = `
   <p class="note"><b>reset</b> on a section puts only that section back.
     <b>Reset everything</b> returns to the page as it first opens: one
     four-sided pyramid, neon colours, every plane in place, default glitches.</p>
+</section>
+
+<section>
+  <h2>Settings file</h2>
+  <div class="btns">
+    <button id="saveSettings">Save settings</button>
+    <button id="loadSettings">Load settings</button>
+  </div>
+  <input type="file" id="settingsFile" accept=".json,application/json" hidden>
+  <p class="note" id="settingsNote">Saves everything (shape, plane colours and
+    moves, copies, view, paint and glitches with their seed) to a
+    <b>.json</b> file. Load it later, or on another computer, to get the same image back.</p>
 </section>
 
 <section>
@@ -1092,6 +1128,34 @@ function downloadSVG(withGlitch) {
 }
 $('svgBtn').addEventListener('click', () => downloadSVG(true));
 $('svgPlainBtn').addEventListener('click', () => downloadSVG(false));
+
+// ---- settings file ----------------------------------------------------------
+$('saveSettings').addEventListener('click', () => {
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  const data = { app:'glitch-pyramids', version:1, saved:new Date().toISOString(), palette, S, faces };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }));
+  a.download = `glitch-pyramids-settings-${stamp}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+});
+$('loadSettings').addEventListener('click', () => $('settingsFile').click());
+$('settingsFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';                  // so loading the same file again still fires
+  if (!file) return;
+  const note = $('settingsNote');
+  let ok = false;
+  try { ok = fromSaved(JSON.parse(await file.text())); } catch (err) {}
+  if (!ok) {
+    note.innerHTML = `<b>${file.name.replace(/[<&]/g, '')}</b> is not a glitch pyramids settings file. Nothing changed.`;
+    return;
+  }
+  sel = Math.min(sel, S.sides);
+  tick = 0;
+  buildFaceUI(); syncUI(); changed();
+  note.innerHTML = `Loaded <b>${file.name.replace(/[<&]/g, '')}</b>.`;
+});
 
 buildFaceUI();
 syncUI();
