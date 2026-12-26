@@ -321,10 +321,13 @@ $('controls').innerHTML = `
   <p class="note">PNG is rendered at that size with the same seed, so the
     glitches land where you see them, scaled up.</p>
   <p class="note"><b>SVG</b> keeps every plane as its own path. Shape glitches
-    (jitter, drift, colour swap, echo) are real geometry; RGB split, slices,
-    static and scanlines become SVG filters and clips. Datamosh, pixel sort and
-    bit crush only exist as pixels, so they are left out: use PNG for those.
-    <b>Planes only</b> drops the filters too, for cutting, plotting or tracing.</p>
+    (jitter, drift, colour swap, echo) are real geometry. Every pixel glitch is
+    redrawn as plain shapes too, so it opens in Figma, Illustrator or Inkscape:
+    slices and datamosh blocks are cut-and-moved pieces of the planes, pixel sort
+    becomes sorted colour bars, RGB split red and blue ghost layers, noise grain
+    dots, scanlines lines, and crush reduces every colour. They are close to the
+    screen, not pixel-exact; use PNG for that.
+    <b>Planes only</b> leaves the pixel glitches out, for cutting, plotting or tracing.</p>
 </section>`;
 
 const panel = $('controls');
@@ -1129,86 +1132,241 @@ function exportPNG(s) {
 // SVG: the same polygons as the canvas, one <path> per plane. Pixel glitches
 // that have a vector equivalent are rebuilt from the same seed; the rest
 // (datamosh, pixel sort, bit crush) cannot be, and are left out.
+// ---- SVG -------------------------------------------------------------------
+// Every glitch is written as plain geometry (polygons, lines, rects and simple
+// linear gradients) — no filters, <use>, clip paths or patterns — so it
+// survives in Figma, Illustrator, Inkscape and plain viewers. Each pixel
+// glitch replays the same random numbers as the canvas, so slices, blocks and
+// sort bands land where they do on screen; the colour work is approximated.
+
+// Sutherland–Hodgman against an axis-aligned rect.
+function clipPoly(pts, x0, y0, x1, y1) {
+  const edges = [
+    [q => q[0] >= x0, (a, b) => { const t = (x0 - a[0]) / (b[0] - a[0]); return [x0, a[1] + t * (b[1] - a[1])]; }],
+    [q => q[0] <= x1, (a, b) => { const t = (x1 - a[0]) / (b[0] - a[0]); return [x1, a[1] + t * (b[1] - a[1])]; }],
+    [q => q[1] >= y0, (a, b) => { const t = (y0 - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), y0]; }],
+    [q => q[1] <= y1, (a, b) => { const t = (y1 - a[1]) / (b[1] - a[1]); return [a[0] + t * (b[0] - a[0]), y1]; }],
+  ];
+  let out = pts;
+  for (const [ins, cut] of edges) {
+    const src = out; out = [];
+    for (let i = 0; i < src.length; i++) {
+      const a = src[i], b = src[(i + 1) % src.length];
+      if (ins(a)) { out.push(a); if (!ins(b)) out.push(cut(a, b)); }
+      else if (ins(b)) out.push(cut(a, b));
+    }
+    if (out.length < 3) return null;
+  }
+  return out;
+}
+// Liang–Barsky: the part of segment a→b inside the rect, or null.
+function clipSeg(a, b, x0, y0, x1, y1) {
+  const dx = b[0] - a[0], dy = b[1] - a[1];
+  let t0 = 0, t1 = 1;
+  for (const [p, q] of [[-dx, a[0] - x0], [dx, x1 - a[0]], [-dy, a[1] - y0], [dy, y1 - a[1]]]) {
+    if (p === 0) { if (q < 0) return null; continue; }
+    const t = q / p;
+    if (p < 0) { if (t > t1) return null; if (t > t0) t0 = t; }
+    else { if (t < t0) return null; if (t < t1) t1 = t; }
+  }
+  return [[a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy]];
+}
+// Items: fills {k:'f', pts, c, a}, outlines {k:'l', segs, c, a, w} and sort
+// bars {k:'g', x, y, w, h, v, stops}. A colour map f(rgb) can ride along.
+function clipItems(items, x0, y0, x1, y1, dx = 0, dy = 0, map = null) {
+  const out = [], mv = q => [q[0] + dx, q[1] + dy];
+  for (const it of items) {
+    if (it.k === 'f') {
+      const pts = clipPoly(it.pts, x0, y0, x1, y1);
+      if (pts) out.push({ ...it, pts:pts.map(mv), c:map ? map(it.c) : it.c });
+    } else if (it.k === 'l') {
+      const segs = it.segs.map(([a, b]) => clipSeg(a, b, x0, y0, x1, y1)).filter(Boolean);
+      if (segs.length) out.push({ ...it, segs:segs.map(sg => sg.map(mv)), c:map ? map(it.c) : it.c });
+    } else {
+      const gx0 = Math.max(x0, it.x), gy0 = Math.max(y0, it.y);
+      const gx1 = Math.min(x1, it.x + it.w), gy1 = Math.min(y1, it.y + it.h);
+      if (gx1 <= gx0 || gy1 <= gy0) continue;
+      // Keep the gradient where it was, only show the clipped part of the bar.
+      out.push({ ...it, x:gx0 + dx, y:gy0 + dy, w:gx1 - gx0, h:gy1 - gy0,
+        g0:(it.g0 ?? (it.v ? it.y : it.x)) + (it.v ? dy : dx), gl:it.gl ?? (it.v ? it.h : it.w),
+        stops:map ? it.stops.map(([o, c]) => [o, map(c)]) : it.stops });
+    }
+  }
+  return out;
+}
+const mapRgb = f => hex => rgbHex(f(hexRgb(hex)));
+
 function buildSVG(withGlitch) {
   const w = W, h = H, seed = frameSeed();
   const polys = buildPolys(w, h, seed);
   const n2 = v => Math.round(v * 100) / 100;
-  const path = (p, aMul, dx = 0, dy = 0) => {
-    const d = 'M' + p.pts.map(q => `${n2(q[0] + dx)},${n2(q[1] + dy)}`).join('L') + 'Z';
-    const st = styleOf(p, aMul);
-    const fill = st.fill ? `fill="${st.fill}" fill-opacity="${n2(st.fillAlpha)}"` : 'fill="none"';
-    const line = st.line
-      ? ` stroke="${st.line}" stroke-width="${st.width}" stroke-opacity="${n2(st.lineAlpha)}" stroke-linejoin="round"`
-      : '';
-    return `<path d="${d}" ${fill}${line}/>`;
-  };
 
-  const layers = [`<rect width="${w}" height="${h}" fill="${S.ground}"/>`];
+  // The scene as items, back to front, the same order the canvas draws.
+  let items = [];
+  const add = (p, aMul, dx = 0, dy = 0) => {
+    const st = styleOf(p, aMul);
+    const pts = p.pts.map(q => [q[0] + dx, q[1] + dy]);
+    if (st.fill) items.push({ k:'f', pts, c:st.fill, a:st.fillAlpha });
+    if (st.line) items.push({ k:'l', segs:pts.map((q, i) => [q, pts[(i + 1) % pts.length]]),
+      c:st.line, a:st.lineAlpha, w:st.width });
+  };
   if (S.echo) {
     const a = S.echoAngle * RAD;
-    for (let e = S.echoCount; e >= 1; e--) {
-      const dx = Math.cos(a) * S.echoDist * e, dy = Math.sin(a) * S.echoDist * e;
-      layers.push(`<g id="echo-${e}">\n${polys.map(p => '  ' + path(p, 0.55 * (1 - e / (S.echoCount + 1)), dx, dy)).join('\n')}\n</g>`);
-    }
+    for (let e = S.echoCount; e >= 1; e--)
+      polys.forEach(p => add(p, 0.55 * (1 - e / (S.echoCount + 1)), Math.cos(a) * S.echoDist * e, Math.sin(a) * S.echoDist * e));
   }
-  layers.push(`<g id="planes">\n${polys.map(p => '  ' + path(p, 1)).join('\n')}\n</g>`);
+  polys.forEach(p => add(p, 1));
 
-  const head = `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
-  if (!withGlitch) return `${head}\n${layers.join('\n')}\n</svg>\n`;
-
-  const defs = [], body = [];
-  defs.push(`<g id="scene">\n${layers.join('\n')}\n</g>`);
-  let inner = `<use xlink:href="#scene"/>`;
-
-  if (S.slices) {
-    const shift = sliceShifts(seed, w, h, 1);
-    for (let y = 0; y < h;) {
-      let y2 = y;
-      while (y2 < h && shift[y2] === shift[y]) y2++;
-      const m = shift[y];
-      if (m) {
-        const id = `slice-${y}`;
-        defs.push(`<clipPath id="${id}"><rect x="0" y="${y}" width="${w}" height="${y2 - y}"/></clipPath>`);
-        inner += `\n<g clip-path="url(#${id})"><use xlink:href="#scene" x="${m}"/><use xlink:href="#scene" x="${m - w}"/></g>`;
+  const used = [], defs = [];
+  let red = [], blue = [], grain = '', scan = '';
+  if (withGlitch) {
+    const full = [0, 0, w, h];
+    if (S.blocks) {
+      // Each block is a copy of the untouched scene, moved, with the same
+      // colour twist as the canvas (drop green, swap red/blue or invert).
+      used.push('datamosh blocks');
+      const r = rng(seed * 17 + 1), src = items, ground = { k:'f', c:S.ground, a:1 };
+      const MODES = [
+        c => [c[0], 0, c[2]], c => [c[2], c[1], c[0]], c => c.map(v => 255 - v), null];
+      for (let b = 0; b < S.blockCount; b++) {
+        const bw = Math.max(1, Math.round(S.blockSize * (0.5 + r() * 1.5)));
+        const bh = Math.max(1, Math.round(S.blockSize * (0.3 + r())));
+        const sx = Math.floor(r() * Math.max(1, w - bw)), sy = Math.floor(r() * Math.max(1, h - bh));
+        const dx = Math.min(w - 1, Math.max(0, sx + Math.round((r() * 2 - 1) * bw * 3)));
+        const dy = Math.min(h - 1, Math.max(0, sy + Math.round((r() * 2 - 1) * bh)));
+        const mode = r();
+        const f = MODES[mode < 0.2 ? 0 : mode < 0.35 ? 1 : mode < 0.45 ? 2 : 3];
+        const map = f && mapRgb(f);
+        const cw = Math.min(bw, w - dx), ch = Math.min(bh, h - dy);
+        const box = [[sx, sy], [sx + cw, sy], [sx + cw, sy + ch], [sx, sy + ch]];
+        items.push(...clipItems([{ ...ground, pts:box }, ...src], sx, sy, sx + cw, sy + ch, dx - sx, dy - sy, map)
+          .map(it => ({ ...it, bg:it.c === (map ? map(S.ground) : S.ground) && it.a === 1 })));
       }
-      y = y2;
+    }
+    if (S.slices) {
+      // Cut the picture into the same row bands as the canvas and move each
+      // band sideways, wrapping round the edge like the pixels do.
+      used.push('slices');
+      const shift = sliceShifts(seed, w, h, 1), next = [];
+      for (let y = 0; y < h;) {
+        let y2 = y;
+        while (y2 < h && shift[y2] === shift[y]) y2++;
+        const m = shift[y];
+        next.push(...clipItems(items, 0, y, w - m, y2, m, 0));
+        if (m) next.push(...clipItems(items, w - m, y, w, y2, m - w, 0));
+        y = y2;
+      }
+      items = next;
+    }
+    if (S.sort) {
+      // Same bands as the canvas. Each sorted band is sampled along its middle
+      // line (what is actually visible there, planes blended over the ground),
+      // sorted exactly like a canvas row, and every run that changed becomes
+      // a bar with hard colour stops, darkest first.
+      used.push('pixel sort');
+      const r = rng(seed * 17 + 3), thr = S.sortThresh / 100 * 255, cover = S.sortAmt / 100;
+      const v = S.sortDir !== 'rows', len = v ? w : h, span = v ? h : w, g = hexRgb(S.ground);
+      const fills = items.filter(it => it.k === 'f').map(it => ({ pts:it.pts, c:hexRgb(it.c), a:it.a }));
+      const L = c => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11;
+      const bars = [];
+      for (let o = 0; o < len;) {
+        const bs = Math.max(1, Math.round(3 + r() * 40));
+        if (r() < cover) {
+          const m = Math.min(len - 1, o + bs / 2);
+          const here = fills.filter(f => f.pts.some(q => (v ? q[0] : q[1]) <= m) && f.pts.some(q => (v ? q[0] : q[1]) >= m));
+          const line = [];
+          for (let t = 0; t < span; t++) {
+            const x = v ? m : t + 0.5, y = v ? t + 0.5 : m;
+            let c = g;
+            for (const f of here) if (inside(f.pts, x, y)) c = c.map((ch, i) => ch * (1 - f.a) + f.c[i] * f.a);
+            line.push(rgbHex(c));
+          }
+          for (let i = 0; i < span;) {
+            while (i < span && L(hexRgb(line[i])) < thr) i++;
+            let j = i;
+            while (j < span && L(hexRgb(line[j])) >= thr) j++;
+            if (j - i > 1) {
+              const run = line.slice(i, j), sorted = run.slice().sort((p, q) => L(hexRgb(p)) - L(hexRgb(q)));
+              if (sorted.some((c, k) => c !== run[k])) {
+                const stops = [];
+                for (let k = 0; k < sorted.length;) {
+                  let e = k;
+                  while (e < sorted.length && sorted[e] === sorted[k]) e++;
+                  stops.push([k / sorted.length, sorted[k]], [e / sorted.length, sorted[k]]);
+                  k = e;
+                }
+                const x0 = o, x1 = Math.min(len, o + bs);
+                bars.push(v ? { k:'g', v, x:x0, y:i, w:x1 - x0, h:j - i, a:1, stops }
+                            : { k:'g', v, x:i, y:x0, w:j - i, h:x1 - x0, a:1, stops });
+              }
+            }
+            i = j + 1;
+          }
+        }
+        o += bs;
+      }
+      items.push(...bars);
+    }
+    if (S.rgb && S.rgbAmt > 0) {
+      // Red and blue channel ghosts, offset either way and drawn under the
+      // planes, so they show as coloured fringes along the edges.
+      used.push('rgb split');
+      const a = S.rgbAngle * RAD;
+      const dx = Math.round(Math.cos(a) * S.rgbAmt), dy = Math.round(Math.sin(a) * S.rgbAmt);
+      const real = items.filter(it => !it.bg && it.k !== 'g');
+      red = clipItems(real, -1e5, -1e5, 1e5, 1e5, dx, dy, mapRgb(c => [c[0], 0, 0]));
+      blue = clipItems(real, -1e5, -1e5, 1e5, 1e5, -dx, -dy, mapRgb(c => [0, 0, c[2]]));
+    }
+    if (S.crush) used.push('colour crush');
+    if (S.noise && S.noiseAmt > 0) {
+      // Static as light and dark grain squares.
+      used.push('noise');
+      const r = rng(seed * 17 + 4);
+      const count = Math.min(30000, Math.round(w * h * 0.05));
+      let lt = '', dk = '';
+      for (let i = 0; i < count; i++) {
+        const x = Math.floor(r() * w), y = Math.floor(r() * h), sz = r() < 0.75 ? 1 : 2;
+        const d = `M${x},${y}h${sz}v${sz}h-${sz}z`;
+        if (r() < 0.5) lt += d; else dk += d;
+      }
+      const op = n2(Math.min(0.8, S.noiseAmt / 100 * 1.6));
+      grain = `<g id="noise">\n  <path d="${lt}" fill="#ffffff" fill-opacity="${op}"/>\n  <path d="${dk}" fill="#000000" fill-opacity="${op}"/>\n</g>`;
+    }
+    if (S.scan && S.scanAmt > 0) {
+      used.push('scanlines');
+      const gap = Math.max(2, Math.round(S.scanGap));
+      let d = '';
+      for (let y = 0; y < h; y += gap) d += `M0,${y}h${w}v1h-${w}z`;
+      scan = `<path id="scanlines" d="${d}" fill="#000000" fill-opacity="${n2(S.scanAmt / 100)}"/>`;
     }
   }
 
-  const area = `filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"`;
-  if (S.rgb && S.rgbAmt > 0) {
-    const a = S.rgbAngle * RAD;
-    const dx = Math.round(Math.cos(a) * S.rgbAmt), dy = Math.round(Math.sin(a) * S.rgbAmt);
-    defs.push(`<filter id="rgb-split" ${area}>
-  <feOffset in="SourceGraphic" dx="${dx}" dy="${dy}" result="r0"/>
-  <feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
-  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
-  <feOffset in="SourceGraphic" dx="${-dx}" dy="${-dy}" result="b0"/>
-  <feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
-  <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
-  <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
-</filter>`);
-    inner = `<g filter="url(#rgb-split)">\n${inner}\n</g>`;
-  }
-  if (S.noise && S.noiseAmt > 0) {
-    const k = S.noiseAmt / 100 * 2.2;
-    defs.push(`<filter id="static" ${area}>
-  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="${seed % 10000}" result="n"/>
-  <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gray"/>
-  <feComposite in="SourceGraphic" in2="gray" operator="arithmetic" k2="1" k3="${n2(k)}" k4="${n2(-k / 2)}"/>
-</filter>`);
-    inner = `<g filter="url(#static)">\n${inner}\n</g>`;
-  }
-  body.push(inner);
-  if (S.scan && S.scanAmt > 0) {
-    const gap = Math.max(2, Math.round(S.scanGap));
-    defs.push(`<pattern id="scanlines" patternUnits="userSpaceOnUse" width="${w}" height="${gap}"><rect width="${w}" height="1" fill="#000" fill-opacity="${n2(S.scanAmt / 100)}"/></pattern>`);
-    body.push(`<rect width="${w}" height="${h}" fill="url(#scanlines)"/>`);
-  }
-  const skipped = ['blocks', 'sort', 'crush'].filter(k => S[k]);
-  const note = skipped.length ? `\n<!-- pixel-only glitches not in this SVG: ${skipped.join(', ')} -->` : '';
-  return `${head}${note}\n<defs>\n${defs.join('\n')}\n</defs>\n${body.join('\n')}\n</svg>\n`;
+  // Colour crush posterises every colour that goes into the file.
+  const step = 255 / (S.crushLevels - 1);
+  const col = withGlitch && S.crush ? mapRgb(c => c.map(v => Math.round(v / step) * step)) : c => c;
+  let gid = 0;
+  const emit = it => {
+    if (it.k === 'f') return `<path d="M${it.pts.map(q => `${n2(q[0])},${n2(q[1])}`).join('L')}Z" fill="${col(it.c)}"${it.a < 1 ? ` fill-opacity="${n2(it.a)}"` : ''}/>`;
+    if (it.k === 'l') return `<path d="${it.segs.map(([a, b]) => `M${n2(a[0])},${n2(a[1])}L${n2(b[0])},${n2(b[1])}`).join('')}" fill="none" stroke="${col(it.c)}" stroke-width="${it.w}" stroke-opacity="${n2(it.a)}" stroke-linecap="round"/>`;
+    const id = `sort-${gid++}`, g0 = it.g0 ?? (it.v ? it.y : it.x), gl = it.gl ?? (it.v ? it.h : it.w);
+    defs.push(`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" ${it.v
+      ? `x1="0" y1="${n2(g0)}" x2="0" y2="${n2(g0 + gl)}"` : `x1="${n2(g0)}" y1="0" x2="${n2(g0 + gl)}" y2="0"`}>${
+      it.stops.map(([o, c]) => `<stop offset="${n2(o)}" stop-color="${col(c)}"/>`).join('')}</linearGradient>`);
+    return `<rect x="${n2(it.x)}" y="${n2(it.y)}" width="${n2(it.w)}" height="${n2(it.h)}" fill="url(#${id})"/>`;
+  };
+  const group = (id, list) => list.length ? `<g id="${id}">\n${list.map(it => '  ' + emit(it)).join('\n')}\n</g>` : '';
+
+  const body = [
+    `<rect id="ground" width="${w}" height="${h}" fill="${col(S.ground)}"/>`,
+    group('rgb-red', red), group('rgb-blue', blue),
+    group('planes', items), grain, scan,
+  ].filter(Boolean);
+  const desc = withGlitch && used.length ? `\n<desc>Glitch pyramids — glitches drawn as shapes: ${used.join(', ')}</desc>` : '';
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${desc}
+${defs.length ? `<defs>\n${defs.join('\n')}\n</defs>\n` : ''}${body.join('\n')}
+</svg>
+`;
 }
 
 function downloadSVG(withGlitch) {
