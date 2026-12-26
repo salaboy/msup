@@ -991,6 +991,98 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
   .contact { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
 }
 
+/* ---------- about: the early years book ---------- */
+
+.book-section { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); align-items: center; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+.book-section > * { min-width: 0; }
+.book-text h2 { margin-top: 0; }
+.book-text p { margin: 0 0 1rem; }
+
+/* The cover sits like a closed book and lifts open a little on hover. */
+.book-cover { display: block; max-width: 18rem; perspective: 1200px; }
+.book-cover img {
+  display: block; width: 100%; height: auto;
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: inset 4px 0 6px -3px rgb(0 0 0 / 0.35), 0 12px 28px -10px rgb(17 17 16 / 0.45);
+  transform-origin: left center;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+.book-cover:hover img, .book-cover:focus-visible img {
+  transform: rotateY(-14deg);
+  box-shadow: inset 4px 0 6px -3px rgb(0 0 0 / 0.35), 14px 16px 32px -10px rgb(17 17 16 / 0.5);
+}
+
+@media (min-width: 900px) {
+  .book-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .book-cover { justify-self: center; }
+}
+
+/* The reader: full screen, no scrolling — the book is sized to fit by book.js. */
+html:has(.book-dialog[open]) { overflow: hidden; }
+.book-dialog {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #1c1b1a; color: #f5f5f4;
+  overflow: hidden;
+}
+.book-dialog[open] { display: flex; flex-direction: column; }
+.book-dialog::backdrop { background: #1c1b1a; }
+.book-stage {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;
+  padding: clamp(0.75rem, 4vw, 3rem) clamp(0.75rem, 4vw, 4rem) 0.75rem;
+  touch-action: pinch-zoom;
+  user-select: none; -webkit-user-select: none;
+  cursor: pointer;
+}
+.book { --flip: 700ms; position: relative; perspective: 3000px; transition: transform var(--flip) ease; }
+.book.is-closed-front { transform: translateX(-25%); }
+.book.is-closed-back { transform: translateX(25%); }
+.book-page, .book-leaf-face { position: absolute; top: 0; bottom: 0; overflow: hidden; background: #fff; }
+.book-page { width: 50%; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6); }
+.book-page.is-left { left: 0; }
+.book-page.is-right { left: 50%; }
+.book-page img, .book-leaf-face img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.book-page.is-blank, .book-leaf-face.is-blank { visibility: hidden; }
+/* A little shade along the spine, so two pages read as one bound spread. */
+.book-page::after, .book-leaf-face::after { content: ""; position: absolute; top: 0; bottom: 0; width: 10%; pointer-events: none; }
+.book-page.is-left::after, .book-leaf.is-prev .book-leaf-front::after, .book-leaf.is-next .book-leaf-back::after { right: 0; background: linear-gradient(to left, rgb(0 0 0 / 0.18), transparent); }
+.book-page.is-right::after, .book-leaf.is-next .book-leaf-front::after, .book-leaf.is-prev .book-leaf-back::after { left: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.18), transparent); }
+
+.book-leaf {
+  display: none; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2;
+  transform-style: preserve-3d;
+  transition: transform var(--flip) cubic-bezier(0.45, 0.05, 0.3, 1), opacity calc(var(--flip) / 2) ease;
+}
+.book-leaf.is-on { display: block; }
+.book-leaf.is-next { left: 50%; transform-origin: left center; }
+.book-leaf.is-prev { left: 0; transform-origin: right center; }
+.book-leaf-face { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book-leaf-back { transform: rotateY(180deg); }
+
+.book.is-single .book-page.is-left { display: none; }
+.book.is-single .book-page.is-right, .book.is-single .book-leaf { left: 0; width: 100%; }
+.book.is-single .book-leaf { transform-origin: left center; }
+.book.is-single .book-page::after, .book.is-single .book-leaf-face::after { display: none; }
+
+.book-bar { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+.book-counter { margin: 0; min-width: 9.5rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: #d6d3d1; }
+.book-nav, .book-close {
+  width: 44px; height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.25); border-radius: 999px;
+  background: transparent; color: inherit;
+  font: inherit; font-size: 1.25rem; line-height: 1;
+  cursor: pointer;
+}
+.book-nav:hover:not(:disabled), .book-close:hover { background: rgb(255 255 255 / 0.12); }
+.book-nav:disabled { opacity: 0.3; cursor: default; }
+.book-dialog form { position: absolute; top: 0.75rem; right: 0.75rem; margin: 0; z-index: 3; }
+.book-close { border: 0; font-size: 1.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .book, .book-cover img { transition: none; }
+}
+
 .footer-brand { margin: 0; }
 
 /* ---------- phones ---------- */

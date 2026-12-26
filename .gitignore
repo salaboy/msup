@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .venv/
+
+# Source PDFs for the About page book (50–85 MB each). The site uses the page
+# images made from them by tools/pdf-pages.swift, not the PDFs.
+static/pdfs/

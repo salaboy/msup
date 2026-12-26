@@ -14,7 +14,7 @@ the artworks' data comes from.
 
 Pages: **Home** (hero, "As seen in", one band per series, the short bio),
 one page per **series** in the menu, **About** (the long bio with a studio
-photo beside it, and a "Let's connect" section with a photo and one "DM me on Instagram"
+photo beside it, the **Maryland Supreme early years** book, and a "Let's connect" section with a photo and one "DM me on Instagram"
 button). `/contact/` redirects to that section.
 **`/signal/`** is the newsletter page, the one the Instagram bio should link
 to, and every other page ends with the same signup band above the footer. The
@@ -32,9 +32,30 @@ or the sitemap, and it is marked `noindex`.
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
 | `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
+| `about.book` | `{"title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below). |
 
 The photos currently point at placeholders in `static/img/placeholders/`.
 Swap in the real files and update `src`, `width` and `height`.
+
+### The book on the About page
+
+The cover opens the book full screen, to read like a printed one: two pages
+side by side, turning a page at a time (arrows, arrow keys, swipe, or a tap on
+the left or right page), or one page at a time on a phone held upright. No
+scrolling. Opening it is logged as a `book_open` event in Analytics.
+
+The site never serves the PDF (50 MB+ is too much to make anyone download);
+it shows each page as an image instead. To make them, or to update the book,
+put the PDF in `static/pdfs/` (git-ignored, never published) and run, on a Mac:
+
+```
+rm -rf static/img/books/ms-catalog
+swift tools/pdf-pages.swift static/pdfs/MS-Catalog-v9.pdf static/img/books/ms-catalog 1200 0.72
+```
+
+That writes `001.jpg`, `002.jpg`, … cut to the printed page (no crop marks),
+1200 px tall. Commit the folder. Page 1 is the cover, and even pages sit on the
+left, as in print.
 
 ---
 

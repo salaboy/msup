@@ -837,7 +837,44 @@ class TestEtsyWinsInTheBuild(unittest.TestCase):
             self.assertIn("7777777777", grid)
 
 
-class TestHttpErrorDetail(unittest.TestCase):
+class TestAboutBook(unittest.TestCase):
+    """The About page book: read from a folder of page images; its PDF stays unpublished."""
+
+    def test_book_pages_render_and_source_pdfs_are_not_published(self):
+        import build
+        cfg = TestEtsyWinsInTheBuild.site_cfg(None)
+        cfg["about"] = {"book": {"title": "Early years", "pages": "img/books/early"}}
+        # Just enough of a JPEG for its frame header: 700 wide, 1000 tall.
+        jpeg = b"\xff\xd8\xff\xc0\x00\x11\x08" + (1000).to_bytes(2, "big") + (700).to_bytes(2, "big")
+        with tempfile.TemporaryDirectory() as static, tempfile.TemporaryDirectory() as out:
+            pages = os.path.join(static, "img", "books", "early")
+            os.makedirs(pages)
+            for name in ("002.jpg", "001.jpg", "003.jpg"):
+                with open(os.path.join(pages, name), "wb") as fh:
+                    fh.write(jpeg)
+            os.makedirs(os.path.join(static, "pdfs"))
+            with open(os.path.join(static, "pdfs", "early.pdf"), "wb") as fh:
+                fh.write(b"%PDF-1.4")
+            with mock.patch.object(build, "STATIC", static):
+                build.Site(cfg, m.empty_db(), out).build()
+            with open(os.path.join(out, "about", "index.html"), encoding="utf-8") as fh:
+                about = fh.read()
+            self.assertIn("<h2>Early years</h2>", about)
+            self.assertIn('data-ratio="0.7000"', about)
+            self.assertIn(json.dumps(["../img/books/early/%03d.jpg" % i for i in (1, 2, 3)])
+                          .replace('"', "&quot;"), about)
+            self.assertFalse(os.path.exists(os.path.join(out, "pdfs")))
+
+    def test_missing_pages_leave_the_section_out_with_a_warning(self):
+        import build
+        cfg = TestEtsyWinsInTheBuild.site_cfg(None)
+        cfg["about"] = {"book": {"title": "Early years", "pages": "img/books/nowhere"}}
+        with tempfile.TemporaryDirectory() as out:
+            site = build.Site(cfg, m.empty_db(), out)
+            site.build()
+            with open(os.path.join(out, "about", "index.html"), encoding="utf-8") as fh:
+                self.assertNotIn("book-section", fh.read())
+            self.assertTrue(any("Early years" in w for w in site.warnings))
     """A rejected API key must say WHY, once, in the error.
 
     The key in this repo was rejected on every run for months while the sync

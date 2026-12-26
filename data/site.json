@@ -329,6 +329,12 @@
       "alt": "Placeholder: painting in the studio.",
       "width": 800,
       "height": 1000
+    },
+    "book": {
+      "title": "Maryland Supreme early years",
+      "intro": "The first catalogue, 2010 to 2023: the drawings, collections and experiments that came before the signal and the noise. Open it and turn the pages.",
+      "pages": "img/books/ms-catalog",
+      "cover_alt": "Cover of the Maryland Supreme 2010 / 2023 catalogue: the name in huge white letters over a black marker drawing of a smiling face on bright orange."
     }
   },
   "contact": {

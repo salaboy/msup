@@ -43,8 +43,10 @@ MAX_GALLERY = 12
 
 # Notes left in static/ for whoever is adding files — instructions to a human,
 # not site content, so they are not copied into the build and never get a URL.
-# .DS_Store is here for the same reason it is in .gitignore.
-STATIC_SKIP = ("README.txt", ".DS_Store")
+# .DS_Store is here for the same reason it is in .gitignore. pdfs/ holds the
+# source PDFs for the books (see tools/pdf-pages.swift): too heavy to publish,
+# the site shows their pages as images instead.
+STATIC_SKIP = ("README.txt", ".DS_Store", "pdfs")
 
 
 def esc(value):
@@ -193,6 +195,42 @@ def photo(data, what):
         raise ValueError("%s needs a src" % what)
     out["alt"] = out.get("alt") or ""
     return out
+
+
+def book(data, what="about book"):
+    """Validate the About page's book — {"title", "intro", "pages", "cover_alt"} — or None.
+
+    `pages` is a folder under static/ of numbered JPEGs, one per page, made
+    from the PDF by tools/pdf-pages.swift. The PDF itself is not published.
+    """
+    if not data:
+        return None
+    if not isinstance(data, dict) or not data.get("title"):
+        raise ValueError("%s needs a title" % what)
+    out = dict(data)
+    out["pages"] = asset_path(data.get("pages"), "%s pages" % what).rstrip("/")
+    if not out["pages"]:
+        raise ValueError("%s needs pages (a folder under static/)" % what)
+    out["intro"] = data.get("intro") or ""
+    out["cover_alt"] = data.get("cover_alt") or ""
+    return out
+
+
+def jpeg_size(path):
+    """(width, height) of a JPEG, read from its frame header — no imaging library."""
+    with open(path, "rb") as fh:
+        if fh.read(2) != b"\xff\xd8":
+            return None
+        while True:
+            marker = fh.read(2)
+            if len(marker) < 2 or marker[0] != 0xFF:
+                return None
+            length = int.from_bytes(fh.read(2), "big")
+            if 0xC0 <= marker[1] <= 0xCF and marker[1] not in (0xC4, 0xC8, 0xCC):
+                fh.read(1)
+                h, w = int.from_bytes(fh.read(2), "big"), int.from_bytes(fh.read(2), "big")
+                return w, h
+            fh.seek(length - 2, 1)
 
 
 def placeholder_works(entry, slug):
@@ -524,6 +562,7 @@ class Site:
         self.hero_photo = photo(home.get("photo"), "home photo")
         about = cfg.get("about") or {}
         self.about_photo = photo(about.get("photo"), "about photo")
+        self.about_book = book(about.get("book"))
         self.contact_photo = photo((cfg.get("contact") or {}).get("photo"), "contact photo")
         self.press = []
         for i, item in enumerate(cfg.get("press") or []):
@@ -586,6 +625,32 @@ class Site:
             name_attr=' name="email"' if live else "",
             pending_attr="" if live else " data-pending",
             dm_url=esc(self.dm_url),
+        )
+
+    def book_html(self, bk, rel):
+        """A book's cover, which opens it full screen to read spread by spread
+        (static/book.js), or '' if there is no book or its pages are missing."""
+        if not bk:
+            return ""
+        folder = os.path.join(STATIC, bk["pages"])
+        files = sorted(f for f in os.listdir(folder) if f.lower().endswith((".jpg", ".jpeg"))) \
+            if os.path.isdir(folder) else []
+        if not files:
+            self.warnings.append("book %r has no page images in static/%s — run tools/pdf-pages.swift"
+                                 % (bk["title"], bk["pages"]))
+            return ""
+        size = jpeg_size(os.path.join(folder, files[0])) or (700, 1000)
+        pages = ["%s%s/%s" % (rel, bk["pages"], f) for f in files]
+        return template("partials/book.html").safe_substitute(
+            title=esc(bk["title"]),
+            intro_html='<p class="lede">%s</p>' % esc(bk["intro"]) if bk["intro"] else "",
+            cover_src=esc(pages[0]),
+            cover_alt=esc(bk["cover_alt"] or "Cover of %s" % bk["title"]),
+            width=size[0], height=size[1],
+            ratio="%.4f" % (size[0] / size[1]),
+            page_count=len(pages),
+            pages_json=esc(json.dumps(pages)),
+            rel=rel,
         )
 
     def inquire_button(self, label="Inquire on Instagram", cls="button"):
@@ -1556,6 +1621,7 @@ class Site:
             rel="../",
             about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
             about_photo_html=photo_html(self.about_photo, "../", "about-photo"),
+            book_html=self.book_html(self.about_book, "../"),
             photo_html=photo_html(self.contact_photo, "../", "contact-photo"),
             inquire_html=self.inquire_button("DM me on Instagram"),
         )
