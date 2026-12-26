@@ -860,6 +860,7 @@ class TestAboutBook(unittest.TestCase):
             with open(os.path.join(out, "about", "index.html"), encoding="utf-8") as fh:
                 about = fh.read()
             self.assertIn("<h2>Early years</h2>", about)
+            self.assertIn('<dialog class="book-dialog" id="book-early"', about)
             self.assertIn('data-ratio="0.7000"', about)
             self.assertIn(json.dumps(["../img/books/early/%03d.jpg" % i for i in (1, 2, 3)])
                           .replace('"', "&quot;"), about)

@@ -280,7 +280,14 @@
         "image": "img/press/sabiduria-universal-spotlight.jpg",
         "image_alt": "Maryland Supreme and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
       },
-      "nav_label": "Sabiduría"
+      "nav_label": "Sabiduría",
+      "book": {
+        "id": "booklet",
+        "title": "Sabiduria Universal Booklet",
+        "intro": "Interested in a piece, or want to know what's available? Send me a DM. I reply personally.",
+        "pages": "img/books/sabiduria-universal",
+        "cover_alt": "Cover of the Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme: the title in white over a painting of layered lines in cyan, pink, black and ochre."
+      }
     }
   ],
   "exhibitions": [
@@ -331,6 +338,7 @@
       "height": 1000
     },
     "book": {
+      "id": "early-years",
       "title": "Maryland Supreme early years",
       "intro": "The first catalogue, 2010 to 2023: the drawings, collections and experiments that came before the signal and the noise. Open it and turn the pages.",
       "pages": "img/books/ms-catalog",

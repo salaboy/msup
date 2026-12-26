@@ -32,7 +32,7 @@ or the sitemap, and it is marked `noindex`.
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
 | `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
-| `about.book` | `{"title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below). |
+| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown under its banner (the Sabiduría Universal booklet). |
 
 The photos currently point at placeholders in `static/img/placeholders/`.
 Swap in the real files and update `src`, `width` and `height`.
@@ -53,7 +53,8 @@ rm -rf static/img/books/ms-catalog
 swift tools/pdf-pages.swift static/pdfs/MS-Catalog-v9.pdf static/img/books/ms-catalog 1200 0.72
 ```
 
-That writes `001.jpg`, `002.jpg`, … cut to the printed page (no crop marks),
+(The Sabiduría booklet: `UniversalUnderstandings-v1-12-oct2025.pdf` into
+`static/img/books/sabiduria-universal`.) That writes `001.jpg`, `002.jpg`, … cut to the printed page (no crop marks),
 1200 px tall. Commit the folder. Page 1 is the cover, and even pages sit on the
 left, as in print.
 

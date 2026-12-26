@@ -1,14 +1,14 @@
-<section class="book-section" id="early-years">
-  <a class="book-cover" href="$cover_src" data-book-open="book-dialog" aria-haspopup="dialog">
+<section class="book-section" id="$section_id">
+  <a class="book-cover" href="$cover_src" data-book-open="$dialog_id" aria-haspopup="dialog">
     <img src="$cover_src" alt="$cover_alt" width="$width" height="$height" loading="lazy" decoding="async">
   </a>
   <div class="book-text">
     <h2>$title</h2>
     $intro_html
-    <p><a class="button button-quiet" href="$cover_src" data-book-open="book-dialog" aria-haspopup="dialog">Open the book</a></p>
+    <p><a class="button button-quiet" href="$cover_src" data-book-open="$dialog_id" aria-haspopup="dialog">Open the book</a></p>
   </div>
 </section>
-<dialog class="book-dialog" id="book-dialog" aria-label="$title" data-ratio="$ratio" data-pages="$pages_json">
+<dialog class="book-dialog" id="$dialog_id" aria-label="$title" data-ratio="$ratio" data-pages="$pages_json">
   <div class="book-stage">
     <div class="book">
       <div class="book-page is-left"><img alt="" draggable="false"></div>

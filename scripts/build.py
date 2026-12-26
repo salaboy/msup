@@ -324,6 +324,7 @@ def collections(cfg):
         coll["path"] = "collections/%s/" % slug
         coll["spotlight"] = spotlight(coll, slug)
         coll["placeholder_works"] = placeholder_works(coll, slug)
+        coll["book"] = book(coll.get("book"), "collection %r: book" % slug)
         out.append(coll)
     return out
 
@@ -650,6 +651,8 @@ class Site:
             ratio="%.4f" % (size[0] / size[1]),
             page_count=len(pages),
             pages_json=esc(json.dumps(pages)),
+            dialog_id=esc("book-%s" % os.path.basename(bk["pages"])),
+            section_id=esc(bk.get("id") or "book"),
             rel=rel,
         )
 
@@ -1059,6 +1062,7 @@ class Site:
             title=esc(coll["title"]),
             intro_html='  <p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
             hero_html=self.collection_hero(coll, rel),
+            book_html=self.book_html(coll["book"], rel),
             statement_html=self.collection_statement(coll),
             spotlight_html=self.collection_spotlight(coll, rel),
             works_html=self.grid(works, rel, with_spec=True, linked=False) if works else
