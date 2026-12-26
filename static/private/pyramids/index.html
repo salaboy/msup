@@ -78,6 +78,25 @@ const GLITCH_KEYS = ['jitter','drift','swap','echo','rgb','slices','blocks','sor
 
 const STORE = 'msup-glitch-pyramids-v1';
 let S, faces, sel = 0, palette = 'neon';
+// Per-pyramid shape. S.sides/height/explode are the values every pyramid
+// shares; shapes[i] holds only what pyramid i overrides. psel is the pyramid
+// the Pyramid sliders edit (-1 = all of them).
+const SHAPE_KEYS = ['sides','height','explode'], MAX_COPIES = 9;
+let shapes = [], psel = -1;
+const noShapes = () => Array.from({ length:MAX_COPIES }, () => ({}));
+const shapeOf = i => ({ sides:S.sides, height:S.height, explode:S.explode, ...shapes[i] });
+// The plane list covers the pyramid with the most sides; smaller ones use
+// the first sides of it, and every pyramid uses the base (always last).
+function maxSides() {
+  let n = 3;
+  for (let i = 0; i < S.count; i++) n = Math.max(n, shapeOf(i).sides);
+  return n;
+}
+const isBase = i => i === faces.length - 1;
+function refitFaces() {
+  faces = makeFaces(maxSides(), faces);
+  sel = Math.min(sel, faces.length - 1);
+}
 
 function faceColor(i, n, pal = palette) {
   // After a hand-picked colour the palette is 'custom'; new sides then take neon.
@@ -117,7 +136,14 @@ function fromSaved(raw) {
     return face;
   });
   S = next;
-  faces = makeFaces(S.sides, old);
+  shapes = noShapes();
+  if (Array.isArray(raw.shapes)) raw.shapes.slice(0, MAX_COPIES).forEach((o, i) => {
+    if (!o || typeof o !== 'object') return;
+    if (Number.isFinite(o.sides)) shapes[i].sides = Math.min(8, Math.max(3, Math.round(o.sides)));
+    if (Number.isFinite(o.height)) shapes[i].height = Math.min(3.5, Math.max(0.2, o.height));
+    if (Number.isFinite(o.explode)) shapes[i].explode = Math.min(2.5, Math.max(-0.5, o.explode));
+  });
+  faces = makeFaces(maxSides(), old);
   palette = raw.palette in PALETTES || raw.palette === 'custom' ? raw.palette : 'neon';
   return true;
 }
@@ -125,12 +151,12 @@ function load() {
   try {
     if (fromSaved(JSON.parse(localStorage.getItem(STORE)))) return;
   } catch (e) { /* bad or missing save: fall through to defaults */ }
-  S = { ...DEF }; faces = makeFaces(S.sides);
+  S = { ...DEF }; shapes = noShapes(); faces = makeFaces(S.sides);
 }
 let saveT = 0;
 function flush() {
   clearTimeout(saveT);
-  try { localStorage.setItem(STORE, JSON.stringify({ S, faces, palette })); } catch (e) {}
+  try { localStorage.setItem(STORE, JSON.stringify({ S, faces, palette, shapes })); } catch (e) {}
 }
 function save() {
   clearTimeout(saveT);
@@ -142,7 +168,7 @@ load();
 // ---- panel ----------------------------------------------------------------
 const dec = step => step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
 const R = (k, label, min, max, step, u = '', attr = 'k') =>
-  `<div class="row"><span>${label}</span><output data-o${attr === 'f' ? 'f' : ''}="${k}"></output></div>
+  `<div class="row"><span>${label}</span><output data-o${attr === 'k' ? '' : attr}="${k}"></output></div>
    <input type="range" data-${attr}="${k}" min="${min}" max="${max}" step="${step}" data-u="${u}">`;
 const C = (k, label) => `<label class="chk"><input type="checkbox" data-k="${k}">${label}</label>`;
 const SEG = (k, opts) => `<div class="seg" data-seg="${k}">${opts.map(([v, t]) =>
@@ -152,9 +178,15 @@ const G = (k, label, inner) => C(k, label) + `<div class="gsub" data-when="${k}"
 $('controls').innerHTML = `
 <section>
   <h2>Pyramid <button class="rst" data-reset="pyramid" title="Back to how this section starts">reset</button></h2>
-  ${R('sides', 'sides', 3, 8, 1)}
-  ${R('height', 'height', 0.2, 3.5, 0.01)}
-  ${R('explode', 'explode every plane', -0.5, 2.5, 0.01)}
+  <div class="seg" id="pyrTabs"></div>
+  ${R('sides', 'sides', 3, 8, 1, '', 'p')}
+  ${R('height', 'height', 0.2, 3.5, 0.01, '', 'p')}
+  ${R('explode', 'explode every plane', -0.5, 2.5, 0.01, '', 'p')}
+  <div class="btns">
+    <button id="pyrMatch">Match the others</button>
+    <button id="pyrVary">Vary each pyramid</button>
+  </div>
+  <p class="note" id="pyrNote"></p>
 </section>
 
 <section>
@@ -297,10 +329,25 @@ $('controls').innerHTML = `
 
 const panel = $('controls');
 
-function faceName(i) { return i === S.sides ? 'Base' : 'Side ' + (i + 1); }
+function faceName(i) { return isBase(i) ? 'Base' : 'Side ' + (i + 1); }
+
+function buildPyrUI() {
+  psel = Math.min(psel, S.count - 1);
+  const own = i => Object.keys(shapes[i]).length > 0;
+  $('pyrTabs').innerHTML = `<button data-pyr="-1" aria-pressed="${psel < 0}">All</button>` +
+    Array.from({ length:S.count }, (_, i) =>
+      `<button data-pyr="${i}" aria-pressed="${psel === i}" title="${own(i) ? 'Has its own shape' : 'Follows All'}">${i + 1}${own(i) ? '*' : ''}</button>`).join('');
+  $('pyrMatch').disabled = psel < 0 || !own(psel);
+  $('pyrNote').innerHTML = S.count < 2
+    ? 'Add pyramids under <b>Copies</b> to give each one its own sides, height and explode.'
+    : psel < 0
+      ? '<b>All</b>: the sliders set every pyramid. Pick a number to change just that one (* = has its own shape).'
+      : `Editing <b>pyramid ${psel + 1}</b> only. Clicking a face on the canvas switches to that face's pyramid. <b>Match the others</b> sends it back to the shared shape.`;
+}
 
 function buildFaceUI() {
-  const n = S.sides;
+  buildPyrUI();
+  const n = faces.length - 1;
   $('cells').innerHTML = faces.map((f, i) =>
     `<div class="cell${i === sel ? ' sel' : ''}" data-pick="${i}">
        <input type="checkbox" data-show="${i}" ${f.show ? 'checked' : ''}>
@@ -323,6 +370,8 @@ function syncUI() {
     if (el.type === 'checkbox') el.checked = v; else el.value = v;
   });
   panel.querySelectorAll('[data-f]').forEach(el => el.value = faces[sel][el.dataset.f]);
+  const sh = psel < 0 ? S : shapeOf(psel);
+  panel.querySelectorAll('[data-p]').forEach(el => el.value = sh[el.dataset.p]);
   panel.querySelectorAll('[data-seg]').forEach(box =>
     [...box.children].forEach(b => b.setAttribute('aria-pressed', S[box.dataset.seg] === b.dataset.v)));
   $('palettes').querySelectorAll('button').forEach(b =>
@@ -340,6 +389,11 @@ function syncOutputs() {
     const el = panel.querySelector(`[data-f="${o.dataset.of}"]`);
     o.textContent = fmt(el, faces[sel][o.dataset.of]);
   });
+  const sh = psel < 0 ? S : shapeOf(psel);
+  panel.querySelectorAll('output[data-op]').forEach(o => {
+    const el = panel.querySelector(`[data-p="${o.dataset.op}"]`);
+    o.textContent = fmt(el, sh[o.dataset.op]);
+  });
 }
 
 panel.addEventListener('input', e => {
@@ -347,12 +401,15 @@ panel.addEventListener('input', e => {
   if (t.dataset.k) {
     const k = t.dataset.k;
     S[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value;
-    if (k === 'sides') {
-      faces = makeFaces(S.sides, faces);
-      sel = Math.min(sel, S.sides);
-      buildFaceUI();
-    }
+    if (k === 'count') { refitFaces(); buildFaceUI(); }
     if (t.type === 'checkbox') syncUI(); else syncOutputs();
+  } else if (t.dataset.p) {
+    const k = t.dataset.p;
+    if (psel < 0) { S[k] = +t.value; shapes.forEach(o => delete o[k]); }
+    else shapes[psel][k] = +t.value;
+    if (k === 'sides') refitFaces();
+    buildFaceUI();
+    syncOutputs();
   } else if (t.dataset.f) {
     faces[sel][t.dataset.f] = +t.value;
     syncOutputs();
@@ -379,6 +436,7 @@ panel.addEventListener('click', e => {
   if (pick && e.target.tagName !== 'INPUT') { select(+pick.dataset.pick); return; }
   if (!b) return;
   if (b.dataset.tab !== undefined) return select(+b.dataset.tab);
+  if (b.dataset.pyr !== undefined) { psel = +b.dataset.pyr; buildFaceUI(); syncUI(); return changed(false); }
   if (b.dataset.v !== undefined) {
     S[b.closest('[data-seg]').dataset.seg] = b.dataset.v;
     syncUI(); return changed();
@@ -393,14 +451,15 @@ function setPalette(name) {
   if (name === 'random') {
     const h0 = Math.random() * 360;
     faces.forEach((f, i) => {
-      f.color = i === S.sides
+      const n = faces.length - 1;
+      f.color = i === n
         ? hsl(h0 + 180, 30, 14)
-        : hsl(h0 + i * (360 / S.sides) * (0.3 + Math.random() * 0.4), 75 + Math.random() * 25, 50 + Math.random() * 15);
+        : hsl(h0 + i * (360 / n) * (0.3 + Math.random() * 0.4), 75 + Math.random() * 25, 50 + Math.random() * 15);
     });
     palette = 'custom';
   } else {
     palette = name;
-    faces.forEach((f, i) => f.color = faceColor(i, S.sides, name));
+    faces.forEach((f, i) => f.color = faceColor(i, faces.length - 1, name));
   }
   buildFaceUI(); syncUI(); changed();
 }
@@ -408,7 +467,7 @@ function setPalette(name) {
 $('copyFace').addEventListener('click', () => {
   const src = faces[sel];
   faces.forEach((f, i) => {
-    if (i < S.sides && i !== sel) Object.assign(f, { push:src.push, lift:src.lift, slide:src.slide,
+    if (!isBase(i) && i !== sel) Object.assign(f, { push:src.push, lift:src.lift, slide:src.slide,
       tilt:src.tilt, spin:src.spin, scale:src.scale });
   });
   changed();
@@ -416,6 +475,19 @@ $('copyFace').addEventListener('click', () => {
 $('resetFace').addEventListener('click', () => {
   Object.assign(faces[sel], { ...FACE0, show:faces[sel].show });
   syncUI(); changed();
+});
+$('pyrMatch').addEventListener('click', () => {
+  if (psel < 0) return;
+  shapes[psel] = {};
+  refitFaces(); buildFaceUI(); syncUI(); changed();
+});
+$('pyrVary').addEventListener('click', () => {
+  // A different shape for every pyramid; the shared values stay as they are.
+  const r = Math.random;
+  for (let i = 0; i < S.count; i++) shapes[i] = {
+    sides:3 + Math.floor(r() * 6), height:+(0.7 + r() * 2.1).toFixed(2), explode:+(r() < 0.6 ? 0 : r() * 0.6).toFixed(2),
+  };
+  refitFaces(); buildFaceUI(); syncUI(); changed();
 });
 $('resetFaces').addEventListener('click', () => resetSection('planes'));
 $('scatter').addEventListener('click', () => {
@@ -444,13 +516,11 @@ const SECTION_KEYS = {
 };
 function resetSection(name) {
   if (SECTION_KEYS[name]) for (const k of SECTION_KEYS[name]) S[k] = DEF[k];
-  if (name === 'pyramid') {
-    faces = makeFaces(S.sides, faces);
-    sel = Math.min(sel, S.sides);
-  }
+  if (name === 'pyramid') { shapes = noShapes(); psel = -1; }
+  if (name === 'pyramid' || name === 'copies') refitFaces();
   if (name === 'colours') {
     palette = 'neon';
-    faces.forEach((f, i) => { f.color = faceColor(i, S.sides); f.show = true; });
+    faces.forEach((f, i) => { f.color = faceColor(i, faces.length - 1); f.show = true; });
   }
   if (name === 'planes') faces.forEach(f => Object.assign(f, { ...FACE0, show:f.show, color:f.color }));
   if (name === 'glitch') tick = 0;
@@ -463,7 +533,7 @@ function reseed() {
   syncUI(); changed();
 }
 $('resetAll').addEventListener('click', () => {
-  S = { ...DEF }; faces = makeFaces(S.sides); sel = 0; palette = 'neon';
+  S = { ...DEF }; shapes = noShapes(); psel = -1; faces = makeFaces(S.sides); sel = 0; palette = 'neon';
   tick = 0; playing = true; $('playBtn').textContent = 'Pause';
   try { localStorage.removeItem(STORE); } catch (e) {}
   buildFaceUI(); syncUI(); changed();
@@ -484,7 +554,7 @@ function preset(name) {
   };
   if (name === 'bloom') {
     // Not a glitch set: swings every side open on its hinge like a flower.
-    faces.forEach((f, i) => { if (i < S.sides) Object.assign(f, { tilt:58, push:0.12 }); });
+    faces.forEach((f, i) => { if (!isBase(i)) Object.assign(f, { tilt:58, push:0.12 }); });
   } else Object.assign(S, P[name]);
   syncUI(); changed();
 }
@@ -583,18 +653,17 @@ function copies() {
     } else if (S.layout === 'stack') {
       // Each tier is 72% of the one below and stands on its apex; spacing
       // opens a gap (or, below the default, sinks it into the tier below).
-      const top = 0.65 * S.height, bot = -0.35 * S.height, gap = (sp - 2.6) * 0.3;
-      let y = 0;
-      for (let j = 1; j <= i; j++) y += top * Math.pow(0.72, j - 1) + (gap - bot) * Math.pow(0.72, j);
-      const last = n - 1;
-      let yl = 0;
-      for (let j = 1; j <= last; j++) yl += top * Math.pow(0.72, j - 1) + (gap - bot) * Math.pow(0.72, j);
-      const mid = (bot + yl + top * Math.pow(0.72, last)) / 2;
+      const gap = (sp - 2.6) * 0.3;
+      const top = j => 0.65 * shapeOf(j).height * Math.pow(0.72, j);
+      const bot = j => 0.35 * shapeOf(j).height * Math.pow(0.72, j);
+      const yAt = k => { let y = 0; for (let j = 1; j <= k; j++) y += top(j - 1) + gap * Math.pow(0.72, j) + bot(j); return y; };
+      const mid = (yAt(n - 1) + top(n - 1) - bot(0)) / 2;
       s = Math.pow(0.72, i);
-      off = [0, y - mid, 0];
+      off = [0, yAt(i) - mid, 0];
     }
-    list.push({ off, s, i, mirror:false });
-    if (S.mirror) list.push({ off, s, i, mirror:true });
+    const sh = shapeOf(i);
+    list.push({ off, s, i, mirror:false, sh });
+    if (S.mirror) list.push({ off, s, i, mirror:true, sh });
   }
   return list;
 }
@@ -635,7 +704,6 @@ const invert = hex => rgbHex(hexRgb(hex).map(v => 255 - v));
 const LIGHT = norm([-0.45, 0.7, 0.6]);
 
 function buildPolys(w, h, seed) {
-  const geo = pyramid(S.sides, S.height);
   const cy = Math.cos(S.yaw * RAD), sy = Math.sin(S.yaw * RAD);
   const cp = Math.cos(S.pitch * RAD), sp = Math.sin(S.pitch * RAD);
   const cam = v => {
@@ -647,11 +715,12 @@ function buildPolys(w, h, seed) {
   // Fit the layout's extent to the frame, so more copies shrink only as much
   // as they need to. A single pyramid always fits, so it never rescales.
   const base = 0.2 * Math.min(w, h);
-  let rh = 1, rv = 0.65 * S.height;
+  let rh = 1, rv = 0;
   for (const c of list) {
+    const h = c.sh.height;
     rh = Math.max(rh, Math.hypot(c.off[0], c.off[2]) + c.s);
-    const below = c.mirror ? (1.35 * S.height + S.mirrorGap) * c.s : 0.35 * S.height * c.s;
-    rv = Math.max(rv, Math.abs(c.off[1] + 0.65 * S.height * c.s), Math.abs(c.off[1] - below));
+    const below = c.mirror ? (1.35 * h + S.mirrorGap) * c.s : 0.35 * h * c.s;
+    rv = Math.max(rv, Math.abs(c.off[1] + 0.65 * h * c.s), Math.abs(c.off[1] - below));
   }
   const fit = Math.max(1, rh / (0.44 * w / base), Math.max(rv, rh * 0.5) / (0.44 * h / base));
   const scale = base * S.zoom / fit, cx = w / 2, cyy = h / 2;
@@ -660,20 +729,21 @@ function buildPolys(w, h, seed) {
     const k = eye / Math.max(eye - q[2], 0.15);
     return [cx + q[0] * k * scale, cyy - q[1] * k * scale];
   };
-  const y0 = -S.height * 0.35;
-
-  const out = [];
+  const out = [], labels = [];
   for (const cp0 of list) {
+    const { sides, height, explode } = cp0.sh;
+    const geo = pyramid(sides, height), y0 = -height * 0.35;
     // Each copy gets its own glitch stream so copies break differently.
     const r = rng(seed * 131 + cp0.i * 7 + (cp0.mirror ? 3 : 0));
-    geo.forEach((F, fi) => {
+    geo.forEach((F, gi) => {
+      const fi = gi === sides ? faces.length - 1 : gi;
       const p = faces[fi];
       // Draw the RNG every time, visible or not, so hiding a plane does not
       // reshuffle the glitches on the others.
       const dr = [r() * 2 - 1, r() * 2 - 1, r() * 2 - 1], drAmt = r();
       const sw = r(), swTo = r();
       if (!p.show) return;
-      let { pts, n } = moveFace(F, p, S.explode);
+      let { pts, n } = moveFace(F, p, explode);
       if (S.drift) {
         const v = mul(norm(dr), drAmt * S.driftAmt / 100);
         pts = pts.map(q => add(q, v));
@@ -702,11 +772,16 @@ function buildPolys(w, h, seed) {
       const fill = tint(col, light * S.shade / 100 * 0.6);
       out.push({
         pts:w3.map(to2), z:w3.reduce((s, q) => s + q[2], 0) / w3.length,
-        fill, fi, alpha:S.alpha / 100,
+        fill, fi, ci:cp0.i, alpha:S.alpha / 100,
       });
     });
+    if (!cp0.mirror) {
+      const q = cam(add(mul([0, y0 - 0.25, 0], cp0.s), cp0.off));
+      labels.push({ i:cp0.i, at:to2(q) });
+    }
   }
   out.sort((a, b) => a.z - b.z);
+  out.labels = labels;
   return out;
 }
 
@@ -782,8 +857,23 @@ function paint(c2, w, h, px, seed, screen) {
     c2.lineWidth = 1.5;
     c2.strokeStyle = '#ffffff';
     c2.globalCompositeOperation = 'difference';
-    for (const p of polys) if (p.fi === sel) { poly(c2, p.pts); c2.stroke(); }
+    for (const p of polys) if (p.fi === sel && (psel < 0 || p.ci === psel)) { poly(c2, p.pts); c2.stroke(); }
     c2.restore();
+    // Number each pyramid so the Pyramid tabs can be matched to the picture.
+    if (S.count > 1) {
+      c2.save();
+      c2.font = '600 12px ui-monospace, monospace';
+      c2.textAlign = 'center'; c2.textBaseline = 'middle';
+      for (const l of polys.labels) {
+        const on = l.i === psel;
+        c2.globalAlpha = psel < 0 || on ? 0.95 : 0.45;
+        c2.fillStyle = on ? '#ffffff' : 'rgba(0,0,0,0.6)';
+        c2.beginPath(); c2.arc(l.at[0], l.at[1], 9, 0, Math.PI * 2); c2.fill();
+        c2.fillStyle = on ? '#000000' : '#ffffff';
+        c2.fillText(String(l.i + 1), l.at[0], l.at[1] + 0.5);
+      }
+      c2.restore();
+    }
   }
   return polys;
 }
@@ -998,7 +1088,10 @@ cv.addEventListener('pointerup', e => {
   if (moved > 4) return;
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
   for (let i = lastPolys.length - 1; i >= 0; i--) {
-    if (inside(lastPolys[i].pts, x, y)) return select(lastPolys[i].fi);
+    const hit = lastPolys[i];
+    if (!inside(hit.pts, x, y)) continue;
+    if (psel >= 0) psel = hit.ci;   // while one pyramid is being edited, follow the click
+    return select(hit.fi);
   }
 });
 cv.addEventListener('wheel', e => {
@@ -1132,7 +1225,7 @@ $('svgPlainBtn').addEventListener('click', () => downloadSVG(false));
 // ---- settings file ----------------------------------------------------------
 $('saveSettings').addEventListener('click', () => {
   const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-  const data = { app:'glitch-pyramids', version:1, saved:new Date().toISOString(), palette, S, faces };
+  const data = { app:'glitch-pyramids', version:1, saved:new Date().toISOString(), palette, S, faces, shapes };
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type:'application/json' }));
   a.download = `glitch-pyramids-settings-${stamp}.json`;
@@ -1151,7 +1244,8 @@ $('settingsFile').addEventListener('change', async e => {
     note.innerHTML = `<b>${file.name.replace(/[<&]/g, '')}</b> is not a glitch pyramids settings file. Nothing changed.`;
     return;
   }
-  sel = Math.min(sel, S.sides);
+  sel = Math.min(sel, faces.length - 1);
+  psel = -1;
   tick = 0;
   buildFaceUI(); syncUI(); changed();
   note.innerHTML = `Loaded <b>${file.name.replace(/[<&]/g, '')}</b>.`;
