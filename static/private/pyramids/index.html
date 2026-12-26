@@ -59,7 +59,7 @@ const DEF = {
   sides:4, height:1.5, explode:0,
   count:1, layout:'row', spacing:2.6, mirror:false, mirrorGap:0, hueDrift:0,
   yaw:32, pitch:20, spin:8, eye:7, zoom:1,
-  ground:'#07080c', alpha:88, shade:45, stroke:1, strokeMode:'face', highlight:true,
+  ground:'#07080c', alpha:88, shade:45, stroke:1, strokeMode:'face', wire:false, highlight:true,
   seed:1, animate:false, rate:8,
   jitter:false, jitterAmt:10,
   drift:false,  driftAmt:30,
@@ -192,6 +192,7 @@ $('controls').innerHTML = `
   ${R('shade', 'shading', 0, 100, 1, '%')}
   ${R('stroke', 'outline', 0, 6, 0.25, ' px')}
   ${SEG('strokeMode', [['face','Face'],['light','Light'],['dark','Dark']])}
+  ${C('wire', 'wireframe — lines only, no fill')}
   ${C('highlight', 'outline the plane being edited (screen only)')}
 </section>
 
@@ -402,7 +403,7 @@ const SECTION_KEYS = {
   pyramid: ['sides','height','explode'],
   copies:  ['count','layout','spacing','hueDrift','mirror','mirrorGap'],
   view:    ['yaw','pitch','spin','eye','zoom'],
-  paint:   ['ground','alpha','shade','stroke','strokeMode','highlight'],
+  paint:   ['ground','alpha','shade','stroke','strokeMode','wire','highlight'],
   glitch:  DEF_KEYS.slice(DEF_KEYS.indexOf('seed')),
 };
 function resetSection(name) {
@@ -681,21 +682,39 @@ function poly(c2, pts) {
   c2.closePath();
 }
 
-const strokeOf = p =>
-  S.strokeMode === 'light' ? '#f4f1ea' : S.strokeMode === 'dark' ? '#000000' : tint(p.fill, 0.25);
+// Fill and outline of one plane, shared by the canvas and the SVG writer.
+// Wireframe drops the fill and draws the edges in the plane's own colour
+// (unless the outline is set to Light or Dark); the fill-opacity slider then
+// sets the line opacity, and an outline of 0 still draws a 1 px line.
+function styleOf(p, aMul) {
+  if (S.wire) {
+    return {
+      fill:null,
+      line:S.strokeMode === 'light' ? '#f4f1ea' : S.strokeMode === 'dark' ? '#000000' : p.fill,
+      width:S.stroke > 0 ? S.stroke : 1, lineAlpha:p.alpha * aMul,
+    };
+  }
+  return {
+    fill:p.fill, fillAlpha:p.alpha * aMul,
+    line:S.stroke > 0 ? (S.strokeMode === 'light' ? '#f4f1ea' : S.strokeMode === 'dark' ? '#000000' : tint(p.fill, 0.25)) : null,
+    width:S.stroke, lineAlpha:Math.min(1, (p.alpha + 0.35) * aMul),
+  };
+}
 
 function drawPolys(c2, polys, alphaMul) {
-  const sw = S.stroke;
   c2.lineJoin = 'round';
   for (const p of polys) {
+    const st = styleOf(p, alphaMul);
     poly(c2, p.pts);
-    c2.globalAlpha = p.alpha * alphaMul;
-    c2.fillStyle = p.fill;
-    c2.fill();
-    if (sw > 0) {
-      c2.globalAlpha = Math.min(1, (p.alpha + 0.35) * alphaMul);
-      c2.lineWidth = sw;
-      c2.strokeStyle = strokeOf(p);
+    if (st.fill) {
+      c2.globalAlpha = st.fillAlpha;
+      c2.fillStyle = st.fill;
+      c2.fill();
+    }
+    if (st.line) {
+      c2.globalAlpha = st.lineAlpha;
+      c2.lineWidth = st.width;
+      c2.strokeStyle = st.line;
       c2.stroke();
     }
   }
@@ -987,10 +1006,12 @@ function buildSVG(withGlitch) {
   const n2 = v => Math.round(v * 100) / 100;
   const path = (p, aMul, dx = 0, dy = 0) => {
     const d = 'M' + p.pts.map(q => `${n2(q[0] + dx)},${n2(q[1] + dy)}`).join('L') + 'Z';
-    const st = S.stroke > 0
-      ? ` stroke="${strokeOf(p)}" stroke-width="${S.stroke}" stroke-opacity="${n2(Math.min(1, (p.alpha + 0.35) * aMul))}" stroke-linejoin="round"`
+    const st = styleOf(p, aMul);
+    const fill = st.fill ? `fill="${st.fill}" fill-opacity="${n2(st.fillAlpha)}"` : 'fill="none"';
+    const line = st.line
+      ? ` stroke="${st.line}" stroke-width="${st.width}" stroke-opacity="${n2(st.lineAlpha)}" stroke-linejoin="round"`
       : '';
-    return `<path d="${d}" fill="${p.fill}" fill-opacity="${n2(p.alpha * aMul)}"${st}/>`;
+    return `<path d="${d}" ${fill}${line}/>`;
   };
 
   const layers = [`<rect width="${w}" height="${h}" fill="${S.ground}"/>`];
