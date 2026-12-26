@@ -23,6 +23,9 @@
   .colrow{display:flex; align-items:center; justify-content:space-between; font-size:12px;
     color:var(--dim); margin:10px 0 3px}
   #stage{cursor:crosshair}
+  h2{display:flex; align-items:center; gap:8px}
+  h2 .rst{flex:none; margin-left:auto; padding:3px 8px; font-size:10px; font-weight:500;
+    letter-spacing:.04em; text-transform:none; color:var(--dim)}
 </style>
 </head>
 <body>
@@ -125,14 +128,14 @@ const G = (k, label, inner) => C(k, label) + `<div class="gsub" data-when="${k}"
 
 $('controls').innerHTML = `
 <section>
-  <h2>Pyramid</h2>
+  <h2>Pyramid <button class="rst" data-reset="pyramid" title="Back to how this section starts">reset</button></h2>
   ${R('sides', 'sides', 3, 8, 1)}
   ${R('height', 'height', 0.2, 3.5, 0.01)}
   ${R('explode', 'explode every plane', -0.5, 2.5, 0.01)}
 </section>
 
 <section>
-  <h2>Planes — colour and visibility</h2>
+  <h2>Planes — colour and visibility <button class="rst" data-reset="colours" title="Back to how this section starts">reset</button></h2>
   <div class="cells" id="cells"></div>
   <div class="row"><span>palette</span><b></b></div>
   <div class="seg" id="palettes">
@@ -142,7 +145,7 @@ $('controls').innerHTML = `
 </section>
 
 <section>
-  <h2>Move plane <span id="selName" style="color:var(--accent)"></span></h2>
+  <h2><span>Move plane <span id="selName" style="color:var(--accent)"></span></span> <button class="rst" data-reset="planes" title="Back to how this section starts">reset</button></h2>
   <div class="seg" id="tabs"></div>
   ${R('push',  'push (along its normal)', -2, 3, 0.01, '', 'f')}
   ${R('lift',  'lift (up / down)', -2.5, 2.5, 0.01, '', 'f')}
@@ -164,7 +167,7 @@ $('controls').innerHTML = `
 </section>
 
 <section>
-  <h2>Copies</h2>
+  <h2>Copies <button class="rst" data-reset="copies" title="Back to how this section starts">reset</button></h2>
   ${R('count', 'pyramids', 1, 9, 1)}
   ${SEG('layout', [['row','Row'],['ring','Ring'],['grid','Grid'],['stack','Stack']])}
   ${R('spacing', 'spacing', 0.5, 6, 0.01)}
@@ -174,7 +177,7 @@ $('controls').innerHTML = `
 </section>
 
 <section>
-  <h2>View</h2>
+  <h2>View <button class="rst" data-reset="view" title="Back to how this section starts">reset</button></h2>
   ${R('yaw', 'turn', -180, 180, 0.5, '°')}
   ${R('pitch', 'tilt', -89, 89, 0.5, '°')}
   ${R('spin', 'auto-spin', -60, 60, 1, '°/s')}
@@ -184,7 +187,7 @@ $('controls').innerHTML = `
 </section>
 
 <section>
-  <h2>Paint</h2>
+  <h2>Paint <button class="rst" data-reset="paint" title="Back to how this section starts">reset</button></h2>
   <div class="colrow"><span>ground</span><input type="color" data-k="ground"></div>
   ${R('alpha', 'fill opacity', 0, 100, 1, '%')}
   ${R('shade', 'shading', 0, 100, 1, '%')}
@@ -194,7 +197,7 @@ $('controls').innerHTML = `
 </section>
 
 <section>
-  <h2>Glitch</h2>
+  <h2>Glitch <button class="rst" data-reset="glitch" title="Back to how this section starts">reset</button></h2>
   ${R('seed', 'seed', 1, 999, 1)}
   <div class="btns"><button id="reseed">Reseed</button></div>
   ${C('animate', 'animate (new seed every frame)')}
@@ -231,6 +234,9 @@ $('controls').innerHTML = `
     <button data-preset="bloom">Bloom open</button>
   </div>
   <div class="btns"><button id="resetAll">Reset everything</button></div>
+  <p class="note"><b>reset</b> on a section puts only that section back.
+    <b>Reset everything</b> returns to the page as it first opens: one
+    four-sided pyramid, neon colours, every plane in place, default glitches.</p>
 </section>
 
 <section>
@@ -240,8 +246,17 @@ $('controls').innerHTML = `
     <button data-png="2">PNG 2×</button>
     <button data-png="4">PNG 4×</button>
   </div>
-  <p class="note">The export is rendered at that size with the same seed, so the
+  <div class="btns">
+    <button id="svgBtn">SVG</button>
+    <button id="svgPlainBtn">SVG — planes only</button>
+  </div>
+  <p class="note">PNG is rendered at that size with the same seed, so the
     glitches land where you see them, scaled up.</p>
+  <p class="note"><b>SVG</b> keeps every plane as its own path. Shape glitches
+    (jitter, drift, colour swap, echo) are real geometry; RGB split, slices,
+    static and scanlines become SVG filters and clips. Datamosh, pixel sort and
+    bit crush only exist as pixels, so they are left out: use PNG for those.
+    <b>Planes only</b> drops the filters too, for cutting, plotting or tracing.</p>
 </section>`;
 
 const panel = $('controls');
@@ -334,6 +349,7 @@ panel.addEventListener('click', e => {
   }
   if (b.dataset.pal) return setPalette(b.dataset.pal);
   if (b.dataset.preset) return preset(b.dataset.preset);
+  if (b.dataset.reset) return resetSection(b.dataset.reset);
   if (b.dataset.png) return exportPNG(+b.dataset.png);
 });
 
@@ -365,10 +381,7 @@ $('resetFace').addEventListener('click', () => {
   Object.assign(faces[sel], { ...FACE0, show:faces[sel].show });
   syncUI(); changed();
 });
-$('resetFaces').addEventListener('click', () => {
-  faces.forEach(f => Object.assign(f, { ...FACE0, show:f.show }));
-  syncUI(); changed();
-});
+$('resetFaces').addEventListener('click', () => resetSection('planes'));
 $('scatter').addEventListener('click', () => {
   const r = Math.random, s = () => r() * 2 - 1;
   faces.forEach(f => Object.assign(f, {
@@ -384,10 +397,30 @@ $('playBtn').addEventListener('click', () => {
   $('playBtn').textContent = playing ? 'Pause' : 'Play';
   changed(false);
 });
-$('viewBtn').addEventListener('click', () => {
-  for (const k of ['yaw','pitch','spin','eye','zoom']) S[k] = DEF[k];
-  syncUI(); changed();
-});
+// Which state keys each section's reset button owns.
+const DEF_KEYS = Object.keys(DEF);
+const SECTION_KEYS = {
+  pyramid: ['sides','height','explode'],
+  copies:  ['count','layout','spacing','hueDrift','mirror','mirrorGap'],
+  view:    ['yaw','pitch','spin','eye','zoom'],
+  paint:   ['ground','alpha','shade','stroke','strokeMode','highlight'],
+  glitch:  DEF_KEYS.slice(DEF_KEYS.indexOf('seed')),
+};
+function resetSection(name) {
+  if (SECTION_KEYS[name]) for (const k of SECTION_KEYS[name]) S[k] = DEF[k];
+  if (name === 'pyramid') {
+    faces = makeFaces(S.sides, faces);
+    sel = Math.min(sel, S.sides);
+  }
+  if (name === 'colours') {
+    palette = 'neon';
+    faces.forEach((f, i) => { f.color = faceColor(i, S.sides); f.show = true; });
+  }
+  if (name === 'planes') faces.forEach(f => Object.assign(f, { ...FACE0, show:f.show, color:f.color }));
+  if (name === 'glitch') tick = 0;
+  buildFaceUI(); syncUI(); changed();
+}
+$('viewBtn').addEventListener('click', () => resetSection('view'));
 $('reseed').addEventListener('click', reseed);
 function reseed() {
   S.seed = 1 + Math.floor(Math.random() * 999);
@@ -395,6 +428,8 @@ function reseed() {
 }
 $('resetAll').addEventListener('click', () => {
   S = { ...DEF }; faces = makeFaces(S.sides); sel = 0; palette = 'neon';
+  tick = 0; playing = true; $('playBtn').textContent = 'Pause';
+  try { localStorage.removeItem(STORE); } catch (e) {}
   buildFaceUI(); syncUI(); changed();
 });
 
@@ -510,10 +545,17 @@ function copies() {
       const cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
       off = [((i % cols) - (cols - 1) / 2) * sp, 0, (Math.floor(i / cols) - (rows - 1) / 2) * sp];
     } else if (S.layout === 'stack') {
-      s = Math.pow(0.72, i);
+      // Each tier is 72% of the one below and stands on its apex; spacing
+      // opens a gap (or, below the default, sinks it into the tier below).
+      const top = 0.65 * S.height, bot = -0.35 * S.height, gap = (sp - 2.6) * 0.3;
       let y = 0;
-      for (let j = 0; j < i; j++) y += S.height * Math.pow(0.72, j) * 0.62 * sp / 2.6;
-      off = [0, y - (n > 1 ? S.height * 0.5 : 0), 0];
+      for (let j = 1; j <= i; j++) y += top * Math.pow(0.72, j - 1) + (gap - bot) * Math.pow(0.72, j);
+      const last = n - 1;
+      let yl = 0;
+      for (let j = 1; j <= last; j++) yl += top * Math.pow(0.72, j - 1) + (gap - bot) * Math.pow(0.72, j);
+      const mid = (bot + yl + top * Math.pow(0.72, last)) / 2;
+      s = Math.pow(0.72, i);
+      off = [0, y - mid, 0];
     }
     list.push({ off, s, i, mirror:false });
     if (S.mirror) list.push({ off, s, i, mirror:true });
@@ -566,9 +608,18 @@ function buildPolys(w, h, seed) {
   };
   const list = copies();
   // Fit the whole layout in frame, so adding copies does not push them off-screen.
-  const reach = list.reduce((m, c) => Math.max(m, Math.hypot(c.off[0], c.off[1], c.off[2]) + c.s), 1);
-  const scale = 0.2 * Math.min(w, h) * S.zoom / Math.max(1, reach / 1.4), cx = w / 2, cyy = h / 2;
-  const eye = S.eye * Math.max(1, reach / 1.4);
+  // Fit the layout's extent to the frame, so more copies shrink only as much
+  // as they need to. A single pyramid always fits, so it never rescales.
+  const base = 0.2 * Math.min(w, h);
+  let rh = 1, rv = 0.65 * S.height;
+  for (const c of list) {
+    rh = Math.max(rh, Math.hypot(c.off[0], c.off[2]) + c.s);
+    const below = c.mirror ? (1.35 * S.height + S.mirrorGap) * c.s : 0.35 * S.height * c.s;
+    rv = Math.max(rv, Math.abs(c.off[1] + 0.65 * S.height * c.s), Math.abs(c.off[1] - below));
+  }
+  const fit = Math.max(1, rh / (0.44 * w / base), Math.max(rv, rh * 0.5) / (0.44 * h / base));
+  const scale = base * S.zoom / fit, cx = w / 2, cyy = h / 2;
+  const eye = S.eye * fit;
   const to2 = q => {
     const k = eye / Math.max(eye - q[2], 0.15);
     return [cx + q[0] * k * scale, cyy - q[1] * k * scale];
@@ -631,6 +682,9 @@ function poly(c2, pts) {
   c2.closePath();
 }
 
+const strokeOf = p =>
+  S.strokeMode === 'light' ? '#f4f1ea' : S.strokeMode === 'dark' ? '#000000' : tint(p.fill, 0.25);
+
 function drawPolys(c2, polys, alphaMul) {
   const sw = S.stroke;
   c2.lineJoin = 'round';
@@ -642,7 +696,7 @@ function drawPolys(c2, polys, alphaMul) {
     if (sw > 0) {
       c2.globalAlpha = Math.min(1, (p.alpha + 0.35) * alphaMul);
       c2.lineWidth = sw;
-      c2.strokeStyle = S.strokeMode === 'light' ? '#f4f1ea' : S.strokeMode === 'dark' ? '#000000' : tint(p.fill, 0.25);
+      c2.strokeStyle = strokeOf(p);
       c2.stroke();
     }
   }
@@ -700,6 +754,21 @@ function sortLine(line, thr) {
   }
 }
 
+// Total sideways shift of every row (0..pw-1). Each row only ever moves
+// sideways with wrap-around, so overlapping slices just add up. The SVG export
+// reads the same numbers, which is why its slices match the screen.
+function sliceShifts(seed, pw, ph, px) {
+  const r = rng(seed * 17 + 2), shift = new Int32Array(ph);
+  for (let s = 0; s < S.sliceCount; s++) {
+    const bh = Math.max(1, Math.round((2 + r() * r() * 70) * px));
+    const y0 = Math.floor(r() * ph);
+    const sh = Math.round((r() * 2 - 1) * S.sliceShift * px);
+    for (let y = y0; y < Math.min(ph, y0 + bh); y++) shift[y] += sh;
+  }
+  for (let y = 0; y < ph; y++) shift[y] = ((shift[y] % pw) + pw) % pw;
+  return shift;
+}
+
 function pixelGlitch(c2, pw, ph, px, seed) {
   if (!(S.blocks || S.slices || S.sort || S.rgb || S.crush || S.noise || S.scan)) return;
   c2.save();
@@ -731,18 +800,13 @@ function pixelGlitch(c2, pw, ph, px, seed) {
   }
 
   if (S.slices) {
-    const r = rng(seed * 17 + 2);
-    for (let s = 0; s < S.sliceCount; s++) {
-      const bh = Math.max(1, Math.round((2 + r() * r() * 70) * px));
-      const y0 = Math.floor(r() * ph);
-      const sh = Math.round((r() * 2 - 1) * S.sliceShift * px);
-      const m = ((sh % pw) + pw) % pw;
+    const shift = sliceShifts(seed, pw, ph, px);
+    for (let y = 0; y < ph; y++) {
+      const m = shift[y];
       if (!m) continue;
-      for (let y = y0; y < Math.min(ph, y0 + bh); y++) {
-        const row = u.subarray(y * pw, (y + 1) * pw), tmp = row.slice();
-        row.set(tmp.subarray(pw - m), 0);
-        row.set(tmp.subarray(0, pw - m), m);
-      }
+      const row = u.subarray(y * pw, (y + 1) * pw), tmp = row.slice();
+      row.set(tmp.subarray(pw - m), 0);
+      row.set(tmp.subarray(0, pw - m), m);
     }
   }
 
@@ -914,6 +978,100 @@ function exportPNG(s) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }, 'image/png');
 }
+
+// SVG: the same polygons as the canvas, one <path> per plane. Pixel glitches
+// that have a vector equivalent are rebuilt from the same seed; the rest
+// (datamosh, pixel sort, bit crush) cannot be, and are left out.
+function buildSVG(withGlitch) {
+  const w = W, h = H, seed = frameSeed();
+  const polys = buildPolys(w, h, seed);
+  const n2 = v => Math.round(v * 100) / 100;
+  const path = (p, aMul, dx = 0, dy = 0) => {
+    const d = 'M' + p.pts.map(q => `${n2(q[0] + dx)},${n2(q[1] + dy)}`).join('L') + 'Z';
+    const st = S.stroke > 0
+      ? ` stroke="${strokeOf(p)}" stroke-width="${S.stroke}" stroke-opacity="${n2(Math.min(1, (p.alpha + 0.35) * aMul))}" stroke-linejoin="round"`
+      : '';
+    return `<path d="${d}" fill="${p.fill}" fill-opacity="${n2(p.alpha * aMul)}"${st}/>`;
+  };
+
+  const layers = [`<rect width="${w}" height="${h}" fill="${S.ground}"/>`];
+  if (S.echo) {
+    const a = S.echoAngle * RAD;
+    for (let e = S.echoCount; e >= 1; e--) {
+      const dx = Math.cos(a) * S.echoDist * e, dy = Math.sin(a) * S.echoDist * e;
+      layers.push(`<g id="echo-${e}">\n${polys.map(p => '  ' + path(p, 0.55 * (1 - e / (S.echoCount + 1)), dx, dy)).join('\n')}\n</g>`);
+    }
+  }
+  layers.push(`<g id="planes">\n${polys.map(p => '  ' + path(p, 1)).join('\n')}\n</g>`);
+
+  const head = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`;
+  if (!withGlitch) return `${head}\n${layers.join('\n')}\n</svg>\n`;
+
+  const defs = [], body = [];
+  defs.push(`<g id="scene">\n${layers.join('\n')}\n</g>`);
+  let inner = `<use xlink:href="#scene"/>`;
+
+  if (S.slices) {
+    const shift = sliceShifts(seed, w, h, 1);
+    for (let y = 0; y < h;) {
+      let y2 = y;
+      while (y2 < h && shift[y2] === shift[y]) y2++;
+      const m = shift[y];
+      if (m) {
+        const id = `slice-${y}`;
+        defs.push(`<clipPath id="${id}"><rect x="0" y="${y}" width="${w}" height="${y2 - y}"/></clipPath>`);
+        inner += `\n<g clip-path="url(#${id})"><use xlink:href="#scene" x="${m}"/><use xlink:href="#scene" x="${m - w}"/></g>`;
+      }
+      y = y2;
+    }
+  }
+
+  const area = `filterUnits="userSpaceOnUse" x="0" y="0" width="${w}" height="${h}" color-interpolation-filters="sRGB"`;
+  if (S.rgb && S.rgbAmt > 0) {
+    const a = S.rgbAngle * RAD;
+    const dx = Math.round(Math.cos(a) * S.rgbAmt), dy = Math.round(Math.sin(a) * S.rgbAmt);
+    defs.push(`<filter id="rgb-split" ${area}>
+  <feOffset in="SourceGraphic" dx="${dx}" dy="${dy}" result="r0"/>
+  <feColorMatrix in="r0" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+  <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+  <feOffset in="SourceGraphic" dx="${-dx}" dy="${-dy}" result="b0"/>
+  <feColorMatrix in="b0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+  <feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+  <feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>
+</filter>`);
+    inner = `<g filter="url(#rgb-split)">\n${inner}\n</g>`;
+  }
+  if (S.noise && S.noiseAmt > 0) {
+    const k = S.noiseAmt / 100 * 2.2;
+    defs.push(`<filter id="static" ${area}>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="${seed % 10000}" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="gray"/>
+  <feComposite in="SourceGraphic" in2="gray" operator="arithmetic" k2="1" k3="${n2(k)}" k4="${n2(-k / 2)}"/>
+</filter>`);
+    inner = `<g filter="url(#static)">\n${inner}\n</g>`;
+  }
+  body.push(inner);
+  if (S.scan && S.scanAmt > 0) {
+    const gap = Math.max(2, Math.round(S.scanGap));
+    defs.push(`<pattern id="scanlines" patternUnits="userSpaceOnUse" width="${w}" height="${gap}"><rect width="${w}" height="1" fill="#000" fill-opacity="${n2(S.scanAmt / 100)}"/></pattern>`);
+    body.push(`<rect width="${w}" height="${h}" fill="url(#scanlines)"/>`);
+  }
+  const skipped = ['blocks', 'sort', 'crush'].filter(k => S[k]);
+  const note = skipped.length ? `\n<!-- pixel-only glitches not in this SVG: ${skipped.join(', ')} -->` : '';
+  return `${head}${note}\n<defs>\n${defs.join('\n')}\n</defs>\n${body.join('\n')}\n</svg>\n`;
+}
+
+function downloadSVG(withGlitch) {
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buildSVG(withGlitch)], { type:'image/svg+xml' }));
+  a.download = `glitch-pyramids-${stamp}${withGlitch ? '' : '-planes'}.svg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$('svgBtn').addEventListener('click', () => downloadSVG(true));
+$('svgPlainBtn').addEventListener('click', () => downloadSVG(false));
 
 buildFaceUI();
 syncUI();
