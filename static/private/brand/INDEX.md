@@ -34,3 +34,4 @@ Experiments. Not part of the brand or any collection.
 |---|---|---|
 | [4D tesseract](../4d/tesseract.html) · [projections](../4d/projections.html) · [paint](../4d/paint.html) | 4D viewer and drawing tools | `4d/` |
 | [Glitch pyramids](../pyramids/) | 3D pyramid editor: a colour per plane, move each plane on its own, geometry and pixel glitches, PNG export | `pyramids/index.html` |
+| [Formulas](../formulas/) | Formula generator with the brand's mathematical symbols, always at their original size: random or typed, SVG and PNG export | `formulas/index.html` |
