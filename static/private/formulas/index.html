@@ -109,9 +109,9 @@ button:hover{border-color:var(--accent); background:#7c6cff1a}
     letter-spacing:.04em; text-transform:none; color:var(--dim)}
   #text{width:100%; background:#0b0e16; color:var(--fg); border:1px solid var(--line); border-radius:6px;
     padding:8px 10px; font:15px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-  #keys{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:8px}
-  #keys button{height:52px; padding:4px; min-width:0}
-  #keys svg, #more svg{width:100%; height:100%; display:block; pointer-events:none}
+  .keys{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:8px}
+  .keys button{height:52px; padding:4px; min-width:0}
+  .keys svg, #more svg{width:100%; height:100%; display:block; pointer-events:none}
   #msg{font-size:12px; color:var(--link); min-height:17px; margin:7px 0 0}
   #more{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:10px}
   #more button{height:52px; padding:6px 8px; min-width:0}
@@ -158,6 +158,30 @@ const GLYPHS = {
   eq:[149.9, 'M0 -37.2L149.9 -37.2L149.9 -12.1L0 -12.1ZM0 13L149.9 13L149.9 38.1L0 38.1Z'],
   neq:[150, 'M38.1 -71.1L49.4 -37.2L0 -37.2L0 -12.1L57.8 -12.1L66.1 13L0 13L0 38.1L74.5 38.1L88.1 79L111.9 71.1L100.9 38.1L150 38.1L150 13L92.5 13L84.1 -12.1L150 -12.1L150 -37.2L75.8 -37.2L61.8 -79Z'],
   inf:[400.7, 'M100.2 41L100.2 -50.4C100.4 -52.7 101.6 -57.4 102.6 -59.5C105.8 -66.4 110.4 -69.2 116.7 -73L152 -43.2L216.2 -120.1L187.8 -143.9C181.2 -149.6 172 -158 165 -162.6C140.6 -178.7 110.9 -176.3 84.5 -167.3C65.6 -160.9 48.9 -150.1 35.4 -135.5L30.1 -130C14.2 -111.3 3.8 -86.9 0.8 -62.7C-0.4 -52.4 0.1 -39.2 0.1 -28.5L0.1 24.2L0.1 152.8C26 152.8 55.4 154.2 80.5 150.9C89.2 149.8 99.9 147.1 108.4 144.6C120.8 140.9 132.5 136.6 144.1 130.8C181.4 112.1 216.3 79.9 235.8 42.9L253.8 6.8C265.6 -14.5 280.9 -29.8 300.4 -44L300.4 53L295.3 52.6L257.5 26.2L200.2 108.3L224.9 125.4C236.8 133.7 247.2 142 260.9 147.3C274.4 152.4 285.1 152.8 299.3 152.8C311.8 152.8 321.4 152.5 333.5 149C364.4 139.9 389.2 113.3 397.6 82.3C401.8 66.7 400.5 45.9 400.5 29.4L400.5 -23.3L400.5 -177.2L361.4 -170C343.9 -166.8 327.3 -164.6 310.1 -158.9C252.4 -140.1 202 -101.6 170.6 -49.3C161.8 -34.7 155.6 -19.1 147.5 -4.4C136.1 16.4 120.5 29.5 100.2 41Z'],
+  // Draft symbols: not in the brand sheet yet. Drawn to its rules (stroke 25,
+  // 150 tall, centred on the axis, the bars of + and = reused) for review with
+  // the designer.
+  minus:[150, 'M0 13L0 -12.1L150 -12.1L150 13Z'],
+  slash:[130, 'M0 75L100 -75L130 -75L30 75Z'],
+  lt:[140.7, 'M140.7 -75L41.5 0L140.7 75L99.3 75L0 0L99.3 -75Z'],
+  gt:[140.7, 'M41.5 -75L140.7 0L41.5 75L0 75L99.3 0L0 -75Z'],
+  caret:[144.7, 'M0 0L72.4 -75L144.7 0L110 0L72.4 -39L34.7 0Z'],
+  percent:[150, 'M2 75L116.6 -75L148 -75L33.4 75ZM0 -50C0 -63.8 11.2 -75 25 -75C38.8 -75 50 -63.8 50 -50C50 -36.2 38.8 -25 25 -25C11.2 -25 0 -36.2 0 -50ZM100 50C100 36.2 111.2 25 125 25C138.8 25 150 36.2 150 50C150 63.8 138.8 75 125 75C111.2 75 100 63.8 100 50Z'],
+  bar:[25, 'M0 150L0 -150L25 -150L25 150Z'],
+  tilde:[175, 'M50 -50C77.6 -50 100 -27.6 100 0C100 13.8 111.2 25 125 25C138.8 25 150 13.8 150 0L175 0C175 27.6 152.6 50 125 50C97.4 50 75 27.6 75 0C75 -13.8 63.8 -25 50 -25C36.2 -25 25 -13.8 25 0L0 0C0 -27.6 22.4 -50 50 -50Z'],
+  le:[146.5, 'M146.5 -75L53 -25L146.5 25L93.5 25L0 -25L93.5 -75ZM0 75L0 50L146.5 50L146.5 75Z'],
+  ge:[146.5, 'M53 -75L146.5 -25L53 25L0 25L93.5 -25L0 -75ZM0 75L0 50L146.5 50L146.5 75Z'],
+  partial:[100, 'M0 25C0 -2.6 22.4 -25 50 -25C59.1 -25 67.6 -22.6 75 -18.3L75 -75C75 -88.8 63.8 -100 50 -100L20 -100L20 -125L50 -125C77.6 -125 100 -102.6 100 -75L100 25C100 52.6 77.6 75 50 75C22.4 75 0 52.6 0 25ZM50 50C63.8 50 75 38.8 75 25C75 11.2 63.8 0 50 0C36.2 0 25 11.2 25 25C25 38.8 36.2 50 50 50Z'],
+  in:[150, 'M0 0C0 -41.4 33.6 -75 75 -75L150 -75L150 -50L75 -50C51.7 -50 32.1 -34.1 26.6 -12.5L150 -12.5L150 12.5L26.6 12.5C32.1 34.1 51.7 50 75 50L150 50L150 75L75 75C33.6 75 0 41.4 0 0Z'],
+  notin:[150, 'M0 0C0 -41.4 33.6 -75 75 -75L93.5 -75L106.4 -105L133.6 -105L120.7 -75L150 -75L150 -50L110 -50L94 -12.5L150 -12.5L150 12.5L83.2 12.5L67.4 49.4C69.9 49.8 72.4 50 75 50L150 50L150 75L75 75C68.9 75 63 74.3 57.4 72.9L43.6 105L16.4 105L34.4 63.1C13.7 49.7 0 26.5 0 0ZM75 -50C51.7 -50 32.1 -34.1 26.6 -12.5L66.8 -12.5L82.8 -50ZM26.6 12.5C29.4 23.4 35.8 32.9 44.4 39.6L56 12.5Z'],
+  subset:[150, 'M0 0C0 -41.4 33.6 -75 75 -75L150 -75L150 -50L75 -50C47.4 -50 25 -27.6 25 0C25 27.6 47.4 50 75 50L150 50L150 75L75 75C33.6 75 0 41.4 0 0Z'],
+  subseteq:[150, 'M0 -25C0 -52.6 22.4 -75 50 -75L150 -75L150 -50L50 -50C36.2 -50 25 -38.8 25 -25C25 -11.2 36.2 0 50 0L150 0L150 25L50 25C22.4 25 0 2.6 0 -25ZM0 75L0 50L150 50L150 75Z'],
+  cup:[150, 'M75 75C33.6 75 0 41.4 0 0L0 -75L25 -75L25 0C25 27.6 47.4 50 75 50C102.6 50 125 27.6 125 0L125 -75L150 -75L150 0C150 41.4 116.4 75 75 75Z'],
+  forall:[153.1, 'M28.1 -75L47.4 -37.2L105.7 -37.2L125 -75L153.1 -75L76.5 75L0 -75ZM76.5 20L92.9 -12.1L60.2 -12.1Z'],
+  exists:[125, 'M0 -50L0 -75L125 -75L125 75L0 75L0 50L100 50L100 12.5L0 12.5L0 -12.5L100 -12.5L100 -50Z'],
+  not:[150, 'M0 13L0 -12.1L150 -12.1L150 62.5L125 62.5L125 13Z'],
+  implies:[200, 'M0 -12.1L0 -37.2L138.9 -37.2L109.1 -75L140.9 -75L200 0L140.9 75L109.1 75L138.2 38.1L0 38.1L0 13L157.9 13L168.2 0L158.6 -12.1Z'],
+  iff:[250, 'M188.9 -37.2L159.1 -75L190.9 -75L250 0L190.9 75L159.1 75L188.2 38.1L61.8 38.1L90.9 75L59.1 75L0 0L59.1 -75L90.9 -75L61.1 -37.2ZM207.9 13L218.2 0L208.6 -12.1L41.4 -12.1L31.8 0L42.1 13Z'],
 };
 // [char, glyph, name, other keys that type it]
 const SYMBOLS = [
@@ -166,8 +190,20 @@ const SYMBOLS = [
   ['ø','oslash','slashed o','oO0Ø'], ['i','i','i','I'], ['t','t','t','T'], ['√','sqrt','root','rRvV'], ['=','eq','equals',''],
   ['≠','neq','not equal','#'], ['∞','inf','infinity','8'],
 ];
+// Kept apart from the brand set until the designer signs them off. ^ stays the
+// exponent, so the drawn caret is typed as ˆ (or with its button).
+const DRAFT = [
+  ['−','minus','minus','-'], ['/','slash','slash',''], ['<','lt','less than',''], ['>','gt','greater than',''],
+  ['ˆ','caret','caret',''], ['%','percent','percent',''], ['|','bar','vertical bar',''], ['~','tilde','tilde',''],
+  ['≤','le','less than or equal to',''], ['≥','ge','greater than or equal to',''], ['∂','partial','partial derivative',''],
+  ['∈','in','element of',''], ['∉','notin','not an element of',''], ['⊂','subset','subset of',''],
+  ['⊆','subseteq','subset of or equal to',''], ['∪','cup','union',''], ['∀','forall','for all',''],
+  ['∃','exists','there exists',''], ['¬','not','not',''], ['⇒','implies','implies',''], ['⇔','iff','if and only if',''],
+];
+// Two- and three-key spellings, longest first.
+const DIGRAPHS = { '<=>':'⇔', '<=':'≤', '>=':'≥', '!=':'≠', '=>':'⇒' };
 const ID = {}, CANON = {};
-for (const [c, id, , alt] of SYMBOLS) { ID[c] = id; CANON[c] = c; for (const a of alt) CANON[a] = c; }
+for (const [c, id, , alt] of [...SYMBOLS, ...DRAFT]) { ID[c] = id; CANON[c] = c; for (const a of alt) CANON[a] = c; }
 for (const c of '[]^') CANON[c] = c;
 
 const parsePath = d => d.match(/[MLCZ][^MLCZ]*/g).map(s => [s[0], ...(s.slice(1).match(/-?[\d.]+/g) || []).map(Number)]);
@@ -203,7 +239,7 @@ for (const id in GLYPHS) {
 
 // ---- state --------------------------------------------------------------------
 const SHEET = '(Σ+×)^N!{x}øit√=≠∞';
-const DEF = { text:SHEET, terms:3, depth:1, power:35, rel:'mixed', once:true, off:'',
+const DEF = { text:SHEET, terms:3, depth:1, power:35, rel:'mixed', once:true, off:'', draft:false,
   gap:48, pad:150, shape:'fit', ink:'#000000', ground:'#ffffff', clear:false, merge:false };
 const ENUM = { rel:['never','mixed','always'], shape:['fit','1:1','4:5','16:9'] };
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -226,6 +262,7 @@ const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } cat
 // letter right after √ sits under it; anything else follows it.
 function parse(text) {
   const bad = new Set(), t = [];
+  text = text.replace(/<=>|<=|>=|!=|=>/g, m => DIGRAPHS[m]);
   for (const c of text) if (CANON[c]) t.push(CANON[c]); else if (c.trim()) bad.add(c);
   let p = 0, square = 0;
   function row(closers) {
@@ -348,8 +385,8 @@ function randomFormula() {
   const on = c => !S.off.includes(c);
   const R = Math.random, chance = p => R() * 100 < p, pick = a => a[Math.floor(R() * a.length)];
   const letters = [...'xøitN'].filter(on), atoms = () => [...letters, ...'∞'].filter(free);
-  const joins = [...'+×'].filter(on), rels = [...'=≠'].filter(on);
-  const pairs = [['(', ')'], ['{', '}']].filter(([a, b]) => on(a) && on(b));
+  const joins = [...'+×', ...(S.draft ? '−/∪ˆ' : '')].filter(on), rels = [...'=≠', ...(S.draft ? '<>≤≥~∈∉⊂⊆⇒⇔' : '')].filter(on);
+  const pairs = [['(', ')'], ['{', '}'], ...(S.draft ? [['|', '|']] : [])].filter(([a, b]) => on(a) && on(b));
   const atom = () => atoms().length ? use(pick(atoms())) : free('Σ') ? use('Σ') : '';
   const letter = () => letters.length ? pick(letters) : atom();
   function factor(depth, afterSum = false) {
@@ -367,6 +404,10 @@ function randomFormula() {
     if (!s) return '';
     if (letters.length && chance(S.power)) s += '^' + (chance(20) && joins.length ? `[${letter()}${pick(joins)}${letter()}]` : letter());
     if (free('!') && chance(18)) s += use('!');
+    if (S.draft) {
+      if (chance(10)) s += '%';
+      if (chance(12)) s = pick([...'¬∀∃∂']) + s;
+    }
     return s;
   }
   function expr(terms, depth) {
@@ -397,13 +438,14 @@ const R = (k, label, min, max, step, u = '') =>
    <input type="range" data-k="${k}" aria-label="${label}" min="${min}" max="${max}" step="${step}" data-u="${u}">`;
 const C = (k, label) => `<label class="chk"><input type="checkbox" data-k="${k}">${label}</label>`;
 const SEG = (k, opts) => `<div class="seg" data-seg="${k}">${opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('')}</div>`;
+const KEYS = list => list.map(([c, , name]) => `<button data-c="${esc(c)}" title="${name}" aria-label="${name}">${icon(c)}</button>`).join('');
 const H = (label, key) => `<h2>${label} <button class="rst" data-reset="${key}" title="Back to how this section starts">reset</button></h2>`;
 
 $('controls').innerHTML = `
 <section>
   ${H('Formula', 'formula')}
   <input id="text" type="text" aria-label="Formula" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
-  <div id="keys">${SYMBOLS.map(([c, , name]) => `<button data-c="${c}" title="${name}" aria-label="${name}">${icon(c)}</button>`).join('')}
+  <div id="keys" class="keys">${KEYS(SYMBOLS)}
     <button data-c="^" title="exponent" aria-label="exponent">x^</button>
     <button data-c="[" title="group without drawing brackets" aria-label="group">[ ]</button>
     <button id="delBtn" title="delete" aria-label="delete">⌫</button></div>
@@ -426,6 +468,14 @@ $('controls').innerHTML = `
   ${H('Symbols it can use', 'symbols')}
   <div class="cells" id="cells">${SYMBOLS.map(([c, , name]) => `<label title="${name}"><input type="checkbox" data-el="${c}" aria-label="use ${name}">${icon(c)}</label>`).join('')}</div>
   <p class="note">Untick a symbol to keep it out of new formulas.</p>
+</section>
+
+<section>
+  ${H('Draft symbols', 'draft')}
+  <p class="note" style="margin:0 0 8px">Not in the brand sheet yet: drawn to its rules for review with the designer. Click one to type it.</p>
+  <div id="draftKeys" class="keys">${KEYS(DRAFT)}</div>
+  ${C('draft', 'use them in new formulas')}
+  <p class="note">Also typed as - &lt; &gt; % | ~ &lt;= &gt;= != =&gt; &lt;=&gt;. ^ is still the exponent; the drawn caret is ˆ.</p>
 </section>
 
 <section>
@@ -475,7 +525,7 @@ function draw() {
   save();
 }
 function drawMore() {
-  $('more').innerHTML = more.map((f, i) => `<button data-i="${i}" title="${f}" aria-label="Use ${f}">${small(f)}</button>`).join('');
+  $('more').innerHTML = more.map((f, i) => `<button data-i="${i}" title="${esc(f)}" aria-label="Use ${esc(f)}">${small(f)}</button>`).join('');
 }
 function fillMore() {
   const seen = new Set();
@@ -498,7 +548,7 @@ const refresh = () => { sync(); draw(); drawMore(); };
 
 // ---- page: events ------------------------------------------------------------------------------
 const SECTION = {
-  formula:['text'], generate:['terms','depth','power','rel','once'], symbols:['off'], layout:['gap','pad','shape'], paint:['ink','ground','clear'],
+  formula:['text'], generate:['terms','depth','power','rel','once'], symbols:['off'], draft:['draft'], layout:['gap','pad','shape'], paint:['ink','ground','clear'],
 };
 panel.addEventListener('input', e => {
   const t = e.target, k = t.dataset.k;
@@ -506,7 +556,7 @@ panel.addEventListener('input', e => {
   else if (k) {
     S[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value;
     sync();
-    if (SECTION.generate.includes(k)) { draw(); fillMore(); } else { draw(); if (k === 'gap') drawMore(); }
+    if (SECTION.generate.includes(k) || k === 'draft') { draw(); fillMore(); } else { draw(); if (k === 'gap') drawMore(); }
   }
   else if (t.dataset.el) {
     const c = t.dataset.el;
@@ -515,8 +565,11 @@ panel.addEventListener('input', e => {
   }
 });
 input.addEventListener('blur', () => { typing = false; });
-$('keys').addEventListener('mousedown', e => e.preventDefault()); // keep the caret where it is
-$('keys').addEventListener('click', e => {
+for (const k of [$('keys'), $('draftKeys')]) {
+  k.addEventListener('mousedown', e => e.preventDefault()); // keep the caret where it is
+  k.addEventListener('click', typeKey);
+}
+function typeKey(e) {
   const b = e.target.closest('button');
   if (!b) return;
   typing = false;
@@ -533,7 +586,7 @@ $('keys').addEventListener('click', e => {
   setText(v.slice(0, a) + c + (close ? v.slice(a, z) + close : '') + v.slice(z));
   const at = close && z > a ? z + 2 : a + 1;
   input.focus(); input.setSelectionRange(at, at);
-});
+}
 panel.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -548,7 +601,7 @@ panel.addEventListener('click', e => {
     if (d.reset === 'formula') { setText(DEF.text); return; }
     for (const k of SECTION[d.reset]) S[k] = DEF[k];
     refresh();
-    if (d.reset === 'generate' || d.reset === 'symbols') fillMore();
+    if (d.reset === 'generate' || d.reset === 'symbols' || d.reset === 'draft') fillMore();
   }
 });
 $('gen').addEventListener('click', generate);
