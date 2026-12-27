@@ -24,6 +24,16 @@
     color:var(--dim); margin:10px 0 3px}
   #stage{cursor:crosshair}
   h2{display:flex; align-items:center; gap:8px}
+  /* The sections the pyramid selector drives, folded under one header. */
+  .pgroup{border-top:1px solid var(--line); padding-top:10px}
+  #pgToggle{display:flex; align-items:center; gap:8px; width:100%; margin:0; padding:7px 9px;
+    font-size:11px; text-transform:uppercase; letter-spacing:.09em; text-align:left}
+  #pgToggle .car{display:inline-block; font-size:14px; line-height:1; transition:transform .15s}
+  #pgToggle[aria-expanded=false] .car{transform:rotate(-90deg)}
+  #pgToggle .who{margin-left:auto; color:var(--accent); text-transform:none; letter-spacing:0}
+  #pgBody{border-left:2px solid #7c6cff40; padding-left:10px; margin-top:6px}
+  #pgBody > section:first-child{border-top:0}
+  #pgBody.hide{display:none}
   h2 .rst{flex:none; margin-left:auto; padding:3px 8px; font-size:10px; font-weight:500;
     letter-spacing:.04em; text-transform:none; color:var(--dim)}
 </style>
@@ -232,6 +242,10 @@ const SEG = (k, opts) => `<div class="seg" data-seg="${k}">${opts.map(([v, t]) =
 const G = (k, label, inner) => C(k, label) + `<div class="gsub" data-when="${k}">${inner}</div>`;
 
 $('controls').innerHTML = `
+<div class="pgroup">
+<button id="pgToggle" aria-expanded="true" aria-controls="pgBody"
+  title="Show or hide the settings that follow the pyramid selector"><span class="car">▾</span>Per-pyramid settings<span class="who" id="pgWho"></span></button>
+<div id="pgBody">
 <section>
   <h2>Pyramid <button class="rst" data-reset="pyramid" title="Back to how this section starts">reset</button></h2>
   <div class="seg" id="pyrTabs"></div>
@@ -283,6 +297,8 @@ $('controls').innerHTML = `
     pyramid. Click a face on the canvas to pick it. With a pyramid picked in
     the Pyramid section these move only that pyramid's planes; on <b>All</b> they move every pyramid.</p>
 </section>
+</div>
+</div>
 
 <section>
   <h2>Copies <button class="rst" data-reset="copies" title="Back to how this section starts">reset</button></h2>
@@ -407,6 +423,7 @@ function buildPyrUI() {
   $('pyrSync').textContent = psel < 0 ? 'Sync all pyramids' : `Sync all to pyramid ${psel + 1}`;
   $('pyrSync').disabled = !shapes.slice(0, S.count).some((_, i) => own(i));
   $('colFor').textContent = psel < 0 ? '' : '— pyramid ' + (psel + 1);
+  $('pgWho').textContent = psel < 0 ? (S.count > 1 ? 'all ' + S.count : '') : 'pyramid ' + (psel + 1);
   $('pyrNote').innerHTML = S.count < 2
     ? 'Add pyramids under <b>Copies</b> to give each one its own sides, height, explode, rotation, colours and plane moves.'
     : psel < 0
@@ -544,6 +561,17 @@ function setPalette(name) {
   }
   buildFaceUI(); syncUI(); changed();
 }
+
+// Folding the per-pyramid group is a view preference, kept apart from the art.
+const UI_STORE = 'msup-glitch-pyramids-ui';
+function setGroupOpen(open) {
+  $('pgToggle').setAttribute('aria-expanded', open);
+  $('pgBody').classList.toggle('hide', !open);
+  try { localStorage.setItem(UI_STORE, JSON.stringify({ groupOpen:open })); } catch (e) {}
+}
+$('pgToggle').addEventListener('click', () =>
+  setGroupOpen($('pgToggle').getAttribute('aria-expanded') !== 'true'));
+try { if (JSON.parse(localStorage.getItem(UI_STORE)).groupOpen === false) setGroupOpen(false); } catch (e) {}
 
 $('copyFace').addEventListener('click', () => {
   const src = moveOf(psel, sel);
