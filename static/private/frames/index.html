@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MSUP Frame Configurator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root { --bg:#1e1f22; --panel:#2a2c30; --fg:#e6e6e6; --muted:#9aa0a6; --accent:#e8873a; --warn:#ffb74d; --err:#ef5350; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--fg); display:grid; grid-template-columns: 340px 1fr; height:100vh; }
+  aside { background:var(--panel); padding:16px; overflow-y:auto; border-right:1px solid #000; }
+  main { display:flex; flex-direction:column; min-width:0; }
+  h1 { font-size:16px; margin:0 0 12px; }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:18px 0 8px; }
+  .row { margin-bottom:10px; }
+  .row label { display:flex; justify-content:space-between; gap:8px; }
+  .row label output { color:var(--accent); font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  input[type=number], select { width:100%; background:#1b1c1f; color:var(--fg); border:1px solid #444; border-radius:4px; padding:4px 6px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .check { display:flex; align-items:center; gap:6px; margin:6px 0; }
+  button { width:100%; padding:10px; margin-top:8px; background:var(--accent); color:#111; font-weight:600; border:0; border-radius:6px; cursor:pointer; }
+  button.secondary { background:#3a3d42; color:var(--fg); }
+  .help { font-size:11px; color:var(--muted); margin-top:2px; }
+  .summary { font-size:12px; color:var(--muted); background:#1b1c1f; border-radius:6px; padding:8px 10px; font-variant-numeric:tabular-nums; }
+  .summary b { color:var(--fg); font-weight:500; }
+  #messages div { font-size:12px; padding:6px 8px; border-radius:4px; margin-top:6px; }
+  .warn { background:#3d3220; color:var(--warn); }
+  .err { background:#3d2222; color:var(--err); }
+  .tabs { display:flex; gap:4px; padding:8px 12px 0; }
+  .tabs button { width:auto; margin:0; padding:6px 12px; background:#2a2c30; color:var(--fg); border-radius:6px 6px 0 0; font-weight:500; }
+  .tabs button.active { background:#33363b; color:var(--accent); }
+  #stage { flex:1; background:#33363b; margin:0 12px 12px; border-radius:0 6px 6px 6px; min-height:0; position:relative; overflow:hidden; cursor:grab; touch-action:none; }
+  #stage.panning { cursor:grabbing; }
+  .zoombar { position:absolute; top:10px; right:10px; display:flex; gap:4px; align-items:center; background:#1b1c1f; padding:4px; border-radius:6px; z-index:1; box-shadow:0 2px 6px #0006; }
+  .zoombar button { width:auto; margin:0; padding:4px 10px; background:#3a3d42; color:var(--fg); font-weight:600; border-radius:4px; }
+  .zoombar span { min-width:48px; text-align:center; font-variant-numeric:tabular-nums; color:var(--muted); font-size:12px; }
+  .ctrl3d { position:absolute; top:10px; left:10px; display:flex; gap:6px; align-items:center; background:#1b1c1f; padding:4px 8px; border-radius:6px; z-index:1; box-shadow:0 2px 6px #0006; font-size:12px; color:var(--muted); }
+  .ctrl3d input[type=range] { width:110px; vertical-align:middle; }
+  .ctrl3d button { width:auto; margin:0; padding:4px 10px; background:#3a3d42; color:var(--fg); font-weight:600; border-radius:4px; }
+  [hidden] { display:none !important; }
+  #scene3d { position:absolute; inset:0; overflow:hidden; }
+  #scene3d .world { position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; }
+  #scene3d .l3 { position:absolute; }
+  #scene3d svg { display:block; overflow:visible; }
+  button.secondary { margin-top:8px; background:#3a3d42; color:var(--fg); }
+  .hint { position:absolute; bottom:8px; right:12px; font-size:11px; color:var(--muted); pointer-events:none; }
+  #stage svg { width:100%; height:100%; display:block; }
+</style>
+</head>
+<body>
+<aside>
+  <h1>MSUP frame configurator</h1>
+
+  <h2>Drawing</h2>
+  <div class="row">
+    <select id="preset">
+      <optgroup label="A sizes">
+        <option value="420x594">A2 — 420 × 594</option>
+        <option value="297x420">A3 — 297 × 420</option>
+        <option value="210x297">A4 — 210 × 297</option>
+        <option value="148x210">A5 — 148 × 210</option>
+        <option value="105x148">A6 — 105 × 148</option>
+      </optgroup>
+      <optgroup label="Muse Lamplight block (LL-08xx)">
+        <option value="168x237">Muse SM — 168 × 237</option>
+        <option value="189x268">Muse F2 — 189 × 268</option>
+        <option value="252x343">Muse F4 — 252 × 343</option>
+        <option value="328x419">Muse F6 — 328 × 419</option>
+        <option value="389x465">Muse F8 — 389 × 465</option>
+      </optgroup>
+      <optgroup label="F sizes (Japan, standard canvas)">
+        <option value="140x180">F0 — 140 × 180</option>
+        <option value="160x220">F1 — 160 × 220</option>
+        <option value="190x240">F2 — 190 × 240</option>
+        <option value="220x273">F3 — 220 × 273</option>
+        <option value="242x333">F4 — 242 × 333</option>
+        <option value="270x350">F5 — 270 × 350</option>
+        <option value="318x410">F6 — 318 × 410</option>
+        <option value="380x455">F8 — 380 × 455</option>
+        <option value="455x530">F10 — 455 × 530</option>
+      </optgroup>
+      <optgroup label="Blender model">
+        <option value="165x210" data-name="Blender-model" selected>165 × 210</option>
+      </optgroup>
+      <option value="custom" data-name="Custom">Custom…</option>
+    </select>
+  </div>
+  <div class="row pair">
+    <div><label>Width (mm)</label><input type="number" id="drawW" min="50" max="700" step="0.5"></div>
+    <div><label>Height (mm)</label><input type="number" id="drawH" min="50" max="700" step="0.5"></div>
+  </div>
+  <div class="check"><input type="checkbox" id="landscape"><label for="landscape">Landscape</label></div>
+
+  <h2>Margins</h2>
+  <div class="row">
+    <label>Drawing → plate side &amp; cut start <output id="marginCutOut"></output></label>
+    <input type="range" id="marginCut" min="10" max="80" step="0.5">
+    <div class="help">Distance from the drawing to the left/right plate edges, and from the drawing to the start of the side slot cut (top/bottom).</div>
+  </div>
+  <div class="row">
+    <label>Panel edge → screws <output id="screwInsetOut"></output></label>
+    <input type="range" id="screwInset" min="5" max="40" step="0.5">
+    <div class="help">Distance from the middle panel edge to each screw centre. The minimum (5 mm) leaves 3.4 mm of acrylic around the Ø3.2 holes, so the screws always sit inside the panel.</div>
+  </div>
+  <div class="row">
+    <label for="panelSize">Middle panel size <output id="panelSizeOut"></output></label>
+    <select id="panelSize">
+      <option value="A4">A4 — 210 × 297</option>
+      <option value="A5">A5 — 148 × 210</option>
+      <option value="A6">A6 — 105 × 148</option>
+    </select>
+    <div class="help">Standard size of the middle panel. It turns to match the drawing orientation and must not be larger than the drawing; the drawing overhangs it.</div>
+  </div>
+
+  <h2>Front cover</h2>
+  <div class="check"><input type="checkbox" id="cover"><label for="cover">Include the clear front plate</label></div>
+  <div class="help">Without it, the clip connectors that hold it are left out too.</div>
+
+  <h2>Back plate</h2>
+  <div class="row">
+    <label for="ledSize">LED opening <output id="ledSizeOut" for="ledSize"></output></label>
+    <input type="range" id="ledSize" min="10" max="100" step="1">
+    <div class="help">Side of the rounded square opening in the centre of the back plate, where the LED goes to light the acrylic edges.</div>
+  </div>
+  <div class="check"><input type="checkbox" id="keyPortrait"><label for="keyPortrait">Hanging keyhole for portrait</label></div>
+  <div class="check"><input type="checkbox" id="keyLandscape"><label for="keyLandscape">Hanging keyhole for landscape</label></div>
+  <div class="help">Keyholes in the back plate for hanging the frame upright (portrait) or rotated 90° (landscape). Both can be enabled. They are always placed within the middle panel area, so they are hidden behind it.</div>
+
+  <h2>Summary</h2>
+  <div class="summary" id="summary"></div>
+  <div id="messages"></div>
+
+  <h2>Export</h2>
+  <div class="check"><input type="checkbox" id="incLabels"><label for="incLabels">Add part labels (engrave layer, blue)</label></div>
+  <button id="exportSvg">Download SVG (all parts)</button>
+
+  <h2>Configuration</h2>
+  <div class="pair">
+    <button id="saveConfig" class="secondary">Save…</button>
+    <button id="loadConfig" class="secondary">Import…</button>
+  </div>
+  <input type="file" id="configFile" accept=".json,application/json" hidden>
+  <div class="help">Save every setting above to a .json file, or import one saved earlier.</div>
+</aside>
+
+<main>
+  <div class="tabs">
+    <button data-view="parts" class="active">Parts</button>
+    <button data-view="assembled">Assembled</button>
+    <button data-view="3d">3D</button>
+  </div>
+  <div id="stage">
+    <div class="zoombar">
+      <button id="zoomOut" title="Zoom out">−</button>
+      <span id="zoomLevel">100%</span>
+      <button id="zoomIn" title="Zoom in">+</button>
+      <button id="zoomFit" title="Fit to view">Fit</button>
+    </div>
+    <div class="ctrl3d" id="ctrl3d" hidden>
+      <label>Explode <input type="range" id="explode" min="1" max="6" step="0.1" value="1"></label>
+      <button data-cam="front">Front</button>
+      <button data-cam="iso">3/4</button>
+      <button data-cam="side">Side</button>
+      <button data-cam="back">Back</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+</main>
+
+<script>
+// Fixed geometry extracted from portaretratos_REFERENCIA.blend (all mm).
+const G = {
+  earR: 8.45,          // radius of the rounded ears and of the plate body corners
+  slotW: 6.2,          // width of the side clip slot
+  slotDepth: 25.1,     // slot depth measured from the plate side edge
+  keyEntryD: 10,       // hanging keyhole: round entry for the screw head
+  keySlotW: 5,         // hanging keyhole: slot for the screw shank
+  keyTravel: 10,       // hanging keyhole: entry centre → slot end centre
+  keyFromPanelTop: 18.57, // top of the keyhole slot below the middle panel top edge
+  ledR: 6,             // corner radius of the central LED opening
+  backHoleD: 3.2,      // screw holes in the back plate
+  panelHoleD: 3.2,     // screw holes in the middle panel (same as the back plate)
+  spacerD: 6,          // spacer / screw head diameter
+  connector: { w: 10, h: 24, fromEdge: 20 },
+};
+
+const $ = id => document.getElementById(id);
+// Standard middle panel sizes, portrait (w × h, mm).
+const PANEL_SIZES = { A4: [210, 297], A5: [148, 210], A6: [105, 148] };
+const state = {
+  drawW: 165, drawH: 210,
+  marginCut: 31,   // drawing → plate side edge, and drawing → start of the slot cut
+  screwInset: 10,  // middle panel edge → screw centre, measured inwards
+  panelSize: 'A5', // standard middle panel size (see PANEL_SIZES), oriented like the drawing
+  ledSize: 40,     // side of the square LED opening in the centre of the back plate
+  cover: true,     // clear front plate (and the clip connectors that hold it)
+  keyPortrait: true,   // hanging keyhole for hanging the frame upright (portrait)
+  keyLandscape: false, // hanging keyhole for hanging the frame rotated 90° (landscape)
+  view: 'parts',
+};
+
+function derive(s) {
+  const [pw, ph] = PANEL_SIZES[s.panelSize];
+  const [panelW, panelH] = s.drawW > s.drawH ? [ph, pw] : [pw, ph];
+  // drawing edge → panel edge on each axis (negative if the panel is larger than the drawing)
+  const insetX = (s.drawW - panelW) / 2, insetY = (s.drawH - panelH) / 2;
+  // screws are positioned from the panel edge, so they always sit inside the panel
+  const screwX = panelW - 2 * s.screwInset, screwY = panelH - 2 * s.screwInset;
+  const plateW = s.drawW + 2 * s.marginCut;
+  // the slot cut starts below the rounded ear (2R) and the slot itself
+  const plateH = s.drawH + 2 * (s.marginCut + 2 * G.earR + G.slotW);
+  return { screwX, screwY, panelW, panelH, insetX, insetY, plateW, plateH };
+}
+
+// ---------- geometry ----------
+const f = n => +n.toFixed(3);
+
+// Outer outline of the front/back plates, centred on (cx, cy), SVG y-down, clockwise.
+function plateOutline(W, H, cx = 0, cy = 0) {
+  const a = W / 2, b = H / 2, R = G.earR, s = G.slotW, rs = s / 2;
+  const xc = a - G.slotDepth + rs;     // centre of the rounded slot end
+  const P = (x, y) => `${f(cx + x)},${f(cy + y)}`;
+  const A = (r, sweep, x, y) => `A${f(r)},${f(r)} 0 0 ${sweep} ${P(x, y)}`;
+  const y1 = b - 2 * R, y2 = b - 2 * R - s, y3 = b - 2 * R - s - R;
+  return [
+    `M${P(-(a - R), -b)}`, `L${P(a - R, -b)}`,
+    A(R, 1, a - R, -y1), `L${P(xc, -y1)}`, A(rs, 0, xc, -y2), `L${P(a - R, -y2)}`, A(R, 1, a, -y3),
+    `L${P(a, y3)}`,
+    A(R, 1, a - R, y2), `L${P(xc, y2)}`, A(rs, 0, xc, y1), `L${P(a - R, y1)}`, A(R, 1, a - R, b),
+    `L${P(-(a - R), b)}`,
+    A(R, 1, -(a - R), y1), `L${P(-xc, y1)}`, A(rs, 0, -xc, y2), `L${P(-(a - R), y2)}`, A(R, 1, -a, y3),
+    `L${P(-a, -y3)}`,
+    A(R, 1, -(a - R), -y2), `L${P(-xc, -y2)}`, A(rs, 0, -xc, -y1), `L${P(-(a - R), -y1)}`, A(R, 1, -(a - R), -b),
+    'Z',
+  ].join(' ');
+}
+
+function circlePath(x, y, d) {
+  const r = d / 2;
+  return `M${f(x - r)},${f(y)} A${f(r)},${f(r)} 0 1 0 ${f(x + r)},${f(y)} A${f(r)},${f(r)} 0 1 0 ${f(x - r)},${f(y)} Z`;
+}
+
+function screwPositions(d) {
+  const hx = d.screwX / 2, hy = d.screwY / 2;
+  return [[-hx, -hy], [hx, -hy], [-hx, hy], [hx, hy]];
+}
+
+// Keyhole depth (from the panel edge it hangs from): slot top, entry centre, entry bottom.
+const KEY = (() => {
+  const top = G.keyFromPanelTop, entry = top + G.keySlotW / 2 + G.keyTravel;
+  return { top, entry, bottom: entry + G.keyEntryD / 2 };
+})();
+// Enabled keyholes. Portrait hanging uses a short edge as the top, landscape a long edge;
+// 'top' is the top edge of the frame as drawn, 'left' is its left edge (seen from the front),
+// which becomes the top when the frame is rotated 90° clockwise.
+function keyholes(s) {
+  const portraitEdge = s.drawW <= s.drawH ? 'top' : 'left';
+  const other = { top: 'left', left: 'top' };
+  return [
+    ...(s.keyPortrait ? [{ kind: 'portrait', edge: portraitEdge }] : []),
+    ...(s.keyLandscape ? [{ kind: 'landscape', edge: other[portraitEdge] }] : []),
+  ];
+}
+// Panel dimension along the keyhole depth (span) and along the edge (across).
+const keyAxes = (d, edge) => edge === 'top' ? { span: d.panelH, across: d.panelW } : { span: d.panelW, across: d.panelH };
+// Standard hanging keyhole: round entry, narrower rounded slot towards the hanging edge.
+// Drawn in local (u along the edge, v depth from the edge) coordinates, then rotated into
+// place; both mappings are rotations, so the arc sweep flags stay valid.
+function keyholePath(s, d, edge, cx = 0, cy = 0) {
+  const rs = G.keySlotW / 2, re = G.keyEntryD / 2;
+  const P = edge === 'top'
+    ? (u, v) => `${f(cx + u)},${f(cy - d.panelH / 2 + v)}`
+    : (u, v) => `${f(cx - d.panelW / 2 + v)},${f(cy - u)}`;
+  const vSlot = KEY.top + rs, vJoin = KEY.entry - Math.sqrt(re * re - rs * rs);
+  return `M${P(-rs, vSlot)} A${f(rs)},${f(rs)} 0 0 1 ${P(rs, vSlot)} L${P(rs, vJoin)} A${f(re)},${f(re)} 0 1 1 ${P(-rs, vJoin)} Z`;
+}
+
+// Square LED opening with rounded corners, in the centre of the back plate.
+function ledPath(s, cx = 0, cy = 0) {
+  const h = s.ledSize / 2, r = Math.min(G.ledR, h), l = f(s.ledSize - 2 * r);
+  const a = (x, y) => `a${f(r)},${f(r)} 0 0 1 ${f(x)},${f(y)}`;
+  return `M${f(cx - h + r)},${f(cy - h)} h${l} ${a(r, r)} v${l} ${a(-r, r)} h${-l} ${a(-r, -r)} v${-l} ${a(r, -r)} Z`;
+}
+
+// Each part: { outline, holes[] } as path strings, centred on (cx, cy).
+function frontPlate(s, d, cx = 0, cy = 0) {
+  return { outline: plateOutline(d.plateW, d.plateH, cx, cy), holes: [] };
+}
+function backPlate(s, d, cx = 0, cy = 0) {
+  return {
+    outline: plateOutline(d.plateW, d.plateH, cx, cy),
+    holes: [
+      ...screwPositions(d).map(([x, y]) => circlePath(cx + x, cy + y, G.backHoleD)),
+      ...keyholes(s).map(k => keyholePath(s, d, k.edge, cx, cy)),
+      ledPath(s, cx, cy),
+    ],
+  };
+}
+function middlePanel(s, d, cx = 0, cy = 0) {
+  const w = d.panelW, h = d.panelH;
+  return {
+    outline: `M${f(cx - w / 2)},${f(cy - h / 2)} h${f(w)} v${f(h)} h${f(-w)} Z`,
+    holes: screwPositions(d).map(([x, y]) => circlePath(cx + x, cy + y, G.panelHoleD)),
+  };
+}
+
+// ---------- validation ----------
+function validate(s, d) {
+  const msgs = [];
+  const c = G.connector;
+  const connInnerX = d.plateW / 2 - c.fromEdge - c.w / 2;
+  const connInnerY = d.plateH / 2 - c.fromEdge - c.h / 2;
+  if (s.cover && s.drawW / 2 > connInnerX && s.drawH / 2 > connInnerY)
+    msgs.push(['err', 'The drawing corners hit the clip connectors. Increase "Drawing → plate side & cut start".']);
+  if (d.insetX < 0 || d.insetY < 0)
+    msgs.push(['err', `The ${s.panelSize} middle panel (${f(d.panelW)} × ${f(d.panelH)}) is larger than the drawing. Choose a smaller panel size or a larger drawing.`]);
+  if (d.screwX < 2 * G.spacerD || d.screwY < 2 * G.spacerD)
+    msgs.push(['err', 'The screws are too close together. Reduce "Panel edge → screws".']);
+  const ledHalf = s.ledSize / 2;
+  for (const k of keyholes(s)) {
+    const { span, across } = keyAxes(d, k.edge);
+    const name = `${k.kind} keyhole`;
+    if (KEY.bottom > span || G.keyEntryD > across)
+      msgs.push(['err', `The ${name} does not fit within the middle panel area. Choose a larger panel size.`]);
+    const ledGap = span / 2 - KEY.bottom - ledHalf;
+    if (ledGap <= 0)
+      msgs.push(['err', `The LED opening overlaps the ${name}. Reduce "LED opening".`]);
+    else if (ledGap < 10)
+      msgs.push(['warn', `Only ${f(ledGap)} mm of acrylic between the LED opening and the ${name} (10 mm or more recommended).`]);
+  }
+  if (ledHalf > d.panelW / 2 || ledHalf > d.panelH / 2)
+    msgs.push(['err', 'The LED opening is larger than the middle panel and would be visible from the front. Reduce "LED opening".']);
+  if (ledHalf > d.screwX / 2 - G.spacerD / 2 && ledHalf > d.screwY / 2 - G.spacerD / 2)
+    msgs.push(['err', 'The LED opening reaches the screws. Reduce "LED opening".']);
+  return msgs;
+}
+
+// ---------- rendering ----------
+const NS = 'http://www.w3.org/2000/svg';
+const LABEL_PX = 13;            // on-screen size of dimension labels, independent of zoom
+let PX = 1;                     // mm per screen pixel for the current render
+const zoom = { parts: { z: 1, cx: null, cy: null }, assembled: { z: 1, cx: null, cy: null }, '3d': { z: 1, cx: null, cy: null } };
+
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function partEl(part, attrs, parent) {
+  return el('path', { d: [part.outline, ...part.holes].join(' '), 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke', ...attrs }, parent);
+}
+// sizePx is in screen pixels so labels stay readable at every zoom level
+function text(parent, x, y, str, sizePx = LABEL_PX, attrs = {}) {
+  const t = el('text', {
+    x, y, 'font-size': sizePx * PX, fill: '#eee', 'text-anchor': 'middle', 'dominant-baseline': 'middle',
+    'font-family': 'system-ui, sans-serif', 'font-weight': 600,
+    stroke: '#33363b', 'stroke-width': 3.5 * PX, 'paint-order': 'stroke', 'stroke-linejoin': 'round', ...attrs,
+  }, parent);
+  t.textContent = str;
+  return t;
+}
+const DIM = '#ffa95e';
+function dimH(parent, x1, x2, y, label) {
+  const t = 4 * PX;
+  const g = el('g', { stroke: DIM, 'stroke-width': 1.2 * PX, fill: 'none' }, parent);
+  el('line', { x1, y1: y, x2, y2: y }, g);
+  el('line', { x1, y1: y - t, x2: x1, y2: y + t }, g);
+  el('line', { x1: x2, y1: y - t, x2, y2: y + t }, g);
+  text(parent, (x1 + x2) / 2, y - 9 * PX, label, LABEL_PX, { fill: DIM });
+}
+function dimV(parent, x, y1, y2, label) {
+  const t = 4 * PX;
+  const g = el('g', { stroke: DIM, 'stroke-width': 1.2 * PX, fill: 'none' }, parent);
+  el('line', { x1: x, y1, x2: x, y2 }, g);
+  el('line', { x1: x - t, y1, x2: x + t, y2: y1 }, g);
+  el('line', { x1: x - t, y1: y2, x2: x + t, y2 }, g);
+  const lx = x - 9 * PX, ly = (y1 + y2) / 2;
+  text(parent, lx, ly, label, LABEL_PX, { fill: DIM, transform: `rotate(-90 ${lx} ${ly})` });
+}
+
+function drawDrawing(s, g, cx, cy) {
+  el('rect', { x: cx - s.drawW / 2, y: cy - s.drawH / 2, width: s.drawW, height: s.drawH, fill: '#f6f1e7', stroke: '#b9ad94', 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, g);
+  text(g, cx, cy, `drawing ${f(s.drawW)} × ${f(s.drawH)}`, LABEL_PX, { fill: '#6d6352', stroke: '#f6f1e7' });
+}
+function drawScrews(d, g, cx, cy) {
+  for (const [x, y] of screwPositions(d)) {
+    el('circle', { cx: cx + x, cy: cy + y, r: G.spacerD / 2, fill: '#b8bcc2', stroke: '#6d7177', 'stroke-width': 0.4 }, g);
+    el('line', { x1: cx + x - 2, y1: cy + y, x2: cx + x + 2, y2: cy + y, stroke: '#6d7177', 'stroke-width': 0.5 }, g);
+  }
+}
+function drawConnectors(s, d, g, cx, cy) {
+  if (!s.cover) return;
+  const c = G.connector;
+  const x = d.plateW / 2 - c.fromEdge, y = d.plateH / 2 - c.fromEdge;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
+    el('rect', { x: cx + sx * x - c.w / 2, y: cy + sy * y - c.h / 2, width: c.w, height: c.h, rx: 1, fill: '#cfd8dc', stroke: '#78909c', 'stroke-width': 0.4 }, g);
+}
+
+function screwSpacingDims(d, g, mc, cy) {
+  const sp = screwPositions(d);
+  dimH(g, mc + sp[2][0], mc + sp[3][0], cy + sp[2][1] - 16 * PX, `screws ${f(d.screwX)}`);
+  dimV(g, mc + sp[0][0] + 22 * PX, cy + sp[0][1], cy + sp[2][1], `screws ${f(d.screwY)}`);
+}
+// Edge → screw centre: horizontal at the top-left screw, vertical at the bottom-right one
+// so the labels don't collide.
+function edgeToScrewDims(d, g, mc, cy, w, h, labelH, labelV = labelH) {
+  const sp = screwPositions(d);
+  dimH(g, mc - w / 2, mc + sp[0][0], cy + sp[0][1], labelH);
+  dimV(g, mc + sp[3][0], cy + sp[3][1], cy + h / 2, labelV);
+}
+function sizeDims(g, mc, cy, w, h, sideX, name) {
+  dimH(g, mc - w / 2, mc + w / 2, cy - h / 2 - 14 * PX, `${name} ${f(w)}`);
+  dimV(g, sideX, cy - h / 2, cy + h / 2, `${name} ${f(h)}`);
+}
+// Drawing → panel edge margin, shown at the top-right corner.
+function panelInsetDims(s, d, g, mc, cy) {
+  const x = mc + d.panelW / 2, y = cy - d.panelH / 2;
+  if (d.insetX > 0) dimH(g, x, mc + s.drawW / 2, cy - d.panelH / 4, `${f(d.insetX)}`);
+  if (d.insetY > 0) dimV(g, mc + d.panelW / 4, cy - s.drawH / 2, y, `${f(d.insetY)}`);
+}
+function drawPanelOutline(d, g, cx, cy) {
+  el('rect', { x: cx - d.panelW / 2, y: cy - d.panelH / 2, width: d.panelW, height: d.panelH, fill: 'none', stroke: '#5f9fbd', 'stroke-width': 1.2, 'stroke-dasharray': '6 4', 'vector-effect': 'non-scaling-stroke' }, g);
+}
+
+// While not panned (cx === null) the view stays centred on the content, even when sizes change.
+function viewBoxFor(base, zs) {
+  zs.base = base;
+  const cx = zs.cx ?? base.x + base.w / 2, cy = zs.cy ?? base.y + base.h / 2;
+  const w = base.w / zs.z, h = base.h / zs.z;
+  return { x: cx - w / 2, y: cy - h / 2, w, h };
+}
+function pinCentre(zs) {
+  if (zs.cx === null) { zs.cx = zs.base.x + zs.base.w / 2; zs.cy = zs.base.y + zs.base.h / 2; }
+}
+
+function render() {
+  const s = state, d = derive(s);
+  const stage = $('stage');
+  stage.querySelector('#scene3d')?.remove();
+  stage.querySelector(':scope > svg')?.remove();
+  const is3d = s.view === '3d';
+  $('ctrl3d').hidden = !is3d;
+  $('hint').textContent = is3d
+    ? 'Drag to rotate · scroll to zoom · double-click to reset'
+    : 'Scroll to zoom · drag to pan · double-click to fit';
+  const zs = zoom[s.view];
+  if (is3d) {
+    render3d(s, d);
+    $('zoomLevel').textContent = `${Math.round(zs.z * 100)}%`;
+    updateSummary(s, d);
+    return;
+  }
+  const svg = el('svg', {}, null);
+  stage.prepend(svg);
+  const cw = stage.clientWidth || 800, ch = stage.clientHeight || 600;
+  const gap = 40;
+
+  if (s.view === 'parts') {
+    const cols = [
+      ...(s.cover ? [{ title: 'Front plate (clear)', w: d.plateW, h: d.plateH }] : []),
+      { title: 'Drawing', w: s.drawW, h: s.drawH },
+      { title: 'Middle panel', w: d.panelW, h: d.panelH },
+      { title: 'Back plate', w: d.plateW, h: d.plateH },
+    ];
+    let x = 0;
+    const centres = cols.map(c => { const cx = x + c.w / 2; x += c.w + gap; return cx; });
+    const totalW = x - gap, totalH = d.plateH;
+    const vb = viewBoxFor({ x: -gap, y: -totalH / 2 - gap, w: totalW + 2 * gap, h: totalH + 2 * gap }, zs);
+    PX = Math.max(vb.w / cw, vb.h / ch);
+    svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const g = el('g', {}, svg);
+
+    const [dc, mc, bc] = centres.slice(-3);
+    if (s.cover) {
+      partEl(frontPlate(s, d, centres[0], 0), { fill: 'rgba(190,220,235,.35)', stroke: '#9cc7dc', 'stroke-width': 1.2 }, g);
+      drawConnectors(s, d, g, centres[0], 0);
+    }
+
+    // drawing (paper): screw positions marked, panel outline dashed behind it
+    drawDrawing(s, g, dc, 0);
+    drawPanelOutline(d, g, dc, 0);
+    for (const [hx, hy] of screwPositions(d))
+      el('circle', { cx: dc + hx, cy: hy, r: G.spacerD / 2, fill: 'none', stroke: '#8a7f6a', 'stroke-width': 1, 'stroke-dasharray': '2 2', 'vector-effect': 'non-scaling-stroke' }, g);
+    sizeDims(g, dc, 0, s.drawW, s.drawH, dc + s.drawW / 2 + 14 * PX, 'drawing');
+    edgeToScrewDims(d, g, dc, 0, s.drawW, s.drawH, `${f(d.insetX + s.screwInset)}`, `${f(d.insetY + s.screwInset)}`);
+    panelInsetDims(s, d, g, dc, 0);
+
+    partEl(middlePanel(s, d, mc, 0), { fill: 'rgba(190,220,235,.25)', stroke: '#9cc7dc', 'stroke-width': 1.2 }, g);
+    text(g, mc, 0, `panel ${f(d.panelW)} × ${f(d.panelH)}`, LABEL_PX, { fill: '#cfe8f3' });
+    sizeDims(g, mc, 0, d.panelW, d.panelH, mc + d.panelW / 2 + 14 * PX, 'panel');
+    screwSpacingDims(d, g, mc, 0);
+    edgeToScrewDims(d, g, mc, 0, d.panelW, d.panelH, `${f(s.screwInset)}`);
+
+    partEl(backPlate(s, d, bc, 0), { fill: '#c9773a', stroke: '#7a4220', 'stroke-width': 1.2 }, g);
+    drawConnectors(s, d, g, bc, 0);
+    dimH(g, bc - s.ledSize / 2, bc + s.ledSize / 2, s.ledSize / 2 + 16 * PX, `LED ${f(s.ledSize)}`);
+
+    for (const c of s.cover ? [centres[0], bc] : [bc]) {
+      dimH(g, c - d.plateW / 2, c + d.plateW / 2, d.plateH / 2 + 16 * PX, `${f(d.plateW)}`);
+      dimV(g, c - d.plateW / 2 - 8 * PX, -d.plateH / 2, d.plateH / 2, `${f(d.plateH)}`);
+    }
+    for (let i = 0; i < cols.length; i++) text(g, centres[i], -totalH / 2 - 22 * PX, cols[i].title, 15);
+  } else {
+    const vb = viewBoxFor({ x: -d.plateW / 2 - gap, y: -d.plateH / 2 - gap, w: d.plateW + 2 * gap, h: d.plateH + 2 * gap }, zs);
+    PX = Math.max(vb.w / cw, vb.h / ch);
+    svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+    const g = el('g', {}, svg);
+    partEl(backPlate(s, d), { fill: '#c9773a', stroke: '#7a4220', 'stroke-width': 1.2 }, g);
+    partEl(middlePanel(s, d), { fill: 'rgba(225,240,248,.55)', stroke: '#9cc7dc', 'stroke-width': 1 }, g);
+    drawDrawing(s, g, 0, 0);
+    drawPanelOutline(d, g, 0, 0);
+    // LED opening, hidden behind the drawing
+    el('path', { d: ledPath(s), fill: 'none', stroke: '#c9773a', 'stroke-width': 1.2, 'stroke-dasharray': '6 4', 'vector-effect': 'non-scaling-stroke' }, g);
+    drawScrews(d, g, 0, 0);
+    drawConnectors(s, d, g, 0, 0);
+    if (s.cover) partEl(frontPlate(s, d), { fill: 'rgba(200,230,245,.18)', stroke: '#cfe8f3', 'stroke-width': 1.2 }, g);
+
+    sizeDims(g, 0, 0, s.drawW, s.drawH, s.drawW / 2 + 14 * PX, 'drawing');
+    screwSpacingDims(d, g, 0, 0);
+    edgeToScrewDims(d, g, 0, 0, d.panelW, d.panelH, `${f(s.screwInset)}`);
+    panelInsetDims(s, d, g, 0, 0);
+    dimH(g, -d.plateW / 2, d.plateW / 2, d.plateH / 2 + 16 * PX, `plate ${f(d.plateW)}`);
+    dimV(g, -d.plateW / 2 - 8 * PX, -d.plateH / 2, d.plateH / 2, `plate ${f(d.plateH)}`);
+    // "Drawing → plate side & cut start" margin
+    dimH(g, -d.plateW / 2, -s.drawW / 2, s.drawH / 4, `${f(s.marginCut)}`);
+    const slotY = s.drawH / 2 + s.marginCut, xl = -d.plateW / 2;
+    const guide = { stroke: DIM, 'stroke-width': 1 * PX, 'stroke-dasharray': `${4 * PX} ${3 * PX}` };
+    el('line', { x1: -s.drawW / 2, y1: s.drawH / 2, x2: xl, y2: s.drawH / 2, ...guide }, g);
+    el('line', { x1: xl, y1: slotY, x2: xl + G.slotDepth, y2: slotY, ...guide }, g);
+    dimV(g, xl + 6 + 14 * PX, s.drawH / 2, slotY, `${f(s.marginCut)}`);
+    text(g, 0, -d.plateH / 2 - 22 * PX, 'Assembled — front view', 15);
+  }
+
+  $('zoomLevel').textContent = `${Math.round(zs.z * 100)}%`;
+  updateSummary(s, d);
+}
+
+// ---------- CSS 3D preview ----------
+// Each part is a stack of flat layers placed with CSS 3D transforms. Depth values (mm) come
+// from the Blender model: back plate 9.5–12.5 behind the panel, front plate 9.5–12.5 in front,
+// 8 mm spacers, 3 mm acrylic, connectors 31 mm deep.
+const CAMS = { front: { rx: 0, ry: 0 }, iso: { rx: -20, ry: 30 }, side: { rx: -10, ry: 80 }, back: { rx: -15, ry: 200 } };
+const view3d = { ...CAMS.iso, explode: 1 };
+let world3d = null;
+const worldTransform = () => `rotateX(${view3d.rx}deg) rotateY(${view3d.ry}deg)`;
+
+function render3d(s, d) {
+  const stage = $('stage');
+  const cw = stage.clientWidth || 800, ch = stage.clientHeight || 600;
+  const k = Math.min(cw / d.plateW, ch / d.plateH) * 0.6 * zoom['3d'].z;   // px per mm
+  const E = view3d.explode;
+  const px = mm => `${f(mm * k)}px`;
+
+  const scene = document.createElement('div');
+  scene.id = 'scene3d';
+  scene.style.perspective = `${Math.max(cw, ch) * 2.2}px`;
+  stage.prepend(scene);
+  const world = world3d = document.createElement('div');
+  world.className = 'world';
+  world.style.transform = worldTransform();
+  scene.appendChild(world);
+
+  const layer = (w, h, tf, style = {}) => {
+    const e = document.createElement('div');
+    e.className = 'l3';
+    Object.assign(e.style, { left: px(-w / 2), top: px(-h / 2), width: px(w), height: px(h), transform: tf, ...style });
+    world.appendChild(e);
+    return e;
+  };
+  const slices = (z0, z1, max = 16) => {
+    const n = Math.max(2, Math.min(max, Math.ceil((z1 - z0) * k / 2)));
+    return Array.from({ length: n + 1 }, (_, i) => z0 + (z1 - z0) * i / n);
+  };
+  // A flat part with thickness: back face, edge slices, front face.
+  const sheet = (part, w, h, z0, z1, { face, edge, back }) => {
+    const zs = slices(z0, z1);
+    zs.forEach((z, i) => {
+      const L = layer(w, h, `translateZ(${px(z)})`);
+      const svg = el('svg', { viewBox: `${-w / 2} ${-h / 2} ${w} ${h}`, width: '100%', height: '100%' }, L);
+      partEl(part, i === zs.length - 1 ? face : i === 0 ? (back || face) : edge, svg);
+    });
+  };
+  // Cylinder along the depth axis, built from stacked discs.
+  const cyl = (x, y, z0, z1, dia, color, cap) => {
+    const zs = slices(z0, z1, 24);
+    zs.forEach((z, i) => layer(dia, dia, `translate3d(${px(x)},${px(y)},${px(z)})`, {
+      background: i === zs.length - 1 ? cap : color, borderRadius: '50%',
+    }));
+  };
+  const box = (x, y, z, w, h, dp, colors) => {
+    const t = `translate3d(${px(x)},${px(y)},${px(z)})`;
+    const faces = [
+      [w, h, `translateZ(${px(dp / 2)})`, colors[0]],
+      [w, h, `rotateY(180deg) translateZ(${px(dp / 2)})`, colors[2]],
+      [dp, h, `rotateY(90deg) translateZ(${px(w / 2)})`, colors[1]],
+      [dp, h, `rotateY(-90deg) translateZ(${px(w / 2)})`, colors[1]],
+      [w, dp, `rotateX(90deg) translateZ(${px(h / 2)})`, colors[0]],
+      [w, dp, `rotateX(-90deg) translateZ(${px(h / 2)})`, colors[2]],
+    ];
+    for (const [fw, fh, tf, c] of faces)
+      layer(fw, fh, `${t} ${tf}`, { background: c, outline: '1px solid #78909c', outlineOffset: '-1px' });
+  };
+
+  const zBack = -11 * E, zFront = 11 * E;
+  const sp = screwPositions(d);
+  const clear = {
+    face: { fill: 'rgba(200,230,245,.22)', stroke: '#cfe8f3', 'stroke-width': 1 },
+    edge: { fill: 'none', stroke: 'rgba(160,205,225,.55)', 'stroke-width': 1 },
+  };
+
+  // back plate + back screw heads
+  sheet(backPlate(s, d), d.plateW, d.plateH, zBack - 1.5, zBack + 1.5, {
+    face: { fill: '#c9773a', stroke: '#7a4220', 'stroke-width': 1 },
+    edge: { fill: '#9a5427', stroke: 'none' },
+    back: { fill: '#b06530', stroke: '#7a4220', 'stroke-width': 1 },
+  });
+  for (const [x, y] of sp) cyl(x, y, zBack - 4.5, zBack - 1.5, 5.5, '#8d939a', '#c3c8ce');
+
+  // spacers between the back plate and the middle panel
+  const spacerLen = 8, spacerMid = -5.5 * E;
+  for (const [x, y] of sp) cyl(x, y, spacerMid - spacerLen / 2, spacerMid + spacerLen / 2, G.spacerD, 'rgba(190,220,235,.6)', 'rgba(220,240,250,.8)');
+
+  // middle panel, drawing and front screw heads
+  sheet(middlePanel(s, d), d.panelW, d.panelH, -1.5, 1.5, clear);
+  const paper = layer(s.drawW, s.drawH, `translateZ(${px(1.65)})`, {
+    background: 'linear-gradient(160deg,#fbf8f1,#efe7d6)', boxShadow: 'inset 0 0 0 1px #b9ad94',
+    display: 'flex', alignItems: 'center', justifyContent: 'center',
+    color: '#8a7f6a', font: `600 ${Math.max(11, 8 * k)}px system-ui, sans-serif`,
+  });
+  paper.textContent = `drawing ${f(s.drawW)} × ${f(s.drawH)}`;
+  for (const [x, y] of sp) cyl(x, y, 1.7, 2.6, 5.9, '#8d939a', '#c3c8ce');
+
+  // front plate and the clip connectors through both plates
+  if (!s.cover) return;
+  sheet(frontPlate(s, d), d.plateW, d.plateH, zFront - 1.5, zFront + 1.5, clear);
+
+  const c = G.connector;
+  const cx = d.plateW / 2 - c.fromEdge, cy = d.plateH / 2 - c.fromEdge;
+  for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
+    box(sx * cx, sy * cy, 0, c.w, c.h, 31 + 22 * (E - 1), ['#dfe7ea', '#b9c6cc', '#a3b1b8']);
+}
+
+// ---------- zoom & pan ----------
+function svgPoint(evt) {
+  const svg = $('stage').querySelector('svg');
+  const pt = svg.createSVGPoint();
+  pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function setZoom(newZ, anchor) {
+  const zs = zoom[state.view];
+  newZ = Math.min(Math.max(newZ, 0.5), 20);
+  if (anchor) {
+    pinCentre(zs);
+    // keep the point under the cursor fixed while zooming
+    const k = zs.z / newZ;
+    zs.cx = anchor.x + (zs.cx - anchor.x) * k;
+    zs.cy = anchor.y + (zs.cy - anchor.y) * k;
+  }
+  zs.z = newZ;
+  render();
+}
+function resetZoom() {
+  Object.assign(zoom[state.view], { z: 1, cx: null, cy: null });
+  if (state.view === '3d') Object.assign(view3d, CAMS.iso);
+  render();
+}
+
+function updateSummary(s, d) {
+  $('summary').innerHTML = [
+    `Drawing: <b>${f(s.drawW)} × ${f(s.drawH)}</b> mm`,
+    `Middle panel: <b>${s.panelSize} ${f(d.panelW)} × ${f(d.panelH)}</b> mm (drawing overhangs ${f(d.insetX)} / ${f(d.insetY)} mm)`,
+    `${s.cover ? 'Front / back plates' : 'Back plate'}: <b>${f(d.plateW)} × ${f(d.plateH)}</b> mm`,
+    `Screw spacing (c-c): <b>${f(d.screwX)} × ${f(d.screwY)}</b> mm`,
+    `Screw centres: <b>(±${f(d.screwX / 2)}, ±${f(d.screwY / 2)})</b>`,
+    `Drawing → side slot cut: <b>${f(s.marginCut)}</b> mm`,
+    `LED opening: <b>${f(s.ledSize)} × ${f(s.ledSize)}</b> mm`,
+    `Hanging keyholes: <b>${keyholes(s).map(k => `${k.kind} (${k.edge === 'top' ? 'top' : 'side'} edge)`).join(', ') || 'none'}</b>`,
+  ].join('<br>');
+  $('messages').innerHTML = validate(s, d).map(([cls, m]) => `<div class="${cls}">${m}</div>`).join('');
+}
+
+// ---------- export ----------
+// One file with every part side by side, at real size (1 unit = 1 mm). Plain shapes with
+// absolute coordinates and no CSS or transforms, so any laser / vector software reads it.
+function buildSvg(s, d) {
+  const gap = 10, pad = 5;
+  const circle = (x, y, dia) => `<circle cx="${f(x)}" cy="${f(y)}" r="${f(dia / 2)}"/>`;
+  const path = p => `<path d="${p}"/>`;
+  const screws = (cx, cy, dia) => screwPositions(d).map(([x, y]) => circle(cx + x, cy + y, dia));
+  const parts = [
+    ...(s.cover ? [{ id: 'front', w: d.plateW, h: d.plateH, shapes: (cx, cy) => [path(plateOutline(d.plateW, d.plateH, cx, cy))] }] : []),
+    { id: 'middle', w: d.panelW, h: d.panelH, shapes: (cx, cy) => [
+      `<rect x="${f(cx - d.panelW / 2)}" y="${f(cy - d.panelH / 2)}" width="${f(d.panelW)}" height="${f(d.panelH)}"/>`,
+      ...screws(cx, cy, G.panelHoleD),
+    ] },
+    { id: 'back', w: d.plateW, h: d.plateH, shapes: (cx, cy) => [
+      path(plateOutline(d.plateW, d.plateH, cx, cy)),
+      ...screws(cx, cy, G.backHoleD),
+      ...keyholes(s).map(k => path(keyholePath(s, d, k.edge, cx, cy))),
+      path(ledPath(s, cx, cy)),
+    ] },
+  ];
+  const H = Math.max(...parts.map(p => p.h)) + 2 * pad;
+  const cut = [], labels = [];
+  let x = pad;
+  for (const p of parts) {
+    const cx = x + p.w / 2, cy = H / 2;
+    cut.push(`    <g id="${p.id}">`, ...p.shapes(cx, cy).map(e => `      ${e}`), '    </g>');
+    labels.push(`    <text x="${f(cx)}" y="${f(cy + p.h / 2 - Math.min(25, p.h / 4))}">${p.id.toUpperCase()} ${f(p.w)}x${f(p.h)}</text>`);
+    x += p.w + gap;
+  }
+  const W = x - gap + pad;
+  return [
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${f(W)}mm" height="${f(H)}mm" viewBox="0 0 ${f(W)} ${f(H)}">`,
+    '  <g id="cut" fill="none" stroke="#ff0000" stroke-width="0.1">', ...cut, '  </g>',
+    ...($('incLabels').checked
+      ? ['  <g id="engrave" fill="#0000ff" font-family="sans-serif" font-size="5" text-anchor="middle">', ...labels, '  </g>'] : []),
+    '</svg>', '',
+  ].join('\n');
+}
+// Name of the selected size for file names, e.g. "Muse F2 — 189 × 268" → "Muse-F2".
+function sizeName() {
+  const o = $('preset').selectedOptions[0];
+  return o.dataset.name ?? o.text.split(' — ')[0].trim().replace(/\s+/g, '-');
+}
+function downloadSvg() {
+  const s = state;
+  const blob = new Blob([buildSvg(s, derive(s))], { type: 'image/svg+xml' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `msup-frame_${sizeName()}_${f(s.drawW)}x${f(s.drawH)}mm_cut${s.marginCut}_screw${s.screwInset}_panel${s.panelSize}_led${s.ledSize}${s.cover ? '' : '_nocover'}${keyholes(s).map(k => '_key-' + k.kind).join('')}.svg`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ---------- UI wiring ----------
+function syncInputs() {
+  $('panelSize').value = state.panelSize;
+  const pd = derive(state);
+  $('panelSizeOut').textContent = `${f(pd.panelW)} × ${f(pd.panelH)} mm`;
+  for (const k of ['marginCut', 'screwInset', 'ledSize']) {
+    $(k).value = state[k];
+    $(k + 'Out').textContent = `${f(state[k])} mm`;
+  }
+  for (const k of ['cover', 'keyPortrait', 'keyLandscape']) $(k).checked = state[k];
+  $('drawW').value = state.drawW;
+  $('drawH').value = state.drawH;
+}
+function update() {
+  syncInputs();
+  render();
+}
+function setDrawing(w, h) { state.drawW = w; state.drawH = h; }
+
+$('preset').addEventListener('change', e => {
+  if (e.target.value === 'custom') return;
+  let [w, h] = e.target.value.split('x').map(Number);
+  if ($('landscape').checked) [w, h] = [h, w];
+  setDrawing(w, h); update();
+});
+$('landscape').addEventListener('change', () => { setDrawing(state.drawH, state.drawW); update(); });
+for (const id of ['drawW', 'drawH']) $(id).addEventListener('input', e => {
+  const v = parseFloat(e.target.value);
+  if (!(v >= 50)) return;
+  $('preset').value = 'custom';
+  setDrawing(id === 'drawW' ? v : state.drawW, id === 'drawH' ? v : state.drawH);
+  update();
+});
+$('panelSize').addEventListener('change', e => { state.panelSize = e.target.value; update(); });
+for (const id of ['marginCut', 'screwInset', 'ledSize'])
+  $(id).addEventListener('input', e => { state[id] = +e.target.value; update(); });
+for (const id of ['cover', 'keyPortrait', 'keyLandscape'])
+  $(id).addEventListener('change', e => { state[id] = e.target.checked; update(); });
+
+// ---------- save / import configuration ----------
+const CONFIG_VERSION = 1;
+const NUM_KEYS = ['drawW', 'drawH', 'marginCut', 'screwInset', 'ledSize'];
+const BOOL_KEYS = ['cover', 'keyPortrait', 'keyLandscape'];
+function saveConfig() {
+  const cfg = { app: 'msup-frame-configurator', version: CONFIG_VERSION, savedAt: new Date().toISOString(),
+    preset: $('preset').value, landscape: $('landscape').checked, labels: $('incLabels').checked };
+  for (const k of [...NUM_KEYS, ...BOOL_KEYS, 'panelSize']) cfg[k] = state[k];
+  const blob = new Blob([JSON.stringify(cfg, null, 2) + '\n'], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `msup-frame-config_${sizeName()}_${f(state.drawW)}x${f(state.drawH)}mm.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+// Applies a saved configuration; unknown or invalid fields keep their current value and
+// numbers are clamped to the slider / input ranges.
+function applyConfig(cfg) {
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) throw new Error('not a configuration object');
+  let applied = 0;
+  for (const k of NUM_KEYS) {
+    const v = Number(cfg[k]);
+    if (cfg[k] == null || !Number.isFinite(v)) continue;
+    const inp = $(k);
+    state[k] = Math.min(Math.max(v, +inp.min), +inp.max);
+    applied++;
+  }
+  for (const k of BOOL_KEYS) if (typeof cfg[k] === 'boolean') { state[k] = cfg[k]; applied++; }
+  if (cfg.panelSize in PANEL_SIZES) { state.panelSize = cfg.panelSize; applied++; }
+  else if (cfg.marginPanel != null) {
+    // older configs had a free panel inset: use the largest standard size that fits the drawing
+    const fits = Object.keys(PANEL_SIZES).find(k => {
+      const d = derive({ ...state, panelSize: k });
+      return d.insetX >= 0 && d.insetY >= 0;
+    });
+    state.panelSize = fits ?? 'A6';
+  }
+  if (cfg.screwInset == null && cfg.marginScrew != null && Number.isFinite(Number(cfg.marginScrew))) {
+    // older configs measured the screws from the drawing edge: convert to the panel edge
+    const d = derive(state), inp = $('screwInset');
+    state.screwInset = Math.min(Math.max(Number(cfg.marginScrew) - Math.max(d.insetX, d.insetY, 0), +inp.min), +inp.max);
+    applied++;
+  }
+  if (!applied) throw new Error('no known settings found');
+  if (typeof cfg.landscape === 'boolean') $('landscape').checked = cfg.landscape;
+  if (typeof cfg.labels === 'boolean') $('incLabels').checked = cfg.labels;
+  // keep the named preset only if it still matches the saved size
+  const opt = [...$('preset').options].find(o => o.value === cfg.preset && o.value !== 'custom');
+  let match = false;
+  if (opt) {
+    let [w, h] = opt.value.split('x').map(Number);
+    if ($('landscape').checked) [w, h] = [h, w];
+    match = w === state.drawW && h === state.drawH;
+  }
+  $('preset').value = match ? opt.value : 'custom';
+  update();
+}
+$('saveConfig').addEventListener('click', saveConfig);
+$('loadConfig').addEventListener('click', () => $('configFile').click());
+$('configFile').addEventListener('change', async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  try {
+    applyConfig(JSON.parse(await file.text()));
+  } catch (err) {
+    alert(`Could not import "${file.name}": ${err.message}`);
+  }
+});
+$('exportSvg').addEventListener('click', downloadSvg);
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('active', x === b));
+  state.view = b.dataset.view; render();
+}));
+
+const stageEl = $('stage');
+$('zoomIn').addEventListener('click', () => setZoom(zoom[state.view].z * 1.25));
+$('zoomOut').addEventListener('click', () => setZoom(zoom[state.view].z / 1.25));
+$('zoomFit').addEventListener('click', resetZoom);
+stageEl.addEventListener('dblclick', e => { if (!e.target.closest('.zoombar, .ctrl3d')) resetZoom(); });
+stageEl.addEventListener('wheel', e => {
+  if (e.target.closest('.ctrl3d')) return;
+  e.preventDefault();
+  setZoom(zoom[state.view].z * Math.exp(-e.deltaY * 0.0015), state.view === '3d' ? null : svgPoint(e));
+}, { passive: false });
+let pan = null;
+stageEl.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || e.target.closest('.zoombar, .ctrl3d')) return;
+  pan = { x: e.clientX, y: e.clientY };
+  stageEl.setPointerCapture(e.pointerId);
+  stageEl.classList.add('panning');
+});
+stageEl.addEventListener('pointermove', e => {
+  if (!pan) return;
+  if (state.view === '3d') {
+    view3d.ry += (e.clientX - pan.x) * 0.4;
+    view3d.rx = Math.min(89, Math.max(-89, view3d.rx - (e.clientY - pan.y) * 0.4));
+    pan = { x: e.clientX, y: e.clientY };
+    world3d.style.transform = worldTransform();
+    return;
+  }
+  const zs = zoom[state.view];
+  pinCentre(zs);
+  zs.cx -= (e.clientX - pan.x) * PX;
+  zs.cy -= (e.clientY - pan.y) * PX;
+  pan = { x: e.clientX, y: e.clientY };
+  render();
+});
+const endPan = () => { pan = null; stageEl.classList.remove('panning'); };
+stageEl.addEventListener('pointerup', endPan);
+stageEl.addEventListener('pointercancel', endPan);
+new ResizeObserver(() => render()).observe(stageEl);
+$('explode').addEventListener('input', e => { view3d.explode = +e.target.value; render(); });
+document.querySelectorAll('[data-cam]').forEach(b => b.addEventListener('click', () => {
+  Object.assign(view3d, CAMS[b.dataset.cam]);
+  world3d.style.transform = worldTransform();
+}));
+
+update();
+</script>
+</body>
+</html>
