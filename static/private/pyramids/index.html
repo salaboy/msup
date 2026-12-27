@@ -87,11 +87,42 @@ let shapes = [], psel = -1;
 const noShapes = () => Array.from({ length:MAX_COPIES }, () => ({}));
 const shapeOf = i => Object.fromEntries(SHAPE_KEYS.map(k => [k, k in shapes[i] ? shapes[i][k] : S[k]]));
 const hasColors = i => !!shapes[i].colors && Object.keys(shapes[i].colors).length > 0;
-const isOwn = i => SHAPE_KEYS.some(k => k in shapes[i]) || hasColors(i);
+const isOwn = i => SHAPE_KEYS.some(k => k in shapes[i]) || hasColors(i) || hasMoves(i);
 // Colours are keyed by side number, and 'b' for the base, so they survive
 // the plane list growing or shrinking when sides change.
 const colKey = fi => isBase(fi) ? 'b' : String(fi);
 const colorOf = (ci, fi) => (ci >= 0 && shapes[ci].colors && shapes[ci].colors[colKey(fi)]) || faces[fi].color;
+// Plane moves work the same way: faces[fi] holds the shared move and
+// shapes[ci].moves[faceKey] only the values pyramid ci changes.
+const MOVE_KEYS = ['push','lift','slide','tilt','spin','scale'];
+const hasMoves = i => !!shapes[i].moves && Object.keys(shapes[i].moves).length > 0;
+function moveOf(ci, fi) {
+  const m = ci >= 0 && shapes[ci].moves && shapes[ci].moves[colKey(fi)];
+  return m ? { ...faces[fi], ...m } : faces[fi];
+}
+// Set plane moves for whatever the selector points at: one pyramid, or all
+// of them (which also drops that plane's per-pyramid values for those keys).
+function setMove(fi, vals, ci = psel) {
+  const key = colKey(fi);
+  if (ci < 0) {
+    Object.assign(faces[fi], vals);
+    shapes.forEach(o => {
+      const m = o.moves && o.moves[key];
+      if (!m) return;
+      for (const k in vals) delete m[k];
+      if (!Object.keys(m).length) delete o.moves[key];
+      if (!Object.keys(o.moves).length) delete o.moves;
+    });
+  } else {
+    // Only keep values that differ from the shared plane.
+    const moves = shapes[ci].moves ||= {};
+    const m = moves[key] ||= {};
+    for (const k in vals) { if (vals[k] === faces[fi][k]) delete m[k]; else m[k] = vals[k]; }
+    if (!Object.keys(m).length) delete moves[key];
+    if (!Object.keys(moves).length) delete shapes[ci].moves;
+  }
+}
+const MOVE0 = () => Object.fromEntries(MOVE_KEYS.map(k => [k, FACE0[k]]));
 // The plane list covers the pyramid with the most sides; smaller ones use
 // the first sides of it, and every pyramid uses the base (always last).
 function maxSides() {
@@ -155,6 +186,17 @@ function fromSaved(raw) {
       for (const k in o.colors) if ((k === 'b' || /^[0-7]$/.test(k)) && HEX.test(o.colors[k])) c[k] = o.colors[k];
       if (Object.keys(c).length) shapes[i].colors = c;
     }
+    if (o.moves && typeof o.moves === 'object') {
+      const mv = {};
+      for (const k in o.moves) {
+        const src = o.moves[k];
+        if (!(k === 'b' || /^[0-7]$/.test(k)) || !src || typeof src !== 'object') continue;
+        const m = {};
+        for (const mk of MOVE_KEYS) if (Number.isFinite(src[mk])) m[mk] = src[mk];
+        if (Object.keys(m).length) mv[k] = m;
+      }
+      if (Object.keys(mv).length) shapes[i].moves = mv;
+    }
   });
   for (const k of ['rx','ry','rz']) next[k] = Math.min(180, Math.max(-180, next[k]));
   faces = makeFaces(maxSides(), old);
@@ -204,7 +246,7 @@ $('controls').innerHTML = `
     <button id="pyrVary">Vary each pyramid</button>
   </div>
   <div class="btns">
-    <button id="pyrSync" title="Give every pyramid the same sides, height, explode, rotation and colours">Sync all pyramids</button>
+    <button id="pyrSync" title="Give every pyramid the same sides, height, explode, rotation, colours and plane moves">Sync all pyramids</button>
   </div>
   <p class="note" id="pyrNote"></p>
 </section>
@@ -238,7 +280,8 @@ $('controls').innerHTML = `
   </div>
   <p class="note">Every plane is its own shape: <b>hinge</b> swings a side
     around its base edge like a petal, <b>push</b> moves it straight out of the
-    pyramid. Click a face on the canvas to pick it.</p>
+    pyramid. Click a face on the canvas to pick it. With a pyramid picked in
+    the Pyramid section these move only that pyramid's planes; on <b>All</b> they move every pyramid.</p>
 </section>
 
 <section>
@@ -359,16 +402,16 @@ function buildPyrUI() {
   const own = isOwn;
   $('pyrTabs').innerHTML = `<button data-pyr="-1" aria-pressed="${psel < 0}">All</button>` +
     Array.from({ length:S.count }, (_, i) =>
-      `<button data-pyr="${i}" aria-pressed="${psel === i}" title="${own(i) ? 'Has its own shape, rotation or colours' : 'Follows All'}">${i + 1}${own(i) ? '*' : ''}</button>`).join('');
+      `<button data-pyr="${i}" aria-pressed="${psel === i}" title="${own(i) ? 'Has its own shape, rotation, colours or plane moves' : 'Follows All'}">${i + 1}${own(i) ? '*' : ''}</button>`).join('');
   $('pyrMatch').disabled = psel < 0 || !own(psel);
   $('pyrSync').textContent = psel < 0 ? 'Sync all pyramids' : `Sync all to pyramid ${psel + 1}`;
   $('pyrSync').disabled = !shapes.slice(0, S.count).some((_, i) => own(i));
   $('colFor').textContent = psel < 0 ? '' : '— pyramid ' + (psel + 1);
   $('pyrNote').innerHTML = S.count < 2
-    ? 'Add pyramids under <b>Copies</b> to give each one its own sides, height, explode, rotation and colours.'
+    ? 'Add pyramids under <b>Copies</b> to give each one its own sides, height, explode, rotation, colours and plane moves.'
     : psel < 0
-      ? '<b>All</b>: the sliders and plane colours set every pyramid. Pick a number to change just that one (* = has its own settings). <b>Sync all pyramids</b> drops every per-pyramid change.'
-      : `Editing <b>pyramid ${psel + 1}</b> only: shape, rotation and plane colours. Clicking a face on the canvas switches to that face's pyramid. <b>Match the others</b> sends it back to the shared settings; <b>Sync all</b> copies its settings to every pyramid.`;
+      ? '<b>All</b>: the sliders, plane colours and plane moves set every pyramid. Pick a number to change just that one (* = has its own settings). <b>Sync all pyramids</b> drops every per-pyramid change.'
+      : `Editing <b>pyramid ${psel + 1}</b> only: shape, rotation, plane colours and plane moves. Clicking a face on the canvas switches to that face's pyramid. <b>Match the others</b> sends it back to the shared settings; <b>Sync all</b> copies its settings to every pyramid.`;
 }
 
 function buildFaceUI() {
@@ -381,7 +424,7 @@ function buildFaceUI() {
        <b>${faceName(i)}</b></div>`).join('');
   $('tabs').innerHTML = faces.map((f, i) =>
     `<button data-tab="${i}" aria-pressed="${i === sel}">${i === n ? 'Base' : i + 1}</button>`).join('');
-  $('selName').textContent = '— ' + faceName(sel).toLowerCase();
+  $('selName').textContent = '— ' + faceName(sel).toLowerCase() + (psel < 0 ? '' : ', pyramid ' + (psel + 1));
 }
 
 function fmt(el, v) {
@@ -395,7 +438,8 @@ function syncUI() {
     const v = S[el.dataset.k];
     if (el.type === 'checkbox') el.checked = v; else el.value = v;
   });
-  panel.querySelectorAll('[data-f]').forEach(el => el.value = faces[sel][el.dataset.f]);
+  const mv = moveOf(psel, sel);
+  panel.querySelectorAll('[data-f]').forEach(el => el.value = mv[el.dataset.f]);
   const sh = psel < 0 ? S : shapeOf(psel);
   panel.querySelectorAll('[data-p]').forEach(el => el.value = sh[el.dataset.p]);
   panel.querySelectorAll('[data-seg]').forEach(box =>
@@ -411,9 +455,10 @@ function syncOutputs() {
     const el = panel.querySelector(`[data-k="${o.dataset.o}"]`);
     o.textContent = fmt(el, S[o.dataset.o]);
   });
+  const mv = moveOf(psel, sel);
   panel.querySelectorAll('output[data-of]').forEach(o => {
     const el = panel.querySelector(`[data-f="${o.dataset.of}"]`);
-    o.textContent = fmt(el, faces[sel][o.dataset.of]);
+    o.textContent = fmt(el, mv[o.dataset.of]);
   });
   const sh = psel < 0 ? S : shapeOf(psel);
   panel.querySelectorAll('output[data-op]').forEach(o => {
@@ -437,7 +482,9 @@ panel.addEventListener('input', e => {
     buildFaceUI();
     syncOutputs();
   } else if (t.dataset.f) {
-    faces[sel][t.dataset.f] = +t.value;
+    const had = psel >= 0 && isOwn(psel);
+    setMove(sel, { [t.dataset.f]:+t.value });
+    if (psel >= 0 && !had) buildPyrUI();
     syncOutputs();
   } else if (t.dataset.show !== undefined) {
     faces[+t.dataset.show].show = t.checked;
@@ -499,16 +546,14 @@ function setPalette(name) {
 }
 
 $('copyFace').addEventListener('click', () => {
-  const src = faces[sel];
-  faces.forEach((f, i) => {
-    if (!isBase(i) && i !== sel) Object.assign(f, { push:src.push, lift:src.lift, slide:src.slide,
-      tilt:src.tilt, spin:src.spin, scale:src.scale });
-  });
-  changed();
+  const src = moveOf(psel, sel);
+  const vals = Object.fromEntries(MOVE_KEYS.map(k => [k, src[k]]));
+  faces.forEach((f, i) => { if (!isBase(i) && i !== sel) setMove(i, vals); });
+  buildPyrUI(); changed();
 });
 $('resetFace').addEventListener('click', () => {
-  Object.assign(faces[sel], { ...FACE0, show:faces[sel].show });
-  syncUI(); changed();
+  setMove(sel, MOVE0());
+  buildPyrUI(); syncUI(); changed();
 });
 $('pyrMatch').addEventListener('click', () => {
   if (psel < 0) return;
@@ -529,7 +574,7 @@ $('pyrSync').addEventListener('click', () => {
   // pyramid uses, and all per-pyramid overrides are dropped.
   if (psel >= 0) {
     const sh = shapeOf(psel);
-    faces.forEach((f, i) => f.color = colorOf(psel, i));
+    faces.forEach((f, i) => Object.assign(f, { ...moveOf(psel, i), color:colorOf(psel, i) }));
     if (hasColors(psel)) palette = 'custom';
     Object.assign(S, sh);
   }
@@ -539,11 +584,11 @@ $('pyrSync').addEventListener('click', () => {
 $('resetFaces').addEventListener('click', () => resetSection('planes'));
 $('scatter').addEventListener('click', () => {
   const r = Math.random, s = () => r() * 2 - 1;
-  faces.forEach(f => Object.assign(f, {
+  faces.forEach((f, i) => setMove(i, {
     push:+(r() * 0.9).toFixed(2), lift:+(s() * 0.5).toFixed(2), slide:+(s() * 0.4).toFixed(2),
     tilt:Math.round(s() * 40), spin:Math.round(s() * 25), scale:Math.round(80 + r() * 40),
   }));
-  syncUI(); changed();
+  buildPyrUI(); syncUI(); changed();
 });
 
 let playing = true;
@@ -570,7 +615,8 @@ function resetSection(name) {
     shapes.forEach(o => delete o.colors);
     faces.forEach((f, i) => { f.color = faceColor(i, faces.length - 1); f.show = true; });
   }
-  if (name === 'planes') faces.forEach(f => Object.assign(f, { ...FACE0, show:f.show, color:f.color }));
+  // Planes reset follows the selector: one pyramid, or every pyramid.
+  if (name === 'planes') faces.forEach((f, i) => setMove(i, MOVE0()));
   if (name === 'glitch') tick = 0;
   buildFaceUI(); syncUI(); changed();
 }
@@ -602,7 +648,8 @@ function preset(name) {
   };
   if (name === 'bloom') {
     // Not a glitch set: swings every side open on its hinge like a flower.
-    faces.forEach((f, i) => { if (!isBase(i)) Object.assign(f, { tilt:58, push:0.12 }); });
+    faces.forEach((f, i) => { if (!isBase(i)) setMove(i, { tilt:58, push:0.12 }); });
+    buildPyrUI();
   } else Object.assign(S, P[name]);
   syncUI(); changed();
 }
@@ -796,7 +843,7 @@ function buildPolys(w, h, seed) {
     const r = rng(seed * 131 + cp0.i * 7 + (cp0.mirror ? 3 : 0));
     geo.forEach((F, gi) => {
       const fi = gi === sides ? faces.length - 1 : gi;
-      const p = faces[fi];
+      const p = moveOf(cp0.i, fi);
       // Draw the RNG every time, visible or not, so hiding a plane does not
       // reshuffle the glitches on the others.
       const dr = [r() * 2 - 1, r() * 2 - 1, r() * 2 - 1], drAmt = r();
