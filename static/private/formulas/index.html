@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formulas</title>
+<style>
+  /* ---- Shared look, copied from ../4d/4d-ui.css (what ../pyramids uses) so this
+     file is styled even when it is opened on its own. ---- */
+:root{
+  --bg:#080a10; --panel:#101420; --line:#232a3c; --fg:#e7ebf5; --dim:#8b93ab;
+  --inner:#36d6ff; --outer:#ff5fd2; --link:#ffc14d; --accent:#7c6cff;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  overflow:hidden;
+}
+#app{display:flex; height:calc(100vh - var(--msup-nav-h, 0px)); width:100vw}
+#stage{flex:1; position:relative; min-width:0; cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block}
+#hint{
+  position:absolute; left:16px; bottom:14px; color:var(--dim);
+  font-size:12px; letter-spacing:.02em; pointer-events:none; user-select:none;
+}
+#legend{
+  position:absolute; left:16px; top:14px; font-size:12px; line-height:1.9;
+  pointer-events:none; user-select:none;
+}
+#legend span{display:block}
+#legend i{display:inline-block; width:20px; height:3px; border-radius:2px;
+  vertical-align:middle; margin-right:8px}
+
+aside{
+  width:312px; flex:0 0 312px; background:var(--panel);
+  border-left:1px solid var(--line); overflow-y:auto; padding:18px 18px 40px;
+}
+h1{font-size:15px; margin:0 0 2px; letter-spacing:.01em}
+.sub{color:var(--dim); font-size:12px; margin:0 0 18px}
+section{border-top:1px solid var(--line); padding:14px 0 4px}
+h2{font-size:11px; text-transform:uppercase; letter-spacing:.09em;
+   color:var(--dim); margin:0 0 10px; font-weight:600}
+.row{display:flex; justify-content:space-between; align-items:baseline;
+     font-size:12px; color:var(--dim); margin:10px 0 3px}
+.row b{color:var(--fg); font-weight:500}
+output{font-variant-numeric:tabular-nums; color:var(--fg)}
+select{
+  width:100%; background:#0b0e16; color:var(--fg); border:1px solid var(--line);
+  border-radius:6px; padding:7px 8px; font:inherit; font-size:13px;
+}
+input[type=range]{width:100%; margin:0; accent-color:var(--accent); height:20px}
+label.chk{display:flex; align-items:center; gap:9px; margin:9px 0; font-size:13px; cursor:pointer}
+label.chk input{accent-color:var(--accent); width:15px; height:15px}
+.swatch{width:12px; height:12px; border-radius:3px; flex:0 0 12px}
+.btns{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+button{
+  flex:1 1 auto; background:#19203045; color:var(--fg); border:1px solid var(--line);
+  border-radius:6px; padding:8px 10px; font:inherit; font-size:12px; cursor:pointer;
+}
+button:hover{border-color:var(--accent); background:#7c6cff1a}
+.tag{
+  display:inline-block; font-size:11px; padding:3px 8px; border-radius:99px;
+  border:1px solid var(--line); color:var(--dim); margin-top:10px;
+}
+.tag.on{color:var(--accent); border-color:var(--accent); background:#7c6cff14}
+.note{color:var(--dim); font-size:12px; margin:14px 0 0}
+.note b{color:var(--fg); font-weight:500}
+
+/* Controls that only apply to some projection modes are hidden, not disabled —
+   a dead slider reads as broken. */
+.hide{display:none !important}
+/* Link between the two pages, parked at the top of the panel. */
+.nav{font-size:12px; margin:0 0 14px}
+.nav a{color:var(--accent); text-decoration:none}
+.nav a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  body{overflow:auto}
+  #app{flex-direction:column; height:auto}
+  #stage{height:62vh; flex:none}
+  aside{width:100%; flex:none; border-left:none; border-top:1px solid var(--line)}
+}
+
+  /* ---- This page ---- */
+  /* Same page as ../pyramids: the image on the stage, every control in the panel. */
+  #stage, #stage:active{cursor:default}
+  #view{position:absolute; inset:0; padding:28px 28px 48px; display:grid; grid-template:100%/100%; place-items:center}
+  #view svg{display:block; width:auto; height:auto; max-width:100%; max-height:100%}
+  /* Transparent ground: a checkerboard, so dark and light ink both show. */
+  #view.clear svg{background:repeating-conic-gradient(#8b8f9a 0 25%, #a3a7b1 0 50%) 0 0/24px 24px}
+  .cells{display:grid; grid-template-columns:repeat(5,1fr); gap:4px 6px}
+  .cells label{display:flex; align-items:center; gap:3px; cursor:pointer}
+  .cells input{accent-color:var(--accent); width:14px; height:14px; flex:0 0 14px; margin:0}
+  .cells svg{width:30px; height:42px; display:block}
+  .cells .off svg{opacity:.3}
+  input[type=color]{width:20px; height:20px; flex:0 0 20px; padding:0;
+    border:1px solid var(--line); border-radius:4px; background:none; cursor:pointer}
+  .seg{display:flex; flex-wrap:wrap; gap:4px; margin:6px 0}
+  .seg button{flex:1 1 0; padding:6px 4px; margin:0}
+  .seg button[aria-pressed=true]{color:var(--accent); border-color:var(--accent); background:#7c6cff1a}
+  .colrow{display:flex; align-items:center; justify-content:space-between; font-size:12px;
+    color:var(--dim); margin:10px 0 3px}
+  h2{display:flex; align-items:center; gap:8px}
+  h2 .rst{flex:none; margin-left:auto; padding:3px 8px; font-size:10px; font-weight:500;
+    letter-spacing:.04em; text-transform:none; color:var(--dim)}
+  #text{width:100%; background:#0b0e16; color:var(--fg); border:1px solid var(--line); border-radius:6px;
+    padding:8px 10px; font:15px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  #keys{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:8px}
+  #keys button{height:52px; padding:4px; min-width:0}
+  #keys svg, #more svg{width:100%; height:100%; display:block; pointer-events:none}
+  #msg{font-size:12px; color:var(--link); min-height:17px; margin:7px 0 0}
+  #more{display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-top:10px}
+  #more button{height:52px; padding:6px 8px; min-width:0}
+  button:disabled{opacity:.4; cursor:default}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+</style>
+</head>
+<body>
+<script src="../brand/web/nav.js"></script>
+<div id="app">
+  <main id="stage"><div id="view"></div>
+    <div id="hint">G for a new formula</div>
+  </main>
+  <aside id="panel">
+    <h1>Formulas</h1>
+    <p class="sub">Formulas built from the Maryland Supreme mathematical symbols. Write one or generate it, then export it as SVG.</p>
+    <div id="controls"></div>
+  </aside>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+// ---- symbols ----------------------------------------------------------------
+// Outlines from the "Mathematical symbols" frame of the M Sup Branding file, in
+// that file's units: a stroke is 25, small symbols are 150 tall, Σ is 450.
+// x starts at the left edge; y = 0 is the axis every symbol is centred on.
+const GLYPHS = {
+  sigma:[350, 'M0 -225L0 -110L139.8 0L0 110L0 225L350 225L350 75L300 125L122.7 125L250.3 38L301 0L250.3 -38L122.7 -125L300 -125L350 -75L350 -225Z'],
+  plus:[150, 'M65.8 -75L65.8 -12.1L0 -12.1L0 13L65.8 13L65.8 75L90.9 75L90.9 13L150 13L150 -12.1L90.9 -12.1L90.9 -75Z'],
+  times:[161.9, 'M17.6 -79.3L0 -61.7L64.3 2.6L2.6 64.3L20.4 82.1L82.1 20.4L141.5 79.8L159.1 62.3L99.7 2.8L161.9 -59.5L144.2 -77.2L81.9 -15Z'],
+  lparen:[83.3, 'M60.2 -298.6C-20.1 -106.3 -20.1 110.1 60.2 302.4L83.3 292.8C5.6 106.6 5.6 -102.8 83.3 -289Z'],
+  rparen:[83.3, 'M23.1 -298.6C103.3 -106.3 103.3 110.1 23.1 302.4L0 292.8C77.7 106.6 77.7 -102.8 0 -289Z'],
+  n:[125, 'M0 -275.1L0 -125.2L24.8 -125.2L24.8 -233.4C30.8 -225.4 35.6 -217.6 41.1 -209.4L75.5 -157.9C78.3 -153.7 81.2 -151.1 84.5 -147.4L97 -133.2L99.7 -130.4L100.7 -125.2L124.9 -125.2L125 -275.1L100.1 -275.1L100.1 -166.8C94.3 -174.6 89.5 -182.4 84.1 -190.4L49.7 -241.9C46.2 -247.1 25.8 -267.7 25.1 -269.2L24.9 -275.1Z'],
+  bang:[109.2, 'M4.3 -219.3L104.1 -219.3L104.1 55.9L4.3 55.9ZM109.2 131.6C109.2 161.8 84.8 186.2 54.6 186.2C24.4 186.2 0 161.8 0 131.6C0 101.4 24.4 77 54.6 77C84.8 77 109.2 101.4 109.2 131.6Z'],
+  lbrace:[177, 'M177 -274.4L140.9 -274.4C90.6 -274.4 49.9 -233.7 49.9 -183.4L49.9 -85.5C49.9 -54.9 51.2 -39.1 22.6 -23.4L0 -10.2L0 11.2L22.6 24.4C51.2 40.1 49.9 55.9 49.9 86.5L49.9 184.4C49.9 234.7 90.6 275.4 140.9 275.4L177 275.4L177 250.3L140.9 250.3C104.5 250.3 75 220.8 75 184.4L75 86.5C75 43.5 72.3 23.8 31.2 0.5C72.3 -22.8 75 -42.5 75 -85.5L75 -183.4C75 -219.8 104.5 -249.3 140.9 -249.3L177 -249.3Z'],
+  rbrace:[177, 'M0 -274.4L36.1 -274.4C86.4 -274.4 127.1 -233.7 127.1 -183.4L127.1 -85.5C127.1 -54.9 125.8 -39.1 154.4 -23.4L177 -10.2L177 11.2L154.4 24.4C125.8 40.1 127.1 55.9 127.1 86.5L127.1 184.4C127.1 234.7 86.4 275.4 36.1 275.4L0 275.4L0 250.3L36.1 250.3C72.5 250.3 102 220.8 102 184.4L102 86.5C102 43.5 104.7 23.8 145.8 0.5C104.7 -22.8 102 -42.5 102 -85.5L102 -183.4C102 -219.8 72.5 -249.3 36.1 -249.3L0 -249.3Z'],
+  x:[139.8, 'M0 -74.8L0 -49.8C9 -48.9 15.7 -48.5 24.2 -45C32.9 -41.4 40.5 -35.9 46.4 -28.7C69.6 -0.4 54 34.4 21.9 46.8C14.8 49.5 7.5 50 0 50.7L0 75.8L10.7 75C31.1 72.4 52.3 62.1 65.7 46L69.8 40.5C73.5 45 76.5 48.9 80.8 52.9C93.9 65.2 111.7 72.7 129.3 75L139.8 75.8L139.8 50.8C131.9 49.9 125.4 49.5 117.8 46.8C109.4 43.7 102.9 39.4 96.6 33.1C69.5 6 83.6 -33.2 117.5 -45.8C125 -48.6 132 -49.1 139.8 -49.9L139.8 -74.8L129 -74.1C111.5 -71.8 93.6 -63.9 80.6 -51.9C76.7 -48.3 73.1 -43.7 69.9 -39.6C67 -43.3 63.4 -47.9 60 -51.1C47.3 -63.1 30.4 -71.1 13.2 -73.7Z'],
+  oslash:[159.4, 'M141.6 -77.2L123.8 -59.3C93.9 -81.1 52.6 -77.8 26.5 -51.7C0.4 -25.6 -2.9 15.7 18.8 45.6L0 64.4L17.8 82.2L36.9 63.2C66.7 83.8 107 80.2 132.7 54.5C158.3 28.9 162 -11.5 141.4 -41.3L159.4 -59.4ZM105.7 -41.3L36.9 27.5C24.8 7.8 27.8 -17.6 44.2 -34C60.5 -50.3 86 -53.4 105.7 -41.3ZM55 45L123.2 -23.1C134.2 -3.6 130.8 20.9 115 36.8C99.1 52.7 74.6 56 55 45Z'],
+  i:[126.2, 'M43.9 -74.1C43.9 -39.8 42.8 -7.7 15 16.7C10.6 20.6 5 24.1 0 27.2L12.7 48.9C28.2 38.6 34.3 34.2 46.3 19.6C48.7 26.1 50.9 31.9 54.6 37.8C66.8 57.2 87.4 69.4 109.5 74C114.6 75.1 120.9 75.3 126.2 75.8L126.2 50.8C119.3 50.1 113.6 49.7 106.8 47.6C87.9 41.9 71.6 25.8 69.1 5.8C68.1 -2.2 68.7 -14.4 68.7 -22.8L68.7 -74.1ZM74.8 -100.6C74.8 -90.8 66.9 -82.9 57.1 -82.9C47.4 -82.9 39.4 -90.8 39.4 -100.6C39.4 -110.4 47.4 -118.3 57.1 -118.3C66.9 -118.3 74.8 -110.4 74.8 -100.6Z'],
+  t:[132.8, 'M37.5 -124.3L37.5 -75L0 -75L0 -50.2L37.5 -50.2L37.5 27.3C37.5 53.6 58.8 74.9 85.2 74.9C111.5 74.9 132.8 53.6 132.8 27.3L132.8 25.4L107.7 25.4L107.7 27.3C107.7 39.8 97.5 50 85 50C72.5 50 62.3 39.8 62.3 27.3L62.3 -50.2L99.8 -50.2L99.8 -75L62.3 -75L62.3 -124.3Z'],
+  sqrt:[438.8, 'M250.3 -224.7L127 42.9L56.5 -75L0 -75L0 -49.9L42.4 -49.9L117.7 75.9C125 75.9 132.7 75.4 140 74.7L266.1 -199.6L394.8 -199.6L419 -168.5L438.8 -183.9L407 -224.7Z'],
+  eq:[149.9, 'M0 -37.2L149.9 -37.2L149.9 -12.1L0 -12.1ZM0 13L149.9 13L149.9 38.1L0 38.1Z'],
+  neq:[150, 'M38.1 -71.1L49.4 -37.2L0 -37.2L0 -12.1L57.8 -12.1L66.1 13L0 13L0 38.1L74.5 38.1L88.1 79L111.9 71.1L100.9 38.1L150 38.1L150 13L92.5 13L84.1 -12.1L150 -12.1L150 -37.2L75.8 -37.2L61.8 -79Z'],
+  inf:[400.7, 'M100.2 41L100.2 -50.4C100.4 -52.7 101.6 -57.4 102.6 -59.5C105.8 -66.4 110.4 -69.2 116.7 -73L152 -43.2L216.2 -120.1L187.8 -143.9C181.2 -149.6 172 -158 165 -162.6C140.6 -178.7 110.9 -176.3 84.5 -167.3C65.6 -160.9 48.9 -150.1 35.4 -135.5L30.1 -130C14.2 -111.3 3.8 -86.9 0.8 -62.7C-0.4 -52.4 0.1 -39.2 0.1 -28.5L0.1 24.2L0.1 152.8C26 152.8 55.4 154.2 80.5 150.9C89.2 149.8 99.9 147.1 108.4 144.6C120.8 140.9 132.5 136.6 144.1 130.8C181.4 112.1 216.3 79.9 235.8 42.9L253.8 6.8C265.6 -14.5 280.9 -29.8 300.4 -44L300.4 53L295.3 52.6L257.5 26.2L200.2 108.3L224.9 125.4C236.8 133.7 247.2 142 260.9 147.3C274.4 152.4 285.1 152.8 299.3 152.8C311.8 152.8 321.4 152.5 333.5 149C364.4 139.9 389.2 113.3 397.6 82.3C401.8 66.7 400.5 45.9 400.5 29.4L400.5 -23.3L400.5 -177.2L361.4 -170C343.9 -166.8 327.3 -164.6 310.1 -158.9C252.4 -140.1 202 -101.6 170.6 -49.3C161.8 -34.7 155.6 -19.1 147.5 -4.4C136.1 16.4 120.5 29.5 100.2 41Z'],
+};
+// [char, glyph, name, other keys that type it]
+const SYMBOLS = [
+  ['Σ','sigma','sum','Ss'], ['+','plus','plus',''], ['×','times','times','*'], ['(','lparen','left parenthesis',''], [')','rparen','right parenthesis',''],
+  ['N','n','N','n'], ['!','bang','exclamation mark',''], ['{','lbrace','left brace',''], ['}','rbrace','right brace',''], ['x','x','x','X'],
+  ['ø','oslash','slashed o','oO0Ø'], ['i','i','i','I'], ['t','t','t','T'], ['√','sqrt','root','rRvV'], ['=','eq','equals',''],
+  ['≠','neq','not equal','#'], ['∞','inf','infinity','8'],
+];
+const ID = {}, CANON = {};
+for (const [c, id, , alt] of SYMBOLS) { ID[c] = id; CANON[c] = c; for (const a of alt) CANON[a] = c; }
+for (const c of '[]^') CANON[c] = c;
+
+const parsePath = d => d.match(/[MLCZ][^MLCZ]*/g).map(s => [s[0], ...(s.slice(1).match(/-?[\d.]+/g) || []).map(Number)]);
+const mapSegs = (segs, f) => segs.map(s => {
+  const o = [s[0]];
+  for (let i = 1; i < s.length; i += 2) o.push(...f(s[i], s[i + 1]));
+  return o;
+});
+// True vertical extent: curves are sampled, since control points overshoot.
+function extent(segs) {
+  let top = Infinity, bot = -Infinity, y0 = 0;
+  const see = y => { top = Math.min(top, y); bot = Math.max(bot, y); };
+  for (const s of segs) {
+    if (s[0] === 'Z') continue;
+    if (s[0] === 'C') for (let t = 0; t < 1; t += 0.05) {
+      const u = 1 - t;
+      see(u*u*u*y0 + 3*u*u*t*s[2] + 3*u*t*t*s[4] + t*t*t*s[6]);
+    }
+    y0 = s[s.length - 1]; see(y0);
+  }
+  return { top, bot };
+}
+// How far above the axis the sheet sets an exponent.
+const RAISE = 200;
+const G = {};
+for (const id in GLYPHS) {
+  let segs = parsePath(GLYPHS[id][1]);
+  // The sheet only shows N as an exponent. Bring it down to the axis; the
+  // exponent rule below puts it back where the sheet has it.
+  if (id === 'n') segs = mapSegs(segs, (x, y) => [x, y + RAISE]);
+  G[id] = { w:GLYPHS[id][0], segs, ...extent(segs) };
+}
+
+// ---- state --------------------------------------------------------------------
+const SHEET = '(Σ+×)^N!{x}øit√=≠∞';
+const DEF = { text:SHEET, terms:3, depth:1, power:35, rel:'mixed', once:true, off:'',
+  gap:48, pad:150, shape:'fit', ink:'#000000', ground:'#ffffff', clear:false, merge:false };
+const ENUM = { rel:['never','mixed','always'], shape:['fit','1:1','4:5','16:9'] };
+const HEX = /^#[0-9a-f]{6}$/i;
+const STORE = 'msup-formulas-v3';
+const S = { ...DEF };
+try {
+  const raw = JSON.parse(localStorage.getItem(STORE)) || {};
+  for (const k in DEF) {
+    const v = raw[k];
+    if (typeof v !== typeof DEF[k] || (typeof v === 'number' && !Number.isFinite(v))) continue;
+    if (ENUM[k] && !ENUM[k].includes(v)) continue;
+    if ((k === 'ink' || k === 'ground') && !HEX.test(v)) continue;
+    S[k] = v;
+  }
+} catch (e) { /* no save, or a broken one: defaults */ }
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+
+// ---- text to tree ---------------------------------------------------------------
+// (…) and {…} are drawn. […] groups without drawing. ^ is an exponent. One
+// letter right after √ sits under it; anything else follows it.
+function parse(text) {
+  const bad = new Set(), t = [];
+  for (const c of text) if (CANON[c]) t.push(CANON[c]); else if (c.trim()) bad.add(c);
+  let p = 0, square = 0;
+  function row(closers) {
+    const items = [];
+    while (p < t.length) {
+      const c = t[p];
+      if (closers.includes(c) || (c === ']' && square)) break;
+      if (c === ']') { p++; continue; }
+      const it = item();
+      if (it) items.push(it);
+    }
+    return { k:'row', items };
+  }
+  function atom() {
+    const c = t[p];
+    if (c === '^') return { k:'row', items:[] };
+    p++;
+    if (c === '[') {
+      square++;
+      const r = row(']');
+      square--;
+      if (t[p] === ']') p++;
+      return r;
+    }
+    if (c === '(' || c === '{') {
+      const r = row(')}');
+      const close = p < t.length && ')}'.includes(t[p]) ? t[p++] : '';
+      return { k:'group', open:c, close, row:r };
+    }
+    if (c === '√') return { k:'root', letter:'xøitN'.includes(t[p] || '-') ? ID[t[p++]] : null };
+    return { k:'glyph', id:ID[c] };
+  }
+  function item() {
+    const n = atom();
+    while (t[p] === '^') {
+      p++;
+      if (p < t.length && !')}]^'.includes(t[p])) n.sup = atom();
+    }
+    return n;
+  }
+  const tree = row('');
+  return { tree, bad:[...bad] };
+}
+
+// ---- layout -----------------------------------------------------------------------
+// Symbols are only ever moved. None is scaled or stretched, so their sizes, and
+// the relation between them, are always the ones in the brand sheet.
+// A box is { w, top, bot, parts:[{ id, segs }] }, y measured from the axis.
+const place = (b, x, y) => b.parts.map(q => ({ id:q.id, segs:mapSegs(q.segs, (a, c) => [a + x, c + y]) }));
+const glyphBox = id => ({ w:G[id].w, top:G[id].top, bot:G[id].bot, parts:[{ id, segs:G[id].segs }] });
+
+function join(boxes) {
+  const out = { w:0, top:0, bot:0, parts:[] };
+  for (const b of boxes) {
+    if (!b.parts.length) continue;
+    if (out.parts.length) out.w += S.gap;
+    out.parts.push(...place(b, out.w, 0));
+    out.w += b.w; out.top = Math.min(out.top, b.top); out.bot = Math.max(out.bot, b.bot);
+  }
+  return out;
+}
+function rootBox(letter) {
+  const b = glyphBox('sqrt');
+  // x = 308 is the middle of the room between the long stroke and the bar's end.
+  if (letter) b.parts.push(...place(glyphBox(letter), 308 - G[letter].w / 2, 0));
+  return b;
+}
+function box(n) {
+  const b = n.k === 'row' ? join(n.items.map(box))
+    : n.k === 'glyph' ? glyphBox(n.id)
+    : n.k === 'root' ? rootBox(n.letter)
+    : join([glyphBox(ID[n.open]), ...n.row.items.map(box), ...(n.close ? [glyphBox(ID[n.close])] : [])]);
+  if (!n.sup) return b;
+  // Every exponent sits on the same raised line, where the sheet has its N.
+  const e = box(n.sup), x = b.parts.length ? b.w + S.gap * 1.1 : 0;
+  return { w:x + e.w, top:Math.min(b.top, e.top - RAISE), bot:Math.max(b.bot, e.bot - RAISE),
+    parts:[...b.parts, ...place(e, x, -RAISE)] };
+}
+
+// ---- SVG ------------------------------------------------------------------------------
+const num = v => String(+v.toFixed(1));
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+function buildSVG(text, o = {}) {
+  const b = box(parse(text).tree), pad = o.pad ?? S.pad, shape = o.shape ?? S.shape;
+  const ink = o.ink ?? S.ink, ground = 'ground' in o ? o.ground : S.clear ? null : S.ground;
+  let w = b.w + pad * 2, h = b.bot - b.top + pad * 2;
+  if (shape !== 'fit') {
+    const [rw, rh] = shape.split(':').map(Number);
+    if (w / h > rw / rh) h = w * rh / rw; else w = h * rw / rh;
+  }
+  w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
+  const parts = place(b, (w - b.w) / 2, (h - b.bot - b.top) / 2);
+  const d = segs => segs.map(s => s[0] + s.slice(1).map(num).join(' ')).join('');
+  const paths = (o.merge ?? S.merge)
+    ? (parts.length ? `<path d="${parts.map(q => d(q.segs)).join('')}"/>` : '')
+    : parts.map(q => `<path data-symbol="${q.id}" d="${d(q.segs)}"/>`).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
+<title>${esc(text)}</title>
+${ground ? `<rect width="${w}" height="${h}" fill="${ground}"/>\n` : ''}<g fill="${ink}" fill-rule="evenodd">
+${paths}
+</g>
+</svg>
+`;
+}
+// Inside buttons: no ground, and the colour of the interface.
+const small = text => buildSVG(text, { pad:12, shape:'fit', ink:'currentColor', ground:null, merge:true })
+  .replace('<svg ', '<svg aria-hidden="true" ').replace(/<title>.*<\/title>\n/, '');
+// One symbol for a button. All share one frame, so they keep their relative size.
+const icon = c => `<svg aria-hidden="true" viewBox="${G[ID[c]].w / 2 - 225} -305 450 612"><path fill="currentColor" fill-rule="evenodd" d="${GLYPH_D(c)}"/></svg>`;
+const GLYPH_D = c => G[ID[c]].segs.map(s => s[0] + s.slice(1).map(num).join(' ')).join('');
+
+// ---- generator ----------------------------------------------------------------------------
+// The heavy symbols. With S.once on, each appears at most once per formula.
+const BIG = 'Σ!∞';
+const repeated = text => [...BIG].filter(c => [...text].filter(t => CANON[t] === c).length > 1);
+function randomFormula() {
+  const used = new Set();
+  const free = c => on(c) && !(S.once && used.has(c));
+  const use = c => { if (BIG.includes(c)) used.add(c); return c; };
+  const on = c => !S.off.includes(c);
+  const R = Math.random, chance = p => R() * 100 < p, pick = a => a[Math.floor(R() * a.length)];
+  const letters = [...'xøitN'].filter(on), atoms = () => [...letters, ...'∞'].filter(free);
+  const joins = [...'+×'].filter(on), rels = [...'=≠'].filter(on);
+  const pairs = [['(', ')'], ['{', '}']].filter(([a, b]) => on(a) && on(b));
+  const atom = () => atoms().length ? use(pick(atoms())) : free('Σ') ? use('Σ') : '';
+  const letter = () => letters.length ? pick(letters) : atom();
+  function factor(depth, afterSum = false) {
+    const opts = [];
+    if (atoms().length) opts.push(...Array(5).fill('atom'));
+    if (free('Σ') && !afterSum) opts.push('sum', 'sum');
+    if (depth > 0 && pairs.length) opts.push('group', 'group', 'group');
+    if (on('√') && letters.length) opts.push('root');
+    let s = '';
+    const kind = opts.length ? pick(opts) : '';
+    if (kind === 'atom') s = atom();
+    else if (kind === 'sum') return use('Σ') + (atoms().length ? factor(Math.min(depth, 1), true) : '');
+    else if (kind === 'group') { const [a, b] = pick(pairs); const e = expr(1 + Math.floor(R() * 2.4), depth - 1); s = e && a + e + b; }
+    else if (kind === 'root') s = '√' + letter();
+    if (!s) return '';
+    if (letters.length && chance(S.power)) s += '^' + (chance(20) && joins.length ? `[${letter()}${pick(joins)}${letter()}]` : letter());
+    if (free('!') && chance(18)) s += use('!');
+    return s;
+  }
+  function expr(terms, depth) {
+    let s = '';
+    for (let i = 0; i < terms; i++) {
+      const f = factor(depth); // empty once every symbol that may go here is spent
+      if (f) s += (s && joins.length ? pick(joins) : '') + f;
+    }
+    return s;
+  }
+  const bare = () => { // nothing but signs or brackets left on: line them up
+    const all = SYMBOLS.map(q => q[0]);
+    let s = '';
+    for (let i = 0; i <= S.terms; i++) { const o = all.filter(free); if (o.length) s += use(pick(o)); }
+    return s;
+  };
+  if (!atoms().length && !on('Σ')) return bare();
+  const rel = rels.length && (S.rel === 'always' || (S.rel === 'mixed' && chance(50)));
+  if (!rel) return expr(S.terms, S.depth);
+  const left = Math.max(1, Math.round(S.terms * (0.3 + R() * 0.4)));
+  const a = expr(left, S.depth), b = expr(Math.max(1, S.terms - left), S.depth);
+  return a && b ? a + pick(rels) + b : a || b;
+}
+
+// ---- page: panel ----------------------------------------------------------------------------
+const R = (k, label, min, max, step, u = '') =>
+  `<div class="row"><span>${label}</span><output data-o="${k}"></output></div>
+   <input type="range" data-k="${k}" aria-label="${label}" min="${min}" max="${max}" step="${step}" data-u="${u}">`;
+const C = (k, label) => `<label class="chk"><input type="checkbox" data-k="${k}">${label}</label>`;
+const SEG = (k, opts) => `<div class="seg" data-seg="${k}">${opts.map(([v, t]) => `<button data-v="${v}">${t}</button>`).join('')}</div>`;
+const H = (label, key) => `<h2>${label} <button class="rst" data-reset="${key}" title="Back to how this section starts">reset</button></h2>`;
+
+$('controls').innerHTML = `
+<section>
+  ${H('Formula', 'formula')}
+  <input id="text" type="text" aria-label="Formula" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div id="keys">${SYMBOLS.map(([c, , name]) => `<button data-c="${c}" title="${name}" aria-label="${name}">${icon(c)}</button>`).join('')}
+    <button data-c="^" title="exponent" aria-label="exponent">x^</button>
+    <button data-c="[" title="group without drawing brackets" aria-label="group">[ ]</button>
+    <button id="delBtn" title="delete" aria-label="delete">⌫</button></div>
+  <p id="msg" role="status"></p>
+</section>
+
+<section>
+  ${H('Generate', 'generate')}
+  <div class="btns" style="margin-top:0"><button id="gen">New formula</button><button id="back">Back</button></div>
+  <div id="more"></div>
+  ${R('terms', 'length', 1, 8, 1)}
+  ${R('depth', 'nesting', 0, 3, 1)}
+  ${R('power', 'exponents', 0, 100, 5, '%')}
+  <div class="row"><span>equation (= or ≠)</span></div>
+  ${SEG('rel', [['never','Never'],['mixed','Sometimes'],['always','Always']])}
+  ${C('once', 'never repeat the big symbols (Σ ! ∞)')}
+</section>
+
+<section>
+  ${H('Symbols it can use', 'symbols')}
+  <div class="cells" id="cells">${SYMBOLS.map(([c, , name]) => `<label title="${name}"><input type="checkbox" data-el="${c}" aria-label="use ${name}">${icon(c)}</label>`).join('')}</div>
+  <p class="note">Untick a symbol to keep it out of new formulas.</p>
+</section>
+
+<section>
+  ${H('Layout', 'layout')}
+  ${R('gap', 'spacing', 10, 140, 2)}
+  ${R('pad', 'margin', 0, 600, 10)}
+  ${SEG('shape', [['fit','Fit'],['1:1','1:1'],['4:5','4:5'],['16:9','16:9']])}
+</section>
+
+<section>
+  ${H('Paint', 'paint')}
+  <div class="colrow"><span>ink</span><input type="color" data-k="ink" aria-label="ink"></div>
+  <div class="colrow"><span>ground</span><input type="color" data-k="ground" aria-label="ground"></div>
+  ${C('clear', 'transparent ground')}
+</section>
+
+<section>
+  <h2>Export</h2>
+  ${C('merge', 'merge into a single path')}
+  <div class="btns"><button id="svgBtn">SVG</button><button id="copyBtn">Copy SVG</button><button id="pngBtn">PNG</button></div>
+  <div class="btns"><button id="resetAll">Reset everything</button></div>
+  <p class="note" id="xmsg" role="status">Symbols keep the size and proportions of the brand sheet. Only the whole formula is scaled to fit the screen.</p>
+</section>`;
+
+const panel = $('controls'), input = $('text');
+const past = [];
+let typing = false, more = [];
+const say = m => { $('msg').textContent = m; };
+
+function setText(v, keep = true) {
+  if (v === S.text) return;
+  if (keep) { past.push(S.text); if (past.length > 200) past.shift(); }
+  S.text = v;
+  if (input.value !== v) input.value = v;
+  draw();
+}
+function draw() {
+  const { tree, bad } = parse(S.text), empty = !tree.items.length;
+  $('view').innerHTML = empty ? '' : buildSVG(S.text);
+  const svg = $('view').firstElementChild;
+  if (svg) { svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', S.text); }
+  $('view').classList.toggle('clear', S.clear);
+  say(bad.length ? `No symbol for ${bad.join(' ')}, so it is left out.` : empty ? 'Type a formula or press New formula.'
+    : S.once && repeated(S.text).length ? `${repeated(S.text).join(' ')} ${repeated(S.text).length > 1 ? 'are' : 'is'} repeated. Turn off the rule under Generate to allow it.` : '');
+  for (const id of ['svgBtn', 'copyBtn', 'pngBtn']) $(id).disabled = empty;
+  $('back').disabled = !past.length;
+  save();
+}
+function drawMore() {
+  $('more').innerHTML = more.map((f, i) => `<button data-i="${i}" title="${f}" aria-label="Use ${f}">${small(f)}</button>`).join('');
+}
+function fillMore() {
+  const seen = new Set();
+  for (let i = 0; seen.size < 8 && i < 60; i++) { const f = randomFormula(); if (f && f !== S.text) seen.add(f); }
+  more = [...seen]; drawMore();
+}
+function generate() {
+  const f = randomFormula();
+  if (!f) return say('Tick at least one symbol.');
+  typing = false; setText(f); fillMore();
+}
+function sync() {
+  panel.querySelectorAll('[data-k]').forEach(el => { if (el.type === 'checkbox') el.checked = S[el.dataset.k]; else el.value = S[el.dataset.k]; });
+  panel.querySelectorAll('[data-o]').forEach(o => { o.textContent = S[o.dataset.o] + panel.querySelector(`[data-k="${o.dataset.o}"]`).dataset.u; });
+  panel.querySelectorAll('[data-seg]').forEach(s => [...s.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S[s.dataset.seg])));
+  panel.querySelectorAll('[data-el]').forEach(el => { el.checked = !S.off.includes(el.dataset.el); el.parentNode.classList.toggle('off', !el.checked); });
+  if (input.value !== S.text) input.value = S.text;
+}
+const refresh = () => { sync(); draw(); drawMore(); };
+
+// ---- page: events ------------------------------------------------------------------------------
+const SECTION = {
+  formula:['text'], generate:['terms','depth','power','rel','once'], symbols:['off'], layout:['gap','pad','shape'], paint:['ink','ground','clear'],
+};
+panel.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.k;
+  if (t === input) { setText(input.value, !typing); typing = true; }
+  else if (k) {
+    S[k] = t.type === 'checkbox' ? t.checked : t.type === 'range' ? +t.value : t.value;
+    sync();
+    if (SECTION.generate.includes(k)) { draw(); fillMore(); } else { draw(); if (k === 'gap') drawMore(); }
+  }
+  else if (t.dataset.el) {
+    const c = t.dataset.el;
+    S.off = t.checked ? S.off.replace(c, '') : S.off + c;
+    sync(); save(); fillMore();
+  }
+});
+input.addEventListener('blur', () => { typing = false; });
+$('keys').addEventListener('mousedown', e => e.preventDefault()); // keep the caret where it is
+$('keys').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  typing = false;
+  let a = input.selectionStart;
+  const z = input.selectionEnd, v = input.value;
+  if (b.id === 'delBtn') {
+    if (a === z) a = Math.max(0, a - 1);
+    setText(v.slice(0, a) + v.slice(z));
+    input.focus(); input.setSelectionRange(a, a);
+    return;
+  }
+  const c = b.dataset.c, close = z > a ? { '(':')', '{':'}', '[':']' }[c] || '' : c === '[' ? ']' : '';
+  // An opening bracket wraps the selection; anything else replaces it.
+  setText(v.slice(0, a) + c + (close ? v.slice(a, z) + close : '') + v.slice(z));
+  const at = close && z > a ? z + 2 : a + 1;
+  input.focus(); input.setSelectionRange(at, at);
+});
+panel.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.i !== undefined) { typing = false; setText(more[d.i]); }
+  else if (d.v) {
+    const k = b.parentNode.dataset.seg;
+    S[k] = d.v; sync();
+    if (k === 'rel') { save(); fillMore(); } else draw();
+  }
+  else if (d.reset) {
+    if (d.reset === 'formula') { setText(DEF.text); return; }
+    for (const k of SECTION[d.reset]) S[k] = DEF[k];
+    refresh();
+    if (d.reset === 'generate' || d.reset === 'symbols') fillMore();
+  }
+});
+$('gen').addEventListener('click', generate);
+$('back').addEventListener('click', () => { typing = false; if (past.length) setText(past.pop(), false); });
+$('resetAll').addEventListener('click', () => {
+  past.push(S.text); Object.assign(S, DEF); refresh(); fillMore();
+});
+addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target === input) return;
+  if (e.key.toLowerCase() !== 'g') return;
+  e.preventDefault(); generate();
+});
+
+// ---- page: export -------------------------------------------------------------------------------
+const tell = m => { $('xmsg').textContent = m; };
+function download(blob, ext) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `formula-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${ext}`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const svgBlob = () => new Blob([buildSVG(S.text)], { type:'image/svg+xml' });
+$('svgBtn').addEventListener('click', () => download(svgBlob(), 'svg'));
+$('copyBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(buildSVG(S.text)); tell('SVG copied. Paste it into Figma.'); }
+  catch (e) { tell('The browser blocked the clipboard. Use the SVG button.'); }
+});
+$('pngBtn').addEventListener('click', () => {
+  const img = new Image(), url = URL.createObjectURL(svgBlob());
+  img.onload = () => {
+    const k = 3000 / Math.max(img.width, img.height), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    c.toBlob(b => b ? download(b, 'png') : tell('The PNG could not be made.'), 'image/png');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); tell('The PNG could not be made.'); };
+  img.src = url;
+});
+
+refresh(); fillMore();
+</script>
+</body>
+</html>
