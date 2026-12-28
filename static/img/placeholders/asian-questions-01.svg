@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+<rect width="600" height="750" fill="#0d0d12"/>
+<rect x="60" y="60" width="480" height="630" fill="none" stroke="#e8e2d0" stroke-width="2" stroke-dasharray="8 10"/>
+<text x="300" y="385" text-anchor="middle" fill="#e8e2d0" font-family="ui-monospace, Menlo, monospace" font-size="26">TODO: work title</text>
+</svg>

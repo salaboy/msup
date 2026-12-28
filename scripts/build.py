@@ -233,42 +233,72 @@ def jpeg_size(path):
             fh.seek(length - 2, 1)
 
 
-def placeholder_works(entry, slug):
-    """A collection's stand-in works: titles known, pieces not yet released.
+def work_texts(entry, slug, key):
+    """Validate a list of per-work texts: the words a work's modal shows.
 
-    They render as captioned tiles with a stand-in image, so the page can be
-    seen at its finished shape before the real works are listed. Once Etsy
-    lists a member they are no longer shown.
+    Shared by `placeholder_works` (stand-ins, with their own image) and
+    `works` (texts for pieces listed on Etsy), so every collection's modal
+    carries the same fields: title, subtitle, dimensions, story, quote.
     """
-    items = entry.get("placeholder_works") or []
+    items = entry.get(key) or []
     if not isinstance(items, list):
-        raise ValueError("collection %r: placeholder_works must be a list" % slug)
+        raise ValueError("collection %r: %s must be a list" % (slug, key))
     out = []
     for i, item in enumerate(items):
+        where = "collection %r: %s[%d]" % (slug, key, i)
         if not isinstance(item, dict) or not item.get("title"):
-            raise ValueError("collection %r: placeholder_works[%d] needs a title" % (slug, i))
+            raise ValueError("%s needs a title" % where)
         p = dict(item)
-        p["image"] = photo(item.get("image"), "collection %r: placeholder_works[%d] image" % (slug, i))
         story = item.get("story") or []
         if isinstance(story, str):
             story = [story]
         if not isinstance(story, list) or not all(isinstance(s, str) for s in story):
-            raise ValueError("collection %r: placeholder_works[%d] story must be text "
-                             "or a list of paragraphs" % (slug, i))
+            raise ValueError("%s story must be text or a list of paragraphs" % where)
         p["story"] = [s.strip() for s in story if s.strip()]
-        if not isinstance(item.get("dimensions") or "", str):
-            raise ValueError("collection %r: placeholder_works[%d] dimensions must be text" % (slug, i))
+        for field in ("subtitle", "dimensions"):
+            if not isinstance(item.get(field) or "", str):
+                raise ValueError("%s %s must be text" % (where, field))
         quote = item.get("quote")
         if quote is not None:
             fields = ("lines", "artist", "song", "album")
             if (not isinstance(quote, dict) or not all(quote.get(f) for f in fields)
                     or not isinstance(quote["lines"], list)
                     or not all(isinstance(l, str) for l in quote["lines"])):
-                raise ValueError("collection %r: placeholder_works[%d] quote needs lines, "
-                                 "artist, song and album" % (slug, i))
+                raise ValueError("%s quote needs lines, artist, song and album" % where)
+        out.append(p)
+    return out
+
+
+def placeholder_works(entry, slug):
+    """A collection's stand-in works: titles known, pieces not yet released.
+
+    They render as captioned tiles with a stand-in image, so the page can be
+    seen at its finished shape before the real works are listed. Once Etsy
+    lists a member they are no longer shown, but their texts still reach the
+    real piece's modal when the titles match (see work_details()).
+    """
+    out = []
+    for i, p in enumerate(work_texts(entry, slug, "placeholder_works")):
+        p["image"] = photo(p.get("image"), "collection %r: placeholder_works[%d] image" % (slug, i))
         p["id"] = "work-%02d" % (i + 1)
         out.append(p)
     return out
+
+
+def work_details(placeholders, works):
+    """Modal texts for Etsy-listed members, keyed by slugified title.
+
+    Matched on the title rather than the listing id: a relisted piece gets a
+    new id but keeps its name. `works` entries win over placeholder texts of
+    the same title, so a series can move from stand-ins to real pieces
+    without retyping anything.
+    """
+    details = {}
+    for p in placeholders + works:
+        key = m.slugify(p["title"])
+        if key:
+            details[key] = p
+    return details
 
 
 def photo_html(image, rel, cls="photo", lazy=True):
@@ -296,6 +326,11 @@ def collections(cfg):
     A malformed slug or banner path is refused outright, following
     analytics_snippet: these values are interpolated into paths, where
     escaping is not the right tool.
+
+    `"enabled": false` switches a collection off without deleting it: no page,
+    no menu entry, no home band, nothing in the sitemap. Only its slug is
+    checked, so a half-written draft can sit in site.json without breaking
+    the build; the rest is validated the day it is switched on.
     """
     out, seen = [], set()
     for entry in cfg.get("collections") or []:
@@ -308,6 +343,8 @@ def collections(cfg):
         if slug in seen:
             raise ValueError("duplicate collection slug %r — one would overwrite the other" % slug)
         seen.add(slug)
+        if not collection_enabled(coll, slug):
+            continue
 
         banner = (coll.get("banner") or "").strip()
         if banner.startswith("/"):
@@ -324,9 +361,42 @@ def collections(cfg):
         coll["path"] = "collections/%s/" % slug
         coll["spotlight"] = spotlight(coll, slug)
         coll["placeholder_works"] = placeholder_works(coll, slug)
+        coll["works"] = work_texts(coll, slug, "works")
+        for i, p in enumerate(coll["works"]):
+            # A piece that isn't on Etsy brings its own image and is shown
+            # anyway (the Sabiduría macro ring, which has never been listed).
+            p["image"] = photo(p.get("image"), "collection %r: works[%d] image" % (slug, i))
+            p["id"] = "piece-%02d" % (i + 1)
+        coll["work_details"] = work_details(coll["placeholder_works"], coll["works"])
         coll["book"] = book(coll.get("book"), "collection %r: book" % slug)
         out.append(coll)
     return out
+
+
+def collection_enabled(coll, slug):
+    """`enabled` defaults to on. Anything but a real true/false is refused:
+    the string "false" is truthy and would publish the collection."""
+    enabled = coll.get("enabled", True)
+    if not isinstance(enabled, bool):
+        raise ValueError("collection %r: enabled must be true or false, got %r" % (slug, enabled))
+    return enabled
+
+
+def hidden_collection_keys(cfg, colls):
+    """Etsy-label keys (slug and title) of the switched-off collections.
+
+    A listing tagged with one is neither an error nor a link: its work page
+    drops the Collection row quietly, so a series that isn't public yet isn't
+    named on the site either. Keys an enabled collection answers to win.
+    """
+    live = collection_keys(colls)
+    hidden = set()
+    for entry in cfg.get("collections") or []:
+        if entry.get("enabled", True) is False:
+            for key in (entry.get("slug"), m.slugify(entry.get("title") or "")):
+                if key and key not in live:
+                    hidden.add(key)
+    return hidden
 
 
 def collection_keys(colls):
@@ -541,6 +611,7 @@ class Site:
         # (serve.py imports and calls it).
         self.collections = collections(cfg)
         self.by_collection = collection_keys(self.collections)
+        self.hidden_collections = hidden_collection_keys(cfg, self.collections)
         self.exhibitions = exhibitions(cfg)
         # Injected for the same reason: whether a show is upcoming or past is
         # the one thing on this site that changes without anyone editing a
@@ -787,7 +858,7 @@ class Site:
 
     # -- work pages ------------------------------------------------------
 
-    def card(self, work, rel, with_spec=False, linked=True):
+    def card(self, work, rel, with_spec=False, linked=True, detail=None):
         """A grid tile. `with_spec` adds the medium and size under the title —
         the caption a collection page uses, where a visitor is comparing
         pieces of one series. `linked=False` drops the link to the work's own
@@ -802,27 +873,50 @@ class Site:
             dims = ' width="%d" height="%d"' % (cover["width"], cover["height"])
 
         spec_html = ""
-        if with_spec:
+        if detail and detail.get("subtitle"):
+            # The same caption a placeholder tile has: title, then its subtitle.
+            spec_html = '        <span class="work-spec">%s</span>\n' % esc(detail["subtitle"])
+        elif with_spec:
             spec = dict((k.strip().lower(), v) for k, v in work["details"])
             spec_html = "".join(
                 '        <span class="work-spec">%s</span>\n' % esc(capitalise(spec[key]))
                 for key in SPEC_LINES if spec.get(key, "").strip()
             )
 
-        return template("partials/work_card.html").safe_substitute(
-            link_open='<a href="%sworks/%s/">' % (rel, esc(work["slug"])) if linked else "",
-            link_close="</a>" if linked else "",
+        img_attrs = '"%s"%s alt="%s"%s' % (
+            esc(self.img_url(cover, rel)), srcset, esc(cover.get("alt") or work["alt"]), dims)
+        sold_html = "" if work["available"] else ' <span class="work-sold">(sold)</span>'
+        has_dialog = bool(detail and (detail.get("story") or detail.get("dimensions")))
+        wid = "work-%s" % work["id"]
+        if has_dialog:
+            link_open = '<a href="#%s" data-dialog="%s" aria-haspopup="dialog">' % (esc(wid), esc(wid))
+        elif linked:
+            link_open = '<a href="%sworks/%s/">' % (rel, esc(work["slug"]))
+        else:
+            link_open = ""
+        card = template("partials/work_card.html").safe_substitute(
+            link_open=link_open,
+            link_close="</a>" if link_open else "",
             spec_html=spec_html,
-            img_html='<img src="%s"%s sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw"'
-                     '\n             alt="%s"%s loading="lazy" decoding="async" referrerpolicy="no-referrer">'
-                     % (esc(self.img_url(cover, rel)), srcset, esc(cover.get("alt") or work["alt"]), dims),
+            img_html='<img src=%s sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 32vw"'
+                     '\n             loading="lazy" decoding="async" referrerpolicy="no-referrer">' % img_attrs,
             title=esc(work["title"]),
-            sold_html="" if work["available"] else ' <span class="work-sold">(sold)</span>',
+            sold_html=sold_html,
             card_modifier="" if work["available"] else " work-card-sold",
         )
+        if not has_dialog:
+            return card
+        img_html = ('    <div class="work-dialog-image"><img src=%s sizes="(max-width: 760px) 92vw, 50vw" '
+                    'loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>\n' % img_attrs)
+        head, tail = card.rsplit("</li>", 1)
+        return head + self.work_dialog(wid, work["title"], img_html, detail, sold_html) + "\n</li>" + tail
 
-    def grid(self, works, rel, with_spec=False, linked=True):
-        return "\n".join(self.card(w, rel, with_spec, linked) for w in works)
+    def grid(self, works, rel, with_spec=False, linked=True, details=None):
+        details = details or {}
+        return "\n".join(
+            self.card(w, rel, with_spec, linked, details.get(m.slugify(w["title"]) or ""))
+            for w in works
+        )
 
     def placeholder_card(self, item, rel):
         """A stand-in for a work that has a title but is not released yet."""
@@ -855,9 +949,7 @@ class Site:
         return head + self.placeholder_dialog(item, rel) + "\n</li>" + tail
 
     def placeholder_dialog(self, item, rel):
-        """The detail view behind a placeholder tile: a large image, the
-        title, its size and the story behind the piece."""
-        wid = esc(item["id"])
+        """The detail view behind a placeholder tile."""
         image = item.get("image")
         img_html = ""
         if image:
@@ -866,10 +958,17 @@ class Site:
                 dims = ' width="%d" height="%d"' % (int(image["width"]), int(image["height"]))
             img_html = ('    <div class="work-dialog-image"><img src="%s" alt="%s"%s loading="lazy" '
                         'decoding="async"></div>\n' % (esc(rel + image["src"]), esc(image["alt"]), dims))
+        return self.work_dialog(item["id"], item["title"], img_html, item)
+
+    def work_dialog(self, wid, title, img_html, item, sold_html=""):
+        """The detail view behind a tile, the same for every collection: a
+        large image, the title, subtitle, size, the story behind the piece
+        and, if it has one, the lyric chosen for it."""
+        wid = esc(wid)
         lines = ['<dialog class="work-dialog" id="%s" aria-labelledby="%s-title">' % (wid, wid),
                  '  <div class="work-dialog-body">', img_html.rstrip("\n"),
                  '    <div class="work-dialog-text">',
-                 '      <h2 class="work-dialog-title" id="%s-title">%s</h2>' % (wid, esc(item["title"]))]
+                 '      <h2 class="work-dialog-title" id="%s-title">%s%s</h2>' % (wid, esc(title), sold_html)]
         if item.get("subtitle"):
             lines.append('      <p class="work-dialog-subtitle">%s</p>' % esc(item["subtitle"]))
         if item.get("dimensions"):
@@ -1053,6 +1152,17 @@ class Site:
                 )
 
     def build_collection_page(self, coll, works):
+        # A typo, or a title changed on Etsy, would otherwise just lose the modal.
+        listed = {m.slugify(w["title"]) for w in works}
+        # Pieces not on Etsy follow the listed ones; once one is listed, the
+        # Etsy listing takes its place.
+        unlisted = [t for t in coll["works"] if t["image"] and m.slugify(t["title"]) not in listed]
+        for text in coll["works"]:
+            if not text["image"] and m.slugify(text["title"]) not in listed:
+                self.warnings.append(
+                    "collection %r: works text %r matches no listed piece — check the title"
+                    % (coll["slug"], text["title"])
+                )
         out_path = "collections/%s/index.html" % coll["slug"]
         rel = rel_prefix(out_path)
 
@@ -1064,9 +1174,12 @@ class Site:
             book_html=self.book_html(coll["book"], rel),
             statement_html=self.collection_statement(coll),
             spotlight_html=self.collection_spotlight(coll, rel),
-            works_html=self.grid(works, rel, with_spec=True, linked=False) if works else
+            works_html="\n".join(filter(None, [
+                self.grid(works, rel, with_spec=True, linked=False, details=coll["work_details"]),
+                "\n".join(self.placeholder_card(p, rel) for p in unlisted),
+            ])) if works or unlisted else
             "\n".join(self.placeholder_card(p, rel) for p in coll["placeholder_works"]),
-            empty_html="" if works or coll["placeholder_works"] else
+            empty_html="" if works or unlisted or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
             inquire_html=self.inquire_button(),
         )
@@ -1102,6 +1215,23 @@ class Site:
             active=coll["path"], changefreq="weekly",
         )
 
+    def check_unfinished(self, coll):
+        """Warn when a switched-on collection still has template text in it.
+
+        scripts/collection.py fills a new collection with TODO prompts; they
+        are fine while it is off, and should never reach the live site.
+        """
+        texts = [coll.get("intro") or "", coll.get("banner_alt") or ""]
+        texts += [p.get("title", "") for p in coll["placeholder_works"]]
+        path = os.path.join(CONTENT, "collections", "%s.txt" % coll["slug"])
+        if os.path.exists(path):
+            texts.append(read(path))
+        if any("TODO" in t for t in texts):
+            self.warnings.append(
+                "collection %r is switched on but still has TODO text from the template"
+                % coll["slug"]
+            )
+
     def check_banner(self, coll):
         """Warn about a banner that will 404.
 
@@ -1109,6 +1239,10 @@ class Site:
         placeholder is styled for `figure.img-missing .frame` — outside one it
         degrades badly, so a missing banner should be loud at build time.
         """
+        for p in coll["works"]:
+            if p["image"] and not os.path.exists(os.path.join(STATIC, p["image"]["src"])):
+                self.warnings.append("collection %r: image for %r missing — expected static/%s"
+                                     % (coll["slug"], p["title"], p["image"]["src"]))
         if not coll["banner"]:
             self.warnings.append("collection %r has no banner image" % coll["slug"])
         elif not os.path.exists(os.path.join(STATIC, coll["banner"])):
@@ -1260,7 +1394,7 @@ class Site:
         # the slug resolves. An unmatched slug warns rather than failing: the
         # show itself is still worth publishing.
         coll = next((c for c in self.collections if c["slug"] == ex.get("collection")), None)
-        if ex.get("collection") and not coll:
+        if ex.get("collection") and not coll and ex["collection"] not in self.hidden_collections:
             self.warnings.append(
                 "exhibition %r: collection %r matches no entry in site.json — link omitted"
                 % (ex["slug"], ex["collection"])
@@ -1419,6 +1553,8 @@ class Site:
             collection_html = '<p class="work-collection">Part of <a href="%s%s">%s</a></p>' % (
                 rel, esc(coll["path"]), esc(coll["title"])
             )
+        elif work["collection"] in self.hidden_collections:
+            details = [(k, v) for k, v in details if k.strip().lower() != m.COLLECTION_LABEL]
         elif work["collection"]:
             self.warnings.append(
                 "%s: Collection %r matches no entry in site.json — shown as a plain detail row"
@@ -1494,6 +1630,7 @@ class Site:
         for coll in self.collections:
             self.check_banner(coll)
             self.check_spotlight(coll)
+            self.check_unfinished(coll)
         for ex in self.exhibitions:
             self.check_poster(ex)
 

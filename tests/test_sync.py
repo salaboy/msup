@@ -1268,6 +1268,52 @@ class TestBuildCollections(unittest.TestCase):
         _, listed = self.render([coll])
         self.assertNotIn("Sine Umbra", listed["collections/winter/index.html"])
 
+    def test_listed_work_opens_the_same_dialog_as_a_placeholder(self):
+        """Every collection's works open one modal: title, subtitle, size, story."""
+        coll = self.collection(works=[
+            {"title": "t", "subtitle": "The thing", "dimensions": "A3 · 29.7 × 42.0 cm",
+             "story": ["Matter <was> formed."]},
+        ])
+        site, pages = self.render([coll])
+        page = pages["collections/winter/index.html"]
+        self.assertIn('data-dialog="work-999"', page)
+        self.assertIn('<span class="work-spec">The thing</span>', page)
+        self.assertNotIn('<span class="work-spec">A3</span>', page)
+        self.assertIn('<p class="work-dialog-dimensions">A3 · 29.7 × 42.0 cm</p>', page)
+        self.assertIn("<p>Matter &lt;was&gt; formed.</p>", page)
+        self.assertFalse(any("works text" in w for w in site.warnings), site.warnings)
+
+    def test_placeholder_texts_follow_the_piece_once_it_is_listed(self):
+        coll = self.collection(placeholder_works=[
+            {"title": "T", "subtitle": "Without Shadow", "story": ["Watch the wall."],
+             "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder."}},
+        ])
+        _, pages = self.render([coll])
+        page = pages["collections/winter/index.html"]
+        self.assertIn('data-dialog="work-999"', page)
+        self.assertIn("Watch the wall.", page)
+        self.assertNotIn("img/placeholders/s.svg", page)
+
+    def test_works_text_matching_no_listed_piece_is_reported(self):
+        site, _ = self.render([self.collection(works=[{"title": "Typo", "story": ["x"]}])])
+        self.assertTrue(any("'Typo' matches no listed piece" in w for w in site.warnings))
+
+    def test_works_text_with_its_own_image_is_shown_until_listed(self):
+        """A piece that was never on Etsy still hangs in the series, after the
+        listed ones, with the same modal; listing it hands over to Etsy."""
+        piece = {"title": "Macro", "subtitle": "Big", "dimensions": "90 × 150 cm",
+                 "story": ["The outer ring."],
+                 "image": {"src": "img/collections/winter/macro.jpg", "alt": "Macro."}}
+        site, pages = self.render([self.collection(works=[piece])])
+        page = pages["collections/winter/index.html"]
+        self.assertLess(page.index('work-title">T<'), page.index('work-title">Macro<'))
+        self.assertIn('data-dialog="piece-01"', page)
+        self.assertIn('src="../../img/collections/winter/macro.jpg"', page)
+        self.assertFalse(any("matches no listed piece" in w for w in site.warnings))
+        self.assertTrue(any("image for 'Macro' missing" in w for w in site.warnings))
+        _, listed = self.render([self.collection(works=[dict(piece, title="T")])])
+        self.assertNotIn("piece-01", listed["collections/winter/index.html"])
+
     def test_placeholder_work_opens_a_detail_dialog(self):
         coll = self.collection(placeholder_works=[
             {"title": "Sine Umbra", "subtitle": "Without Shadow", "dimensions": "60 × 75 cm",
@@ -1468,6 +1514,26 @@ class TestBuildCollections(unittest.TestCase):
         is styled for a work card, not a banner."""
         site, _ = self.render([self.collection()])
         self.assertTrue(any("banner missing" in w for w in site.warnings))
+
+    def test_switched_off_collection_is_nowhere_on_the_site(self):
+        """Off means no page, menu entry, home band or sitemap row, and a piece
+        tagged with it doesn't name it or warn about it."""
+        site, pages = self.render([self.collection(enabled=False, placeholder_works="draft")])
+        self.assertNotIn("collections/winter/index.html", pages)
+        self.assertNotIn("collections/winter/", pages["index.html"])
+        self.assertNotIn("collections/winter/", pages["sitemap.xml"])
+        work = next(v for k, v in pages.items() if k.startswith("works/") and k != "works/index.html")
+        self.assertNotIn("Winter Series", work)
+        self.assertFalse(any("Winter" in w for w in site.warnings), site.warnings)
+
+    def test_enabled_must_be_a_real_boolean(self):
+        """The string "false" is truthy and would publish the collection."""
+        with self.assertRaises(ValueError):
+            self.build.collections(self.cfg([self.collection(enabled="false")]))
+
+    def test_live_collection_with_template_text_is_reported(self):
+        site, _ = self.render([self.collection(intro="TODO: one line")])
+        self.assertTrue(any("TODO" in w for w in site.warnings))
 
     def test_malformed_slug_and_banner_are_refused_not_escaped(self):
         """These land in filesystem paths, where escaping is the wrong tool."""

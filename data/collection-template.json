@@ -1,0 +1,30 @@
+{
+  "slug": "{slug}",
+  "title": "{title}",
+  "enabled": false,
+  "nav_label": "{nav_label}",
+  "in_nav": true,
+  "on_home": true,
+  "intro": "TODO: one line about the series, the way 'Stories, theories and symbols cast no shadows.' does for Shapes.",
+  "banner": "img/collections/{slug}.svg",
+  "banner_alt": "TODO: describe the banner, or set to \"\" if it is decorative.",
+  "banner_width": 900,
+  "banner_height": 600,
+  "placeholder_works": [
+    {
+      "title": "TODO: work title",
+      "subtitle": "TODO: translation or one-line subtitle",
+      "image": {
+        "src": "img/placeholders/{slug}-01.svg",
+        "alt": "Placeholder for the first work.",
+        "width": 600,
+        "height": 750
+      },
+      "dimensions": "A1 · 59.4 × 84.1 cm",
+      "story": [
+        "TODO: the short story behind the work, one paragraph per string."
+      ]
+    }
+  ],
+  "works": []
+}

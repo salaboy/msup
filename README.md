@@ -98,13 +98,44 @@ Collection: Sabiduría Universal
 That's the whole job from your side. Accents, capitals and extra spaces don't
 matter: `collection: sabiduria universal` finds the same set.
 
-**To create the collection itself**, add an entry to `data/site.json`:
+**To create the collection itself**, use the helper — it copies the template
+into `data/site.json` for you:
+
+```
+python3 scripts/collection.py new "Asian questions"   # add one, switched off
+python3 scripts/collection.py list                    # what's there, on or off
+python3 scripts/collection.py on asian-questions      # publish it
+python3 scripts/collection.py off asian-questions     # take it down again
+```
+
+`new` starts from the **collection template**, modelled on *Shapes with no
+shadows* and *Sabiduría Universal*:
+
+- `data/collection-template.json` — the `site.json` entry, with every field
+  and `TODO` prompts for the words.
+- `content/collections/_template.txt` — the statement, following the brand's
+  collection structure (hook and question, process, close).
+- a placeholder banner (`static/img/collections/<slug>.svg`) and first work
+  (`static/img/placeholders/<slug>-01.svg`).
+
+Fill in the `TODO`s, swap in the real images, then switch it on. A collection
+that is on but still has `TODO` text makes the build print a warning.
+
+**On and off.** Every collection has `"enabled": true` or `false` in
+`site.json` (left out means on), so you can also flip it by hand, even from the
+GitHub web editor. Off means it is nowhere on the site: no page, no menu entry,
+no home band, no sitemap entry. Etsy pieces tagged with it stay in the
+`/works/` archive and their pages don't mention it. Everything else stays in
+`site.json` and the files, ready for the next time you switch it on.
+
+Or add an entry to `data/site.json` by hand:
 
 ```json
 "collections": [
   {
     "slug": "sabiduria-universal",
     "title": "Sabiduría Universal",
+    "enabled": true,
     "nav_label": "Sabiduría",
     "in_nav": true,
     "on_home": true,
@@ -121,13 +152,22 @@ matter: `collection: sabiduria universal` finds the same set.
 |---|---|
 | `slug` | The URL: `/collections/<slug>/`. Lowercase words joined by `-`. |
 | `title` | The heading. **Also matched against the Etsy label**, so typing either the title or the slug on a listing works. |
+| `enabled` | `true` or `false` (no quotes). Off hides the collection everywhere; see above. Defaults to `true`. |
 | `nav_label` | Shorter label for the menu. Defaults to the title. |
 | `in_nav` / `on_home` | Show in the menu / give it a band on the home page. |
 | `intro` | One or two sentences under the title, on its page and on the home page. |
 | `foreword_by` / `foreword_role` | Who wrote the statement, and the line after their name. Leave out for your own words — no byline is shown. Only used if the collection has a statement file — see below. |
 | `banner` | The image, relative to `static/` — **no leading slash**. |
 | `banner_alt` | Alt text. Leave empty if the banner is decorative. |
-| `placeholder_works` | `[{"title", "subtitle", "image"}]`: stand-in works shown while no Etsy listing belongs to the collection. Once a real member is listed, they disappear. |
+| `placeholder_works` | `[{"title", "subtitle", "image", "dimensions", "story", "quote"}]`: stand-in works shown while no Etsy listing belongs to the collection. Once a real member is listed, the stand-ins disappear, but their texts carry over to the listed piece with the same title. |
+| `works` | `[{"title", "subtitle", "dimensions", "story", "quote"}]`: the modal texts for pieces listed on Etsy, matched to the listing by **title** (accents and capitals don't matter), so relisting a piece keeps its texts. A title that matches nothing makes the build warn. **A piece that isn't on Etsy** gets an `image` (`{"src", "alt", "width", "height"}`, under `static/`) and is shown anyway, after the listed pieces, until a listing with its title appears (the Sabiduría macro ring, in `static/img/collections/sabiduria-universal/`). |
+
+**Every work opens the same modal**, whatever the collection: a large image,
+the title, `subtitle` (the translation), `dimensions` (written like
+`A1 · 59.4 × 84.1 cm`), `story` (one string per paragraph) and, optionally,
+`quote`, the lyric chosen for the piece:
+`{"lines": [...], "artist", "song", "album", "year"}`. *Shapes with no shadows*
+is the model. A work with no `story` or `dimensions` has no modal.
 
 **To add a statement**, put the text in `content/collections/<slug>.txt`, one
 blank line between paragraphs, same as `content/about.txt`. A collection with
@@ -136,8 +176,9 @@ no such file shows nothing, so this is opt-in.
 Collections are laid out the way a gallery hangs a series (modelled on
 [rudymeyer.com](https://rudymeyer.com)). The page is a large uppercase title
 and the intro, then the banner full width, then the statement set open and
-centred, then the works. Each work has a wall-label caption: title, the
-listing's `Type` and `Size`, plus "(sold)" when it's gone. Works are not links,
+centred, then the works. Each work has a wall-label caption: title and its
+`subtitle` (or, with no texts, the listing's `Type` and `Size`), plus "(sold)"
+when it's gone. A tap opens the work's modal rather than its own page,
 and each image is shown whole (never cropped) so phones see the full piece. The
 only way onward is a single **Inquire on Instagram** button under the series.
 On the home page, each `on_home` collection gets its own band: title, intro
