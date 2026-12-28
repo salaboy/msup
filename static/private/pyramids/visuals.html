@@ -58,6 +58,7 @@
   .card{border:1px solid #2a2d38;padding:6px 10px;margin:8px 0}
   .card.off{opacity:.45}
   .card .srow:first-child{margin-top:2px}
+  .card.layer{margin:6px 0;border-color:#1f2129}
   .note{color:#888;font-size:10px;letter-spacing:.03em;margin:6px 0}
   .warn{color:#ff6b2e}
   .ctl input.seed{width:76px}
@@ -76,7 +77,7 @@
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" class="hidden"><span id="scene">01 HALO</span><span id="bpm">--- BPM</span><span id="play">STOP</span><span id="dev">NO DEVICE</span><span id="mutes"></span></div>
+<div id="hud" class="hidden"><span id="scene">01 STEPS</span><span id="bpm">--- BPM</span><span id="play">STOP</span><span id="dev">NO DEVICE</span><span id="mutes"></span></div>
 <div id="stats" class="hidden"></div>
 <div id="hello">⚙ or H settings · D demo · ← → scenes · N new formula</div>
 <button id="gear" title="Settings (H)" aria-label="Settings">⚙</button>
@@ -236,7 +237,6 @@ function setPalette(name) {
   ACC = PAL[0];
 }
 const TRACK_LABEL = ['T1','T2','T3','T4','T5','T6','T7','T8','BRN','PNC','EXT','CV','AUD','TAP','FX1','FX2'];
-const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 const ease = { out:t => 1 - Math.pow(1 - t, 3), inOut:t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
 
 // ---- state ----------------------------------------------------------------
@@ -246,7 +246,7 @@ let chmap = store.get('chmap', null) || DEF_MAP.slice();
 // Everything the settings panel edits lives in SET, saved to localStorage and
 // to/from a .json file. DEFAULTS is also the schema: a loaded file only keeps
 // keys that exist here with the same type.
-const SCENE_TRAILS = [0, 0, 0, 0, .8, .78, 0];
+const SCENE_TRAILS = [0, .78, 0];
 const DEFAULTS = {
   scenes:{ list:SCENE_TRAILS.map(trails => ({ on:true, spin:1, zoom:1, trails })), auto:0, idle:false },
   look:{ palette:'neon', size:100, height:100, bloom:100, explode:100, alpha:100, stroke:100, shade:32, wire:false,
@@ -258,29 +258,47 @@ const DEFAULTS = {
   // Formulas from the formula generator, one per scene, each on its own plane.
   formulas:{ on:true, alpha:55, size:100, ink:'white', light:true, explode:100, reseed:'off',
     terms:3, depth:1, power:35, rel:'mixed', once:true,
-    list:['floor', 'back', 'orbit', 'side', 'tilt', 'orbit', 'back'].map((plane, i) => ({ on:true, plane, seed:[7, 23, 101, 404, 777, 1999, 2026][i] })) },
+    // Each scene stacks up to MAX_LAYERS formulas, each on its own plane.
+    list:[[['back', 23], ['floor', 7]], [['orbit', 1999], ['side', 404]], [['back', 2026], ['tilt', 777]]]
+      .map(ls => ({ on:true, layers:ls.map(([plane, seed]) => ({ on:true, plane, seed, size:100 })) })) },
   glitch:{ on:true, amount:60, rgb:true, rgbAmt:100, slices:true, sliceAmt:100, bar:true, scan:true, scanAmt:100, noise:false, noiseAmt:40 },
-  // OP-XY per-track CCs: 7 volume, 9 mute, 10 pan, 12-15 engine params, 23 amp
-  // release, 32 cutoff, 33 resonance, 38/39 FX sends. Any channel: 80 tempo, 85 scene.
+  // OP-XY per-track CCs: 9 mute, 12-15 engine params, 23 amp release,
+  // 33 resonance, 39 FX 2 send. Any channel: 80 tempo, 85 scene.
   map:{
-    cc:{ vol:7, mute:9, pan:10, p0:12, p1:13, p2:14, p3:15, rel:23, cut:32, res:33, fx1:38, fx2:39 },
+    cc:{ mute:9, p0:12, p1:13, p2:14, p3:15, rel:23, res:33, fx2:39 },
     sceneCh:16, sceneBase:0, sceneCC:119, follow:false, followCC:85, tempo:80, drumTrack:1, hitVel:77, reseedCC:0,
     macro:{ glitch:0, bloom:0, explode:0, spin:0, zoom:0 },
   },
 };
 const clone = o => JSON.parse(JSON.stringify(o));
-function merge(d, r) {
+const MAX_LAYERS = 6, LAYER_DEF = { on:true, plane:'back', seed:1, size:100 };
+function merge(d, r, key) {
+  // Formula layers are the one list whose length is up to the user.
+  if (key === 'layers') return (Array.isArray(r) ? r : d).slice(0, MAX_LAYERS).map(x => merge(LAYER_DEF, x));
   if (Array.isArray(d)) return d.map((x, i) => merge(x, Array.isArray(r) ? r[i] : undefined));
   if (d && typeof d === 'object') {
     const o = {};
-    for (const k in d) o[k] = merge(d[k], r && typeof r === 'object' ? r[k] : undefined);
+    for (const k in d) o[k] = merge(d[k], r && typeof r === 'object' ? r[k] : undefined, k);
     return o;
   }
   return typeof r === typeof d && (typeof r !== 'number' || Number.isFinite(r)) ? r : d;
 }
+// Saves from before formula layers held one { on, plane, seed } per scene.
+function upgrade(s) {
+  const l = s && s.formulas && s.formulas.list;
+  if (Array.isArray(l)) for (const x of l) if (x && typeof x === 'object' && !Array.isArray(x.layers) && typeof x.plane === 'string')
+    x.layers = [{ on:true, plane:x.plane, seed:x.seed, size:100 }];
+  return s;
+}
+const KEPT = [1, 5, 6];   // old indices of the scenes still here
 function loadSettings() {
   const saved = store.get('settings', null);
-  if (saved) return merge(DEFAULTS, saved);
+  if (saved) {
+    // Saves from the 7-scene version: keep STEPS, LISSA and SKYLINE.
+    if (saved.scenes && Array.isArray(saved.scenes.list) && saved.scenes.list.length === 7) store.set('scene', Math.max(0, KEPT.indexOf(store.get('scene', 1) | 0)));
+    for (const l of [saved.scenes, saved.formulas]) if (l && Array.isArray(l.list) && l.list.length === 7) l.list = KEPT.map(i => l.list[i]);
+    return merge(DEFAULTS, upgrade(saved));
+  }
   const set = clone(DEFAULTS), old = store.get('cfg', null);   // settings from before the panel existed
   if (old) {
     const m = set.map;
@@ -318,7 +336,7 @@ function buildCCMap() {
 // Live values of the macro CCs (any channel). null until the CC is first received.
 const MAC = { glitch:null, bloom:null, explode:null, spin:null, zoom:null };
 let learning = null;   // { path, kind:'cc' | 'ch' | 'track' } while a learn button waits for MIDI
-const mkTrack = () => ({ env:0, envS:0, vel:0, last:-1, vol:1, mute:0, pan:.5, p:[.3,.45,.2,.3], rel:.4, cut:.6, res:.2, fx1:0, fx2:0, spin:0 });
+const mkTrack = () => ({ env:0, envS:0, vel:0, last:-1, mute:0, p:[.3,.45,.2,.3], rel:.4, res:.2, fx2:0 });
 // A track is muted when it is switched off in the visuals or when CC 9 (track
 // mute) says so. Muted tracks are ignored completely: their notes never reach
 // the scenes, and whatever they were holding is released at once.
@@ -326,10 +344,7 @@ const isMuted = t => !!(SET.mutes[t] || (S.tracks[t] && S.tracks[t].mute));
 function silenceTrack(t) {
   const T = S.tracks[t];
   T.env = 0; T.envS = 0; T.last = -1;
-  for (const [k, h] of S.held) if (h.t === t) S.held.delete(k);
-  recalc();
   S.roll = S.roll.filter(n => n.t !== t);
-  S.parts = S.parts.filter(p => p.t !== t);
   if (t < 8) S.grid[t].fill(0);
 }
 function setMute(t, on) {
@@ -349,14 +364,14 @@ function muteUI() {
   });
 }
 const S = {
-  tracks:[...Array(16)].map(mkTrack), held:new Map(), pcs:Array(12).fill(0), pcsS:Array(12).fill(0),
-  grid:[...Array(8)].map(() => Array(16).fill(0)), pulses:[], parts:[],
+  tracks:[...Array(16)].map(mkTrack),
+  grid:[...Array(8)].map(() => Array(16).fill(0)),
   clocks:0, step:0, stepS:0, phase:0, phaseS:0, beatPos:0, beatEnv:0, barEnv:0,
   bpm:0, bpmShow:'---', ticks:[], lastTick:0, playing:false, energy:0, energyS:0, lastTrack:0,
-  hit:0, hitSeed:1, chordPoly:[], chordName:'', chordA:0, chordTrack:2, chordHist:[],
+  hit:0, hitSeed:1,
   roll:[], rollLo:36, rollHi:84,
 };
-let scene = clamp(store.get('scene', 0) | 0, 0, 6), demo = false;
+let scene = clamp(store.get('scene', 0) | 0, 0, 2), demo = false;
 // Stop freezes the motion (camera, steps, roll, bar events). Before any start /
 // stop has arrived the scenes drift slowly so the screen isn't dead.
 const moving = () => S.playing || !S.transport || SET.scenes.idle;
@@ -432,11 +447,7 @@ MIDI.on(e => {
       if (!moving()) break;   // the OP-XY keeps sending clock while stopped
       S.clocks++;
       S.phase = S.clocks / 24;
-      if (S.clocks % 6 === 0) {
-        S.step++;
-        const bar = S.clocks % 96 === 0;
-        S.pulses.push({ age:0, beat:S.clocks % 24 === 0, bar, c:bar ? ACC : WHITE });
-      }
+      if (S.clocks % 6 === 0) S.step++;
       if (S.clocks % 24 === 0) S.beatEnv = 1;
       if (S.clocks % 96 === 0) {
         S.barEnv = 1;
@@ -453,7 +464,6 @@ MIDI.on(e => {
     case 'continue': S.transport = true; S.playing = true; $('play').textContent = 'PLAY'; break;
     case 'stop':
       S.transport = true; S.playing = false; $('play').textContent = 'STOP';
-      S.held.clear(); recalc();
       for (const n of S.roll) if (n.b1 == null) n.b1 = S.beatPos;
       break;
     case 'tp7': tp7Event(e); break;
@@ -467,25 +477,20 @@ MIDI.on(e => {
       if (t < 0 || t > 15) return;
       if (isMuted(t)) return;
       const T = S.tracks[t], v = e.vel / 127;
-      T.env = 1; T.vel = v; T.last = e.note; T.spin += (v - .4) * .6;
+      T.env = 1; T.vel = v; T.last = e.note;
       S.lastTrack = t;
       S.energy = Math.min(1, S.energy + v * .35);
-      if (t === SET.map.drumTrack - 1) {
-        if (e.vel >= SET.map.hitVel) {
-          S.hit = Math.max(S.hit, v * .8); S.hitSeed = Math.random() * 1e6 | 0;
-          if (SET.formulas.reseed === 'drum') newFormula();
-        }
-      } else { S.held.set(e.ch + ':' + e.note, { pc:e.note % 12, t }); recalc(); }
+      if (t === SET.map.drumTrack - 1 && e.vel >= SET.map.hitVel) {
+        S.hit = Math.max(S.hit, v * .8); S.hitSeed = Math.random() * 1e6 | 0;
+        if (SET.formulas.reseed === 'drum') newFormula();
+      }
       if (t < 8) S.grid[t][S.step % 16] = Math.max(S.grid[t][S.step % 16], .45 + v * .55);
       S.roll.push({ n:e.note, t, v, ch:e.ch, b0:S.beatPos, b1:null });
       if (S.roll.length > 600) S.roll.splice(0, S.roll.length - 600);
-      spawnShards(t, e.note, v);
       formulaNote(t, e.note, v);
-      if (!S.playing) S.pulses.push({ age:0, beat:true, bar:false, c:PAL[t] });
       break;
     }
     case 'noteoff': {
-      S.held.delete(e.ch + ':' + e.note); recalc();
       for (let i = S.roll.length - 1; i >= 0; i--) {
         const n = S.roll[i];
         if (n.ch === e.ch && n.n === e.note && n.b1 == null) { n.b1 = S.beatPos; break; }
@@ -516,51 +521,6 @@ MIDI.on(e => {
     }
   }
 });
-
-// Held notes (drums excluded) become pitch classes; two or more make a chord
-// whose vertices ease to their new angles when the chord changes.
-function recalc() {
-  S.pcs.fill(0);
-  let tr = -1;
-  for (const h of S.held.values()) { S.pcs[h.pc] = 1; tr = h.t; }
-  const held = [];
-  for (let i = 0; i < 12; i++) if (S.pcs[i]) held.push(i);
-  if (held.length < 2) return;
-  if (tr >= 0) S.chordTrack = tr;
-  const name = chordName(held);
-  if (name !== S.chordName) {
-    S.chordName = name;
-    if (S.chordHist[S.chordHist.length - 1] !== name) S.chordHist.push(name);
-    if (S.chordHist.length > 10) S.chordHist.shift();
-  }
-  const old = S.chordPoly;
-  S.chordPoly = held.map((pc, i) => {
-    const o = old[i] || old[old.length - 1], ta = pc / 12 * TAU;
-    return { a:o ? o.a : ta, ta };
-  });
-}
-function chordName(pcs) {
-  const Q = [['',[0,4,7]],['m',[0,3,7]],['dim',[0,3,6]],['aug',[0,4,8]],['sus2',[0,2,7]],['sus4',[0,5,7]],
-    ['7',[0,4,7,10]],['maj7',[0,4,7,11]],['m7',[0,3,7,10]],['m7b5',[0,3,6,10]],['dim7',[0,3,6,9]],['5',[0,7]],
-    ['6',[0,4,7,9]],['m6',[0,3,7,9]],['add9',[0,2,4,7]],['9',[0,2,4,7,10]],['maj9',[0,2,4,7,11]],['m9',[0,2,3,7,10]]];
-  for (const r of pcs) for (const [n, iv] of Q) {
-    if (iv.length === pcs.length && iv.every(i => pcs.includes((r + i) % 12))) return NAMES[r] + n;
-  }
-  return pcs.map(p => NAMES[p]).join(' ');
-}
-
-// Every note throws a handful of triangular planes into the air (SHARDS scene).
-function spawnShards(t, note, v) {
-  const T = S.tracks[t], N = 4 + Math.round(v * 14);
-  const x = (((note - 24) % 60 + 60) % 60 / 60 - .5) * 9, y = .6 + (t % 8) / 8 * 3, z = (T.pan - .5) * 4;
-  for (let i = 0; i < N; i++) {
-    const th = Math.random() * TAU, ph = Math.acos(2 * Math.random() - 1), sp = (.6 + Math.random() * 2.6) * (.5 + v) * (1 + T.fx1);
-    S.parts.push({ t, x, y, z, vx:Math.sin(ph) * Math.cos(th) * sp, vy:Math.cos(ph) * sp + 1, vz:Math.sin(ph) * Math.sin(th) * sp,
-      rx:Math.random() * TAU, ry:Math.random() * TAU, wx:(Math.random() - .5) * 9, wy:(Math.random() - .5) * 9,
-      life:1, dec:.45 + (1 - T.rel) * 1.1, s:.1 + v * .25 * (.6 + T.cut), c:PAL[t] });
-  }
-  if (S.parts.length > 900) S.parts.splice(0, S.parts.length - 900);
-}
 
 // ---- demo -----------------------------------------------------------------
 // Drift-free 120 BPM sequencer: drums T1, bass T2, chords T3, lead T4, arp T5,
@@ -595,7 +555,6 @@ function toggleDemo(on = !demo) {
         MIDI.bytes([0xB0, 12, Math.round(64 + 63 * Math.sin(tick / 300))]);
         MIDI.bytes([0xB3, 13, Math.round(64 + 63 * Math.cos(tick / 410))]);
         MIDI.bytes([0xB2, 33, Math.round(64 + 63 * Math.sin(tick / 520))]);
-        MIDI.bytes([0xB1, 32, Math.round(64 + 63 * Math.sin(tick / 260))]);
         MIDI.bytes([0xB3, 39, Math.round(Math.max(0, Math.sin(tick / 700)) * 90)]);
       }
       tick++;
@@ -713,14 +672,10 @@ function seg(a, b, c, alpha, lw = 1) {
   P.push({ p:[screen(qa), screen(qb)], z:(qa[2] + qb[2]) / 2, c, a:alpha, lw, seg:true });
 }
 function loop3(pts, c, alpha, lw) { for (let i = 0; i < pts.length; i++) seg(pts[i], pts[(i + 1) % pts.length], c, alpha, lw); }
-function circle3(r, y, n, c, alpha, lw) {
-  loop3(Array.from({ length:n }, (_, i) => [Math.cos(i / n * TAU) * r, y, Math.sin(i / n * TAU) * r]), c, alpha, lw);
-}
-function flush(g, comp) {
+function flush(g) {
   if (formulaDue) { formulaDue = false; drawFormula(); }
   P.sort((a, b) => a.z - b.z);
   g.lineJoin = 'round'; g.lineCap = 'round';
-  if (comp) g.globalCompositeOperation = comp;
   for (const q of P) {
     const p = q.p;
     if (q.a <= .003) continue;
@@ -738,7 +693,7 @@ function flush(g, comp) {
     if (!q.wire) { g.globalAlpha = q.a; g.fillStyle = rgb(q.c); g.fill(); }
     if (q.lw) { g.globalAlpha = Math.min(1, q.a + .2); g.strokeStyle = rgb(q.wire ? q.c : shade(q.c, .3)); g.lineWidth = q.lw; g.stroke(); }
   }
-  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  g.globalAlpha = 1;
   P = [];
 }
 
@@ -754,7 +709,7 @@ function pyr(o) {
   const B = o.base || ngon(o.n || 4), n = B.length, s = (o.s ?? 1) * LK.s, h = (o.h ?? 1.4) * LK.h, at = o.at || O3;
   const cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0), wire = o.wire || LK.wire;
   const ex = (o.ex || 0) * LK.ex + LK.exAdd, bl = (o.bloom || 0) * LK.bloom + LK.bloomAdd;
-  const a = o.a ?? .88, lw = o.lw ?? .75, col = o.col || (o.cols && o.cols[0]) || WHITE;
+  const a = o.a ?? .88, lw = o.lw ?? .75, col = o.col || WHITE;
   let cx = 0, cz = 0;
   for (const b of B) { cx += b[0]; cz += b[1]; }
   cx /= n; cz /= n;
@@ -774,9 +729,7 @@ function pyr(o) {
     }
     let pts = [A, Bv, ap];
     if (ex) { const d = mul(nn, ex); pts = pts.map(p => add(p, d)); }
-    let c = o.cols ? o.cols[i % o.cols.length] : col;
-    if (o.lit === i && o.litAmt) c = mix(c, WHITE, o.litAmt * .75);
-    face(pts.map(W), RN(nn), c, a, lw, wire);
+    face(pts.map(W), RN(nn), col, a, lw, wire);
   }
   if (o.floor !== false && n > 2) face(B.map(b => W([b[0], 0, b[1]])).reverse(), [0, -1, 0], shade(col, -.5), a, lw, wire);
 }
@@ -973,17 +926,23 @@ const FORMULA = (() => {
   return { make, svg };
 })();
 
-// One formula per scene, on its own plane. Planes are in the scenes' world
+// Formulas per scene, each layer on its own plane. Planes are in the scenes' world
 // units (a scene spans roughly ±5): W x H is the room the formula fits into.
 const FORMULA_PLANES = { floor:'floor', back:'back wall', side:'side wall', tilt:'tilted wall', orbit:'orbiting (turns with the clock)' };
 const FORMULA_RESEED = { off:'never (only N / CC / TP-7)', bar:'every bar', bar4:'every 4 bars', bar16:'every 16 bars', scene:'on scene change', drum:'on drum hits' };
-const FST = [];
+const FST = new Map();   // 'scene.layer' -> formula and its lit symbols
 let formulaDue = false, reseedHeld = false;
-function formulaFor(i) {
-  const F = SET.formulas, f = FORMULA.make(F.list[i].seed, F);
-  if (!FST[i] || FST[i].f !== f) FST[i] = { f, lit:new Float32Array(f.glyphs.length), litC:f.glyphs.map(() => WHITE) };
-  return FST[i];
+function formulaFor(i, j) {
+  const F = SET.formulas, f = FORMULA.make(F.list[i].layers[j].seed, F), k = i + '.' + j;
+  let st = FST.get(k);
+  if (!st || st.f !== f) FST.set(k, st = { f, lit:new Float32Array(f.glyphs.length), litC:f.glyphs.map(() => WHITE) });
+  return st;
 }
+const liveLayers = (i = scene) => {
+  const F = SET.formulas, L = F.list[i], l = [];
+  if (F.on && L && L.on) L.layers.forEach((y, j) => { if (y.on) l.push(j); });
+  return l;
+};
 function planeOf(kind) {
   const a = S.phaseS / 8 * TAU, c = Math.cos(.6), s = Math.sin(.6);
   switch (kind) {
@@ -995,11 +954,12 @@ function planeOf(kind) {
   }
 }
 function drawFormula() {
-  const F = SET.formulas, L = F.list[scene];
-  if (!F.on || !L || !L.on) return;
-  const st = formulaFor(scene), f = st.f, pl = planeOf(L.plane);
+  for (const j of liveLayers()) drawLayer(SET.formulas.list[scene].layers[j], formulaFor(scene, j));
+}
+function drawLayer(Y, st) {
+  const F = SET.formulas, f = st.f, pl = planeOf(Y.plane);
   // Short formulas don't blow up: 600 units is a bracket's height.
-  const k = Math.min(pl.W / f.w, pl.H / f.h, pl.H / 600) * F.size / 100 * (1 + S.beatEnv * .04);
+  const k = Math.min(pl.W / f.w, pl.H / f.h, pl.H / 600) * F.size / 100 * Y.size / 100 * (1 + S.beatEnv * .04);
   const ex = F.explode / 100, base = F.ink === 'accent' ? ACC : WHITE;
   for (let i = 0; i < f.glyphs.length; i++) {
     const q = f.glyphs[i], lit = st.lit[i];
@@ -1019,18 +979,21 @@ function drawFormula() {
       a:near * Math.min(1, F.alpha / 100 * (.6 + .4 * S.beatEnv) + lit * .6), lw:.75 * LK.lw, wire:LK.wire });
   }
 }
-// A note lights one symbol of the current formula in its track's colour.
+// A note lights one symbol in its track's colour; tracks spread over the layers.
 function formulaNote(t, note, v) {
-  const st = FST[scene];
-  if (!st || !SET.formulas.light || !st.lit.length) return;
+  const ls = liveLayers();
+  if (!ls.length || !SET.formulas.light) return;
+  const st = FST.get(scene + '.' + ls[t % ls.length]);
+  if (!st || !st.lit.length) return;
   const i = (note * 5 + t * 3) % st.lit.length;
   st.lit[i] = Math.max(st.lit[i], .4 + v * .6); st.litC[i] = PAL[t];
 }
-function newFormula(i = scene) {
+// New seeds for one layer, or for every layer of the scene.
+function newFormula(i = scene, j = null) {
   const L = SET.formulas.list[i];
   if (!L) return;
-  L.seed = 1 + Math.floor(Math.random() * 999998);
-  if (i === scene) { S.hit = Math.max(S.hit, .35); S.hitSeed = L.seed; }
+  for (const [n, Y] of L.layers.entries()) if (j == null || j === n) Y.seed = 1 + Math.floor(Math.random() * 999998);
+  if (i === scene) { S.hit = Math.max(S.hit, .35); S.hitSeed = Math.random() * 1e6 | 0; }
   saveSet();
   if (tab === 'formulas' && !$('panel').classList.contains('hidden')) syncSettings();
 }
@@ -1038,38 +1001,6 @@ function newFormula(i = scene) {
 // ---- scenes -----------------------------------------------------------------
 // draw(g, w, h, dt) in CSS pixels. fade < 1 leaves trails.
 const SCENES = [
-{ name:'HALO', draw(g, w, h) {
-  // RINGS as a ring of pyramids: one per instrument track, its envelope
-  // blooms the sides open, the last note lights the face of its pitch class.
-  const m = Math.min(w, h);
-  camera(CP / 16 * TAU, .42, 10, m * .085, w / 2, h * .56);
-  const R = 4.6;
-  circle3(R, 0, 64, WHITE, .12, 1);
-  for (let i = 0; i < 16; i++) {
-    const a = i / 16 * TAU, on = i === S.step % 16, r2 = R + (i % 4 ? .2 : .45);
-    seg([Math.cos(a) * R, 0, Math.sin(a) * R], [Math.cos(a) * r2, 0, Math.sin(a) * r2], on ? ACC : WHITE, on ? 1 : .3, on ? 2.5 : 1);
-  }
-  const ha = S.phaseS / 4 * TAU;
-  seg([Math.cos(ha) * .9, 0, Math.sin(ha) * .9], [Math.cos(ha) * R, 0, Math.sin(ha) * R], WHITE, .5, 1);
-  for (let t = 0; t < 16; t++) {
-    const T = S.tracks[t], e = T.envS, aux = t >= 8, a = (t % 8) / 8 * TAU + (aux ? TAU / 16 : 0), r = aux ? 3.75 : 2.6;
-    const at = [Math.cos(a) * r, 0, Math.sin(a) * r];
-    if (aux) {
-      pyr({ at, n:3, s:.22 + e * .15, h:.4 + e * .9, rot:-a + T.spin, col:PAL[t], wire:true, a:.15 + e * .8, lw:1, floor:false });
-      continue;
-    }
-    const sides = SET.look.sides[t];
-    pyr({ at, n:sides, s:.5 + .12 * T.vol, h:.9 + T.vol * .5 + e * (.5 + T.vel) * 1.1, rot:-a + T.spin,
-      ex:e * (.08 + T.cut * .6), bloom:e * (.15 + T.res) * 1.1, col:PAL[t],
-      lit:T.last >= 0 ? T.last % 12 % sides : -1, litAmt:e, a:T.mute ? .25 : .55 + .4 * Math.max(e, .3) });
-  }
-  pyr({ n:4, s:.35 + S.beatEnv * .18, h:.55 + S.beatEnv * .7, col:ACC, bloom:S.beatEnv * .7, rot:S.phaseS / 4 * TAU, a:.95 });
-  flush(g);
-  for (let t = 0; t < 8; t++) {
-    const a = t / 8 * TAU, [x, y] = proj([Math.cos(a) * 2.6, -.25, Math.sin(a) * 2.6]);
-    txt(g, TRACK_LABEL[t], x, y + 10, 9, WHITE, .35, 'center');
-  }
-}},
 { name:'STEPS', draw(g, w, h) {
   // GRID as a field of pyramids: 8 tracks by 16 steps, hits grow tall and decay.
   const m = Math.min(w, h), step = S.step % 16;
@@ -1088,70 +1019,6 @@ const SCENES = [
     const [x, y] = proj([X(c), 0, Z(-1)]);
     txt(g, String(c + 1).padStart(2, '0'), x, y, 9, c === step ? ACC : WHITE, c === step ? 1 : .35, 'center');
   }
-}},
-{ name:'PULSE', draw(g, w, h) {
-  // Each beat throws out a wire pyramid; sixteenths leave squares on the floor.
-  const m = Math.min(w, h);
-  camera(CP / 32 * TAU, .3, 10, m * .085, w / 2, h * .5);
-  for (const p of S.pulses) {
-    const k = ease.out(Math.min(1, p.age)), a = (1 - k) * (p.bar ? 1 : .7);
-    if (p.beat) pyr({ n:4, s:.9 + k * 5.5, h:2.4 * (1 - k * .6), col:p.c, wire:true, a, lw:p.bar ? 2.5 : 1.2, floor:false, rot:k * .4 });
-    else { const r = .9 + k * 4.2; loop3(ngon(4).map(b => [b[0] * r, 0, b[1] * r]), p.c, a * .5, 1); }
-  }
-  const be = ease.out(S.beatEnv);
-  pyr({ n:4, s:1.05 + be * .1, h:1.9 + be * .5, cols:S.playing ? PAL.slice(0, 4) : [DIM], bloom:be * (.5 + S.barEnv * .7),
-    ex:be * .12, rot:S.phaseS / 16 * TAU, a:.9 });
-  const beat = Math.floor(S.clocks / 24) % 4;
-  for (let i = 0; i < 4; i++) {
-    const on = i === beat && S.playing;
-    pyr({ at:[-1.5 + i, 0, 3], n:3, s:.16, h:on ? .5 : .15, col:on ? WHITE : DIM, a:.9 });
-  }
-  flush(g);
-  txt(g, S.bpmShow, w / 2, h * .5 + m * .4, m * .11, WHITE, 1, 'center');
-  txt(g, 'BPM', w / 2, h * .5 + m * .45, 10, WHITE, .45, 'center');
-  txt(g, 'BAR ' + (1 + Math.floor(S.clocks / 96)) + '.' + (1 + beat), w - 24, 32, 11, WHITE, .6, 'right');
-}},
-{ name:'CHORD', draw(g, w, h) {
-  // The held chord is the base polygon of one pyramid on the circle of
-  // twelve pitch classes; more notes make it taller.
-  const m = Math.min(w, h), R = 2.6;
-  camera(CP / 32 * TAU, .55, 10, m * .1, w / 2, h * .56);
-  circle3(R, 0, 72, WHITE, .2, 1);
-  for (let i = 0; i < 12; i++) {
-    const a = i / 12 * TAU - Math.PI / 2, v = S.pcsS[i];
-    pyr({ at:[Math.cos(a) * R * 1.18, 0, Math.sin(a) * R * 1.18], n:3, s:.1 + v * .08, h:.12 + v * .7, rot:-a,
-      col:v > .05 ? WHITE : DIM, a:.4 + v * .6, lw:.5 });
-  }
-  const V = S.chordPoly;
-  if (V.length > 1 && S.chordA > .01) {
-    const base = V.map(v => [Math.cos(v.a - Math.PI / 2) * R, Math.sin(v.a - Math.PI / 2) * R]);
-    const c0 = PAL[S.chordTrack], cols = base.map((_, i) => i % 2 ? mix(c0, WHITE, .25) : c0);
-    pyr({ base, h:(1.1 + V.length * .45) * ease.out(S.chordA), cols, a:.82 * S.chordA, lw:1.2,
-      bloom:ease.out(S.beatEnv) * .25, ex:S.energyS * .15 });
-  }
-  flush(g);
-  for (let i = 0; i < 12; i++) {
-    const a = i / 12 * TAU - Math.PI / 2, [x, y] = proj([Math.cos(a) * R * 1.42, 0, Math.sin(a) * R * 1.42]);
-    txt(g, NAMES[i], x, y + 4, 10, WHITE, .3 + S.pcsS[i] * .7, 'center');
-  }
-  txt(g, S.chordName || '—', 32, 72, Math.max(36, m * .07), WHITE, .4 + .6 * S.chordA);
-  txt(g, S.chordHist.slice(0, -1).slice(-7).join('   '), 34, 72 + Math.max(36, m * .07) * .55, 11, WHITE, .4);
-}},
-{ name:'SHARDS', draw(g, w, h, dt) {
-  // GRAINS as flying planes: every note shatters into spinning triangles.
-  const m = Math.min(w, h);
-  camera(.25 * Math.sin(CP / 16 * TAU), .15, 11, m * .09, w / 2, h * .62);
-  const TRI = [[0, 1, 0], [-.87, -.5, 0], [.87, -.5, 0]];
-  for (const p of S.parts) {
-    const cx = Math.cos(p.rx), sx = Math.sin(p.rx), cy = Math.cos(p.ry), sy = Math.sin(p.ry), s = p.s * (.5 + .5 * p.life);
-    const R = v => { const y1 = v[1] * cx - v[2] * sx, z1 = v[1] * sx + v[2] * cx; return [v[0] * cy + z1 * sy, y1, -v[0] * sy + z1 * cy]; };
-    face(TRI.map(v => { const r = R(v); return [p.x + r[0] * s, p.y + r[1] * s, p.z + r[2] * s]; }), R([0, 0, 1]), p.c, p.life * p.life, 0);
-  }
-  for (let t = 0; t < 8; t++) {
-    const e = S.tracks[t].envS;
-    pyr({ at:[(t - 3.5) * 1.1, -1.4, 0], n:SET.look.sides[t], s:.3, h:.08 + e * 1.2, col:PAL[t], a:.25 + e * .7, bloom:e * .6, lw:.5 });
-  }
-  flush(g, 'lighter');
 }},
 { name:'LISSA', draw(g, w, h) {
   // SCOPE in 3D: pyramids ride a Lissajous knot set by the last track's
@@ -1284,10 +1151,6 @@ function frame(now) {
   }
   S.energy *= Math.pow(.15, dt); S.energyS = lerp(S.energyS, S.energy, k);
   S.beatEnv *= Math.pow(.01, dt); S.barEnv *= Math.pow(.05, dt); S.hit *= Math.pow(.004, dt);
-  for (let i = 0; i < 12; i++) S.pcsS[i] = lerp(S.pcsS[i], S.pcs[i], 1 - Math.pow(1e-4, dt));
-  const hasHeld = S.chordPoly.length > 1 && S.held.size > 1;
-  S.chordA = lerp(S.chordA, hasHeld ? 1 : 0, 1 - Math.pow(hasHeld ? 1e-5 : .05, dt));
-  for (const v of S.chordPoly) { const d = ((v.ta - v.a + Math.PI) % TAU + TAU) % TAU - Math.PI; v.a += d * (1 - Math.pow(1e-5, dt)); }
   for (const r of S.grid) for (let i = 0; i < 16; i++) r[i] *= Math.pow(.3, dt);
   const live = S.lastTick && now - S.lastTick < 400;
   const run = moving();
@@ -1297,15 +1160,6 @@ function frame(now) {
   S.stepS = lerp(S.stepS, S.step, 1 - Math.pow(1e-8, dt));
   if (Math.abs(S.stepS - S.step) > 3) S.stepS = S.step;
   if (run) S.beatPos += dt * (S.bpm || 120) / 60;
-  for (const p of S.pulses) p.age += dt * .7;
-  S.pulses = S.pulses.filter(p => p.age < 1).slice(-48);
-  const damp = Math.pow(.35, dt);
-  for (const p of S.parts) {
-    p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
-    p.vx *= damp; p.vz *= damp; p.vy = p.vy * damp - dt * 2.2;
-    p.rx += p.wx * dt; p.ry += p.wy * dt; p.life -= dt * p.dec;
-  }
-  S.parts = S.parts.filter(p => p.life > 0);
   const rec = S.roll.filter(n => S.beatPos - (n.b1 ?? S.beatPos) < 8);
   if (rec.length) {
     let lo = 127, hi = 0;
@@ -1316,7 +1170,7 @@ function frame(now) {
   const sc = SCENES[scene], so = SET.scenes.list[scene];
   tp7Frame(dt);
   updateLook(so);
-  for (const st of FST) if (st) for (let i = 0; i < st.lit.length; i++) st.lit[i] *= Math.pow(.05, dt);
+  for (const st of FST.values()) for (let i = 0; i < st.lit.length; i++) st.lit[i] *= Math.pow(.05, dt);
   formulaDue = true;
   sg.setTransform(DPR, 0, 0, DPR, 0, 0);
   sg.globalAlpha = 1 - so.trails; sg.fillStyle = GROUND; sg.fillRect(0, 0, W, H); sg.globalAlpha = 1;
@@ -1373,19 +1227,14 @@ const learnBtn = (path, kind) => `<button class="learn" data-learn="${path}" dat
 const ccRow = (label, hint, path) => row(label, hint, num(path, 0, 127) + learnBtn(path, 'cc'));
 
 const SCENE_INFO = [
-  'ring of track pyramids, blooming on each note',
   'step sequencer as a staircase of pyramids',
-  'one pyramid breathing with the energy',
-  'held chords become the pyramid\u2019s base',
-  'drum hits burst pyramids into shards',
   'lissajous pyramids drawn by the CCs',
   'piano roll as a pyramid skyline',
 ];
 const CC_INFO = {
-  vol:['volume', 'pyramid size (HALO)'], mute:['mute', 'dims the track'], pan:['pan', 'shard depth'],
+  mute:['mute', 'hides the track'],
   p0:['param 1', 'LISSA curve A'], p1:['param 2', 'LISSA curve B'], p2:['param 3', 'LISSA curve C'], p3:['param 4', 'LISSA phase'],
-  rel:['amp release', 'glow + shard decay'], cut:['filter cutoff', 'explode, shard size'], res:['resonance', 'bloom (sides open)'],
-  fx1:['fx 1 send', 'shard burst speed'], fx2:['fx 2 send', 'rgb split'],
+  rel:['amp release', 'glow decay'], res:['resonance', 'bloom (sides open)'], fx2:['fx 2 send', 'rgb split'],
 };
 const MACRO_INFO = {
   glitch:['glitch amount', 'overrides the glitch slider'], bloom:['bloom', 'opens every pyramid'],
@@ -1437,7 +1286,7 @@ function buildSettings() {
     <h2>notes</h2>
     ${row('scene select channel', 'notes on it pick a scene, 0 = off', num('map.sceneCh', 0, 16) + learnBtn('map.sceneCh', 'ch'))}
     ${row('first scene note', 'this note = first enabled scene', num('map.sceneBase', 0, 127) + learnBtn('map.sceneBase', 'note'))}
-    ${row('drum track', 'its hits trigger shards and slices', num('map.drumTrack', 1, 16) + learnBtn('map.drumTrack', 'track'))}
+    ${row('drum track', 'its hits trigger slice glitches', num('map.drumTrack', 1, 16) + learnBtn('map.drumTrack', 'track'))}
     ${row('hit velocity', 'drum hits at or above this', range('map.hitVel', 1, 127))}
     <h2>track CCs</h2>
     <p class="note">Received on a track's channel (see the channel map on INPUT).</p>
@@ -1446,7 +1295,7 @@ function buildSettings() {
     <p class="note">Any channel.</p>
     ${ccRow('tempo', 'shown in the HUD', 'map.tempo')}
     ${ccRow('scene select', 'sweeps across enabled scenes', 'map.sceneCC')}
-    ${ccRow('new formula', 'value 64 or more rolls this scene\u2019s formula', 'map.reseedCC')}
+    ${ccRow('new formula', 'value 64 or more rolls this scene\u2019s formulas', 'map.reseedCC')}
     ${row('follow device scene', 'value = scene number', check('map.follow') + num('map.followCC', 0, 127) + learnBtn('map.followCC', 'cc'))}
     <h2>macros</h2>
     <p class="note">Any channel. Until the CC moves, the settings above apply.</p>
@@ -1473,7 +1322,7 @@ function buildSettings() {
 
   $('tForm').innerHTML = `<p class="note">Formulas from the <a href="../formulas/">formula generator</a>, made from a seed
       and laid on a plane in each scene. Notes light their symbols in the track's colour, hits lift them off the plane.</p>
-    ${row('<b>formulas</b>', 'N rolls a new one for this scene', check('formulas.on'))}
+    ${row('<b>formulas</b>', 'N rolls new ones for this scene', check('formulas.on'))}
     <h2>look</h2>
     ${row('opacity', 'breathes with the beat', range('formulas.alpha', 5, 100, 1, '%'))}
     ${row('size', '', range('formulas.size', 20, 200, 1, '%'))}
@@ -1482,7 +1331,7 @@ function buildSettings() {
     ${row('lift', 'how far hits push symbols off the plane', range('formulas.explode', 0, 300, 1, '%'))}
     <h2>new formulas</h2>
     ${row('roll a new seed', '', `<select data-set="formulas.reseed">${opts(FORMULA_RESEED)}</select>`)}
-    <button id="rollAll">new formula for every scene</button>
+    <button id="rollAll">new formulas everywhere</button>
     <h2>generator</h2>
     ${row('length', 'terms', range('formulas.terms', 1, 8))}
     ${row('nesting', 'bracket depth', range('formulas.depth', 0, 3))}
@@ -1490,16 +1339,62 @@ function buildSettings() {
     ${row('equation', '= or ≠', `<select data-set="formulas.rel">${opts({ never:'never', mixed:'sometimes', always:'always' })}</select>`)}
     ${row('never repeat Σ ! ∞', '', check('formulas.once'))}
     <h2>per scene</h2>
-    ${SCENES.map((sc, i) => `<div class="card" data-fcard="${i}">
-      ${row(`<b>${String(i + 1).padStart(2, '0')} ${sc.name}</b>`, '', check(`formulas.list.${i}.on`))}
-      ${row('plane', '', `<select data-set="formulas.list.${i}.plane">${opts(FORMULA_PLANES)}</select>`)}
-      ${row('seed', 'same seed, same formula', num(`formulas.list.${i}.seed`, 1, 999999).replace('type="number"', 'type="number" class="seed"') + `<button data-roll="${i}">roll</button>`)}
-      <div class="fprev" data-fprev="${i}"></div>
-    </div>`).join('')}`;
-  $('tForm').querySelectorAll('[data-roll]').forEach(b => b.onclick = () => newFormula(+b.dataset.roll));
+    <p class="note">Stack up to ${MAX_LAYERS} formulas per scene, each on its own plane. Notes spread over the layers by track.</p>
+    <div id="fScenes"></div>`;
   $('rollAll').onclick = () => SCENES.forEach((_, i) => newFormula(i));
 
-  $('panel').querySelectorAll('[data-set]').forEach(el => {
+  bindSet($('panel'));
+  $('panel').querySelectorAll('[data-learn]').forEach(b => b.onclick = () =>
+    learning && learning.path === b.dataset.learn ? cancelLearn() : startLearn(b.dataset.learn, b.dataset.kind));
+  $('tScenes').querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.show;
+    if (!SET.scenes.list[i].on) { SET.scenes.list[i].on = true; settingsChanged('scenes'); }
+    setScene(i);
+  });
+  $('macroReset').onclick = () => { for (const k in MAC) MAC[k] = null; };
+  buildLayers();
+  showTab(tab);
+  syncSettings();
+}
+// The per-scene formula cards, rebuilt whenever a layer is added or removed.
+let layerSig = '';
+const layerCount = () => SET.formulas.list.map(L => L.layers.length).join();
+function buildLayers() {
+  const opts = o => Object.entries(o).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  layerSig = layerCount();
+  $('fScenes').innerHTML = SCENES.map((sc, i) => {
+    const L = SET.formulas.list[i], P = `formulas.list.${i}`;
+    return `<div class="card" data-fcard="${i}">
+      ${row(`<b>${String(i + 1).padStart(2, '0')} ${sc.name}</b>`, L.layers.length + ' formula' + (L.layers.length === 1 ? '' : 's'), check(`${P}.on`))}
+      ${L.layers.map((_, j) => `<div class="card layer" data-lcard="${i}.${j}">
+        ${row(`formula ${j + 1}`, '', check(`${P}.layers.${j}.on`) + `<button data-del="${i}.${j}" title="remove this formula">remove</button>`)}
+        ${row('plane', '', `<select data-set="${P}.layers.${j}.plane">${opts(FORMULA_PLANES)}</select>`)}
+        ${row('seed', 'same seed, same formula', num(`${P}.layers.${j}.seed`, 1, 999999).replace('type="number"', 'type="number" class="seed"') + `<button data-roll="${i}.${j}">roll</button>`)}
+        ${row('size', '', range(`${P}.layers.${j}.size`, 20, 300, 1, '%'))}
+        <div class="fprev" data-fprev="${i}.${j}"></div>
+      </div>`).join('')}
+      <button data-add="${i}"${L.layers.length >= MAX_LAYERS ? ' disabled' : ''}>+ add formula</button>
+    </div>`;
+  }).join('');
+  const R = $('fScenes'), ij = s => s.split('.').map(Number);
+  R.querySelectorAll('[data-roll]').forEach(b => b.onclick = () => { const [i, j] = ij(b.dataset.roll); newFormula(i, j); });
+  R.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
+    const [i, j] = ij(b.dataset.del);
+    SET.formulas.list[i].layers.splice(j, 1);
+    for (const k of [...FST.keys()]) if (k.startsWith(i + '.')) FST.delete(k);
+    settingsChanged('formulas');
+  });
+  R.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    const ls = SET.formulas.list[+b.dataset.add].layers;
+    if (ls.length >= MAX_LAYERS) return;
+    const used = ls.map(y => y.plane), plane = Object.keys(FORMULA_PLANES).find(k => !used.includes(k)) || 'back';
+    ls.push({ ...LAYER_DEF, plane, seed:1 + Math.floor(Math.random() * 999998) });
+    settingsChanged('formulas');
+  });
+  bindSet(R);
+}
+function bindSet(root) {
+  root.querySelectorAll('[data-set]').forEach(el => {
     const path = el.dataset.set, ev = el.type === 'range' ? 'input' : 'change';
     el.addEventListener(ev, () => {
       let v;
@@ -1516,16 +1411,6 @@ function buildSettings() {
       settingsChanged(path);
     });
   });
-  $('panel').querySelectorAll('[data-learn]').forEach(b => b.onclick = () =>
-    learning && learning.path === b.dataset.learn ? cancelLearn() : startLearn(b.dataset.learn, b.dataset.kind));
-  $('tScenes').querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
-    const i = +b.dataset.show;
-    if (!SET.scenes.list[i].on) { SET.scenes.list[i].on = true; settingsChanged('scenes'); }
-    setScene(i);
-  });
-  $('macroReset').onclick = () => { for (const k in MAC) MAC[k] = null; };
-  showTab(tab);
-  syncSettings();
 }
 function showTab(id) {
   if (!TABS.some(t => t[0] === id)) id = 'input';
@@ -1538,6 +1423,7 @@ function fmt(el) {
   return (Number.isInteger(+el.step) ? v : v.toFixed(2)) + u;
 }
 function syncSettings() {
+  if (layerCount() !== layerSig) buildLayers();
   $('panel').querySelectorAll('[data-set]').forEach(el => {
     const v = getP(el.dataset.set);
     if (el.type === 'checkbox') el.checked = v; else el.value = v;
@@ -1545,8 +1431,9 @@ function syncSettings() {
   });
   $('tScenes').querySelectorAll('[data-card]').forEach(c => c.classList.toggle('off', !SET.scenes.list[c.dataset.card].on));
   $('tForm').querySelectorAll('[data-fcard]').forEach(c => c.classList.toggle('off', !SET.formulas.on || !SET.formulas.list[c.dataset.fcard].on));
+  $('tForm').querySelectorAll('[data-lcard]').forEach(c => { const [i, j] = c.dataset.lcard.split('.'); c.classList.toggle('off', !SET.formulas.list[i].layers[j].on); });
   $('tForm').querySelectorAll('[data-fprev]').forEach(el => {
-    const f = formulaFor(+el.dataset.fprev).f;
+    const [i, j] = el.dataset.fprev.split('.').map(Number), f = formulaFor(i, j).f;
     if (el.dataset.text !== f.text) { el.dataset.text = f.text; el.innerHTML = FORMULA.svg(f) + `<code>${esc(f.text)}</code>`; }
   });
   $('swatch').innerHTML = PAL.slice(0, 8).map(c => `<span style="background:${rgb(c)}"></span>`).join('');
@@ -1601,7 +1488,7 @@ $('setFile').onchange = async () => {
   if (!f) return;
   try {
     const j = JSON.parse(await f.text());
-    SET = merge(DEFAULTS, j.settings || j);
+    SET = merge(DEFAULTS, upgrade(j.settings || j));
     if (Array.isArray(j.chmap) && j.chmap.length === DEF_MAP.length) {
       chmap = j.chmap.map((c, i) => Number.isInteger(c) && c >= 0 && c <= 16 ? c : DEF_MAP[i]);
       store.set('chmap', chmap); buildMap();
