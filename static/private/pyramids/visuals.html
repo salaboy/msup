@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07080c">
+<title>Pyramid visuals — MIDI</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#07080c;color:#eee;overflow:hidden;
+    font:12px/1.4 "Helvetica Neue",Inter,Arial,sans-serif;letter-spacing:.06em}
+  body{cursor:none} body.cur,body.awake{cursor:default}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  #hud,#panel,#monitor,#stats,#hello,#gear{z-index:2}
+  #gear{position:fixed;top:14px;right:14px;width:40px;height:40px;margin:0;padding:0;border-radius:50%;
+    font-size:20px;line-height:38px;background:rgba(7,8,12,.7);opacity:0;transition:opacity .4s}
+  body.awake #gear,#gear:focus-visible{opacity:.9} body.cur #gear{display:none}
+  #hud{position:fixed;left:16px;bottom:14px;display:flex;gap:22px;text-transform:uppercase;opacity:.8;pointer-events:none}
+  #hud span:first-child{color:#ff2e88}
+  #panel{position:fixed;top:16px;right:16px;width:380px;max-height:calc(100vh - 32px);overflow:auto;padding:0 16px 16px;
+    background:rgba(7,8,12,.86);border:1px solid #3a3d4a;backdrop-filter:blur(6px)}
+  h1{font-size:13px;font-weight:500;margin:0 0 12px}
+  h2{font-size:11px;font-weight:400;color:#999;margin:14px 0 6px;text-transform:uppercase}
+  label{display:block;margin:8px 0}
+  select,input,button{background:#000;color:#eee;border:1px solid #555;font:inherit;padding:4px 6px}
+  input[type=number]{width:52px} input[type=range]{width:100%;padding:0;accent-color:#ff2e88}
+  input[type=checkbox]{width:auto;vertical-align:middle;accent-color:#ff2e88}
+  button{cursor:pointer;margin:2px} button.on{border-color:#ff2e88;color:#ff2e88}
+  #map{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  #map label{margin:0;font-size:10px} #map input{width:100%}
+  #map label.muted{color:#ff6b2e} #map label.muted input{opacity:.5}
+  #map .mute{display:block;width:100%;margin:2px 0 0;padding:1px 0;font-size:9px}
+  #map .mute.on{background:#ff6b2e;color:#000;border-color:#ff6b2e}
+  #hud #mutes{color:#ff6b2e}
+  .keys{color:#777;font-size:10px} a{color:#2ef2ff}
+  .hidden{display:none!important}
+  .phead{position:sticky;top:0;z-index:1;background:#07080c;padding:14px 0 0;margin-bottom:10px;border-bottom:1px solid #2a2d38}
+  .phead h1{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+  #close{margin:0;padding:0 8px;font-size:16px;line-height:22px}
+  .tabs{display:flex;flex-wrap:wrap;gap:2px;padding-bottom:8px}
+  .tabs button{flex:1;margin:0;padding:5px 2px;font-size:10px}
+  .dev{display:flex;align-items:center;gap:6px;margin:5px 0}
+  .dev b{flex:1;min-width:0;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dev select{font-size:10px} .dev label{margin:0;font-size:10px;white-space:nowrap}
+  .meter{height:6px;background:#1a1c24;margin:4px 0 2px;position:relative;overflow:hidden}
+  .meter span{position:absolute;top:0;bottom:0;left:0;background:#ff2e88}
+  .meter.bi span{left:50%}
+  .srow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0}
+  .srow>span{flex:1;min-width:0}
+  .srow>span i{display:block;font-style:normal;color:#777;font-size:10px;letter-spacing:.03em}
+  .ctl{display:flex;align-items:center;gap:6px;flex:none}
+  .ctl input[type=range]{width:120px}
+  .ctl output{width:40px;text-align:right;color:#ff2e88;font-variant-numeric:tabular-nums;font-size:11px}
+  .ctl button{margin:0;padding:3px 6px;font-size:10px}
+  .learn.on{background:#ff2e88;color:#000;border-color:#ff2e88}
+  input.dup{border-color:#ff6b2e;color:#ff6b2e}
+  .card{border:1px solid #2a2d38;padding:6px 10px;margin:8px 0}
+  .card.off{opacity:.45}
+  .card .srow:first-child{margin-top:2px}
+  .note{color:#888;font-size:10px;letter-spacing:.03em;margin:6px 0}
+  .warn{color:#ff6b2e}
+  .ctl input.seed{width:76px}
+  .fprev{display:flex;align-items:center;gap:8px;margin:4px 0 2px;color:#ddd}
+  .fprev svg{height:28px;max-width:62%;flex:none} .fprev code{font:10px Menlo,monospace;color:#888;overflow-wrap:anywhere}
+  .swatch{display:flex;gap:3px;margin:4px 0 8px}.swatch span{flex:1;height:8px}
+  .sides{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.sides label{margin:0;font-size:10px}.sides input{width:100%}
+  .pfoot{display:flex;flex-wrap:wrap;gap:2px;margin-top:14px;padding-top:10px;border-top:1px solid #2a2d38}
+  .pfoot button{flex:1}
+  #monitor{position:fixed;left:16px;top:16px;width:380px;height:45vh;overflow:hidden;margin:0;padding:8px;
+    font:10px/1.35 Menlo,monospace;color:#9f9;background:rgba(0,0,0,.72);border:1px solid #333}
+  #stats{position:fixed;right:16px;bottom:14px;font:10px Menlo,monospace;color:#888}
+  #hello{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);color:#888;font-size:11px;
+    text-transform:uppercase;transition:opacity 1.2s;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="hidden"><span id="scene">01 HALO</span><span id="bpm">--- BPM</span><span id="play">STOP</span><span id="dev">NO DEVICE</span><span id="mutes"></span></div>
+<div id="stats" class="hidden"></div>
+<div id="hello">⚙ or H settings · D demo · ← → scenes · N new formula</div>
+<button id="gear" title="Settings (H)" aria-label="Settings">⚙</button>
+<div id="panel" class="hidden">
+  <div class="phead">
+    <h1>PYRAMIDS / VISUALS <button id="close" title="Close (H)" aria-label="Close">×</button></h1>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="tab" data-tab="input">
+    <h2>MIDI devices</h2>
+    <p class="note">Every connected device is listened to. Pick what each one is: an instrument (notes, CCs),
+      a TP-7 (reel, rocker and buttons, see the TP-7 tab) or ignored. Take clock from one device only.</p>
+    <div id="devices"><p class="note">no MIDI devices yet</p></div>
+    <div><button id="demo">demo mode</button><button id="fs">fullscreen</button><button id="mon">monitor</button></div>
+    <h2>channel to track map</h2>
+    <p class="note">Muted tracks are hidden from every scene. The OP-XY does not send its own mute
+      button over MIDI, so mirror it here (or shift + 1-8); a CC 9 mute from other gear is followed automatically.</p>
+    <div id="map"></div>
+    <button id="reset">reset map</button><button id="unmute">unmute all</button>
+    <p class="keys">keys: 1-7 scene, arrows / space next-prev scene, D demo,
+      shift + 1-8 mute track, N new formula, X glitch on / off, M monitor, F fullscreen, H settings, S stats, Esc close.
+      Touch: double tap or three fingers for settings.</p>
+    <p class="keys"><a href="index.html">← pyramid generator</a></p>
+  </div>
+  <div class="tab" data-tab="scenes" id="tScenes"></div>
+  <div class="tab" data-tab="look" id="tLook"></div>
+  <div class="tab" data-tab="glitch" id="tGlitch"></div>
+  <div class="tab" data-tab="midimap" id="tMap"></div>
+  <div class="tab" data-tab="tp7" id="tTp7"></div>
+  <div class="tab" data-tab="formulas" id="tForm"></div>
+  <div class="pfoot">
+    <button id="saveSet" title="Download every setting as a .json file">save file</button>
+    <button id="loadSet" title="Load a saved .json file">load file</button>
+    <button id="resetTab">reset tab</button>
+    <button id="resetAll">reset all</button>
+    <input type="file" id="setFile" accept=".json,application/json" hidden>
+  </div>
+</div>
+<pre id="monitor" class="hidden"></pre>
+
+<script>
+'use strict';
+// Pyramid visuals for the OP-XY (or any MIDI source). Same idea as a plain
+// MIDI visualiser: clock gives tempo and phase, notes and CCs per track drive
+// a scene, and the scene can be switched from the instrument. Every scene is
+// built from the glitch-pyramid generator's planes (index.html): pyramids
+// that bloom open on their hinges, explode along their normals and get broken
+// up by RGB split, slice shifts and scanlines.
+const $ = id => document.getElementById(id), TAU = Math.PI * 2;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, k) => a + (b - a) * k;
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('msup.pyrvis.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('msup.pyrvis.' + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+// ---- MIDI -----------------------------------------------------------------
+// Byte-stream parser: keeps running status, lets realtime bytes (clock,
+// start, stop) through at any point without breaking a message, drops sysex.
+const DATA_LEN = { 0x80:2, 0x90:2, 0xA0:2, 0xB0:2, 0xC0:1, 0xD0:1, 0xE0:2 };
+const toBytes = d => !d ? [] : d.length != null ? Array.from(d) : Object.keys(d).sort((a, b) => a - b).map(k => d[k]);
+const MIDI = {
+  access:null, fns:[], ps:{},
+  on(f) { this.fns.push(f); },
+  emit(e) { for (const f of this.fns) f(e); },
+  async init(report) {
+    // iOS MIDI browsers inject requestMIDIAccess after load: give them 10 s.
+    for (let i = 0; i < 50 && !navigator.requestMIDIAccess; i++) {
+      if (!i) report([], 'WAITING FOR MIDI');
+      await new Promise(r => setTimeout(r, 200));
+    }
+    if (!navigator.requestMIDIAccess) return report([], 'NO WEB MIDI (USE CHROME / EDGE)');
+    try { this.access = await navigator.requestMIDIAccess({ sysex:false }); }
+    catch (e) { return report([], 'MIDI PERMISSION DENIED'); }
+    const bound = new Set();
+    const inputs = () => {
+      const out = [], ins = this.access.inputs;
+      if (!ins) return out;
+      if (typeof ins.forEach === 'function') ins.forEach(v => out.push(v));
+      else if (typeof ins.values === 'function') for (const v of ins.values()) out.push(v);
+      else for (const k in ins) if (ins[k] && typeof ins[k] === 'object') out.push(ins[k]);
+      return out;
+    };
+    let count = -1;
+    // Polyfilled MIDI (iPad apps) can add inputs late without a statechange.
+    const refresh = () => {
+      let list = [];
+      try { list = inputs(); } catch (e) {}
+      for (const i of list) {
+        if (bound.has(i)) continue;
+        bound.add(i);
+        i.onmidimessage = m => {
+          this.bytes(toBytes(m.data), i.name || i.id || 'midi', m.timeStamp || performance.now());
+        };
+        if (typeof i.open === 'function') try { i.open(); } catch (e) {}
+      }
+      if (list.length !== count) { count = list.length; report(list); }
+    };
+    this.access.onstatechange = () => { count = -1; refresh(); };
+    refresh();
+    setInterval(refresh, 2000);
+  },
+  // Each device gets its own running status, so two devices sending at the
+  // same time can't splice their messages together.
+  bytes(d, src = 'demo', ts = performance.now()) {
+    const p = this.ps[src] || (this.ps[src] = { status:0, buf:[] });
+    for (const b of d) {
+      if (b >= 0xF8) { this.msg([b], src, ts); continue; }
+      if (b >= 0xF0) { p.status = 0; p.buf = []; continue; }
+      if (b & 0x80) { p.status = b; p.buf = []; continue; }
+      if (!p.status) continue;
+      p.buf.push(b);
+      if (p.buf.length === DATA_LEN[p.status & 0xF0]) { this.msg([p.status, ...p.buf], src, ts); p.buf = []; }
+    }
+  },
+  msg(d, src, ts) {
+    const s = d[0], t = s & 0xF0, ch = (s & 15) + 1, dv = devOpt(src);
+    if (dv.role === 'off') return;
+    if (s >= 0xF8 && !dv.clock) return;
+    if (dv.role === 'tp7') {
+      if (t === 0xB0) return this.emit({ type:'tp7', ch, cc:d[1], val:d[2], src });
+      if (t === 0xE0) return this.emit({ type:'tp7', ch, bend:(((d[2] << 7) | d[1]) - 8192) / 8192, src });
+      if (s < 0xF8) return;
+    }
+    if (s === 0xF8) return this.emit({ type:'clock', ts });
+    if (s === 0xFA) return this.emit({ type:'start' });
+    if (s === 0xFB) return this.emit({ type:'continue' });
+    if (s === 0xFC) return this.emit({ type:'stop' });
+    if (s >= 0xF8) return;
+    if (t === 0x90 && d[2] > 0) return this.emit({ type:'noteon', ch, note:d[1], vel:d[2], src });
+    if (t === 0x80 || t === 0x90) return this.emit({ type:'noteoff', ch, note:d[1], src });
+    if (t === 0xB0) return this.emit({ type:'cc', ch, cc:d[1], val:d[2], src });
+  },
+};
+
+// ---- palette --------------------------------------------------------------
+const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+const mix = (c, d, k) => [c[0] + (d[0] - c[0]) * k, c[1] + (d[1] - c[1]) * k, c[2] + (d[2] - c[2]) * k];
+const rgb = c => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+const WHITE = [244, 241, 234], BLACK = [0, 0, 0], DIM = [70, 74, 92], GROUND = '#07080c';
+const shade = (c, l) => l > 0 ? mix(c, WHITE, l) : mix(c, BLACK, -l);
+// The generator's neon palette, one colour per instrument track; aux tracks reuse it darker.
+// The generator's palettes (plus a warm one); one colour per instrument
+// track, aux tracks reuse them darker. PAL is filled in place so references stay valid.
+const PALETTES = {
+  neon:   ['#ff2e88','#2ef2ff','#ffd400','#7c4dff','#00ff9c','#ff6b2e','#ff3df5','#3d7bff'],
+  vapor:  ['#ff71ce','#01cdfe','#05ffa1','#b967ff','#fffb96','#ff9de2','#7af0ff','#c3a6ff'],
+  desert: ['#f4cf7a','#e8b04a','#c98a2b','#a86a1c','#ffe2a3','#d99a3a','#b7772a','#8c5a18'],
+  mono:   ['#f2f2f2','#bdbdbd','#8a8a8a','#5c5c5c','#d6d6d6','#a3a3a3','#707070','#474747'],
+  signal: ['#ff5a1f','#ffc400','#33a8ff','#ff3366','#5cff8f','#a98bff','#f4f1ea','#8a929c'],
+};
+const PAL = [];
+let ACC = WHITE;
+function setPalette(name) {
+  const base = (PALETTES[name] || PALETTES.neon).map(hex);
+  PAL.length = 0;
+  PAL.push(...base, ...base.map(c => mix(c, BLACK, .35)));
+  ACC = PAL[0];
+}
+const TRACK_LABEL = ['T1','T2','T3','T4','T5','T6','T7','T8','BRN','PNC','EXT','CV','AUD','TAP','FX1','FX2'];
+const NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const ease = { out:t => 1 - Math.pow(1 - t, 3), inOut:t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
+
+// ---- state ----------------------------------------------------------------
+// OP-XY default: MIDI channel N addresses track N.
+const DEF_MAP = [...Array(16)].map((_, i) => i + 1);
+let chmap = store.get('chmap', null) || DEF_MAP.slice();
+// Everything the settings panel edits lives in SET, saved to localStorage and
+// to/from a .json file. DEFAULTS is also the schema: a loaded file only keeps
+// keys that exist here with the same type.
+const SCENE_TRAILS = [0, 0, 0, 0, .8, .78, 0];
+const DEFAULTS = {
+  scenes:{ list:SCENE_TRAILS.map(trails => ({ on:true, spin:1, zoom:1, trails })), auto:0, idle:false },
+  look:{ palette:'neon', size:100, height:100, bloom:100, explode:100, alpha:100, stroke:100, shade:32, wire:false,
+    sides:[4, 3, 5, 4, 6, 3, 8, 5] },
+  mutes:Array(16).fill(false),
+  // TP-7 in controller mode: reel = CC 30 (relative), rocker = pitch bend, buttons = CC 20-27, all channel 1.
+  tp7:{ wheel:'glitch', wheelAmt:100, sens:100, hold:30, bend:'zoom', bendAmt:100,
+    buttons:{ up:'palNext', down:'palPrev', rec:'wire', play:'burst', stop:'glitch', left:'prev', right:'next', memo:'burst' } },   // tracks hidden from the visuals (shift + 1-8, or the channel map)
+  // Formulas from the formula generator, one per scene, each on its own plane.
+  formulas:{ on:true, alpha:55, size:100, ink:'white', light:true, explode:100, reseed:'off',
+    terms:3, depth:1, power:35, rel:'mixed', once:true,
+    list:['floor', 'back', 'orbit', 'side', 'tilt', 'orbit', 'back'].map((plane, i) => ({ on:true, plane, seed:[7, 23, 101, 404, 777, 1999, 2026][i] })) },
+  glitch:{ on:true, amount:60, rgb:true, rgbAmt:100, slices:true, sliceAmt:100, bar:true, scan:true, scanAmt:100, noise:false, noiseAmt:40 },
+  // OP-XY per-track CCs: 7 volume, 9 mute, 10 pan, 12-15 engine params, 23 amp
+  // release, 32 cutoff, 33 resonance, 38/39 FX sends. Any channel: 80 tempo, 85 scene.
+  map:{
+    cc:{ vol:7, mute:9, pan:10, p0:12, p1:13, p2:14, p3:15, rel:23, cut:32, res:33, fx1:38, fx2:39 },
+    sceneCh:16, sceneBase:0, sceneCC:119, follow:false, followCC:85, tempo:80, drumTrack:1, hitVel:77, reseedCC:0,
+    macro:{ glitch:0, bloom:0, explode:0, spin:0, zoom:0 },
+  },
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+function merge(d, r) {
+  if (Array.isArray(d)) return d.map((x, i) => merge(x, Array.isArray(r) ? r[i] : undefined));
+  if (d && typeof d === 'object') {
+    const o = {};
+    for (const k in d) o[k] = merge(d[k], r && typeof r === 'object' ? r[k] : undefined);
+    return o;
+  }
+  return typeof r === typeof d && (typeof r !== 'number' || Number.isFinite(r)) ? r : d;
+}
+function loadSettings() {
+  const saved = store.get('settings', null);
+  if (saved) return merge(DEFAULTS, saved);
+  const set = clone(DEFAULTS), old = store.get('cfg', null);   // settings from before the panel existed
+  if (old) {
+    const m = set.map;
+    if (typeof old.sceneCh === 'number') m.sceneCh = old.sceneCh;
+    if (typeof old.sceneCC === 'number') m.sceneCC = old.sceneCC;
+    if (typeof old.drumTrack === 'number') m.drumTrack = old.drumTrack;
+    if (typeof old.followScene === 'boolean') m.follow = old.followScene;
+    if (typeof old.glitch === 'number') set.glitch.amount = old.glitch;
+    if (typeof old.glitchOn === 'boolean') set.glitch.on = old.glitchOn;
+  }
+  return set;
+}
+let SET = loadSettings(), saveT = 0;
+// Per-device role and clock switch, keyed by port name (ids change between sessions).
+// A TP-7 is recognised by name; everything else starts as an instrument.
+const isTp7Name = n => /tp.?7/i.test(n);
+let DEV = store.get('devices', {}) || {}, devNames = [];
+function devOpt(name) {
+  if (name === 'demo') return { role:'instrument', clock:true };
+  let o = DEV[name];
+  if (!o || !['instrument', 'tp7', 'off'].includes(o.role)) {
+    o = DEV[name] = { role:isTp7Name(name) ? 'tp7' : 'instrument', clock:!isTp7Name(name) };
+    store.set('devices', DEV);
+  }
+  return o;
+}
+function saveSet() { clearTimeout(saveT); saveT = setTimeout(() => store.set('settings', SET), 200); }
+addEventListener('pagehide', () => store.set('settings', SET));
+// CC number -> track parameter, rebuilt whenever the MIDI map changes.
+let CC = {};
+function buildCCMap() {
+  CC = {};
+  for (const k in SET.map.cc) { const n = SET.map.cc[k]; if (n > 0 && !(n in CC)) CC[n] = k; }
+}
+// Live values of the macro CCs (any channel). null until the CC is first received.
+const MAC = { glitch:null, bloom:null, explode:null, spin:null, zoom:null };
+let learning = null;   // { path, kind:'cc' | 'ch' | 'track' } while a learn button waits for MIDI
+const mkTrack = () => ({ env:0, envS:0, vel:0, last:-1, vol:1, mute:0, pan:.5, p:[.3,.45,.2,.3], rel:.4, cut:.6, res:.2, fx1:0, fx2:0, spin:0 });
+// A track is muted when it is switched off in the visuals or when CC 9 (track
+// mute) says so. Muted tracks are ignored completely: their notes never reach
+// the scenes, and whatever they were holding is released at once.
+const isMuted = t => !!(SET.mutes[t] || (S.tracks[t] && S.tracks[t].mute));
+function silenceTrack(t) {
+  const T = S.tracks[t];
+  T.env = 0; T.envS = 0; T.last = -1;
+  for (const [k, h] of S.held) if (h.t === t) S.held.delete(k);
+  recalc();
+  S.roll = S.roll.filter(n => n.t !== t);
+  S.parts = S.parts.filter(p => p.t !== t);
+  if (t < 8) S.grid[t].fill(0);
+}
+function setMute(t, on) {
+  SET.mutes[t] = on;
+  if (isMuted(t)) silenceTrack(t);
+  saveSet(); muteUI();
+}
+function muteUI() {
+  const m = [];
+  for (let t = 0; t < 16; t++) if (isMuted(t)) m.push(TRACK_LABEL[t]);
+  $('mutes').textContent = m.length ? 'MUTE ' + m.join(' ') : '';
+  $('map').querySelectorAll('label').forEach((l, t) => {
+    l.classList.toggle('muted', isMuted(t));
+    const b = l.querySelector('.mute');
+    b.classList.toggle('on', !!SET.mutes[t]);
+    b.textContent = SET.mutes[t] ? 'muted' : S.tracks[t].mute ? 'cc9 mute' : 'mute';
+  });
+}
+const S = {
+  tracks:[...Array(16)].map(mkTrack), held:new Map(), pcs:Array(12).fill(0), pcsS:Array(12).fill(0),
+  grid:[...Array(8)].map(() => Array(16).fill(0)), pulses:[], parts:[],
+  clocks:0, step:0, stepS:0, phase:0, phaseS:0, beatPos:0, beatEnv:0, barEnv:0,
+  bpm:0, bpmShow:'---', ticks:[], lastTick:0, playing:false, energy:0, energyS:0, lastTrack:0,
+  hit:0, hitSeed:1, chordPoly:[], chordName:'', chordA:0, chordTrack:2, chordHist:[],
+  roll:[], rollLo:36, rollHi:84,
+};
+let scene = clamp(store.get('scene', 0) | 0, 0, 6), demo = false;
+// Stop freezes the motion (camera, steps, roll, bar events). Before any start /
+// stop has arrived the scenes drift slowly so the screen isn't dead.
+const moving = () => S.playing || !S.transport || SET.scenes.idle;
+const trackOf = ch => chmap.indexOf(ch);
+// A channel missing from the map still plays: channel N falls back to track N.
+const noteTrack = ch => { const t = trackOf(ch); return t >= 0 ? t : ch - 1; };
+
+const enabledScenes = () => {
+  const l = [];
+  SET.scenes.list.forEach((s, i) => { if (s.on) l.push(i); });
+  return l.length ? l : [0];
+};
+// MIDI and the arrow keys only pick from the scenes switched on in settings.
+function pickScene(k) { const l = enabledScenes(); setScene(l[((k % l.length) + l.length) % l.length]); }
+function stepScene(d) {
+  const l = enabledScenes();
+  let i = l.indexOf(scene);
+  if (i < 0) i = d > 0 ? l.findIndex(x => x > scene) - 1 : l.findIndex(x => x > scene);
+  pickScene(i + d);
+}
+function setScene(i) {
+  const prev = scene;
+  scene = ((i % SCENES.length) + SCENES.length) % SCENES.length;
+  if (scene !== prev && SET.formulas.reseed === 'scene') newFormula();
+  store.set('scene', scene);
+  $('scene').textContent = String(scene + 1).padStart(2, '0') + ' ' + SCENES[scene].name;
+}
+
+let logBuf = [];
+function log(s) {
+  logBuf.unshift(s);
+  if (logBuf.length > 60) logBuf.length = 60;
+  if (!$('monitor').classList.contains('hidden')) $('monitor').textContent = logBuf.join('\n');
+}
+function describe(e) {
+  const t = trackOf(e.ch), tn = t >= 0 ? TRACK_LABEL[t] : '--', ch = 'ch' + String(e.ch).padStart(2) + ' ' + tn.padEnd(3);
+  if (e.type === 'noteon') return `${ch} NOTE ON  ${e.note} vel ${e.vel}${e.src && e.src !== 'demo' ? ` [${e.src}]` : ''}`;
+  if (e.type === 'noteoff') return `${ch} NOTE OFF ${e.note}`;
+  const from = e.src && e.src !== 'demo' ? ` [${e.src}]` : '';
+  if (e.type === 'cc') return `${ch} CC ${e.cc} = ${e.val}${CC[e.cc] ? ' (' + CC[e.cc] + ')' : ''}${from}`;
+  if (e.type === 'tp7') {
+    if (e.bend != null) return `TP-7 ROCKER ${e.bend.toFixed(2)}${from}`;
+    if (e.cc === 30) return `TP-7 REEL ${e.val < 64 ? '+' + e.val : e.val - 128}${from}`;
+    const b = TP7_BTN.find(x => x[1] === e.cc);
+    return `TP-7 ${b ? b[0].toUpperCase() : 'CC ' + e.cc} ${e.val >= 64 ? 'DOWN' : 'UP'}${from}`;
+  }
+  return e.type.toUpperCase();
+}
+
+// BPM from the spacing of the last 48 clock ticks (two beats at 24 ppqn),
+// shown with half-BPM hysteresis so the readout does not flicker.
+function clockBpm(ts) {
+  S.ticks.push(ts);
+  if (S.ticks.length > 49) S.ticks.shift();
+  const n = S.ticks.length - 1;
+  if (n < 12) return;
+  const d = (S.ticks[n] - S.ticks[0]) / n;
+  if (d <= 0) return;
+  const b = 60000 / (d * 24);
+  if (b < 20 || b > 400) return;
+  S.bpm = b;
+  const r = Math.round(b * 2) / 2;
+  if (S.bpmShow === '---' || Math.abs(r - parseFloat(S.bpmShow)) >= .5) S.bpmShow = String(r % 1 ? r.toFixed(1) : r);
+}
+
+MIDI.on(e => {
+  if (e.type !== 'clock') log(describe(e));
+  switch (e.type) {
+    case 'clock': {
+      if (S.lastTick && e.ts - S.lastTick > 400) S.ticks = [];
+      S.lastTick = e.ts;
+      clockBpm(e.ts);
+      if (!moving()) break;   // the OP-XY keeps sending clock while stopped
+      S.clocks++;
+      S.phase = S.clocks / 24;
+      if (S.clocks % 6 === 0) {
+        S.step++;
+        const bar = S.clocks % 96 === 0;
+        S.pulses.push({ age:0, beat:S.clocks % 24 === 0, bar, c:bar ? ACC : WHITE });
+      }
+      if (S.clocks % 24 === 0) S.beatEnv = 1;
+      if (S.clocks % 96 === 0) {
+        S.barEnv = 1;
+        if (SET.glitch.bar) { S.hit = Math.max(S.hit, .45); S.hitSeed = Math.random() * 1e6 | 0; }
+        const bars = { bar:1, bar4:4, bar16:16 }[SET.formulas.reseed];
+        if (bars && S.clocks % (96 * bars) === 0) newFormula();
+        const auto = SET.scenes.auto;
+        if (auto > 0 && S.clocks % (96 * auto) === 0) stepScene(1);
+      }
+      $('bpm').textContent = S.bpmShow + ' BPM';
+      break;
+    }
+    case 'start': S.transport = true; S.clocks = 0; S.step = 0; S.ticks = []; S.playing = true; S.beatEnv = 1; $('play').textContent = 'PLAY'; break;
+    case 'continue': S.transport = true; S.playing = true; $('play').textContent = 'PLAY'; break;
+    case 'stop':
+      S.transport = true; S.playing = false; $('play').textContent = 'STOP';
+      S.held.clear(); recalc();
+      for (const n of S.roll) if (n.b1 == null) n.b1 = S.beatPos;
+      break;
+    case 'tp7': tp7Event(e); break;
+    case 'noteon': {
+      if (learning && learning.kind !== 'cc') {
+        finishLearn(learning.kind === 'track' ? noteTrack(e.ch) + 1 : learning.kind === 'note' ? e.note : e.ch);
+        return;
+      }
+      if (SET.map.sceneCh && e.ch === SET.map.sceneCh) { pickScene(e.note - SET.map.sceneBase); return; }
+      const t = noteTrack(e.ch);
+      if (t < 0 || t > 15) return;
+      if (isMuted(t)) return;
+      const T = S.tracks[t], v = e.vel / 127;
+      T.env = 1; T.vel = v; T.last = e.note; T.spin += (v - .4) * .6;
+      S.lastTrack = t;
+      S.energy = Math.min(1, S.energy + v * .35);
+      if (t === SET.map.drumTrack - 1) {
+        if (e.vel >= SET.map.hitVel) {
+          S.hit = Math.max(S.hit, v * .8); S.hitSeed = Math.random() * 1e6 | 0;
+          if (SET.formulas.reseed === 'drum') newFormula();
+        }
+      } else { S.held.set(e.ch + ':' + e.note, { pc:e.note % 12, t }); recalc(); }
+      if (t < 8) S.grid[t][S.step % 16] = Math.max(S.grid[t][S.step % 16], .45 + v * .55);
+      S.roll.push({ n:e.note, t, v, ch:e.ch, b0:S.beatPos, b1:null });
+      if (S.roll.length > 600) S.roll.splice(0, S.roll.length - 600);
+      spawnShards(t, e.note, v);
+      formulaNote(t, e.note, v);
+      if (!S.playing) S.pulses.push({ age:0, beat:true, bar:false, c:PAL[t] });
+      break;
+    }
+    case 'noteoff': {
+      S.held.delete(e.ch + ':' + e.note); recalc();
+      for (let i = S.roll.length - 1; i >= 0; i--) {
+        const n = S.roll[i];
+        if (n.ch === e.ch && n.n === e.note && n.b1 == null) { n.b1 = S.beatPos; break; }
+      }
+      break;
+    }
+    case 'cc': {
+      const mp = SET.map;
+      if (learning && learning.kind === 'cc') { finishLearn(e.cc); return; }
+      if (mp.sceneCC && e.cc === mp.sceneCC) { pickScene(Math.floor(e.val / 128 * enabledScenes().length)); return; }
+      if (mp.follow && mp.followCC && e.cc === mp.followCC) { pickScene(e.val); return; }
+      if (mp.reseedCC && e.cc === mp.reseedCC) { if (e.val >= 64 && !reseedHeld) newFormula(); reseedHeld = e.val >= 64; return; }
+      if (mp.tempo && e.cc === mp.tempo) { S.bpmShow = String(clamp(e.val * 2, 40, 220)); return; }
+      let macro = false;
+      for (const k in mp.macro) if (mp.macro[k] && e.cc === mp.macro[k]) { MAC[k] = e.val / 127; macro = true; }
+      if (macro) return;
+      const t = trackOf(e.ch), k = CC[e.cc];
+      if (t < 0 || !k) return;
+      const T = S.tracks[t], v = e.val / 127;
+      if (k[0] === 'p' && k.length === 2) T.p[+k[1]] = v;
+      else if (k === 'mute') {
+        T.mute = e.val > 0 ? 1 : 0;
+        if (isMuted(t)) silenceTrack(t);
+        muteUI();
+      }
+      else T[k] = v;
+      break;
+    }
+  }
+});
+
+// Held notes (drums excluded) become pitch classes; two or more make a chord
+// whose vertices ease to their new angles when the chord changes.
+function recalc() {
+  S.pcs.fill(0);
+  let tr = -1;
+  for (const h of S.held.values()) { S.pcs[h.pc] = 1; tr = h.t; }
+  const held = [];
+  for (let i = 0; i < 12; i++) if (S.pcs[i]) held.push(i);
+  if (held.length < 2) return;
+  if (tr >= 0) S.chordTrack = tr;
+  const name = chordName(held);
+  if (name !== S.chordName) {
+    S.chordName = name;
+    if (S.chordHist[S.chordHist.length - 1] !== name) S.chordHist.push(name);
+    if (S.chordHist.length > 10) S.chordHist.shift();
+  }
+  const old = S.chordPoly;
+  S.chordPoly = held.map((pc, i) => {
+    const o = old[i] || old[old.length - 1], ta = pc / 12 * TAU;
+    return { a:o ? o.a : ta, ta };
+  });
+}
+function chordName(pcs) {
+  const Q = [['',[0,4,7]],['m',[0,3,7]],['dim',[0,3,6]],['aug',[0,4,8]],['sus2',[0,2,7]],['sus4',[0,5,7]],
+    ['7',[0,4,7,10]],['maj7',[0,4,7,11]],['m7',[0,3,7,10]],['m7b5',[0,3,6,10]],['dim7',[0,3,6,9]],['5',[0,7]],
+    ['6',[0,4,7,9]],['m6',[0,3,7,9]],['add9',[0,2,4,7]],['9',[0,2,4,7,10]],['maj9',[0,2,4,7,11]],['m9',[0,2,3,7,10]]];
+  for (const r of pcs) for (const [n, iv] of Q) {
+    if (iv.length === pcs.length && iv.every(i => pcs.includes((r + i) % 12))) return NAMES[r] + n;
+  }
+  return pcs.map(p => NAMES[p]).join(' ');
+}
+
+// Every note throws a handful of triangular planes into the air (SHARDS scene).
+function spawnShards(t, note, v) {
+  const T = S.tracks[t], N = 4 + Math.round(v * 14);
+  const x = (((note - 24) % 60 + 60) % 60 / 60 - .5) * 9, y = .6 + (t % 8) / 8 * 3, z = (T.pan - .5) * 4;
+  for (let i = 0; i < N; i++) {
+    const th = Math.random() * TAU, ph = Math.acos(2 * Math.random() - 1), sp = (.6 + Math.random() * 2.6) * (.5 + v) * (1 + T.fx1);
+    S.parts.push({ t, x, y, z, vx:Math.sin(ph) * Math.cos(th) * sp, vy:Math.cos(ph) * sp + 1, vz:Math.sin(ph) * Math.sin(th) * sp,
+      rx:Math.random() * TAU, ry:Math.random() * TAU, wx:(Math.random() - .5) * 9, wy:(Math.random() - .5) * 9,
+      life:1, dec:.45 + (1 - T.rel) * 1.1, s:.1 + v * .25 * (.6 + T.cut), c:PAL[t] });
+  }
+  if (S.parts.length > 900) S.parts.splice(0, S.parts.length - 900);
+}
+
+// ---- demo -----------------------------------------------------------------
+// Drift-free 120 BPM sequencer: drums T1, bass T2, chords T3, lead T4, arp T5,
+// plus slow CC sweeps so the bloom, explode and glitch controls move too.
+let demoTimer = null;
+const PROG = [[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]];
+function note(ch, n, v, len = 100) {
+  MIDI.bytes([0x8F + ch, n, v | 0]);
+  setTimeout(() => MIDI.bytes([0x7F + ch, n, 0]), len);
+}
+function toggleDemo(on = !demo) {
+  demo = on;
+  $('demo').classList.toggle('on', demo);
+  clearInterval(demoTimer);
+  if (!demo) { MIDI.bytes([0xFC]); return; }
+  const tickMs = 60000 / 120 / 24, t0 = performance.now();
+  let tick = 0;
+  MIDI.bytes([0xFA]);
+  demoTimer = setInterval(() => {
+    const now = performance.now();
+    while (t0 + tick * tickMs <= now) {
+      MIDI.bytes([0xF8], 'demo', t0 + tick * tickMs);
+      if (tick % 6 === 0) {
+        const s = (tick / 6) % 64, bar = (s / 16) | 0, c = PROG[bar];
+        if (s % 4 === 0 || s % 16 === 10) note(1, 53, 115);
+        if (s % 8 === 4) note(1, 55, 104);
+        if (s % 2 === 1) note(1, 58, 50 + (s % 4 === 3 ? 30 : 0));
+        if (s % 16 === 0) { c.forEach(n => note(3, n, 84, 1900)); note(2, c[0] - 24, 106, 380); }
+        if (s % 16 === 6 || s % 16 === 11) note(2, c[s % 16 === 6 ? 0 : 2] - 12, 92, 180);
+        if (s % 3 === 0) note(4, 69 + [0,3,5,7,10,12,7,5][(s / 3 | 0) % 8], 50 + Math.random() * 70, 150);
+        if (s % 2 === 0) note(5, c[(s / 2) % 4] + 12, 62, 110);
+        MIDI.bytes([0xB0, 12, Math.round(64 + 63 * Math.sin(tick / 300))]);
+        MIDI.bytes([0xB3, 13, Math.round(64 + 63 * Math.cos(tick / 410))]);
+        MIDI.bytes([0xB2, 33, Math.round(64 + 63 * Math.sin(tick / 520))]);
+        MIDI.bytes([0xB1, 32, Math.round(64 + 63 * Math.sin(tick / 260))]);
+        MIDI.bytes([0xB3, 39, Math.round(Math.max(0, Math.sin(tick / 700)) * 90)]);
+      }
+      tick++;
+    }
+  }, 4);
+}
+
+// ---- 3D -------------------------------------------------------------------
+const O3 = [0, 0, 0];
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const mul = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => mul(a, 1 / (Math.hypot(a[0], a[1], a[2]) || 1));
+function rotAbout(v, o, k, ang) {   // Rodrigues: v about unit axis k through o
+  const p = sub(v, o), c = Math.cos(ang), s = Math.sin(ang);
+  return add(o, add(add(mul(p, c), mul(cross(k, p), s)), mul(k, dot(k, p) * (1 - c))));
+}
+const LIGHT = norm([-.45, .7, .6]);
+const CAM = { eye:9, sc:100, cx:0, cy:0, cyw:1, syw:0, cp:1, sp:0 };
+// ---- TP-7 ---------------------------------------------------------------------
+// The reel sends relative ticks; their rate is the reel speed (0-1), which rises
+// fast and falls back over the hold time. Speed and rocker drive TPD, which the
+// look and the glitch add on top of the settings.
+const TP7_TARGETS = { off:'off', glitch:'glitch', scratch:'scratch (turns the camera)', bloom:'bloom', explode:'explode', zoom:'zoom' };
+const TP7_ACTIONS = { none:'nothing', prev:'previous scene', next:'next scene', burst:'glitch burst', glitch:'glitch on / off',
+  wire:'wireframe on / off', palNext:'next palette', palPrev:'previous palette', formula:'new formula' };
+const TP7_BTN = [['up', 20], ['down', 21], ['rec', 22], ['play', 23], ['stop', 24], ['left', 25], ['right', 26], ['memo', 27]];
+const TP7_FULL = 90;   // reel ticks per second that count as full speed at 100 % sensitivity
+const TP = { ticks:0, speed:0, bend:0, seen:0 };
+const TPD = { glitch:0, bloom:0, explode:0, zoom:0 };
+function tp7Event(e) {
+  TP.seen = performance.now();
+  if (e.bend != null) { TP.bend = clamp(e.bend, -1, 1); return; }
+  if (e.cc === 30) { TP.ticks += e.val < 64 ? e.val : e.val - 128; return; }
+  const b = TP7_BTN.find(x => x[1] === e.cc);
+  if (b && e.val >= 64) tp7Action(SET.tp7.buttons[b[0]]);
+}
+function tp7Action(a) {
+  if (a === 'prev' || a === 'next') stepScene(a === 'next' ? 1 : -1);
+  else if (a === 'burst') { S.hit = 1; S.hitSeed = Math.random() * 1e6 | 0; S.barEnv = 1; }
+  else if (a === 'glitch') { SET.glitch.on = !SET.glitch.on; settingsChanged('glitch.on'); }
+  else if (a === 'formula') newFormula();
+  else if (a === 'wire') { SET.look.wire = !SET.look.wire; settingsChanged('look.wire'); }
+  else if (a === 'palNext' || a === 'palPrev') {
+    const k = Object.keys(PALETTES), i = k.indexOf(SET.look.palette);
+    SET.look.palette = k[(i + (a === 'palNext' ? 1 : -1) + k.length) % k.length];
+    settingsChanged('look.palette');
+  }
+}
+function tp7Frame(dt) {
+  const T = SET.tp7, sens = T.sens / 100, raw = TP.ticks;
+  TP.ticks = 0;
+  if (dt > 0) {
+    const target = Math.min(1, Math.abs(raw) / dt / TP7_FULL * sens);
+    const fall = Math.pow(.02, dt / (.08 + T.hold / 100 * 2));
+    TP.speed = target > TP.speed ? lerp(TP.speed, target, 1 - Math.pow(1e-5, dt)) : Math.max(target, TP.speed * fall);
+  }
+  TPD.glitch = TPD.bloom = TPD.explode = TPD.zoom = 0;
+  const drive = (to, v, amt, signed) => {
+    if (to === 'zoom') TPD.zoom += v * amt;
+    else if (to in TPD) TPD[to] = Math.max(TPD[to], Math.abs(v) * amt);
+    else if (to === 'scratch') CP += (signed ? v * dt * 8 : raw * .035 * sens) * amt;
+  };
+  drive(T.wheel, TP.speed, T.wheelAmt / 100, false);
+  drive(T.bend, TP.bend, T.bendAmt / 100, true);
+  // Fast reel = more tears: random slice shifts whose rate follows the speed.
+  if (TPD.glitch > .08 && Math.random() < TPD.glitch * dt * 14) {
+    S.hit = Math.max(S.hit, Math.min(1, TPD.glitch) * .9); S.hitSeed = Math.random() * 1e6 | 0;
+  }
+}
+
+// Per-frame look, from the Look settings, the current scene and the macro CCs.
+// CP is the camera's phase: the clock phase scaled by the scene's spin, integrated
+// so turning the spin knob never makes the camera jump.
+const LK = { a:1, lw:1, shade:.32, h:1, s:1, bloom:1, bloomAdd:0, ex:1, exAdd:0, wire:false };
+let CP = 0, ZOOM = 1, lastPhase = 0;
+function updateLook(so) {
+  const L = SET.look;
+  Object.assign(LK, { a:L.alpha / 100, lw:L.stroke / 100, shade:L.shade / 100, h:L.height / 100, s:L.size / 100,
+    bloom:L.bloom / 100, ex:L.explode / 100, wire:L.wire,
+    bloomAdd:(MAC.bloom == null ? 0 : MAC.bloom * 1.2) + TPD.bloom * 1.2,
+    exAdd:(MAC.explode == null ? 0 : MAC.explode * .8) + TPD.explode * .8 });
+  const d = S.phaseS - lastPhase;
+  lastPhase = S.phaseS;
+  if (Math.abs(d) < 1) CP += d * so.spin * (MAC.spin == null ? 1 : MAC.spin * 3);
+  ZOOM = so.zoom * (MAC.zoom == null ? 1 : .5 + MAC.zoom * 1.5) * clamp(1 + TPD.zoom * .6, .3, 2.5);
+}
+function camera(yaw, pitch, eye, sc, cx, cy) {
+  sc *= ZOOM;
+  Object.assign(CAM, { eye, sc, cx, cy, cyw:Math.cos(yaw), syw:Math.sin(yaw), cp:Math.cos(pitch), sp:Math.sin(pitch) });
+}
+function view(v) {
+  const x1 = v[0] * CAM.cyw + v[2] * CAM.syw, z1 = -v[0] * CAM.syw + v[2] * CAM.cyw;
+  return [x1, v[1] * CAM.cp - z1 * CAM.sp, v[1] * CAM.sp + z1 * CAM.cp];
+}
+function screen(q) {
+  const k = CAM.eye / Math.max(CAM.eye - q[2], .15);
+  return [CAM.cx + q[0] * k * CAM.sc, CAM.cy - q[1] * k * CAM.sc];
+}
+const proj = v => screen(view(v));
+
+// Everything a scene draws goes into P and is painted back to front.
+let P = [];
+function face(pts, n, c, a, lw, wire) {
+  let z = 0;
+  const q = new Array(pts.length);
+  for (let i = 0; i < pts.length; i++) { const v = view(pts[i]); z += v[2]; q[i] = screen(v); }
+  const nv = view(n);
+  P.push({ p:q, z:z / pts.length, c:shade(c, dot(nv, LIGHT) * LK.shade), a:Math.min(1, a * LK.a), lw:lw * LK.lw, wire });
+}
+function seg(a, b, c, alpha, lw = 1) {
+  const qa = view(a), qb = view(b);
+  P.push({ p:[screen(qa), screen(qb)], z:(qa[2] + qb[2]) / 2, c, a:alpha, lw, seg:true });
+}
+function loop3(pts, c, alpha, lw) { for (let i = 0; i < pts.length; i++) seg(pts[i], pts[(i + 1) % pts.length], c, alpha, lw); }
+function circle3(r, y, n, c, alpha, lw) {
+  loop3(Array.from({ length:n }, (_, i) => [Math.cos(i / n * TAU) * r, y, Math.sin(i / n * TAU) * r]), c, alpha, lw);
+}
+function flush(g, comp) {
+  if (formulaDue) { formulaDue = false; drawFormula(); }
+  P.sort((a, b) => a.z - b.z);
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  if (comp) g.globalCompositeOperation = comp;
+  for (const q of P) {
+    const p = q.p;
+    if (q.a <= .003) continue;
+    g.beginPath();
+    if (q.rings) {
+      for (const r of q.rings) { g.moveTo(r[0][0], r[0][1]); for (let i = 1; i < r.length; i++) g.lineTo(r[i][0], r[i][1]); g.closePath(); }
+      g.globalAlpha = q.a;
+      if (q.wire) { g.strokeStyle = rgb(q.c); g.lineWidth = q.lw; g.stroke(); } else { g.fillStyle = rgb(q.c); g.fill('evenodd'); }
+      continue;
+    }
+    g.moveTo(p[0][0], p[0][1]);
+    for (let i = 1; i < p.length; i++) g.lineTo(p[i][0], p[i][1]);
+    if (q.seg) { g.globalAlpha = q.a; g.strokeStyle = rgb(q.c); g.lineWidth = q.lw; g.stroke(); continue; }
+    g.closePath();
+    if (!q.wire) { g.globalAlpha = q.a; g.fillStyle = rgb(q.c); g.fill(); }
+    if (q.lw) { g.globalAlpha = Math.min(1, q.a + .2); g.strokeStyle = rgb(q.wire ? q.c : shade(q.c, .3)); g.lineWidth = q.lw; g.stroke(); }
+  }
+  g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+  P = [];
+}
+
+// A pyramid standing on the floor, built plane by plane like the generator:
+// each side can swing open on its base edge (bloom, radians) and move out
+// along its normal (ex). base: custom polygon in xz, otherwise a regular n-gon.
+const NGONS = {};
+const ngon = n => NGONS[n] || (NGONS[n] = Array.from({ length:n }, (_, i) => {
+  const t = -Math.PI / 2 - Math.PI / n + TAU * i / n;
+  return [Math.cos(t), Math.sin(t)];
+}));
+function pyr(o) {
+  const B = o.base || ngon(o.n || 4), n = B.length, s = (o.s ?? 1) * LK.s, h = (o.h ?? 1.4) * LK.h, at = o.at || O3;
+  const cr = Math.cos(o.rot || 0), sr = Math.sin(o.rot || 0), wire = o.wire || LK.wire;
+  const ex = (o.ex || 0) * LK.ex + LK.exAdd, bl = (o.bloom || 0) * LK.bloom + LK.bloomAdd;
+  const a = o.a ?? .88, lw = o.lw ?? .75, col = o.col || (o.cols && o.cols[0]) || WHITE;
+  let cx = 0, cz = 0;
+  for (const b of B) { cx += b[0]; cz += b[1]; }
+  cx /= n; cz /= n;
+  const apex = [cx, h, cz], mid = [cx, h * .25, cz];
+  const W = v => [at[0] + (v[0] * cr - v[2] * sr) * s, at[1] + v[1] * s, at[2] + (v[0] * sr + v[2] * cr) * s];
+  const RN = v => [v[0] * cr - v[2] * sr, v[1], v[0] * sr + v[2] * cr];
+  for (let i = 0; i < n; i++) {
+    const A = [B[i][0], 0, B[i][1]], Bv = [B[(i + 1) % n][0], 0, B[(i + 1) % n][1]];
+    let nn = norm(cross(sub(Bv, A), sub(apex, A)));
+    if (dot(nn, sub(mul(add(add(A, Bv), apex), 1 / 3), mid)) < 0) nn = mul(nn, -1);
+    let ap = apex;
+    if (bl) {
+      let u = norm(sub(Bv, A));
+      if (dot(sub(rotAbout(apex, A, u, .01), apex), nn) < 0) u = mul(u, -1);
+      ap = rotAbout(apex, A, u, bl);
+      nn = rotAbout(nn, O3, u, bl);
+    }
+    let pts = [A, Bv, ap];
+    if (ex) { const d = mul(nn, ex); pts = pts.map(p => add(p, d)); }
+    let c = o.cols ? o.cols[i % o.cols.length] : col;
+    if (o.lit === i && o.litAmt) c = mix(c, WHITE, o.litAmt * .75);
+    face(pts.map(W), RN(nn), c, a, lw, wire);
+  }
+  if (o.floor !== false && n > 2) face(B.map(b => W([b[0], 0, b[1]])).reverse(), [0, -1, 0], shade(col, -.5), a, lw, wire);
+}
+
+function txt(g, s, x, y, size, c, a = 1, align = 'left') {
+  g.globalAlpha = a; g.fillStyle = typeof c === 'string' ? c : rgb(c);
+  g.font = `${size > 40 ? 200 : 400} ${size}px "Helvetica Neue",Helvetica,Arial,sans-serif`;
+  g.textAlign = align; g.fillText(s, x, y); g.globalAlpha = 1;
+}
+
+// ---- formulas -----------------------------------------------------------------
+// The formula generator (../formulas/) in miniature: the same brand-sheet
+// symbols, layout rules and random grammar, but drawn from a seed so a scene's
+// formula can be saved and rolled again. A formula is flattened to polygons and
+// laid on a plane in the scene; notes light its symbols, hits lift them off it.
+const FORMULA = (() => {
+  const GLYPHS = {
+    sigma:[350, 'M0 -225L0 -110L139.8 0L0 110L0 225L350 225L350 75L300 125L122.7 125L250.3 38L301 0L250.3 -38L122.7 -125L300 -125L350 -75L350 -225Z'],
+    plus:[150, 'M65.8 -75L65.8 -12.1L0 -12.1L0 13L65.8 13L65.8 75L90.9 75L90.9 13L150 13L150 -12.1L90.9 -12.1L90.9 -75Z'],
+    times:[161.9, 'M17.6 -79.3L0 -61.7L64.3 2.6L2.6 64.3L20.4 82.1L82.1 20.4L141.5 79.8L159.1 62.3L99.7 2.8L161.9 -59.5L144.2 -77.2L81.9 -15Z'],
+    lparen:[83.3, 'M60.2 -298.6C-20.1 -106.3 -20.1 110.1 60.2 302.4L83.3 292.8C5.6 106.6 5.6 -102.8 83.3 -289Z'],
+    rparen:[83.3, 'M23.1 -298.6C103.3 -106.3 103.3 110.1 23.1 302.4L0 292.8C77.7 106.6 77.7 -102.8 0 -289Z'],
+    n:[125, 'M0 -275.1L0 -125.2L24.8 -125.2L24.8 -233.4C30.8 -225.4 35.6 -217.6 41.1 -209.4L75.5 -157.9C78.3 -153.7 81.2 -151.1 84.5 -147.4L97 -133.2L99.7 -130.4L100.7 -125.2L124.9 -125.2L125 -275.1L100.1 -275.1L100.1 -166.8C94.3 -174.6 89.5 -182.4 84.1 -190.4L49.7 -241.9C46.2 -247.1 25.8 -267.7 25.1 -269.2L24.9 -275.1Z'],
+    bang:[109.2, 'M4.3 -219.3L104.1 -219.3L104.1 55.9L4.3 55.9ZM109.2 131.6C109.2 161.8 84.8 186.2 54.6 186.2C24.4 186.2 0 161.8 0 131.6C0 101.4 24.4 77 54.6 77C84.8 77 109.2 101.4 109.2 131.6Z'],
+    lbrace:[177, 'M177 -274.4L140.9 -274.4C90.6 -274.4 49.9 -233.7 49.9 -183.4L49.9 -85.5C49.9 -54.9 51.2 -39.1 22.6 -23.4L0 -10.2L0 11.2L22.6 24.4C51.2 40.1 49.9 55.9 49.9 86.5L49.9 184.4C49.9 234.7 90.6 275.4 140.9 275.4L177 275.4L177 250.3L140.9 250.3C104.5 250.3 75 220.8 75 184.4L75 86.5C75 43.5 72.3 23.8 31.2 0.5C72.3 -22.8 75 -42.5 75 -85.5L75 -183.4C75 -219.8 104.5 -249.3 140.9 -249.3L177 -249.3Z'],
+    rbrace:[177, 'M0 -274.4L36.1 -274.4C86.4 -274.4 127.1 -233.7 127.1 -183.4L127.1 -85.5C127.1 -54.9 125.8 -39.1 154.4 -23.4L177 -10.2L177 11.2L154.4 24.4C125.8 40.1 127.1 55.9 127.1 86.5L127.1 184.4C127.1 234.7 86.4 275.4 36.1 275.4L0 275.4L0 250.3L36.1 250.3C72.5 250.3 102 220.8 102 184.4L102 86.5C102 43.5 104.7 23.8 145.8 0.5C104.7 -22.8 102 -42.5 102 -85.5L102 -183.4C102 -219.8 72.5 -249.3 36.1 -249.3L0 -249.3Z'],
+    x:[139.8, 'M0 -74.8L0 -49.8C9 -48.9 15.7 -48.5 24.2 -45C32.9 -41.4 40.5 -35.9 46.4 -28.7C69.6 -0.4 54 34.4 21.9 46.8C14.8 49.5 7.5 50 0 50.7L0 75.8L10.7 75C31.1 72.4 52.3 62.1 65.7 46L69.8 40.5C73.5 45 76.5 48.9 80.8 52.9C93.9 65.2 111.7 72.7 129.3 75L139.8 75.8L139.8 50.8C131.9 49.9 125.4 49.5 117.8 46.8C109.4 43.7 102.9 39.4 96.6 33.1C69.5 6 83.6 -33.2 117.5 -45.8C125 -48.6 132 -49.1 139.8 -49.9L139.8 -74.8L129 -74.1C111.5 -71.8 93.6 -63.9 80.6 -51.9C76.7 -48.3 73.1 -43.7 69.9 -39.6C67 -43.3 63.4 -47.9 60 -51.1C47.3 -63.1 30.4 -71.1 13.2 -73.7Z'],
+    oslash:[159.4, 'M141.6 -77.2L123.8 -59.3C93.9 -81.1 52.6 -77.8 26.5 -51.7C0.4 -25.6 -2.9 15.7 18.8 45.6L0 64.4L17.8 82.2L36.9 63.2C66.7 83.8 107 80.2 132.7 54.5C158.3 28.9 162 -11.5 141.4 -41.3L159.4 -59.4ZM105.7 -41.3L36.9 27.5C24.8 7.8 27.8 -17.6 44.2 -34C60.5 -50.3 86 -53.4 105.7 -41.3ZM55 45L123.2 -23.1C134.2 -3.6 130.8 20.9 115 36.8C99.1 52.7 74.6 56 55 45Z'],
+    i:[126.2, 'M43.9 -74.1C43.9 -39.8 42.8 -7.7 15 16.7C10.6 20.6 5 24.1 0 27.2L12.7 48.9C28.2 38.6 34.3 34.2 46.3 19.6C48.7 26.1 50.9 31.9 54.6 37.8C66.8 57.2 87.4 69.4 109.5 74C114.6 75.1 120.9 75.3 126.2 75.8L126.2 50.8C119.3 50.1 113.6 49.7 106.8 47.6C87.9 41.9 71.6 25.8 69.1 5.8C68.1 -2.2 68.7 -14.4 68.7 -22.8L68.7 -74.1ZM74.8 -100.6C74.8 -90.8 66.9 -82.9 57.1 -82.9C47.4 -82.9 39.4 -90.8 39.4 -100.6C39.4 -110.4 47.4 -118.3 57.1 -118.3C66.9 -118.3 74.8 -110.4 74.8 -100.6Z'],
+    t:[132.8, 'M37.5 -124.3L37.5 -75L0 -75L0 -50.2L37.5 -50.2L37.5 27.3C37.5 53.6 58.8 74.9 85.2 74.9C111.5 74.9 132.8 53.6 132.8 27.3L132.8 25.4L107.7 25.4L107.7 27.3C107.7 39.8 97.5 50 85 50C72.5 50 62.3 39.8 62.3 27.3L62.3 -50.2L99.8 -50.2L99.8 -75L62.3 -75L62.3 -124.3Z'],
+    sqrt:[438.8, 'M250.3 -224.7L127 42.9L56.5 -75L0 -75L0 -49.9L42.4 -49.9L117.7 75.9C125 75.9 132.7 75.4 140 74.7L266.1 -199.6L394.8 -199.6L419 -168.5L438.8 -183.9L407 -224.7Z'],
+    eq:[149.9, 'M0 -37.2L149.9 -37.2L149.9 -12.1L0 -12.1ZM0 13L149.9 13L149.9 38.1L0 38.1Z'],
+    neq:[150, 'M38.1 -71.1L49.4 -37.2L0 -37.2L0 -12.1L57.8 -12.1L66.1 13L0 13L0 38.1L74.5 38.1L88.1 79L111.9 71.1L100.9 38.1L150 38.1L150 13L92.5 13L84.1 -12.1L150 -12.1L150 -37.2L75.8 -37.2L61.8 -79Z'],
+    inf:[400.7, 'M100.2 41L100.2 -50.4C100.4 -52.7 101.6 -57.4 102.6 -59.5C105.8 -66.4 110.4 -69.2 116.7 -73L152 -43.2L216.2 -120.1L187.8 -143.9C181.2 -149.6 172 -158 165 -162.6C140.6 -178.7 110.9 -176.3 84.5 -167.3C65.6 -160.9 48.9 -150.1 35.4 -135.5L30.1 -130C14.2 -111.3 3.8 -86.9 0.8 -62.7C-0.4 -52.4 0.1 -39.2 0.1 -28.5L0.1 24.2L0.1 152.8C26 152.8 55.4 154.2 80.5 150.9C89.2 149.8 99.9 147.1 108.4 144.6C120.8 140.9 132.5 136.6 144.1 130.8C181.4 112.1 216.3 79.9 235.8 42.9L253.8 6.8C265.6 -14.5 280.9 -29.8 300.4 -44L300.4 53L295.3 52.6L257.5 26.2L200.2 108.3L224.9 125.4C236.8 133.7 247.2 142 260.9 147.3C274.4 152.4 285.1 152.8 299.3 152.8C311.8 152.8 321.4 152.5 333.5 149C364.4 139.9 389.2 113.3 397.6 82.3C401.8 66.7 400.5 45.9 400.5 29.4L400.5 -23.3L400.5 -177.2L361.4 -170C343.9 -166.8 327.3 -164.6 310.1 -158.9C252.4 -140.1 202 -101.6 170.6 -49.3C161.8 -34.7 155.6 -19.1 147.5 -4.4C136.1 16.4 120.5 29.5 100.2 41Z'],
+  };
+  const ID = { 'Σ':'sigma', '+':'plus', '×':'times', '(':'lparen', ')':'rparen', N:'n', '!':'bang', '{':'lbrace', '}':'rbrace',
+    x:'x', 'ø':'oslash', i:'i', t:'t', '√':'sqrt', '=':'eq', '≠':'neq', '∞':'inf' };
+  const RAISE = 200, GAP = 48;
+  const parsePath = d => d.match(/[MLCZ][^MLCZ]*/g).map(s => [s[0], ...(s.slice(1).match(/-?[\d.]+/g) || []).map(Number)]);
+  const mapSegs = (segs, f) => segs.map(s => {
+    const o = [s[0]];
+    for (let i = 1; i < s.length; i += 2) o.push(...f(s[i], s[i + 1]));
+    return o;
+  });
+  function extent(segs) {
+    let top = Infinity, bot = -Infinity, y0 = 0;
+    const see = y => { top = Math.min(top, y); bot = Math.max(bot, y); };
+    for (const s of segs) {
+      if (s[0] === 'Z') continue;
+      if (s[0] === 'C') for (let t = 0; t < 1; t += .05) { const u = 1 - t; see(u*u*u*y0 + 3*u*u*t*s[2] + 3*u*t*t*s[4] + t*t*t*s[6]); }
+      y0 = s[s.length - 1]; see(y0);
+    }
+    return { top, bot };
+  }
+  const G = {};
+  for (const id in GLYPHS) {
+    let segs = parsePath(GLYPHS[id][1]);
+    if (id === 'n') segs = mapSegs(segs, (x, y) => [x, y + RAISE]);   // N sits on the axis; exponents raise it
+    G[id] = { w:GLYPHS[id][0], segs, ...extent(segs) };
+  }
+  // Text to tree: (…) and {…} are drawn, […] groups, ^ is an exponent, √ takes one letter.
+  function parse(text) {
+    const t = [...text].filter(c => ID[c] || '[]^'.includes(c));
+    let p = 0, square = 0;
+    function row(closers) {
+      const items = [];
+      while (p < t.length) {
+        const c = t[p];
+        if (closers.includes(c) || (c === ']' && square)) break;
+        if (c === ']') { p++; continue; }
+        const it = item();
+        if (it) items.push(it);
+      }
+      return { k:'row', items };
+    }
+    function atom() {
+      const c = t[p];
+      if (c === '^') return { k:'row', items:[] };
+      p++;
+      if (c === '[') { square++; const r = row(']'); square--; if (t[p] === ']') p++; return r; }
+      if (c === '(' || c === '{') {
+        const r = row(')}'), close = p < t.length && ')}'.includes(t[p]) ? t[p++] : '';
+        return { k:'group', open:c, close, row:r };
+      }
+      if (c === '√') return { k:'root', letter:'xøitN'.includes(t[p] || '-') ? ID[t[p++]] : null };
+      return { k:'glyph', id:ID[c] };
+    }
+    function item() {
+      const n = atom();
+      while (t[p] === '^') { p++; if (p < t.length && !')}]^'.includes(t[p])) n.sup = atom(); }
+      return n;
+    }
+    return row('');
+  }
+  // Layout: symbols are only moved, never scaled, exactly like the generator.
+  const place = (b, x, y) => b.parts.map(q => ({ id:q.id, segs:mapSegs(q.segs, (a, c) => [a + x, c + y]) }));
+  const glyphBox = id => ({ w:G[id].w, top:G[id].top, bot:G[id].bot, parts:[{ id, segs:G[id].segs }] });
+  function join(boxes) {
+    const out = { w:0, top:0, bot:0, parts:[] };
+    for (const b of boxes) {
+      if (!b.parts.length) continue;
+      if (out.parts.length) out.w += GAP;
+      out.parts.push(...place(b, out.w, 0));
+      out.w += b.w; out.top = Math.min(out.top, b.top); out.bot = Math.max(out.bot, b.bot);
+    }
+    return out;
+  }
+  function rootBox(letter) {
+    const b = glyphBox('sqrt');
+    if (letter) b.parts.push(...place(glyphBox(letter), 308 - G[letter].w / 2, 0));
+    return b;
+  }
+  function box(n) {
+    const b = n.k === 'row' ? join(n.items.map(box))
+      : n.k === 'glyph' ? glyphBox(n.id)
+      : n.k === 'root' ? rootBox(n.letter)
+      : join([glyphBox(ID[n.open]), ...n.row.items.map(box), ...(n.close ? [glyphBox(ID[n.close])] : [])]);
+    if (!n.sup) return b;
+    const e = box(n.sup), x = b.parts.length ? b.w + GAP * 1.1 : 0;
+    return { w:x + e.w, top:Math.min(b.top, e.top - RAISE), bot:Math.max(b.bot, e.bot - RAISE), parts:[...b.parts, ...place(e, x, -RAISE)] };
+  }
+  // The generator's grammar with its random source swapped for a seeded one.
+  function random(R, o) {
+    const BIG = 'Σ!∞', used = new Set();
+    const free = c => !(o.once && used.has(c));
+    const use = c => { if (BIG.includes(c)) used.add(c); return c; };
+    const chance = p => R() * 100 < p, pick = a => a[Math.floor(R() * a.length)];
+    const letters = [...'xøitN'], atoms = () => [...letters, '∞'].filter(free);
+    const joins = [...'+×'], rels = [...'=≠'], pairs = [['(', ')'], ['{', '}']];
+    const atom = () => use(pick(atoms()));
+    function factor(depth, afterSum = false) {
+      const opts = [...Array(5).fill('atom')];
+      if (free('Σ') && !afterSum) opts.push('sum', 'sum');
+      if (depth > 0) opts.push('group', 'group', 'group');
+      opts.push('root');
+      let s = '';
+      const kind = pick(opts);
+      if (kind === 'atom') s = atom();
+      else if (kind === 'sum') return use('Σ') + factor(Math.min(depth, 1), true);
+      else if (kind === 'group') { const [a, b] = pick(pairs), e = expr(1 + Math.floor(R() * 2.4), depth - 1); s = e && a + e + b; }
+      else s = '√' + pick(letters);
+      if (!s) return '';
+      if (chance(o.power)) s += '^' + (chance(20) ? `[${pick(letters)}${pick(joins)}${pick(letters)}]` : pick(letters));
+      if (free('!') && chance(18)) s += use('!');
+      return s;
+    }
+    function expr(terms, depth) {
+      let s = '';
+      for (let i = 0; i < terms; i++) { const f = factor(depth); if (f) s += (s ? pick(joins) : '') + f; }
+      return s;
+    }
+    if (!(o.rel === 'always' || (o.rel === 'mixed' && chance(50)))) return expr(o.terms, o.depth);
+    const left = Math.max(1, Math.round(o.terms * (.3 + R() * .4)));
+    const a = expr(left, o.depth), b = expr(Math.max(1, o.terms - left), o.depth);
+    return a && b ? a + pick(rels) + b : a || b;
+  }
+  // Curves become polylines so every point can go through the 3D camera.
+  function rings(segs) {
+    const out = [];
+    let r = null, x0 = 0, y0 = 0;
+    for (const s of segs) {
+      if (s[0] === 'M') { if (r && r.length > 2) out.push(r); r = [[s[1], s[2]]]; }
+      else if (s[0] === 'L') r.push([s[1], s[2]]);
+      else if (s[0] === 'C') for (let k = 1; k <= 6; k++) {
+        const t = k / 6, u = 1 - t, A = u*u*u, B = 3*u*u*t, C = 3*u*t*t, D = t*t*t;
+        r.push([A*x0 + B*s[1] + C*s[3] + D*s[5], A*y0 + B*s[2] + C*s[4] + D*s[6]]);
+      }
+      else if (s[0] === 'Z') { if (r && r.length > 2) out.push(r); r = null; continue; }
+      [x0, y0] = r[r.length - 1];
+    }
+    if (r && r.length > 2) out.push(r);
+    return out;
+  }
+  const cache = new Map();
+  function make(seed, o) {
+    const key = [seed, o.terms, o.depth, o.power, o.rel, o.once].join('|');
+    if (cache.has(key)) return cache.get(key);
+    const text = random(rng(seed), o) || 'Σ', b = box(parse(text));
+    const glyphs = b.parts.map((q, i) => {
+      const rs = rings(q.segs);
+      let sx = 0, sy = 0, n = 0;
+      for (const r of rs) for (const p of r) { sx += p[0]; sy += p[1]; n++; }
+      return { id:q.id, rings:rs, cx:sx / n, cy:sy / n, r:rng(seed * 31 + i)() };
+    });
+    const f = { text, glyphs, w:Math.max(1, b.w), h:Math.max(1, b.bot - b.top), cx:b.w / 2, cy:(b.top + b.bot) / 2 };
+    if (cache.size > 64) cache.clear();
+    cache.set(key, f);
+    return f;
+  }
+  const svg = f => {
+    const pad = 40, d = f.glyphs.map(q => q.rings.map(r => 'M' + r.map(p => p[0].toFixed(0) + ' ' + p[1].toFixed(0)).join('L') + 'Z').join('')).join('');
+    return `<svg viewBox="${-pad} ${(f.cy - f.h / 2 - pad).toFixed(0)} ${(f.w + pad * 2).toFixed(0)} ${(f.h + pad * 2).toFixed(0)}"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>`;
+  };
+  return { make, svg };
+})();
+
+// One formula per scene, on its own plane. Planes are in the scenes' world
+// units (a scene spans roughly ±5): W x H is the room the formula fits into.
+const FORMULA_PLANES = { floor:'floor', back:'back wall', side:'side wall', tilt:'tilted wall', orbit:'orbiting (turns with the clock)' };
+const FORMULA_RESEED = { off:'never (only N / CC / TP-7)', bar:'every bar', bar4:'every 4 bars', bar16:'every 16 bars', scene:'on scene change', drum:'on drum hits' };
+const FST = [];
+let formulaDue = false, reseedHeld = false;
+function formulaFor(i) {
+  const F = SET.formulas, f = FORMULA.make(F.list[i].seed, F);
+  if (!FST[i] || FST[i].f !== f) FST[i] = { f, lit:new Float32Array(f.glyphs.length), litC:f.glyphs.map(() => WHITE) };
+  return FST[i];
+}
+function planeOf(kind) {
+  const a = S.phaseS / 8 * TAU, c = Math.cos(.6), s = Math.sin(.6);
+  switch (kind) {
+    case 'floor': return { o:[0, .01, 0], u:[1, 0, 0], v:[0, 0, -1], n:[0, 1, 0], W:9, H:4.5, z:-1e9 };
+    case 'side': return { o:[-5.5, 1.6, 0], u:[0, 0, -1], v:[0, 1, 0], n:[1, 0, 0], W:8, H:3 };
+    case 'tilt': return { o:[0, 2.6, -4.5], u:[1, 0, 0], v:[0, c, -s], n:[0, s, c], W:9, H:3.5 };
+    case 'orbit': return { o:[0, 3.6, 0], u:[Math.cos(a), 0, -Math.sin(a)], v:[0, 1, 0], n:[Math.sin(a), 0, Math.cos(a)], W:7, H:2.2 };
+    default: return { o:[0, 1.8, -5.5], u:[1, 0, 0], v:[0, 1, 0], n:[0, 0, 1], W:10, H:3.6 };
+  }
+}
+function drawFormula() {
+  const F = SET.formulas, L = F.list[scene];
+  if (!F.on || !L || !L.on) return;
+  const st = formulaFor(scene), f = st.f, pl = planeOf(L.plane);
+  // Short formulas don't blow up: 600 units is a bracket's height.
+  const k = Math.min(pl.W / f.w, pl.H / f.h, pl.H / 600) * F.size / 100 * (1 + S.beatEnv * .04);
+  const ex = F.explode / 100, base = F.ink === 'accent' ? ACC : WHITE;
+  for (let i = 0; i < f.glyphs.length; i++) {
+    const q = f.glyphs[i], lit = st.lit[i];
+    const off = ((S.hit * 1.2 + LK.exAdd * .6) * (.3 + q.r) + lit * .35 * q.r) * ex;
+    const o = add(pl.o, mul(pl.n, off));
+    let z = 0, n = 0, zMax = -Infinity;
+    const rs = q.rings.map(r => r.map(p => {
+      const v = view(add(o, add(mul(pl.u, (p[0] - f.cx) * k), mul(pl.v, (f.cy - p[1]) * k))));
+      z += v[2]; n++; zMax = Math.max(zMax, v[2]);
+      return screen(v);
+    }));
+    // Walls swing past the orbiting camera: fade symbols out before they reach the lens.
+    const near = clamp((CAM.eye - zMax - 2) / 3, 0, 1);
+    if (near <= 0) continue;
+    const col = F.ink === 'palette' ? PAL[i % 8] : base;
+    P.push({ rings:rs, z:pl.z ?? z / n, c:lit > .01 ? mix(col, st.litC[i], Math.min(1, lit)) : col,
+      a:near * Math.min(1, F.alpha / 100 * (.6 + .4 * S.beatEnv) + lit * .6), lw:.75 * LK.lw, wire:LK.wire });
+  }
+}
+// A note lights one symbol of the current formula in its track's colour.
+function formulaNote(t, note, v) {
+  const st = FST[scene];
+  if (!st || !SET.formulas.light || !st.lit.length) return;
+  const i = (note * 5 + t * 3) % st.lit.length;
+  st.lit[i] = Math.max(st.lit[i], .4 + v * .6); st.litC[i] = PAL[t];
+}
+function newFormula(i = scene) {
+  const L = SET.formulas.list[i];
+  if (!L) return;
+  L.seed = 1 + Math.floor(Math.random() * 999998);
+  if (i === scene) { S.hit = Math.max(S.hit, .35); S.hitSeed = L.seed; }
+  saveSet();
+  if (tab === 'formulas' && !$('panel').classList.contains('hidden')) syncSettings();
+}
+
+// ---- scenes -----------------------------------------------------------------
+// draw(g, w, h, dt) in CSS pixels. fade < 1 leaves trails.
+const SCENES = [
+{ name:'HALO', draw(g, w, h) {
+  // RINGS as a ring of pyramids: one per instrument track, its envelope
+  // blooms the sides open, the last note lights the face of its pitch class.
+  const m = Math.min(w, h);
+  camera(CP / 16 * TAU, .42, 10, m * .085, w / 2, h * .56);
+  const R = 4.6;
+  circle3(R, 0, 64, WHITE, .12, 1);
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * TAU, on = i === S.step % 16, r2 = R + (i % 4 ? .2 : .45);
+    seg([Math.cos(a) * R, 0, Math.sin(a) * R], [Math.cos(a) * r2, 0, Math.sin(a) * r2], on ? ACC : WHITE, on ? 1 : .3, on ? 2.5 : 1);
+  }
+  const ha = S.phaseS / 4 * TAU;
+  seg([Math.cos(ha) * .9, 0, Math.sin(ha) * .9], [Math.cos(ha) * R, 0, Math.sin(ha) * R], WHITE, .5, 1);
+  for (let t = 0; t < 16; t++) {
+    const T = S.tracks[t], e = T.envS, aux = t >= 8, a = (t % 8) / 8 * TAU + (aux ? TAU / 16 : 0), r = aux ? 3.75 : 2.6;
+    const at = [Math.cos(a) * r, 0, Math.sin(a) * r];
+    if (aux) {
+      pyr({ at, n:3, s:.22 + e * .15, h:.4 + e * .9, rot:-a + T.spin, col:PAL[t], wire:true, a:.15 + e * .8, lw:1, floor:false });
+      continue;
+    }
+    const sides = SET.look.sides[t];
+    pyr({ at, n:sides, s:.5 + .12 * T.vol, h:.9 + T.vol * .5 + e * (.5 + T.vel) * 1.1, rot:-a + T.spin,
+      ex:e * (.08 + T.cut * .6), bloom:e * (.15 + T.res) * 1.1, col:PAL[t],
+      lit:T.last >= 0 ? T.last % 12 % sides : -1, litAmt:e, a:T.mute ? .25 : .55 + .4 * Math.max(e, .3) });
+  }
+  pyr({ n:4, s:.35 + S.beatEnv * .18, h:.55 + S.beatEnv * .7, col:ACC, bloom:S.beatEnv * .7, rot:S.phaseS / 4 * TAU, a:.95 });
+  flush(g);
+  for (let t = 0; t < 8; t++) {
+    const a = t / 8 * TAU, [x, y] = proj([Math.cos(a) * 2.6, -.25, Math.sin(a) * 2.6]);
+    txt(g, TRACK_LABEL[t], x, y + 10, 9, WHITE, .35, 'center');
+  }
+}},
+{ name:'STEPS', draw(g, w, h) {
+  // GRID as a field of pyramids: 8 tracks by 16 steps, hits grow tall and decay.
+  const m = Math.min(w, h), step = S.step % 16;
+  camera(-.35 + .18 * Math.sin(CP / 16 * TAU), .6, 12, m * .1, w / 2, h * .55);
+  const X = c => (c - 7.5) * .62, Z = r => (r - 3.5) * .78;
+  const px = X(S.stepS % 16);
+  loop3([[px - .31, 0, Z(-.6)], [px + .31, 0, Z(-.6)], [px + .31, 0, Z(7.6)], [px - .31, 0, Z(7.6)]], WHITE, .25, 1);
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 16; c++) {
+    const v = S.grid[r][c], k = ease.out(v), on = v > .02;
+    pyr({ at:[X(c), 0, Z(r)], n:4, s:.24, h:on ? .08 + k * 2.3 : .06, col:on ? PAL[r] : c === step ? WHITE : DIM,
+      a:on ? .35 + .6 * k : c % 4 ? .35 : .6, bloom:on ? k * S.tracks[r].res * .8 : 0, lw:on ? .75 : .5 });
+  }
+  flush(g);
+  for (let r = 0; r < 8; r++) { const [x, y] = proj([X(-.9), 0, Z(r)]); txt(g, TRACK_LABEL[r], x, y + 3, 9, PAL[r], .8, 'right'); }
+  for (let c = 0; c < 16; c++) {
+    const [x, y] = proj([X(c), 0, Z(-1)]);
+    txt(g, String(c + 1).padStart(2, '0'), x, y, 9, c === step ? ACC : WHITE, c === step ? 1 : .35, 'center');
+  }
+}},
+{ name:'PULSE', draw(g, w, h) {
+  // Each beat throws out a wire pyramid; sixteenths leave squares on the floor.
+  const m = Math.min(w, h);
+  camera(CP / 32 * TAU, .3, 10, m * .085, w / 2, h * .5);
+  for (const p of S.pulses) {
+    const k = ease.out(Math.min(1, p.age)), a = (1 - k) * (p.bar ? 1 : .7);
+    if (p.beat) pyr({ n:4, s:.9 + k * 5.5, h:2.4 * (1 - k * .6), col:p.c, wire:true, a, lw:p.bar ? 2.5 : 1.2, floor:false, rot:k * .4 });
+    else { const r = .9 + k * 4.2; loop3(ngon(4).map(b => [b[0] * r, 0, b[1] * r]), p.c, a * .5, 1); }
+  }
+  const be = ease.out(S.beatEnv);
+  pyr({ n:4, s:1.05 + be * .1, h:1.9 + be * .5, cols:S.playing ? PAL.slice(0, 4) : [DIM], bloom:be * (.5 + S.barEnv * .7),
+    ex:be * .12, rot:S.phaseS / 16 * TAU, a:.9 });
+  const beat = Math.floor(S.clocks / 24) % 4;
+  for (let i = 0; i < 4; i++) {
+    const on = i === beat && S.playing;
+    pyr({ at:[-1.5 + i, 0, 3], n:3, s:.16, h:on ? .5 : .15, col:on ? WHITE : DIM, a:.9 });
+  }
+  flush(g);
+  txt(g, S.bpmShow, w / 2, h * .5 + m * .4, m * .11, WHITE, 1, 'center');
+  txt(g, 'BPM', w / 2, h * .5 + m * .45, 10, WHITE, .45, 'center');
+  txt(g, 'BAR ' + (1 + Math.floor(S.clocks / 96)) + '.' + (1 + beat), w - 24, 32, 11, WHITE, .6, 'right');
+}},
+{ name:'CHORD', draw(g, w, h) {
+  // The held chord is the base polygon of one pyramid on the circle of
+  // twelve pitch classes; more notes make it taller.
+  const m = Math.min(w, h), R = 2.6;
+  camera(CP / 32 * TAU, .55, 10, m * .1, w / 2, h * .56);
+  circle3(R, 0, 72, WHITE, .2, 1);
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU - Math.PI / 2, v = S.pcsS[i];
+    pyr({ at:[Math.cos(a) * R * 1.18, 0, Math.sin(a) * R * 1.18], n:3, s:.1 + v * .08, h:.12 + v * .7, rot:-a,
+      col:v > .05 ? WHITE : DIM, a:.4 + v * .6, lw:.5 });
+  }
+  const V = S.chordPoly;
+  if (V.length > 1 && S.chordA > .01) {
+    const base = V.map(v => [Math.cos(v.a - Math.PI / 2) * R, Math.sin(v.a - Math.PI / 2) * R]);
+    const c0 = PAL[S.chordTrack], cols = base.map((_, i) => i % 2 ? mix(c0, WHITE, .25) : c0);
+    pyr({ base, h:(1.1 + V.length * .45) * ease.out(S.chordA), cols, a:.82 * S.chordA, lw:1.2,
+      bloom:ease.out(S.beatEnv) * .25, ex:S.energyS * .15 });
+  }
+  flush(g);
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * TAU - Math.PI / 2, [x, y] = proj([Math.cos(a) * R * 1.42, 0, Math.sin(a) * R * 1.42]);
+    txt(g, NAMES[i], x, y + 4, 10, WHITE, .3 + S.pcsS[i] * .7, 'center');
+  }
+  txt(g, S.chordName || '—', 32, 72, Math.max(36, m * .07), WHITE, .4 + .6 * S.chordA);
+  txt(g, S.chordHist.slice(0, -1).slice(-7).join('   '), 34, 72 + Math.max(36, m * .07) * .55, 11, WHITE, .4);
+}},
+{ name:'SHARDS', draw(g, w, h, dt) {
+  // GRAINS as flying planes: every note shatters into spinning triangles.
+  const m = Math.min(w, h);
+  camera(.25 * Math.sin(CP / 16 * TAU), .15, 11, m * .09, w / 2, h * .62);
+  const TRI = [[0, 1, 0], [-.87, -.5, 0], [.87, -.5, 0]];
+  for (const p of S.parts) {
+    const cx = Math.cos(p.rx), sx = Math.sin(p.rx), cy = Math.cos(p.ry), sy = Math.sin(p.ry), s = p.s * (.5 + .5 * p.life);
+    const R = v => { const y1 = v[1] * cx - v[2] * sx, z1 = v[1] * sx + v[2] * cx; return [v[0] * cy + z1 * sy, y1, -v[0] * sy + z1 * cy]; };
+    face(TRI.map(v => { const r = R(v); return [p.x + r[0] * s, p.y + r[1] * s, p.z + r[2] * s]; }), R([0, 0, 1]), p.c, p.life * p.life, 0);
+  }
+  for (let t = 0; t < 8; t++) {
+    const e = S.tracks[t].envS;
+    pyr({ at:[(t - 3.5) * 1.1, -1.4, 0], n:SET.look.sides[t], s:.3, h:.08 + e * 1.2, col:PAL[t], a:.25 + e * .7, bloom:e * .6, lw:.5 });
+  }
+  flush(g, 'lighter');
+}},
+{ name:'LISSA', draw(g, w, h) {
+  // SCOPE in 3D: pyramids ride a Lissajous knot set by the last track's
+  // engine params (CC 12-15); energy makes it wobble.
+  const m = Math.min(w, h), T = S.tracks[S.lastTrack], p = T.p, e = S.energyS;
+  const a = 1 + p[0] * 6, b = 1 + p[1] * 6, c = 1 + p[3] * 4, d = p[2] * Math.PI, R = 2.6;
+  camera(CP / 16 * TAU, .3, 10, m * .1, w / 2, h / 2);
+  const at = t => {
+    const wob = 1 + e * .08 * Math.sin(t * 9 + S.phaseS * TAU);
+    return [Math.sin(a * t + d + S.phaseS * .5) * R * wob, Math.sin(b * t) * R * .8 * wob, Math.sin(c * t + S.phaseS * .3) * R * wob];
+  };
+  let prev = at(0);
+  for (let i = 1; i <= 240; i++) { const q = at(i / 240 * TAU); seg(prev, q, WHITE, .4, 1); prev = q; }
+  const N = 36;
+  for (let i = 0; i < N; i++) {
+    const t = i / N * TAU + S.phaseS * .12, tr = (S.lastTrack + i) % 8;
+    pyr({ at:at(t), n:SET.look.sides[tr], s:.13 + e * .14 + S.tracks[tr].envS * .12, h:.35 + S.beatEnv * .25,
+      rot:t * 3 + S.phaseS, col:PAL[tr], a:.85, lw:.5, bloom:S.tracks[tr].envS * .9 });
+  }
+  flush(g);
+  txt(g, `A ${a.toFixed(2)}  B ${b.toFixed(2)}  C ${c.toFixed(2)}  PH ${(d / Math.PI).toFixed(2)}`, 24, 32, 11, WHITE, .5);
+}},
+{ name:'SKYLINE', draw(g, w, h) {
+  // ROLL as a skyline: every note is a pyramid stretched along time,
+  // pitch runs into the distance, velocity sets the height.
+  const m = Math.min(w, h), now = S.beatPos, span = 8, lo = S.rollLo, hi = S.rollHi;
+  camera(-.38 + .2 * Math.sin(CP / 16 * TAU), .5, 12, m * .085, w * .52, h * .56);
+  const X = b => 3 - (now - b) * 1.25, Z = n => -((n - lo) / Math.max(1, hi - lo) - .5) * 7, x0min = X(now - span);
+  for (let b = Math.ceil(now - span); b <= now; b++) seg([X(b), 0, -3.8], [X(b), 0, 3.8], WHITE, b % 4 ? .1 : .3, 1);
+  seg([3, 0, -3.8], [3, 0, 3.8], ACC, .95, 2);
+  for (const n of S.roll) {
+    const x1 = X(n.b1 == null ? now : n.b1);
+    if (x1 < x0min) continue;
+    const x0 = Math.max(x0min, X(n.b0)), L = Math.max(.14, x1 - x0), held = n.b1 == null;
+    pyr({ at:[x0 + L / 2, 0, Z(n.n)], base:[[-L / 2, -.14], [L / 2, -.14], [L / 2, .14], [-L / 2, .14]],
+      h:.25 + n.v * 1.3, col:held ? mix(PAL[n.t], WHITE, .3) : PAL[n.t], a:.35 + .55 * n.v, lw:held ? 1.2 : .6 });
+  }
+  flush(g);
+}},
+];
+
+// ---- glitch -----------------------------------------------------------------
+// The generator's pixel glitches, done with canvas copies so they hold up at
+// 60 fps full screen: RGB split, slice shift on drum hits, scanlines.
+const cv = $('c'), g = cv.getContext('2d', { alpha:false });
+const scv = document.createElement('canvas'), sg = scv.getContext('2d', { alpha:false });
+const snap = document.createElement('canvas'), snapg = snap.getContext('2d');
+const chan = document.createElement('canvas'), chang = chan.getContext('2d');
+let scanPat = null, noisePat = null;
+const NOISE = 256;
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = Math.imul(a ^ (a >>> 15), a | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function glitch(px) {
+  const G = SET.glitch, L = G.on ? Math.max(MAC.glitch ?? G.amount / 100, Math.min(1.5, TPD.glitch)) : 0;
+  if (L <= 0) return;
+  const CW = cv.width, CH = cv.height;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  if (G.slices && G.sliceAmt > 0 && S.hit > .04) {
+    snapg.globalCompositeOperation = 'copy'; snapg.drawImage(cv, 0, 0);
+    const r = rng(S.hitSeed), n = 3 + Math.floor(S.hit * 8);
+    for (let i = 0; i < n; i++) {
+      const y = Math.floor(r() * CH), hh = Math.max(1, Math.round((3 + r() * r() * 80) * px));
+      const dx = Math.round((r() * 2 - 1) * S.hit * L * 1.4 * G.sliceAmt * px);
+      if (!dx) continue;
+      g.drawImage(snap, 0, y, CW, hh, dx, y, CW, hh);
+      g.drawImage(snap, 0, y, CW, hh, dx - Math.sign(dx) * CW, y, CW, hh);
+    }
+  }
+  const T = S.tracks[S.lastTrack];
+  const d = Math.round(L * G.rgbAmt / 100 * (1 + S.energyS * 3 + T.fx2 * 7 + S.hit * 8) * px);
+  if (G.rgb && d >= 1) {
+    snapg.globalCompositeOperation = 'copy'; snapg.drawImage(cv, 0, 0);
+    g.fillStyle = '#000'; g.fillRect(0, 0, CW, CH);
+    g.globalCompositeOperation = 'lighter';
+    for (const [col, dx] of [['#f00', -d], ['#0f0', 0], ['#00f', d]]) {
+      chang.globalCompositeOperation = 'copy'; chang.drawImage(snap, 0, 0);
+      chang.globalCompositeOperation = 'multiply'; chang.fillStyle = col; chang.fillRect(0, 0, CW, CH);
+      g.drawImage(chan, dx, 0);
+    }
+    g.globalCompositeOperation = 'source-over';
+  }
+  if (G.scan && scanPat) { g.globalAlpha = Math.min(1, .3 * L * G.scanAmt / 100); g.fillStyle = scanPat; g.fillRect(0, 0, CW, CH); g.globalAlpha = 1; }
+  if (G.noise && G.noiseAmt > 0) {
+    // Static: a tile of grey noise added at a new random offset every frame.
+    if (!noisePat) {
+      const nc = document.createElement('canvas'), ng = nc.getContext('2d'), im = ng.createImageData(NOISE, NOISE);
+      nc.width = nc.height = NOISE;
+      for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+      ng.putImageData(im, 0, 0);
+      noisePat = g.createPattern(nc, 'repeat');
+    }
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = Math.min(1, .35 * L * G.noiseAmt / 100);
+    g.translate(-Math.random() * NOISE | 0, -Math.random() * NOISE | 0);
+    g.fillStyle = noisePat; g.fillRect(0, 0, CW + NOISE, CH + NOISE);
+    g.restore();
+  }
+}
+
+// ---- loop -------------------------------------------------------------------
+let W = 0, H = 0, DPR = 1, last = performance.now(), showStats = location.hash.includes('stats'), fps = 0;
+const ft = [], frames = [];
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  for (const c of [cv, scv, snap, chan]) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }
+  sg.fillStyle = GROUND; sg.fillRect(0, 0, scv.width, scv.height);
+  const gap = Math.max(2, Math.round(3 * DPR)), pc = document.createElement('canvas');
+  pc.width = 1; pc.height = gap;
+  const pg = pc.getContext('2d'); pg.fillStyle = '#000'; pg.fillRect(0, 0, 1, Math.max(1, Math.round(DPR)));
+  scanPat = g.createPattern(pc, 'repeat');
+}
+addEventListener('resize', resize);
+
+function frame(now) {
+  const t0 = performance.now(), dt = Math.max(0, Math.min(.05, (now - last) / 1000));
+  last = now;
+  const k = 1 - Math.pow(.0001, dt);
+  for (const T of S.tracks) {
+    T.env *= Math.pow(.02 + T.rel * .15, dt);
+    T.envS = lerp(T.envS, T.env * (T.mute ? .4 : 1), 1 - Math.pow(1e-6, dt));
+  }
+  S.energy *= Math.pow(.15, dt); S.energyS = lerp(S.energyS, S.energy, k);
+  S.beatEnv *= Math.pow(.01, dt); S.barEnv *= Math.pow(.05, dt); S.hit *= Math.pow(.004, dt);
+  for (let i = 0; i < 12; i++) S.pcsS[i] = lerp(S.pcsS[i], S.pcs[i], 1 - Math.pow(1e-4, dt));
+  const hasHeld = S.chordPoly.length > 1 && S.held.size > 1;
+  S.chordA = lerp(S.chordA, hasHeld ? 1 : 0, 1 - Math.pow(hasHeld ? 1e-5 : .05, dt));
+  for (const v of S.chordPoly) { const d = ((v.ta - v.a + Math.PI) % TAU + TAU) % TAU - Math.PI; v.a += d * (1 - Math.pow(1e-5, dt)); }
+  for (const r of S.grid) for (let i = 0; i < 16; i++) r[i] *= Math.pow(.3, dt);
+  const live = S.lastTick && now - S.lastTick < 400;
+  const run = moving();
+  if (!live && run) S.phase += dt * .5;
+  S.phaseS = live ? lerp(S.phaseS, S.phase, 1 - Math.pow(1e-6, dt)) : S.phase;
+  if (Math.abs(S.phaseS - S.phase) > 2) S.phaseS = S.phase;
+  S.stepS = lerp(S.stepS, S.step, 1 - Math.pow(1e-8, dt));
+  if (Math.abs(S.stepS - S.step) > 3) S.stepS = S.step;
+  if (run) S.beatPos += dt * (S.bpm || 120) / 60;
+  for (const p of S.pulses) p.age += dt * .7;
+  S.pulses = S.pulses.filter(p => p.age < 1).slice(-48);
+  const damp = Math.pow(.35, dt);
+  for (const p of S.parts) {
+    p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt;
+    p.vx *= damp; p.vz *= damp; p.vy = p.vy * damp - dt * 2.2;
+    p.rx += p.wx * dt; p.ry += p.wy * dt; p.life -= dt * p.dec;
+  }
+  S.parts = S.parts.filter(p => p.life > 0);
+  const rec = S.roll.filter(n => S.beatPos - (n.b1 ?? S.beatPos) < 8);
+  if (rec.length) {
+    let lo = 127, hi = 0;
+    for (const n of rec) { lo = Math.min(lo, n.n); hi = Math.max(hi, n.n); }
+    S.rollLo = lerp(S.rollLo, Math.min(lo - 3, hi - 21), .05); S.rollHi = lerp(S.rollHi, Math.max(hi + 3, lo + 21), .05);
+  }
+
+  const sc = SCENES[scene], so = SET.scenes.list[scene];
+  tp7Frame(dt);
+  updateLook(so);
+  for (const st of FST) if (st) for (let i = 0; i < st.lit.length; i++) st.lit[i] *= Math.pow(.05, dt);
+  formulaDue = true;
+  sg.setTransform(DPR, 0, 0, DPR, 0, 0);
+  sg.globalAlpha = 1 - so.trails; sg.fillStyle = GROUND; sg.fillRect(0, 0, W, H); sg.globalAlpha = 1;
+  sg.save();
+  try { sc.draw(sg, W, H, dt); } catch (err) { P = []; log('draw error: ' + err.message); }
+  sg.restore();
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.drawImage(scv, 0, 0);
+  glitch(DPR);
+
+  ft.push(performance.now() - t0);
+  if (ft.length > 240) ft.shift();
+  frames.push(now);
+  while (frames[0] < now - 1000) frames.shift();
+  fps = frames.length;
+  if (showStats) $('stats').textContent = `draw ${(ft.reduce((a, b) => a + b, 0) / ft.length).toFixed(2)} ms / fps ${fps}`;
+  meters();
+  requestAnimationFrame(frame);
+}
+
+// ---- UI ---------------------------------------------------------------------
+function buildMap() {
+  $('map').innerHTML = chmap.map((c, i) => `<label>${TRACK_LABEL[i]}<input type="number" min="0" max="16" value="${c}" data-i="${i}">` +
+    `<button class="mute" data-m="${i}" title="Hide this track's notes from the visuals">mute</button></label>`).join('');
+  $('map').querySelectorAll('input').forEach(x => x.onchange = () => { chmap[x.dataset.i] = +x.value; store.set('chmap', chmap); });
+  // A CC 9 mute is cleared by the button too, so a stale one can't stick.
+  $('map').querySelectorAll('.mute').forEach(b => b.onclick = () => {
+    const t = +b.dataset.m;
+    if (isMuted(t)) { S.tracks[t].mute = 0; setMute(t, false); } else setMute(t, true);
+  });
+  muteUI();
+}
+buildMap();
+$('unmute').onclick = () => { for (let t = 0; t < 16; t++) { S.tracks[t].mute = 0; SET.mutes[t] = false; } saveSet(); muteUI(); };
+$('reset').onclick = () => { chmap = DEF_MAP.slice(); store.set('chmap', null); buildMap(); };
+$('demo').onclick = () => toggleDemo();
+$('fs').onclick = fullscreen;
+$('mon').onclick = toggleMon;
+// ---- settings panel ---------------------------------------------------------
+// Each tab is generated from small row helpers; every control carries
+// data-set="path.in.SET" and is read/written through get/put.
+const getP = path => path.split('.').reduce((o, k) => o[k], SET);
+function putP(path, v) {
+  const ks = path.split('.'), last = ks.pop();
+  ks.reduce((o, k) => o[k], SET)[last] = v;
+}
+const esc = x => String(x).replace(/[<&"]/g, c => ({ '<':'&lt;', '&':'&amp;', '"':'&quot;' })[c]);
+const row = (label, hint, ctl) => `<div class="srow"><span>${label}${hint ? `<i>${hint}</i>` : ''}</span><div class="ctl">${ctl}</div></div>`;
+const range = (path, min, max, step = 1, unit = '') =>
+  `<input type="range" data-set="${path}" min="${min}" max="${max}" step="${step}" data-unit="${unit}"><output></output>`;
+const check = path => `<input type="checkbox" data-set="${path}">`;
+const num = (path, min, max) => `<input type="number" data-set="${path}" min="${min}" max="${max}">`;
+const learnBtn = (path, kind) => `<button class="learn" data-learn="${path}" data-kind="${kind}" title="Learn: send a ${kind === 'cc' ? 'CC' : 'note'} from your device">learn</button>`;
+const ccRow = (label, hint, path) => row(label, hint, num(path, 0, 127) + learnBtn(path, 'cc'));
+
+const SCENE_INFO = [
+  'ring of track pyramids, blooming on each note',
+  'step sequencer as a staircase of pyramids',
+  'one pyramid breathing with the energy',
+  'held chords become the pyramid\u2019s base',
+  'drum hits burst pyramids into shards',
+  'lissajous pyramids drawn by the CCs',
+  'piano roll as a pyramid skyline',
+];
+const CC_INFO = {
+  vol:['volume', 'pyramid size (HALO)'], mute:['mute', 'dims the track'], pan:['pan', 'shard depth'],
+  p0:['param 1', 'LISSA curve A'], p1:['param 2', 'LISSA curve B'], p2:['param 3', 'LISSA curve C'], p3:['param 4', 'LISSA phase'],
+  rel:['amp release', 'glow + shard decay'], cut:['filter cutoff', 'explode, shard size'], res:['resonance', 'bloom (sides open)'],
+  fx1:['fx 1 send', 'shard burst speed'], fx2:['fx 2 send', 'rgb split'],
+};
+const MACRO_INFO = {
+  glitch:['glitch amount', 'overrides the glitch slider'], bloom:['bloom', 'opens every pyramid'],
+  explode:['explode', 'pushes the faces apart'], spin:['camera spin', '0 = still, max = 3x'], zoom:['zoom', '0.5x to 2x'],
+};
+const TABS = [['input', 'INPUT'], ['scenes', 'SCENES'], ['look', 'LOOK'], ['glitch', 'GLITCH'], ['formulas', 'FORMULAS'], ['midimap', 'MIDI MAP'], ['tp7', 'TP-7']];
+let tab = store.get('tab', 'input');
+
+function buildSettings() {
+  $('tabs').innerHTML = TABS.map(([id, n]) => `<button data-tab="${id}">${n}</button>`).join('');
+  $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+  $('tScenes').innerHTML = '<p class="note">Switched-off scenes are skipped by MIDI, the arrow keys and auto advance.</p>' +
+    SCENES.map((sc, i) => `<div class="card" data-card="${i}">
+      ${row(`<b>${String(i + 1).padStart(2, '0')} ${sc.name}</b>`, SCENE_INFO[i] || '', `${check(`scenes.list.${i}.on`)}<button data-show="${i}">show</button>`)}
+      ${row('spin', 'camera speed', range(`scenes.list.${i}.spin`, 0, 3, .05, 'x'))}
+      ${row('zoom', '', range(`scenes.list.${i}.zoom`, .4, 2, .05, 'x'))}
+      ${row('trails', '', range(`scenes.list.${i}.trails`, 0, .95, .01))}
+    </div>`).join('') +
+    '<h2>transport</h2>' + row('keep moving when stopped', 'off: stop freezes camera, steps and roll', check('scenes.idle')) +
+    '<h2>auto advance</h2>' + row('next scene every', '0 = off, counted in bars of MIDI clock', range('scenes.auto', 0, 32, 1, ' bars'));
+
+  $('tLook').innerHTML = `<h2>colour</h2>
+    ${row('palette', '', `<select data-set="look.palette">${Object.keys(PALETTES).map(k => `<option>${k}</option>`).join('')}</select>`)}
+    <div class="swatch" id="swatch"></div>
+    <h2>pyramids</h2>
+    ${row('size', '', range('look.size', 30, 200, 1, '%'))}
+    ${row('height', '', range('look.height', 20, 300, 1, '%'))}
+    ${row('bloom', 'how far notes open the sides', range('look.bloom', 0, 300, 1, '%'))}
+    ${row('explode', 'how far hits push faces apart', range('look.explode', 0, 300, 1, '%'))}
+    <h2>faces</h2>
+    ${row('opacity', '', range('look.alpha', 10, 150, 1, '%'))}
+    ${row('line width', '', range('look.stroke', 0, 400, 1, '%'))}
+    ${row('shading', 'light vs dark sides', range('look.shade', 0, 80, 1, '%'))}
+    ${row('wireframe', 'outlines only', check('look.wire'))}
+    <h2>sides per track</h2>
+    <div class="sides">${SET.look.sides.map((_, i) => `<label>${TRACK_LABEL[i]}${num(`look.sides.${i}`, 3, 8)}</label>`).join('')}</div>`;
+
+  $('tGlitch').innerHTML = `${row('<b>glitch</b>', 'X toggles', check('glitch.on'))}
+    ${row('amount', 'master', range('glitch.amount', 0, 100, 1, '%'))}
+    <h2>effects</h2>
+    <div class="card">${row('rgb split', 'grows with energy and fx 2', check('glitch.rgb'))}${row('strength', '', range('glitch.rgbAmt', 0, 300, 1, '%'))}</div>
+    <div class="card">${row('slice shifts', 'drum hits tear the image', check('glitch.slices'))}${row('strength', '', range('glitch.sliceAmt', 0, 300, 1, '%'))}
+      ${row('on every bar', 'small tear on the downbeat', check('glitch.bar'))}</div>
+    <div class="card">${row('scanlines', '', check('glitch.scan'))}${row('strength', '', range('glitch.scanAmt', 0, 300, 1, '%'))}</div>
+    <div class="card">${row('noise', 'film grain', check('glitch.noise'))}${row('strength', '', range('glitch.noiseAmt', 0, 200, 1, '%'))}</div>`;
+
+  $('tMap').innerHTML = `<p class="note">Type a number or press learn and move a knob / play a note. 0 switches a mapping off. Esc cancels learn.</p>
+    <h2>notes</h2>
+    ${row('scene select channel', 'notes on it pick a scene, 0 = off', num('map.sceneCh', 0, 16) + learnBtn('map.sceneCh', 'ch'))}
+    ${row('first scene note', 'this note = first enabled scene', num('map.sceneBase', 0, 127) + learnBtn('map.sceneBase', 'note'))}
+    ${row('drum track', 'its hits trigger shards and slices', num('map.drumTrack', 1, 16) + learnBtn('map.drumTrack', 'track'))}
+    ${row('hit velocity', 'drum hits at or above this', range('map.hitVel', 1, 127))}
+    <h2>track CCs</h2>
+    <p class="note">Received on a track's channel (see the channel map on INPUT).</p>
+    ${Object.keys(DEFAULTS.map.cc).map(k => ccRow(CC_INFO[k][0], '→ ' + CC_INFO[k][1], `map.cc.${k}`)).join('')}
+    <h2>global CCs</h2>
+    <p class="note">Any channel.</p>
+    ${ccRow('tempo', 'shown in the HUD', 'map.tempo')}
+    ${ccRow('scene select', 'sweeps across enabled scenes', 'map.sceneCC')}
+    ${ccRow('new formula', 'value 64 or more rolls this scene\u2019s formula', 'map.reseedCC')}
+    ${row('follow device scene', 'value = scene number', check('map.follow') + num('map.followCC', 0, 127) + learnBtn('map.followCC', 'cc'))}
+    <h2>macros</h2>
+    <p class="note">Any channel. Until the CC moves, the settings above apply.</p>
+    ${Object.keys(DEFAULTS.map.macro).map(k => ccRow(MACRO_INFO[k][0], MACRO_INFO[k][1], `map.macro.${k}`)).join('')}
+    <p class="note" id="dupNote"></p>
+    <button id="macroReset">release macros</button>`;
+
+  const opts = o => Object.entries(o).map(([k, n]) => `<option value="${k}">${n}</option>`).join('');
+  $('tTp7').innerHTML = `<p class="note">Put the TP-7 in controller mode (system menu → MIDI) and set it to
+      "TP-7" on the INPUT tab. It only sends while in controller mode: the reel, the rocker and the 8 buttons.</p>
+    <h2>reel</h2>
+    ${row('reel speed drives', 'how fast you spin the reel', `<select data-set="tp7.wheel">${opts(TP7_TARGETS)}</select>`)}
+    <div class="meter"><span id="tpSpeed"></span></div>
+    ${row('amount', '', range('tp7.wheelAmt', 0, 300, 1, '%'))}
+    ${row('sensitivity', 'raise if full speed is hard to reach', range('tp7.sens', 10, 400, 1, '%'))}
+    ${row('hold', 'how long it lingers after you stop', range('tp7.hold', 0, 100, 1, '%'))}
+    <h2>rocker</h2>
+    ${row('rocker drives', 'pitch bend, springs back to centre', `<select data-set="tp7.bend">${opts(TP7_TARGETS)}</select>`)}
+    <div class="meter bi"><span id="tpBend"></span></div>
+    ${row('amount', '', range('tp7.bendAmt', 0, 300, 1, '%'))}
+    <h2>buttons</h2>
+    ${TP7_BTN.map(([b, cc]) => row(b, 'CC ' + cc, `<select data-set="tp7.buttons.${b}">${opts(TP7_ACTIONS)}</select>`)).join('')}
+    <p class="note" id="tpSeen">no TP-7 messages yet</p>`;
+
+  $('tForm').innerHTML = `<p class="note">Formulas from the <a href="../formulas/">formula generator</a>, made from a seed
+      and laid on a plane in each scene. Notes light their symbols in the track's colour, hits lift them off the plane.</p>
+    ${row('<b>formulas</b>', 'N rolls a new one for this scene', check('formulas.on'))}
+    <h2>look</h2>
+    ${row('opacity', 'breathes with the beat', range('formulas.alpha', 5, 100, 1, '%'))}
+    ${row('size', '', range('formulas.size', 20, 200, 1, '%'))}
+    ${row('colour', '', `<select data-set="formulas.ink">${opts({ white:'white', accent:'palette accent', palette:'palette per symbol' })}</select>`)}
+    ${row('notes light symbols', '', check('formulas.light'))}
+    ${row('lift', 'how far hits push symbols off the plane', range('formulas.explode', 0, 300, 1, '%'))}
+    <h2>new formulas</h2>
+    ${row('roll a new seed', '', `<select data-set="formulas.reseed">${opts(FORMULA_RESEED)}</select>`)}
+    <button id="rollAll">new formula for every scene</button>
+    <h2>generator</h2>
+    ${row('length', 'terms', range('formulas.terms', 1, 8))}
+    ${row('nesting', 'bracket depth', range('formulas.depth', 0, 3))}
+    ${row('exponents', '', range('formulas.power', 0, 100, 5, '%'))}
+    ${row('equation', '= or ≠', `<select data-set="formulas.rel">${opts({ never:'never', mixed:'sometimes', always:'always' })}</select>`)}
+    ${row('never repeat Σ ! ∞', '', check('formulas.once'))}
+    <h2>per scene</h2>
+    ${SCENES.map((sc, i) => `<div class="card" data-fcard="${i}">
+      ${row(`<b>${String(i + 1).padStart(2, '0')} ${sc.name}</b>`, '', check(`formulas.list.${i}.on`))}
+      ${row('plane', '', `<select data-set="formulas.list.${i}.plane">${opts(FORMULA_PLANES)}</select>`)}
+      ${row('seed', 'same seed, same formula', num(`formulas.list.${i}.seed`, 1, 999999).replace('type="number"', 'type="number" class="seed"') + `<button data-roll="${i}">roll</button>`)}
+      <div class="fprev" data-fprev="${i}"></div>
+    </div>`).join('')}`;
+  $('tForm').querySelectorAll('[data-roll]').forEach(b => b.onclick = () => newFormula(+b.dataset.roll));
+  $('rollAll').onclick = () => SCENES.forEach((_, i) => newFormula(i));
+
+  $('panel').querySelectorAll('[data-set]').forEach(el => {
+    const path = el.dataset.set, ev = el.type === 'range' ? 'input' : 'change';
+    el.addEventListener(ev, () => {
+      let v;
+      if (el.type === 'checkbox') v = el.checked;
+      else if (el.tagName === 'SELECT') v = el.value;
+      else {
+        v = parseFloat(el.value);
+        if (!Number.isFinite(v)) { syncSettings(); return; }
+        v = clamp(v, +el.min, +el.max);
+        if (el.type === 'number') v = Math.round(v);
+      }
+      putP(path, v);
+      if (path.endsWith('.on') && path.startsWith('scenes.') && !enabledScenes().length) putP(path, true);
+      settingsChanged(path);
+    });
+  });
+  $('panel').querySelectorAll('[data-learn]').forEach(b => b.onclick = () =>
+    learning && learning.path === b.dataset.learn ? cancelLearn() : startLearn(b.dataset.learn, b.dataset.kind));
+  $('tScenes').querySelectorAll('[data-show]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.show;
+    if (!SET.scenes.list[i].on) { SET.scenes.list[i].on = true; settingsChanged('scenes'); }
+    setScene(i);
+  });
+  $('macroReset').onclick = () => { for (const k in MAC) MAC[k] = null; };
+  showTab(tab);
+  syncSettings();
+}
+function showTab(id) {
+  if (!TABS.some(t => t[0] === id)) id = 'input';
+  tab = id; store.set('tab', tab);
+  $('panel').querySelectorAll('.tab').forEach(t => t.classList.toggle('hidden', t.dataset.tab !== id));
+  $('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+}
+function fmt(el) {
+  const v = +el.value, u = el.dataset.unit;
+  return (Number.isInteger(+el.step) ? v : v.toFixed(2)) + u;
+}
+function syncSettings() {
+  $('panel').querySelectorAll('[data-set]').forEach(el => {
+    const v = getP(el.dataset.set);
+    if (el.type === 'checkbox') el.checked = v; else el.value = v;
+    if (el.type === 'range') el.nextElementSibling.textContent = fmt(el);
+  });
+  $('tScenes').querySelectorAll('[data-card]').forEach(c => c.classList.toggle('off', !SET.scenes.list[c.dataset.card].on));
+  $('tForm').querySelectorAll('[data-fcard]').forEach(c => c.classList.toggle('off', !SET.formulas.on || !SET.formulas.list[c.dataset.fcard].on));
+  $('tForm').querySelectorAll('[data-fprev]').forEach(el => {
+    const f = formulaFor(+el.dataset.fprev).f;
+    if (el.dataset.text !== f.text) { el.dataset.text = f.text; el.innerHTML = FORMULA.svg(f) + `<code>${esc(f.text)}</code>`; }
+  });
+  $('swatch').innerHTML = PAL.slice(0, 8).map(c => `<span style="background:${rgb(c)}"></span>`).join('');
+  // Flag CC numbers used by more than one mapping (the first one wins).
+  const m = SET.map, uses = {};
+  const all = [...Object.keys(m.cc).map(k => `map.cc.${k}`), 'map.tempo', 'map.sceneCC', 'map.reseedCC', 'map.followCC', ...Object.keys(m.macro).map(k => `map.macro.${k}`)];
+  for (const p of all) { const n = getP(p); if (n > 0 && (p !== 'map.followCC' || m.follow)) (uses[n] = uses[n] || []).push(p); }
+  let dups = [];
+  $('tMap').querySelectorAll('input[type=number]').forEach(el => {
+    const u = uses[getP(el.dataset.set)], dup = all.includes(el.dataset.set) && u && u.length > 1;
+    el.classList.toggle('dup', !!dup);
+    if (dup) dups.push(getP(el.dataset.set));
+  });
+  dups = [...new Set(dups)];
+  $('dupNote').innerHTML = dups.length ? `<span class="warn">CC ${dups.join(', ')} mapped more than once. Global CCs and macros take priority, then the first track CC listed.</span>` : '';
+  $('panel').querySelectorAll('[data-learn]').forEach(b => {
+    const on = learning && learning.path === b.dataset.learn;
+    b.classList.toggle('on', !!on); b.textContent = on ? 'waiting…' : 'learn';
+  });
+}
+function settingsChanged(path = '') {
+  if (path.startsWith('look.palette') || !path) setPalette(SET.look.palette);
+  if (path.startsWith('map') || !path) buildCCMap();
+  if (path.startsWith('look.sides')) SET.look.sides = SET.look.sides.map(n => clamp(Math.round(n), 3, 8));
+  if (!SET.scenes.list[scene].on && (path.startsWith('scenes') || !path)) stepScene(1);
+  saveSet();
+  syncSettings();
+  muteUI();
+}
+function startLearn(path, kind) { learning = { path, kind }; syncSettings(); }
+function cancelLearn() { if (!learning) return; learning = null; syncSettings(); }
+function finishLearn(v) {
+  const path = learning.path;
+  learning = null;
+  if (path === 'map.followCC') SET.map.follow = true;
+  putP(path, clamp(v, 0, 127));
+  log(`learned ${path} = ${v}`);
+  settingsChanged(path);
+}
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type:'application/json' }));
+  a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$('saveSet').onclick = () => download('pyramid-visuals.json',
+  JSON.stringify({ app:'msup-pyramid-visuals', version:1, settings:SET, chmap, devices:DEV }, null, 2));
+$('loadSet').onclick = () => $('setFile').click();
+$('setFile').onchange = async () => {
+  const f = $('setFile').files[0];
+  $('setFile').value = '';
+  if (!f) return;
+  try {
+    const j = JSON.parse(await f.text());
+    SET = merge(DEFAULTS, j.settings || j);
+    if (Array.isArray(j.chmap) && j.chmap.length === DEF_MAP.length) {
+      chmap = j.chmap.map((c, i) => Number.isInteger(c) && c >= 0 && c <= 16 ? c : DEF_MAP[i]);
+      store.set('chmap', chmap); buildMap();
+    }
+    if (j.devices && typeof j.devices === 'object') {
+      DEV = {};
+      for (const [n, o] of Object.entries(j.devices)) if (o && ['instrument', 'tp7', 'off'].includes(o.role)) DEV[n] = { role:o.role, clock:!!o.clock };
+      store.set('devices', DEV); buildDevices();
+    }
+    settingsChanged();
+    log('loaded settings from ' + f.name);
+  } catch (err) { alert('Could not read that settings file: ' + err.message); }
+};
+$('resetTab').onclick = () => {
+  const key = { scenes:'scenes', look:'look', glitch:'glitch', formulas:'formulas', midimap:'map', tp7:'tp7' }[tab];
+  if (key) SET[key] = clone(DEFAULTS[key]);
+  else { chmap = DEF_MAP.slice(); store.set('chmap', null); buildMap(); }
+  settingsChanged();
+};
+$('resetAll').onclick = () => {
+  if (!confirm('Reset every setting, including the channel map?')) return;
+  SET = clone(DEFAULTS);
+  chmap = DEF_MAP.slice(); store.set('chmap', null); buildMap();
+  DEV = {}; store.set('devices', DEV); buildDevices();
+  for (const k in MAC) MAC[k] = null;
+  settingsChanged();
+};
+$('gear').onclick = () => togglePanel(true);
+$('close').onclick = () => togglePanel(false);
+// The gear button fades in while the pointer moves and hides again when idle.
+let awakeT = 0;
+addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  document.body.classList.add('awake');
+  clearTimeout(awakeT);
+  awakeT = setTimeout(() => document.body.classList.remove('awake'), 2500);
+});
+setPalette(SET.look.palette);
+buildCCMap();
+buildSettings();
+
+function buildDevices(err) {
+  $('dev').textContent = err || (devNames.length ? devNames.join(', ') : 'NO DEVICE');
+  if (!devNames.length) { $('devices').innerHTML = `<p class="note">${esc(err || 'no MIDI devices yet')}</p>`; return; }
+  $('devices').innerHTML = devNames.map((n, i) => {
+    const o = devOpt(n);
+    return `<div class="dev"><b title="${esc(n)}">${esc(n)}</b>
+      <select data-dev="${i}"><option value="instrument">instrument</option><option value="tp7">TP-7</option><option value="off">ignore</option></select>
+      <label><input type="checkbox" data-clk="${i}"${o.clock ? ' checked' : ''}> clock</label></div>`;
+  }).join('');
+  $('devices').querySelectorAll('[data-dev]').forEach(el => {
+    el.value = devOpt(devNames[el.dataset.dev]).role;
+    el.onchange = () => { devOpt(devNames[el.dataset.dev]).role = el.value; store.set('devices', DEV); };
+  });
+  $('devices').querySelectorAll('[data-clk]').forEach(el => el.onchange = () => {
+    devOpt(devNames[el.dataset.clk]).clock = el.checked; store.set('devices', DEV);
+  });
+}
+function meters() {
+  if ($('panel').classList.contains('hidden') || tab !== 'tp7') return;
+  $('tpSpeed').style.width = (TP.speed * 100).toFixed(1) + '%';
+  const b = $('tpBend').style;
+  b.width = (Math.abs(TP.bend) * 50).toFixed(1) + '%'; b.transform = TP.bend < 0 ? 'translateX(-100%)' : '';
+  if (TP.seen) $('tpSeen').textContent = `last TP-7 message ${((performance.now() - TP.seen) / 1000).toFixed(0)} s ago`;
+}
+function toggleMon() { $('monitor').classList.toggle('hidden'); $('monitor').textContent = logBuf.join('\n'); }
+function fullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+function togglePanel(show = $('panel').classList.contains('hidden')) {
+  if (!show) cancelLearn();
+  $('panel').classList.toggle('hidden', !show);
+  $('hud').classList.toggle('hidden', !show);
+  document.body.classList.toggle('cur', show);
+  $('hello').style.opacity = 0;
+}
+addEventListener('keydown', e => {
+  if (/INPUT|SELECT/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
+  const k = e.key.toLowerCase();
+  if (k === 'escape') { if (learning) cancelLearn(); else togglePanel(false); }
+  else if (e.shiftKey && /^Digit[1-8]$/.test(e.code)) { const t = +e.code[5] - 1; setMute(t, !SET.mutes[t]); }
+  else if (k >= '1' && k <= '9') { const i = +k - 1; if (SET.scenes.list[i]?.on) setScene(i); }
+  else if (k === 'arrowright' || k === ' ') { e.preventDefault(); stepScene(1); }
+  else if (k === 'arrowleft') stepScene(-1);
+  else if (k === 'd') toggleDemo();
+  else if (k === 'n') newFormula();
+  else if (k === 'm') toggleMon();
+  else if (k === 'f') fullscreen();
+  else if (k === 'h') togglePanel();
+  else if (k === 'x') { SET.glitch.on = !SET.glitch.on; saveSet(); syncSettings(); }
+  else if (k === 's') { showStats = !showStats; $('stats').classList.toggle('hidden', !showStats); }
+});
+// Touch screens have no H key: double tap or three fingers toggle the panel.
+let lastTap = 0;
+addEventListener('touchend', e => {
+  if (e.target.closest && e.target.closest('#panel,#gear')) return;
+  const t = Date.now();
+  if (t - lastTap < 350) { togglePanel(); lastTap = 0; } else lastTap = t;
+}, { passive:true });
+addEventListener('touchstart', e => { if (e.touches.length === 3) togglePanel(); }, { passive:true });
+
+MIDI.init((list, err) => {
+  devNames = [...new Set(list.map(i => i.name || i.id || 'midi'))];
+  buildDevices(err);
+});
+setScene(SET.scenes.list[scene].on ? scene : enabledScenes()[0]);
+resize();
+if (/[?&#](panel|debug)/.test(location.href)) togglePanel(true);
+if (showStats) $('stats').classList.remove('hidden');
+const sm = location.hash.match(/scene=(\d)/);
+if (sm) setScene(+sm[1] - 1);
+if (location.hash.includes('demo')) toggleDemo(true);
+setTimeout(() => $('hello').style.opacity = 0, 6000);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
