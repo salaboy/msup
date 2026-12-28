@@ -89,16 +89,23 @@
   <div class="tab" data-tab="input">
     <h2>MIDI devices</h2>
     <p class="note">Every connected device is listened to. Pick what each one is: an instrument (notes, CCs),
-      a TP-7 (reel, rocker and buttons, see the TP-7 tab) or ignored. Take clock from one device only.</p>
+      an OP-1 field, a TP-7 (reel, rocker and buttons, see the TP-7 tab) or ignored. Take clock from one device only.</p>
+    <p class="note">OP-1 field: everything it plays lands on its own OP1 track, whatever MIDI channel it sends on
+      (default 1, set under COM → T1), so it never mixes with the OP-XY's T1. Its CCs only reach the global controls
+      (scene, follow, reseed, tempo, macros). Clock is off for it by default so the OP-XY stays in charge.</p>
     <div id="devices"><p class="note">no MIDI devices yet</p></div>
-    <div><button id="demo">demo mode</button><button id="fs">fullscreen</button><button id="mon">monitor</button></div>
+    <div><button id="demo">demo mode</button><button id="fs">fullscreen</button><button id="mon">monitor</button><button id="bt" hidden>pair Bluetooth</button></div>
+    <p class="note" id="btnote" hidden>Bluetooth: put the device in Bluetooth MIDI pairing mode, click pair Bluetooth and pick it.
+      Chrome needs Bluetooth allowed in System Settings → Privacy &amp; Security → Bluetooth. Pair it here or in
+      Audio MIDI Setup, not both. Bluetooth adds a little latency: keep clock on a USB device if you can.</p>
     <h2>channel to track map</h2>
     <p class="note">Muted tracks are hidden from every scene. The OP-XY does not send its own mute
-      button over MIDI, so mirror it here (or shift + 1-8); a CC 9 mute from other gear is followed automatically.</p>
+      button over MIDI, so mirror it here (or shift + 1-8, shift + 9 for OP1); a CC 9 mute from other gear is followed automatically.</p>
     <div id="map"></div>
+    <div id="op1map"></div>
     <button id="reset">reset map</button><button id="unmute">unmute all</button>
     <p class="keys">keys: 1-7 scene, arrows / space next-prev scene, D demo,
-      shift + 1-8 mute track, N new formula, X glitch on / off, M monitor, F fullscreen, H settings, S stats, Esc close.
+      shift + 1-8 mute track, shift + 9 mute OP1, N new formula, X glitch on / off, M monitor, F fullscreen, H settings, S stats, Esc close.
       Touch: double tap or three fingers for settings.</p>
     <p class="keys"><a href="index.html">← pyramid generator</a></p>
   </div>
@@ -206,9 +213,81 @@ const MIDI = {
     if (s === 0xFB) return this.emit({ type:'continue' });
     if (s === 0xFC) return this.emit({ type:'stop' });
     if (s >= 0xF8) return;
-    if (t === 0x90 && d[2] > 0) return this.emit({ type:'noteon', ch, note:d[1], vel:d[2], src });
-    if (t === 0x80 || t === 0x90) return this.emit({ type:'noteoff', ch, note:d[1], src });
-    if (t === 0xB0) return this.emit({ type:'cc', ch, cc:d[1], val:d[2], src });
+    // An OP-1 field plays on one channel of its own choosing (default 1), so its
+    // notes go to the OP1 track by device, never by channel: no clash with the OP-XY.
+    const op1 = dv.role === 'op1';
+    if (t === 0x90 && d[2] > 0) return this.emit({ type:'noteon', ch, note:d[1], vel:d[2], src, op1 });
+    if (t === 0x80 || t === 0x90) return this.emit({ type:'noteoff', ch, note:d[1], src, op1 });
+    if (t === 0xB0) return this.emit({ type:'cc', ch, cc:d[1], val:d[2], src, op1 });
+  },
+};
+
+// ---- Bluetooth MIDI ----------------------------------------------------------
+// Chrome on a Mac can talk to a BLE-MIDI device directly (Web Bluetooth), no
+// Audio MIDI Setup pairing needed. Packets are stripped of their timestamps and
+// fed to the same parser as USB; "(BT)" keeps a device that is on USB too apart.
+const BLE_SVC = '03b80e5a-ede8-4b33-a751-6ce34ec4c700', BLE_CHR = '7772e5db-3868-4112-a1a9-f2669d106bf3';
+const BLE = {
+  ok:!!(navigator.bluetooth && navigator.bluetooth.requestDevice),
+  devs:new Map(),   // name -> { dev, state:'connecting' | 'on' | 'lost', tries, drop }
+  onchange() {},
+  nameOf: dev => (dev.name || 'Bluetooth MIDI') + ' (BT)',
+  async pair() {
+    const dev = await navigator.bluetooth.requestDevice({ filters:[{ services:[BLE_SVC] }] });
+    this.connect(dev);
+  },
+  // Devices allowed in an earlier visit come back without a new pairing prompt.
+  async restore() {
+    if (!this.ok || !navigator.bluetooth.getDevices) return;
+    try { for (const dev of await navigator.bluetooth.getDevices()) this.connect(dev); } catch (e) {}
+  },
+  async connect(dev) {
+    const name = this.nameOf(dev);
+    let d = this.devs.get(name);
+    if (!d) {
+      d = { dev, state:'connecting', tries:0, drop:false };
+      this.devs.set(name, d);
+      dev.addEventListener('gattserverdisconnected', () => this.lost(name));
+    }
+    d.dev = dev; d.drop = false; d.state = 'connecting'; this.onchange();
+    try {
+      const svc = await (await dev.gatt.connect()).getPrimaryService(BLE_SVC);
+      const chr = await svc.getCharacteristic(BLE_CHR);
+      if (chr !== d.chr) chr.addEventListener('characteristicvaluechanged', e => this.packet(name, e.target.value));
+      d.chr = chr;
+      await chr.startNotifications();
+      d.state = 'on'; d.tries = 0;
+      delete MIDI.ps[name];
+    } catch (e) { return this.lost(name); }
+    this.onchange();
+  },
+  // A sleeping or out-of-range device is retried for about a minute.
+  lost(name) {
+    const d = this.devs.get(name);
+    if (!d || d.drop) return;
+    d.state = 'lost'; this.onchange();
+    if (d.tries++ < 12) setTimeout(() => { if (!d.drop && d.state === 'lost') this.connect(d.dev); }, 5000);
+  },
+  drop(name) {
+    const d = this.devs.get(name);
+    if (!d) return;
+    d.drop = true;
+    try { d.dev.gatt.disconnect(); } catch (e) {}
+    if (d.dev.forget) d.dev.forget().catch(() => {});
+    this.devs.delete(name); this.onchange();
+  },
+  // BLE-MIDI: a header byte, then each message (or running-status run) behind a
+  // timestamp byte. Both have the top bit set; a status byte always follows a
+  // timestamp, so a top-bit byte right after a timestamp is status.
+  packet(src, v) {
+    const out = [];
+    let ts = false;
+    for (let i = 1; i < v.byteLength; i++) {
+      const b = v.getUint8(i);
+      if (b & 0x80) { if (ts) { out.push(b); ts = false; } else ts = true; }
+      else { out.push(b); ts = false; }
+    }
+    MIDI.bytes(out, src);
   },
 };
 
@@ -233,10 +312,12 @@ let ACC = WHITE;
 function setPalette(name) {
   const base = (PALETTES[name] || PALETTES.neon).map(hex);
   PAL.length = 0;
-  PAL.push(...base, ...base.map(c => mix(c, BLACK, .35)));
+  PAL.push(...base, ...base.map(c => mix(c, BLACK, .35)), mix(base[2], WHITE, .45));
   ACC = PAL[0];
 }
-const TRACK_LABEL = ['T1','T2','T3','T4','T5','T6','T7','T8','BRN','PNC','EXT','CV','AUD','TAP','FX1','FX2'];
+// 16 OP-XY tracks, then one track for everything an OP-1 field plays.
+const TRACK_LABEL = ['T1','T2','T3','T4','T5','T6','T7','T8','BRN','PNC','EXT','CV','AUD','TAP','FX1','FX2','OP1'];
+const OP1 = 16, NT = TRACK_LABEL.length;
 const ease = { out:t => 1 - Math.pow(1 - t, 3), inOut:t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2 };
 
 // ---- state ----------------------------------------------------------------
@@ -251,7 +332,7 @@ const DEFAULTS = {
   scenes:{ list:SCENE_TRAILS.map(trails => ({ on:true, spin:1, zoom:1, trails })), auto:0, idle:false },
   look:{ palette:'neon', size:100, height:100, bloom:100, explode:100, alpha:100, stroke:100, shade:32, wire:false,
     sides:[4, 3, 5, 4, 6, 3, 8, 5] },
-  mutes:Array(16).fill(false),
+  mutes:Array(NT).fill(false),
   // TP-7 in controller mode: reel = CC 30 (relative), rocker = pitch bend, buttons = CC 20-27, all channel 1.
   tp7:{ wheel:'glitch', wheelAmt:100, sens:100, hold:30, bend:'zoom', bendAmt:100,
     buttons:{ up:'palNext', down:'palPrev', rec:'wire', play:'burst', stop:'glitch', left:'prev', right:'next', memo:'burst' } },   // tracks hidden from the visuals (shift + 1-8, or the channel map)
@@ -313,14 +394,21 @@ function loadSettings() {
 }
 let SET = loadSettings(), saveT = 0;
 // Per-device role and clock switch, keyed by port name (ids change between sessions).
-// A TP-7 is recognised by name; everything else starts as an instrument.
+// A TP-7 and an OP-1 field are recognised by name; everything else starts as an instrument.
 const isTp7Name = n => /tp.?7/i.test(n);
+const isOp1Name = n => /\bop.?1\b/i.test(n);
+const ROLES = ['instrument', 'op1', 'tp7', 'off'];
 let DEV = store.get('devices', {}) || {}, devNames = [];
 function devOpt(name) {
   if (name === 'demo') return { role:'instrument', clock:true };
+  if (name === 'demo-op1') return { role:'op1', clock:false };
   let o = DEV[name];
-  if (!o || !['instrument', 'tp7', 'off'].includes(o.role)) {
-    o = DEV[name] = { role:isTp7Name(name) ? 'tp7' : 'instrument', clock:!isTp7Name(name) };
+  // v marks entries made since the OP-1 role exists; an OP-1 field saved
+  // earlier as a plain instrument is moved to its own track once.
+  if (!o || !ROLES.includes(o.role) || (!o.v && isOp1Name(name) && o.role === 'instrument')) {
+    // Clock comes from the OP-XY by default; an OP-1 field or TP-7 only sends notes / controls.
+    const role = isTp7Name(name) ? 'tp7' : isOp1Name(name) ? 'op1' : 'instrument';
+    o = DEV[name] = { role, clock:role === 'instrument', v:1 };
     store.set('devices', DEV);
   }
   return o;
@@ -345,8 +433,12 @@ function silenceTrack(t) {
   const T = S.tracks[t];
   T.env = 0; T.envS = 0; T.last = -1;
   S.roll = S.roll.filter(n => n.t !== t);
-  if (t < 8) S.grid[t].fill(0);
+  const r = gridRow(t);
+  if (r >= 0) S.grid[r].fill(0);
 }
+// STEPS rows: T1-T8, then OP1.
+const gridRow = t => t < 8 ? t : t === OP1 ? 8 : -1;
+const op1Live = () => S.op1Seen || devNames.some(n => devOpt(n).role === 'op1');
 function setMute(t, on) {
   SET.mutes[t] = on;
   if (isMuted(t)) silenceTrack(t);
@@ -354,18 +446,19 @@ function setMute(t, on) {
 }
 function muteUI() {
   const m = [];
-  for (let t = 0; t < 16; t++) if (isMuted(t)) m.push(TRACK_LABEL[t]);
+  for (let t = 0; t < NT; t++) if (isMuted(t)) m.push(TRACK_LABEL[t]);
   $('mutes').textContent = m.length ? 'MUTE ' + m.join(' ') : '';
-  $('map').querySelectorAll('label').forEach((l, t) => {
-    l.classList.toggle('muted', isMuted(t));
-    const b = l.querySelector('.mute');
+  $('map').querySelectorAll('label').forEach((l, t) => l.classList.toggle('muted', isMuted(t)));
+  $('op1map').querySelectorAll('label').forEach(l => l.classList.toggle('muted', isMuted(OP1)));
+  $('panel').querySelectorAll('.mute[data-m]').forEach(b => {
+    const t = +b.dataset.m;
     b.classList.toggle('on', !!SET.mutes[t]);
     b.textContent = SET.mutes[t] ? 'muted' : S.tracks[t].mute ? 'cc9 mute' : 'mute';
   });
 }
 const S = {
-  tracks:[...Array(16)].map(mkTrack),
-  grid:[...Array(8)].map(() => Array(16).fill(0)),
+  tracks:[...Array(NT)].map(mkTrack), op1Seen:false,
+  grid:[...Array(9)].map(() => Array(16).fill(0)),
   clocks:0, step:0, stepS:0, phase:0, phaseS:0, beatPos:0, beatEnv:0, barEnv:0,
   bpm:0, bpmShow:'---', ticks:[], lastTick:0, playing:false, energy:0, energyS:0, lastTrack:0,
   hit:0, hitSeed:1,
@@ -407,7 +500,7 @@ function log(s) {
   if (!$('monitor').classList.contains('hidden')) $('monitor').textContent = logBuf.join('\n');
 }
 function describe(e) {
-  const t = trackOf(e.ch), tn = t >= 0 ? TRACK_LABEL[t] : '--', ch = 'ch' + String(e.ch).padStart(2) + ' ' + tn.padEnd(3);
+  const t = e.op1 ? OP1 : trackOf(e.ch), tn = t >= 0 ? TRACK_LABEL[t] : '--', ch = 'ch' + String(e.ch).padStart(2) + ' ' + tn.padEnd(3);
   if (e.type === 'noteon') return `${ch} NOTE ON  ${e.note} vel ${e.vel}${e.src && e.src !== 'demo' ? ` [${e.src}]` : ''}`;
   if (e.type === 'noteoff') return `${ch} NOTE OFF ${e.note}`;
   const from = e.src && e.src !== 'demo' ? ` [${e.src}]` : '';
@@ -469,12 +562,13 @@ MIDI.on(e => {
     case 'tp7': tp7Event(e); break;
     case 'noteon': {
       if (learning && learning.kind !== 'cc') {
-        finishLearn(learning.kind === 'track' ? noteTrack(e.ch) + 1 : learning.kind === 'note' ? e.note : e.ch);
+        finishLearn(learning.kind === 'track' ? (e.op1 ? OP1 : noteTrack(e.ch)) + 1 : learning.kind === 'note' ? e.note : e.ch);
         return;
       }
-      if (SET.map.sceneCh && e.ch === SET.map.sceneCh) { pickScene(e.note - SET.map.sceneBase); return; }
-      const t = noteTrack(e.ch);
-      if (t < 0 || t > 15) return;
+      if (!e.op1 && SET.map.sceneCh && e.ch === SET.map.sceneCh) { pickScene(e.note - SET.map.sceneBase); return; }
+      const t = e.op1 ? OP1 : noteTrack(e.ch);
+      if (t < 0 || t >= NT) return;
+      if (e.op1 && !S.op1Seen) { S.op1Seen = true; buildMap(); }
       if (isMuted(t)) return;
       const T = S.tracks[t], v = e.vel / 127;
       T.env = 1; T.vel = v; T.last = e.note;
@@ -484,8 +578,9 @@ MIDI.on(e => {
         S.hit = Math.max(S.hit, v * .8); S.hitSeed = Math.random() * 1e6 | 0;
         if (SET.formulas.reseed === 'drum') newFormula();
       }
-      if (t < 8) S.grid[t][S.step % 16] = Math.max(S.grid[t][S.step % 16], .45 + v * .55);
-      S.roll.push({ n:e.note, t, v, ch:e.ch, b0:S.beatPos, b1:null });
+      const gr = gridRow(t);
+      if (gr >= 0) S.grid[gr][S.step % 16] = Math.max(S.grid[gr][S.step % 16], .45 + v * .55);
+      S.roll.push({ n:e.note, t, v, ch:e.ch, src:e.src, b0:S.beatPos, b1:null });
       if (S.roll.length > 600) S.roll.splice(0, S.roll.length - 600);
       formulaNote(t, e.note, v);
       break;
@@ -493,7 +588,7 @@ MIDI.on(e => {
     case 'noteoff': {
       for (let i = S.roll.length - 1; i >= 0; i--) {
         const n = S.roll[i];
-        if (n.ch === e.ch && n.n === e.note && n.b1 == null) { n.b1 = S.beatPos; break; }
+        if (n.src === e.src && n.ch === e.ch && n.n === e.note && n.b1 == null) { n.b1 = S.beatPos; break; }
       }
       break;
     }
@@ -507,6 +602,9 @@ MIDI.on(e => {
       let macro = false;
       for (const k in mp.macro) if (mp.macro[k] && e.cc === mp.macro[k]) { MAC[k] = e.val / 127; macro = true; }
       if (macro) return;
+      // OP-1 field CCs only reach the global controls above: its numbers mean
+      // other things than the OP-XY's per-track CCs.
+      if (e.op1) return;
       const t = trackOf(e.ch), k = CC[e.cc];
       if (t < 0 || !k) return;
       const T = S.tracks[t], v = e.val / 127;
@@ -527,9 +625,9 @@ MIDI.on(e => {
 // plus slow CC sweeps so the bloom, explode and glitch controls move too.
 let demoTimer = null;
 const PROG = [[57,60,64,67],[53,57,60,64],[48,52,55,59],[55,59,62,65]];
-function note(ch, n, v, len = 100) {
-  MIDI.bytes([0x8F + ch, n, v | 0]);
-  setTimeout(() => MIDI.bytes([0x7F + ch, n, 0]), len);
+function note(ch, n, v, len = 100, src = 'demo') {
+  MIDI.bytes([0x8F + ch, n, v | 0], src);
+  setTimeout(() => MIDI.bytes([0x7F + ch, n, 0], src), len);
 }
 function toggleDemo(on = !demo) {
   demo = on;
@@ -552,6 +650,8 @@ function toggleDemo(on = !demo) {
         if (s % 16 === 6 || s % 16 === 11) note(2, c[s % 16 === 6 ? 0 : 2] - 12, 92, 180);
         if (s % 3 === 0) note(4, 69 + [0,3,5,7,10,12,7,5][(s / 3 | 0) % 8], 50 + Math.random() * 70, 150);
         if (s % 2 === 0) note(5, c[(s / 2) % 4] + 12, 62, 110);
+        // An OP-1 field on its default channel 1, same as the OP-XY drums: it still gets its own track.
+        if (bar % 2 && s % 4 === 2) note(1, c[(s / 4 | 0) % 4] + 24, 70 + Math.random() * 40, 220, 'demo-op1');
         MIDI.bytes([0xB0, 12, Math.round(64 + 63 * Math.sin(tick / 300))]);
         MIDI.bytes([0xB3, 13, Math.round(64 + 63 * Math.cos(tick / 410))]);
         MIDI.bytes([0xB2, 33, Math.round(64 + 63 * Math.sin(tick / 520))]);
@@ -1003,18 +1103,19 @@ function newFormula(i = scene, j = null) {
 const SCENES = [
 { name:'STEPS', draw(g, w, h) {
   // GRID as a field of pyramids: 8 tracks by 16 steps, hits grow tall and decay.
-  const m = Math.min(w, h), step = S.step % 16;
+  // An OP-1 field gets a ninth row once it is connected or has played.
+  const m = Math.min(w, h), step = S.step % 16, rows = op1Live() ? 9 : 8, tr = r => r < 8 ? r : OP1;
   camera(-.35 + .18 * Math.sin(CP / 16 * TAU), .6, 12, m * .1, w / 2, h * .55);
-  const X = c => (c - 7.5) * .62, Z = r => (r - 3.5) * .78;
+  const X = c => (c - 7.5) * .62, Z = r => (r - (rows - 1) / 2) * .78;
   const px = X(S.stepS % 16);
-  loop3([[px - .31, 0, Z(-.6)], [px + .31, 0, Z(-.6)], [px + .31, 0, Z(7.6)], [px - .31, 0, Z(7.6)]], WHITE, .25, 1);
-  for (let r = 0; r < 8; r++) for (let c = 0; c < 16; c++) {
-    const v = S.grid[r][c], k = ease.out(v), on = v > .02;
-    pyr({ at:[X(c), 0, Z(r)], n:4, s:.24, h:on ? .08 + k * 2.3 : .06, col:on ? PAL[r] : c === step ? WHITE : DIM,
-      a:on ? .35 + .6 * k : c % 4 ? .35 : .6, bloom:on ? k * S.tracks[r].res * .8 : 0, lw:on ? .75 : .5 });
+  loop3([[px - .31, 0, Z(-.6)], [px + .31, 0, Z(-.6)], [px + .31, 0, Z(rows - .4)], [px - .31, 0, Z(rows - .4)]], WHITE, .25, 1);
+  for (let r = 0; r < rows; r++) for (let c = 0; c < 16; c++) {
+    const v = S.grid[r][c], k = ease.out(v), on = v > .02, t = tr(r);
+    pyr({ at:[X(c), 0, Z(r)], n:4, s:.24, h:on ? .08 + k * 2.3 : .06, col:on ? PAL[t] : c === step ? WHITE : DIM,
+      a:on ? .35 + .6 * k : c % 4 ? .35 : .6, bloom:on ? k * S.tracks[t].res * .8 : 0, lw:on ? .75 : .5 });
   }
   flush(g);
-  for (let r = 0; r < 8; r++) { const [x, y] = proj([X(-.9), 0, Z(r)]); txt(g, TRACK_LABEL[r], x, y + 3, 9, PAL[r], .8, 'right'); }
+  for (let r = 0; r < rows; r++) { const [x, y] = proj([X(-.9), 0, Z(r)]); txt(g, TRACK_LABEL[tr(r)], x, y + 3, 9, PAL[tr(r)], .8, 'right'); }
   for (let c = 0; c < 16; c++) {
     const [x, y] = proj([X(c), 0, Z(-1)]);
     txt(g, String(c + 1).padStart(2, '0'), x, y, 9, c === step ? ACC : WHITE, c === step ? 1 : .35, 'center');
@@ -1197,16 +1298,22 @@ function buildMap() {
     `<button class="mute" data-m="${i}" title="Hide this track's notes from the visuals">mute</button></label>`).join('');
   $('map').querySelectorAll('input').forEach(x => x.onchange = () => { chmap[x.dataset.i] = +x.value; store.set('chmap', chmap); });
   // A CC 9 mute is cleared by the button too, so a stale one can't stick.
-  $('map').querySelectorAll('.mute').forEach(b => b.onclick = () => {
+  $('op1map').innerHTML = op1Live() ? `<label>OP1 <span class="note">OP-1 field, any channel</span>` +
+    `<button class="mute" data-m="${OP1}" title="Hide the OP-1 field's notes from the visuals">mute</button></label>` : '';
+  $('panel').querySelectorAll('#map .mute, #op1map .mute').forEach(b => b.onclick = () => {
     const t = +b.dataset.m;
     if (isMuted(t)) { S.tracks[t].mute = 0; setMute(t, false); } else setMute(t, true);
   });
   muteUI();
 }
 buildMap();
-$('unmute').onclick = () => { for (let t = 0; t < 16; t++) { S.tracks[t].mute = 0; SET.mutes[t] = false; } saveSet(); muteUI(); };
+$('unmute').onclick = () => { for (let t = 0; t < NT; t++) { S.tracks[t].mute = 0; SET.mutes[t] = false; } saveSet(); muteUI(); };
 $('reset').onclick = () => { chmap = DEF_MAP.slice(); store.set('chmap', null); buildMap(); };
 $('demo').onclick = () => toggleDemo();
+if (BLE.ok) {
+  $('bt').hidden = $('btnote').hidden = false;
+  $('bt').onclick = () => BLE.pair().catch(e => { if (e.name !== 'NotFoundError') $('dev').textContent = 'BLUETOOTH: ' + e.message; });
+}
 $('fs').onclick = fullscreen;
 $('mon').onclick = toggleMon;
 // ---- settings panel ---------------------------------------------------------
@@ -1286,7 +1393,7 @@ function buildSettings() {
     <h2>notes</h2>
     ${row('scene select channel', 'notes on it pick a scene, 0 = off', num('map.sceneCh', 0, 16) + learnBtn('map.sceneCh', 'ch'))}
     ${row('first scene note', 'this note = first enabled scene', num('map.sceneBase', 0, 127) + learnBtn('map.sceneBase', 'note'))}
-    ${row('drum track', 'its hits trigger slice glitches', num('map.drumTrack', 1, 16) + learnBtn('map.drumTrack', 'track'))}
+    ${row('drum track', 'its hits trigger slice glitches', num('map.drumTrack', 1, NT) + learnBtn('map.drumTrack', 'track'))}
     ${row('hit velocity', 'drum hits at or above this', range('map.hitVel', 1, 127))}
     <h2>track CCs</h2>
     <p class="note">Received on a track's channel (see the channel map on INPUT).</p>
@@ -1495,7 +1602,7 @@ $('setFile').onchange = async () => {
     }
     if (j.devices && typeof j.devices === 'object') {
       DEV = {};
-      for (const [n, o] of Object.entries(j.devices)) if (o && ['instrument', 'tp7', 'off'].includes(o.role)) DEV[n] = { role:o.role, clock:!!o.clock };
+      for (const [n, o] of Object.entries(j.devices)) if (o && ROLES.includes(o.role)) DEV[n] = { role:o.role, clock:!!o.clock, v:1 };
       store.set('devices', DEV); buildDevices();
     }
     settingsChanged();
@@ -1535,17 +1642,25 @@ function buildDevices(err) {
   if (!devNames.length) { $('devices').innerHTML = `<p class="note">${esc(err || 'no MIDI devices yet')}</p>`; return; }
   $('devices').innerHTML = devNames.map((n, i) => {
     const o = devOpt(n);
-    return `<div class="dev"><b title="${esc(n)}">${esc(n)}</b>
-      <select data-dev="${i}"><option value="instrument">instrument</option><option value="tp7">TP-7</option><option value="off">ignore</option></select>
-      <label><input type="checkbox" data-clk="${i}"${o.clock ? ' checked' : ''}> clock</label></div>`;
+    const bt = BLE.devs.get(n);
+    return `<div class="dev"><b title="${esc(n)}">${esc(n)}${bt && bt.state !== 'on' ? ` <i>${bt.state}</i>` : ''}</b>
+      <select data-dev="${i}"><option value="instrument">instrument</option><option value="op1">OP-1 field</option><option value="tp7">TP-7</option><option value="off">ignore</option></select>
+      <label><input type="checkbox" data-clk="${i}"${o.clock ? ' checked' : ''}> clock</label>${bt ?
+      `${bt.state === 'lost' ? `<button data-btre="${i}" title="Reconnect">↻</button>` : ''}<button data-btx="${i}" title="Disconnect and forget">×</button>` : ''}</div>`;
   }).join('');
   $('devices').querySelectorAll('[data-dev]').forEach(el => {
     el.value = devOpt(devNames[el.dataset.dev]).role;
-    el.onchange = () => { devOpt(devNames[el.dataset.dev]).role = el.value; store.set('devices', DEV); };
+    el.onchange = () => { devOpt(devNames[el.dataset.dev]).role = el.value; store.set('devices', DEV); buildMap(); };
+  });
+  $('devices').querySelectorAll('[data-btx]').forEach(el => el.onclick = () => BLE.drop(devNames[el.dataset.btx]));
+  $('devices').querySelectorAll('[data-btre]').forEach(el => el.onclick = () => {
+    const d = BLE.devs.get(devNames[el.dataset.btre]);
+    if (d) { d.tries = 0; BLE.connect(d.dev); }
   });
   $('devices').querySelectorAll('[data-clk]').forEach(el => el.onchange = () => {
     devOpt(devNames[el.dataset.clk]).clock = el.checked; store.set('devices', DEV);
   });
+  buildMap();
 }
 function meters() {
   if ($('panel').classList.contains('hidden') || tab !== 'tp7') return;
@@ -1567,7 +1682,7 @@ addEventListener('keydown', e => {
   if (/INPUT|SELECT/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
   const k = e.key.toLowerCase();
   if (k === 'escape') { if (learning) cancelLearn(); else togglePanel(false); }
-  else if (e.shiftKey && /^Digit[1-8]$/.test(e.code)) { const t = +e.code[5] - 1; setMute(t, !SET.mutes[t]); }
+  else if (e.shiftKey && /^Digit[1-9]$/.test(e.code)) { const t = e.code === 'Digit9' ? OP1 : +e.code[5] - 1; setMute(t, !SET.mutes[t]); }
   else if (k >= '1' && k <= '9') { const i = +k - 1; if (SET.scenes.list[i]?.on) setScene(i); }
   else if (k === 'arrowright' || k === ' ') { e.preventDefault(); stepScene(1); }
   else if (k === 'arrowleft') stepScene(-1);
@@ -1588,10 +1703,17 @@ addEventListener('touchend', e => {
 }, { passive:true });
 addEventListener('touchstart', e => { if (e.touches.length === 3) togglePanel(); }, { passive:true });
 
+let usbNames = [], midiErr = '';
+function listDevices() {
+  devNames = [...new Set([...usbNames, ...BLE.devs.keys()])];
+  buildDevices(devNames.length ? '' : midiErr);
+}
+BLE.onchange = listDevices;
 MIDI.init((list, err) => {
-  devNames = [...new Set(list.map(i => i.name || i.id || 'midi'))];
-  buildDevices(err);
+  usbNames = list.map(i => i.name || i.id || 'midi'); midiErr = err || '';
+  listDevices();
 });
+BLE.restore();
 setScene(SET.scenes.list[scene].on ? scene : enabledScenes()[0]);
 resize();
 if (/[?&#](panel|debug)/.test(location.href)) togglePanel(true);
