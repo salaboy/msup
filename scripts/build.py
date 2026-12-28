@@ -285,6 +285,38 @@ def placeholder_works(entry, slug):
     return out
 
 
+def work_sections(entry, slug, works):
+    """Optional rings/chapters a collection's works are hung in, each with a
+    heading: `sections` is [{"id", "title", "subtitle", "intro"}] and a
+    `works` entry joins one with `"section": "<id>"`. Works in no section
+    follow the last one, with no heading.
+
+    `landscape_first` sorts each group landscape pieces, then portraits, so
+    a row of the uncropped grid holds one shape. Both are opt-in, for a
+    series that needs them (Sabiduría Universal's three rings).
+    """
+    items = entry.get("sections") or []
+    if not isinstance(items, list):
+        raise ValueError("collection %r: sections must be a list" % slug)
+    out, ids = [], set()
+    for i, item in enumerate(items):
+        sid = item.get("id") if isinstance(item, dict) else None
+        if not isinstance(sid, str) or not COLLECTION_SLUG_RE.match(sid) or not item.get("title"):
+            raise ValueError("collection %r: sections[%d] needs an id (lowercase words joined "
+                             "by '-') and a title" % (slug, i))
+        if sid in ids:
+            raise ValueError("collection %r: duplicate section id %r" % (slug, sid))
+        ids.add(sid)
+        out.append(dict(item))
+    for p in works:
+        if p.get("section") is not None and p["section"] not in ids:
+            raise ValueError("collection %r: work %r is in section %r, which isn't in sections"
+                             % (slug, p["title"], p["section"]))
+    if not isinstance(entry.get("landscape_first", False), bool):
+        raise ValueError("collection %r: landscape_first must be true or false" % slug)
+    return out
+
+
 def work_details(placeholders, works):
     """Modal texts for Etsy-listed members, keyed by slugified title.
 
@@ -368,6 +400,8 @@ def collections(cfg):
             p["image"] = photo(p.get("image"), "collection %r: works[%d] image" % (slug, i))
             p["id"] = "piece-%02d" % (i + 1)
         coll["work_details"] = work_details(coll["placeholder_works"], coll["works"])
+        coll["sections"] = work_sections(coll, slug, coll["works"])
+        coll["landscape_first"] = coll.get("landscape_first", False)
         coll["book"] = book(coll.get("book"), "collection %r: book" % slug)
         out.append(coll)
     return out
@@ -1166,6 +1200,14 @@ class Site:
         out_path = "collections/%s/index.html" % coll["slug"]
         rel = rel_prefix(out_path)
 
+        if works or unlisted:
+            works_html = self.collection_works(coll, works, unlisted, rel)
+        elif coll["placeholder_works"]:
+            works_html = self.works_grid(
+                "\n".join(self.placeholder_card(p, rel) for p in coll["placeholder_works"]))
+        else:
+            works_html = ""
+
         main_html = template("collection.html").safe_substitute(
             rel=rel,
             title=esc(coll["title"]),
@@ -1174,11 +1216,7 @@ class Site:
             book_html=self.book_html(coll["book"], rel),
             statement_html=self.collection_statement(coll),
             spotlight_html=self.collection_spotlight(coll, rel),
-            works_html="\n".join(filter(None, [
-                self.grid(works, rel, with_spec=True, linked=False, details=coll["work_details"]),
-                "\n".join(self.placeholder_card(p, rel) for p in unlisted),
-            ])) if works or unlisted else
-            "\n".join(self.placeholder_card(p, rel) for p in coll["placeholder_works"]),
+            works_html=works_html,
             empty_html="" if works or unlisted or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
             inquire_html=self.inquire_button(),
@@ -1214,6 +1252,55 @@ class Site:
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
             active=coll["path"], changefreq="weekly",
         )
+
+    @staticmethod
+    def works_grid(cards_html):
+        return '  <ul class="work-grid series-grid">\n%s\n  </ul>' % cards_html
+
+    def collection_works(self, coll, works, unlisted, rel):
+        """The grid of a collection page: Etsy pieces in canonical order, then
+        pieces that aren't on Etsy, split into the collection's sections (if
+        it has any) and, with landscape_first, landscapes before portraits."""
+        details = coll["work_details"]
+        items = []  # (section id, is landscape, card html)
+        for w in works:
+            detail = details.get(m.slugify(w["title"]) or "")
+            cover = w["cover"] or {}
+            items.append(((detail or {}).get("section"),
+                          (cover.get("width") or 0) > (cover.get("height") or 0),
+                          self.card(w, rel, with_spec=True, linked=False, detail=detail)))
+        for p in unlisted:
+            image = p["image"] or {}
+            items.append((p.get("section"),
+                          (image.get("width") or 0) > (image.get("height") or 0),
+                          self.placeholder_card(p, rel)))
+
+        def cards(group):
+            if coll["landscape_first"]:
+                group = sorted(group, key=lambda it: not it[1])  # stable
+            return "\n".join(it[2] for it in group)
+
+        if not coll["sections"]:
+            return self.works_grid(cards(items))
+        blocks = []
+        for sec in coll["sections"]:
+            group = [it for it in items if it[0] == sec["id"]]
+            if not group:
+                continue
+            hid = "section-%s" % sec["id"]
+            head = ['  <header class="works-section-header">',
+                    '    <h3 class="works-section-title" id="%s">%s</h3>' % (esc(hid), esc(sec["title"]))]
+            if sec.get("subtitle"):
+                head.append('    <p class="works-section-subtitle">%s</p>' % esc(sec["subtitle"]))
+            if sec.get("intro"):
+                head.append('    <p class="works-section-intro">%s</p>' % esc(sec["intro"]))
+            head.append('  </header>')
+            blocks.append('<section class="works-section" aria-labelledby="%s">\n%s\n%s\n</section>'
+                          % (esc(hid), "\n".join(head), self.works_grid(cards(group))))
+        rest = [it for it in items if it[0] is None]
+        if rest:
+            blocks.append('<section class="works-section">\n%s\n</section>' % self.works_grid(cards(rest)))
+        return "\n".join(blocks)
 
     def check_unfinished(self, coll):
         """Warn when a switched-on collection still has template text in it.

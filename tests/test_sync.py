@@ -1314,6 +1314,44 @@ class TestBuildCollections(unittest.TestCase):
         _, listed = self.render([self.collection(works=[dict(piece, title="T")])])
         self.assertNotIn("piece-01", listed["collections/winter/index.html"])
 
+    def test_sections_group_works_landscapes_first(self):
+        """Sabiduría's rings: each section gets its heading and grid in the
+        order listed; landscapes lead each one; works in no section follow."""
+        def piece(title, section, w, h):
+            p = {"title": title, "image": {"src": "img/%s.jpg" % title, "alt": title,
+                                           "width": w, "height": h}}
+            if section:
+                p["section"] = section
+            return p
+        coll = self.collection(
+            sections=[{"id": "macro", "title": "Anillo Macro", "subtitle": "Macro ring"},
+                      {"id": "micro", "title": "Anillo Micro", "intro": "The inner ring."},
+                      {"id": "empty", "title": "Nothing here"}],
+            landscape_first=True,
+            works=[piece("Tall", "micro", 6, 9), piece("Wide", "micro", 9, 6),
+                   piece("Big", "macro", 6, 9), piece("Loose", None, 9, 6)])
+        _, pages = self.render([coll], db=self.db("Something Else"))
+        page = pages["collections/winter/index.html"]
+        order = [page.index(s) for s in ('id="section-macro">Anillo Macro<', 'work-title">Big<',
+                                         'id="section-micro">Anillo Micro<', "The inner ring.",
+                                         'work-title">Wide<', 'work-title">Tall<',
+                                         'work-title">Loose<')]
+        self.assertEqual(order, sorted(order))
+        self.assertIn('<p class="works-section-subtitle">Macro ring</p>', page)
+        self.assertNotIn("Nothing here", page)
+        self.assertEqual(page.count('<ul class="work-grid series-grid">'), 3)
+
+    def test_sections_are_validated(self):
+        bad = [
+            {"sections": [{"id": "Bad Id", "title": "x"}]},
+            {"sections": [{"id": "a", "title": "x"}, {"id": "a", "title": "y"}]},
+            {"sections": [{"id": "a", "title": "x"}], "works": [{"title": "W", "section": "b"}]},
+            {"landscape_first": "yes"},
+        ]
+        for over in bad:
+            with self.assertRaises(ValueError, msg=over):
+                self.build.collections(self.cfg([self.collection(**over)]))
+
     def test_placeholder_work_opens_a_detail_dialog(self):
         coll = self.collection(placeholder_works=[
             {"title": "Sine Umbra", "subtitle": "Without Shadow", "dimensions": "60 × 75 cm",

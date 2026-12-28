@@ -161,6 +161,8 @@ Or add an entry to `data/site.json` by hand:
 | `banner_alt` | Alt text. Leave empty if the banner is decorative. |
 | `placeholder_works` | `[{"title", "subtitle", "image", "dimensions", "story", "quote"}]`: stand-in works shown while no Etsy listing belongs to the collection. Once a real member is listed, the stand-ins disappear, but their texts carry over to the listed piece with the same title. |
 | `works` | `[{"title", "subtitle", "dimensions", "story", "quote"}]`: the modal texts for pieces listed on Etsy, matched to the listing by **title** (accents and capitals don't matter), so relisting a piece keeps its texts. A title that matches nothing makes the build warn. **A piece that isn't on Etsy** gets an `image` (`{"src", "alt", "width", "height"}`, under `static/`) and is shown anyway, after the listed pieces, until a listing with its title appears (the Sabiduría macro ring, in `static/img/collections/sabiduria-universal/`). |
+| `sections` | Optional, not in the template: `[{"id", "title", "subtitle", "intro"}]` splits the works into headed groups, in this order; a `works` entry joins one with `"section": "<id>"`, and listed pieces with no `works` entry follow the last section without a heading. Sabiduría Universal uses it for its three rings. |
+| `landscape_first` | Optional, `true` or `false` (default): within each group, landscape pieces come before portraits, so a row holds one shape. |
 
 **Every work opens the same modal**, whatever the collection: a large image,
 the title, `subtitle` (the translation), `dimensions` (written like

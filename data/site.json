@@ -283,6 +283,27 @@
         "image_alt": "Maryland Supreme and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
       },
       "nav_label": "Sabiduría",
+      "sections": [
+        {
+          "id": "macro",
+          "title": "Anillo Macro",
+          "subtitle": "Macro ring · 4 works · 90 × 150 cm · 2024",
+          "intro": "The outer ring provides a look into the future of evolutionary consciousness. How do self-created organisms destroy themselves, where does evolution stop, and can we avoid the collapse of matter if we don't control the natural forces?"
+        },
+        {
+          "id": "expansion",
+          "title": "Anillo de Expansión",
+          "subtitle": "Expansion ring · 14 works · A2 · 2023",
+          "intro": "The expansion ring explores the philosophical aspects and observations that organic creatures created from a long evolutionary process will experience sooner or later to try to bring meaning to their existence."
+        },
+        {
+          "id": "micro",
+          "title": "Anillo Micro",
+          "subtitle": "Micro ring · 12 works · A3 · 2023",
+          "intro": "The inner ring represents the tiny structures we don't see, the universe's inner workings, and how consciousness was born out of the emptiness of space. Can consciousness be measured?"
+        }
+      ],
+      "landscape_first": true,
       "works": [
         {
           "title": "La estructura del silencio",
@@ -290,7 +311,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "The forces of nature maintain structural conformance. Silence is crafted by the inner workings of galaxies in mysterious ways."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Diálogo con el universo",
@@ -298,7 +320,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Definitions were created to encapsulate concepts into ideas. Time and space combined provided entities with the required dimensions to think and build complex structures to process future events."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Definiendo nuestra propia realidad",
@@ -306,7 +329,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Perception is built by our senses, and reality is shaped by the passage of time. Tomorrow, when you wake up, do a reality check and stop any kind of daydreaming."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Éxodo",
@@ -314,7 +338,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Ancient civilizations created coded transmissions and ciphers to protect their secrets. A lot of time was wasted by protecting knowledge that benefited all tribes. The exodus of knowledge started when secrecy became the defacto modus operandi."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "El colapso de la creación, el universo se decidió en este momento a crear algo nuevo",
@@ -322,7 +347,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Creating something new is hard. The universe has its ways. Slowly but surely, things move forward."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Sabiduría pasajera, simbolismo atemporal",
@@ -330,7 +356,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "We have tried very hard to pass on knowledge from generation to generation, but misunderstandings and noise in the underlying channels still cause a lot to be lost. What can we do to improve these mechanisms?"
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Conversaciones imperceptibles",
@@ -338,12 +365,14 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "By having meaningful conversations we evolve. Unfortunately, not everything is recorded."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Lluvia intergaláctica, conexiones remotas",
           "subtitle": "Intergalactic rain, remote connections",
-          "dimensions": "A2 · 42.0 × 59.4 cm"
+          "dimensions": "A2 · 42.0 × 59.4 cm",
+          "section": "expansion"
         },
         {
           "title": "Enredos fundamentales, ondas indescifrables",
@@ -351,7 +380,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Entangled entities tend to persist over time. A strong bond holds the past and the present together, allowing chemical fusion to materialize."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Mutaciones, generaciones y el impacto natural",
@@ -359,12 +389,14 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "The parallel-universe interpretation of the universe creates infinite branches that do not converge. Dialogues between these worlds would create chaos beyond control."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Entornos tóxicos, no entres en pánico!",
           "subtitle": "Toxic environments, don't panic!",
-          "dimensions": "A2 · 42.0 × 59.4 cm"
+          "dimensions": "A2 · 42.0 × 59.4 cm",
+          "section": "expansion"
         },
         {
           "title": "La física de lo lindo",
@@ -372,7 +404,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Synergy builds tension. Tension creates friction. Unpredictable things can happen if the initial conditions are not precisely provided."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Planos de existencia",
@@ -380,7 +413,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "Galactic waves wash up the details that once were sharp and well-defined. Undefined planes of existence require new documentation to be created."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Confusiones multidimensionales",
@@ -388,7 +422,8 @@
           "dimensions": "A2 · 42.0 × 59.4 cm",
           "story": [
             "The environment shapes mutations. If we keep pushing the boundaries of selection, new boundaries of consciousness can be crossed to a point of no return. Let's be mindful and mute some of those low-level conversations."
-          ]
+          ],
+          "section": "expansion"
         },
         {
           "title": "Encontrando criaturas, a veces desconocidas",
@@ -396,7 +431,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Living organisms always find a way. Complex structures enabled the creation of complex creatures who not only thrived but consumed chaos to bring control to their environments."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Portales de tiempo pasado",
@@ -404,7 +440,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "The structure of nature influences the experience of the individuals who dare to challenge it. Wounds from the past and nostalgic feelings creep up from the caves of existence."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "El paso del tiempo, todo lo borra, solo observamos este proceso",
@@ -412,7 +449,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "If time erases all, what does the future hold? At this stage, is consciousness washed up by the time erosion?"
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "La transferencia de conocimiento, propagación generacional",
@@ -420,7 +458,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Machines have been made to travel back in time, but precision was lost, and errors were forbidden. Can you detect the changes in the temporal covariance?"
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Explorando las dimensiones de nuestra propia existencia",
@@ -428,7 +467,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Multi-dimensional vision becomes available when civilization evolves. Future and past merge into one."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "La realidad que no vemos, no es fácil de representar",
@@ -436,7 +476,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Particles and antiparticles settled on a balanced combination, matter was formed, and reality was born. Snapshots of the struggle to find balance had been found and extracted from cosmic radiation emitted billions of years ago."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Nuestra relación con el vacío",
@@ -444,7 +485,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "For a long time (approximately 2.43 billion years), particles and antiparticles battled emptiness to form matter as we know it. Civilizations were born without fully understanding the meaning of emptiness, to the point where, today, it is impossible to grasp the true meaning of the word \"empty.\""
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Los elementos se combinan antes de nacer",
@@ -452,7 +494,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "If time stays still, do we face the void? Were we born from the emptiness of space? The vacuum effect of space generates waves in the surrounding matter, creating chaos."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Línea temporal dinámica, la creación de las cosas",
@@ -460,7 +503,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Creation evolves. Time dictates the synergy between organisms bound to nature's infinite loop."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Pasado brillante, el futuro que no puedes recordar",
@@ -468,7 +512,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "If time goes forward, can you see it in a mirror? Does it shine, or does it have a matte coating?"
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "La resonancia del ciclo acústico",
@@ -476,7 +521,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "You would be surprised by how chaotic reality was in the early days. The chaos produced some fascinating organisms that couldn't thrive in pure chaos. Early organisms had difficulty adapting to a new and forever-changing harsh environment."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Entre la historia y la naturaleza",
@@ -484,7 +530,8 @@
           "dimensions": "A3 · 29.7 × 42.0 cm",
           "story": [
             "Hidden shapes are always there. The trained eye can spot mysterious figures in the dark."
-          ]
+          ],
+          "section": "micro"
         },
         {
           "title": "Combinaciones efímeras",
@@ -498,7 +545,8 @@
           },
           "story": [
             "Plants, genetic material, and new species are constantly created from outer space. Combinations are tried, tested, and discarded in a continuous loop where boundaries are continuously pushed to see if reality breaks. The polynomial aspect of life is defined by a simple formula that will reveal to us at a critical time. Are we close to the convergence point?"
-          ]
+          ],
+          "section": "macro"
         },
         {
           "title": "El profeta iluminado",
@@ -512,7 +560,8 @@
           },
           "story": [
             "The prophet's mind and dreams are only meaningful if an audience is willing to trust a message they will not understand at first. Enlightenment can't be forced. It is a process that involves the prophet and their audience, the language used, and the message that encodes future information. Decoding prophecies is the lost art of ancient civilizations, a knowledge that has been lost and can't be recovered."
-          ]
+          ],
+          "section": "macro"
         },
         {
           "title": "Adelante, Secuencia, Adelante",
@@ -526,7 +575,8 @@
           },
           "story": [
             "Coded in our DNA, hidden from our own eyes, the ultimate fate of time is already decided. There is no infinite time-space. The sequence of events was set in stone. There is no alternative path forward."
-          ]
+          ],
+          "section": "macro"
         },
         {
           "title": "Filtro natural / Ciclo Eterno",
@@ -540,7 +590,8 @@
           },
           "story": [
             "To understand the eternal cycle of life, we must look at galaxies, condensation patterns, and the evolution of entities bigger than ourselves. Simulations can't predict what's coming if we only look at a tiny bit of the spectrum. Open your eyes wide, conceptualize the size of the problem, and collect data. There is not much more we can do with our available tools."
-          ]
+          ],
+          "section": "macro"
         }
       ],
       "book": {

@@ -555,6 +555,32 @@ figcaption { margin-top: 0.9rem; display: grid; gap: 0.15rem; }
 .series-grid .frame { aspect-ratio: auto; background: none; border-radius: 0; }
 .series-grid .frame img { height: auto; object-fit: contain; }
 
+/* Sections within a series (Sabiduría's rings): a rule, a heading and a
+   line about the group, centred like the statement above them. */
+.works-section + .works-section {
+  margin-top: var(--step);
+  padding-top: var(--step);
+  border-top: 1px solid var(--rule);
+}
+.works-section-header {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: center;
+  text-align: center;
+  margin: 0 0 2.5rem;
+}
+.works-section-header p { margin: 0; }
+.works-section-title {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.1;
+}
+.works-section-subtitle { font-style: italic; color: var(--ink-soft); }
+.works-section-intro { max-width: 58ch; color: var(--ink-soft); line-height: 1.7; margin-top: 0.5rem !important; }
+
 .series-inquire { text-align: center; display: grid; gap: 1rem; justify-items: center; }
 .series-inquire p { margin: 0; }
 .series-inquire-note { color: var(--ink-soft); max-width: 46ch; }
