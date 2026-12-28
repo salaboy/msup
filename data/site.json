@@ -611,8 +611,8 @@
       "intro": "New shapes, loads of people. What better scenery than a densely populated city to find abstract shapes, backgrounds, and undecipherable conversations?",
       "banner": "img/collections/asian-questions/visual-anagram-5-10.jpg",
       "banner_alt": "Visual Anagram 5/10: thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL.",
-      "banner_width": 750,
-      "banner_height": 736,
+      "banner_width": 1600,
+      "banner_height": 1600,
       "works": [
         {
           "title": "The mysterious story of the ancient",
@@ -620,9 +620,9 @@
           "dimensions": "13 × 13 cm",
           "image": {
             "src": "img/collections/asian-questions/the-mysterious-story-of-the-ancient.jpg",
-            "alt": "Loose dark-blue brushstrokes traced in pale blue on white: a round, mask-like form with a small figure holding a torch at its side.",
-            "width": 422,
-            "height": 421
+            "alt": "Loose black brushstrokes traced in pale grey on white: a round, mask-like form with a small figure holding a torch at its side.",
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -631,9 +631,9 @@
           "dimensions": "13 × 13 cm",
           "image": {
             "src": "img/collections/asian-questions/are-you-talking-to-me-i-am-not-sure.jpg",
-            "alt": "Dense dark-blue brushwork outlined in pale blue on white, a face half hidden among tangled shapes and letters.",
-            "width": 423,
-            "height": 429
+            "alt": "Dense black brushwork traced in pale grey on white, a face half hidden among tangled shapes and letters.",
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -643,8 +643,8 @@
           "image": {
             "src": "img/collections/asian-questions/cosmopolitan-people-skyline-1.jpg",
             "alt": "A crowd of interlocking cartoon faces drawn in black over a bright turquoise ground.",
-            "width": 448,
-            "height": 430
+            "width": 1600,
+            "height": 1573
           }
         },
         {
@@ -654,8 +654,8 @@
           "image": {
             "src": "img/collections/asian-questions/cosmopolitan-people-skyline-2.jpg",
             "alt": "A crowd of interlocking cartoon faces in vivid blue on white, packed edge to edge.",
-            "width": 448,
-            "height": 448
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -665,8 +665,8 @@
           "image": {
             "src": "img/collections/asian-questions/visual-anagram-5-10.jpg",
             "alt": "Thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL, numbered 5/10 with an arrow in the corner.",
-            "width": 750,
-            "height": 736
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -675,9 +675,9 @@
           "dimensions": "13 × 13 cm",
           "image": {
             "src": "img/collections/asian-questions/the-impossible-physics-of-nature.jpg",
-            "alt": "A black-line creature with an open, toothed mouth curled inside a large C shape on orange, with ON-ON-ON-ON running down the side.",
-            "width": 448,
-            "height": 438
+            "alt": "A black-line creature with an open, toothed mouth curled inside a large C shape on orange, with NO-NO-NO-NO running down the side.",
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -687,8 +687,8 @@
           "image": {
             "src": "img/collections/asian-questions/faraway-tango-from-sound-to-vibration.jpg",
             "alt": "A grinning X-shaped figure on yellow beside the word TANGO, surrounded by arrows, symbols and question marks.",
-            "width": 440,
-            "height": 439
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -698,8 +698,8 @@
           "image": {
             "src": "img/collections/asian-questions/meaning-translation.jpg",
             "alt": "A black ink splash under pink maze lines and a pink-edged triangle, with an eye below and the word MEANING across the bottom.",
-            "width": 733,
-            "height": 724
+            "width": 1600,
+            "height": 1600
           }
         },
         {
@@ -709,8 +709,8 @@
           "image": {
             "src": "img/collections/asian-questions/high-life-polyglot-societies.jpg",
             "alt": "Close-packed black-outlined shapes and faces on orange, with scales, eyes and small symbols tucked between them.",
-            "width": 560,
-            "height": 552
+            "width": 1578,
+            "height": 1600
           }
         }
       ]
