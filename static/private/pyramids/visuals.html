@@ -255,6 +255,9 @@ const BLE = {
       const chr = await svc.getCharacteristic(BLE_CHR);
       if (chr !== d.chr) chr.addEventListener('characteristicvaluechanged', e => this.packet(name, e.target.value));
       d.chr = chr;
+      // The BLE-MIDI spec has the host read the characteristic once after
+      // connecting; some devices only bond (and send) after that read.
+      try { await chr.readValue(); } catch (e) {}
       await chr.startNotifications();
       d.state = 'on'; d.tries = 0;
       delete MIDI.ps[name];
