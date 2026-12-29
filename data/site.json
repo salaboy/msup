@@ -659,6 +659,17 @@
           }
         },
         {
+          "title": "Visual Anagram 5/10 -|",
+          "subtitle": "Acrylic on paper, 2023",
+          "dimensions": "13 × 13 cm",
+          "image": {
+            "src": "img/collections/asian-questions/visual-anagram-5-10.jpg",
+            "alt": "Thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL, numbered 5/10 with an arrow in the corner.",
+            "width": 1600,
+            "height": 1600
+          }
+        },
+        {
           "title": "A polite request",
           "subtitle": "Acrylic on paper, 2023",
           "dimensions": "13 × 13 cm",
@@ -681,17 +692,6 @@
           }
         },
         {
-          "title": "The impossible physics of nature",
-          "subtitle": "Acrylic on paper, 2023",
-          "dimensions": "13 × 13 cm",
-          "image": {
-            "src": "img/collections/asian-questions/the-impossible-physics-of-nature.jpg",
-            "alt": "A black-line creature with an open, toothed mouth curled inside a large C shape on orange, with NO-NO-NO-NO running down the side.",
-            "width": 1600,
-            "height": 1600
-          }
-        },
-        {
           "title": "High-life, polyglot societies",
           "subtitle": "Acrylic on paper, 2023",
           "dimensions": "13 × 13 cm",
@@ -699,17 +699,6 @@
             "src": "img/collections/asian-questions/high-life-polyglot-societies.jpg",
             "alt": "Close-packed black-outlined shapes and faces on orange, with scales, eyes and small symbols tucked between them.",
             "width": 1578,
-            "height": 1600
-          }
-        },
-        {
-          "title": "Shaping canvas using millenary practices",
-          "subtitle": "Acrylic on paper, 2023",
-          "dimensions": "13 × 13 cm",
-          "image": {
-            "src": "img/collections/asian-questions/shaping-canvas-using-millenary-practices.jpg",
-            "alt": "Diagonal waves of orange-red and blue edged in black sweeping across white, under a line of small handwritten marks.",
-            "width": 1600,
             "height": 1600
           }
         },
@@ -731,17 +720,6 @@
           "image": {
             "src": "img/collections/asian-questions/cosmopolitan-people-skyline-2.jpg",
             "alt": "A crowd of interlocking cartoon faces in vivid blue on white, packed edge to edge.",
-            "width": 1600,
-            "height": 1600
-          }
-        },
-        {
-          "title": "Visual Anagram 5/10 -|",
-          "subtitle": "Acrylic on paper, 2023",
-          "dimensions": "13 × 13 cm",
-          "image": {
-            "src": "img/collections/asian-questions/visual-anagram-5-10.jpg",
-            "alt": "Thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL, numbered 5/10 with an arrow in the corner.",
             "width": 1600,
             "height": 1600
           }
@@ -775,6 +753,17 @@
           "image": {
             "src": "img/collections/asian-questions/characters-and-characters.jpg",
             "alt": "Angular red, blue and white blocks forming a fragmented face, with a striped dome and a column of symbols on the right.",
+            "width": 1600,
+            "height": 1600
+          }
+        },
+        {
+          "title": "Shaping canvas using millenary practices",
+          "subtitle": "Acrylic on paper, 2023",
+          "dimensions": "13 × 13 cm",
+          "image": {
+            "src": "img/collections/asian-questions/shaping-canvas-using-millenary-practices.jpg",
+            "alt": "Diagonal waves of orange-red and blue edged in black sweeping across white, under a line of small handwritten marks.",
             "width": 1600,
             "height": 1600
           }
