@@ -1,11 +1,20 @@
-<section class="hero">
-  <div class="hero-text">
-    <h1 class="hero-name">$name</h1>
-    $aka_html
-    <p class="hero-tagline">$tagline</p>
+<section class="hero" data-pyramids>
+  <h1 class="hero-title">$heading_html</h1>
+  <div class="hero-stage">
+    <canvas aria-hidden="true"></canvas>
+    <script type="application/json">$pyramids_json</script>
+  </div>
+  <div class="hero-aside">
+    $hero_photo_html
     $proof_html
   </div>
-  $hero_photo_html
+  <button class="hero-toggle label" type="button" hidden>Pause</button>
+</section>
+<script src="${rel}pyramids.js" defer></script>
+
+<section class="home-about">
+  <p class="lead">$home_intro</p>
+  $inquire_html
 </section>
 
 $press_html
@@ -13,8 +22,3 @@ $press_html
 $home_banners_html
 
 $home_series_html
-
-<section class="home-about">
-  <p class="lede">$home_intro</p>
-  <p>$inquire_html</p>
-</section>

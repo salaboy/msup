@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181719">
 <title>$page_title</title>
 <meta name="description" content="$page_description">
 <link rel="canonical" href="$canonical">
@@ -15,6 +16,8 @@ $og_image_html
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${rel}mslogo.png">
+<link rel="preload" href="${rel}fonts/general-sans-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${rel}fonts/tagesschrift-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}style.css">
 $head_extra_html
 $analytics_html
@@ -25,7 +28,7 @@ $nav_html
 <main id="main" tabindex="-1">
 $main_html
 </main>
-$signup_html
+$band_html
 $footer_html
 <script>
 /* Etsy images are hotlinked. If a listing is ever deleted its image 404s, so

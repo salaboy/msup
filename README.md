@@ -13,13 +13,15 @@ email address. Every inquiry goes to an Instagram DM
 the artworks' data comes from.
 
 Pages: **Home** (hero, "As seen in", one band per series, the short bio),
-one page per **series** in the menu, **About** (the long bio with a studio
-photo beside it, the **Maryland Supreme early years** book, and a "Let's connect" section with a photo and one "DM me on Instagram"
-button). `/contact/` redirects to that section.
+one page per **series** in the menu, **About** (a portrait, the long bio and
+the **Maryland Supreme early years** book). `/contact/` redirects to the
+"Inquire on Instagram" band at the foot of About.
 **`/signal/`** is the newsletter page, the one the Instagram bio should link
-to, and every other page ends with the same signup band above the footer. The
-copy is in `templates/partials/signup.html` (the after-signup messages on
-`/signal/` are in `signup_states.html`).
+to. The other pages end with a coloured band above the footer: pink, linking to
+`/signal/`, or coral, "Inquire on Instagram", on the pages about the work
+(series, exhibitions, About). Its copy is in `band()` in `scripts/build.py`;
+the signup page's is in `templates/partials/signup.html` (its after-signup
+messages are in `signup_states.html`).
 `/works/` is an unlisted archive of everything on Etsy: it is not in the menu
 or the sitemap, and it is marked `noindex`.
 
@@ -30,13 +32,45 @@ or the sitemap, and it is marked `noindex`.
 | `tagline` | The value line under your name. Keep it the same as on Instagram. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
 | `newsletter_action` | Where the email signup posts: the Kit form `https://app.kit.com/forms/10400942/subscriptions` (`name="email_address"`, POST). In the Kit form's **Settings**, *General → Redirect to an external page* is `/signal/?thanks` and *Confirmation Email → After confirming redirect to* is `/signal/?confirmed`; `/signal/` shows a matching message for each and logs `newsletter_signup` / `newsletter_confirmed` in Analytics. Unset, the form sends nothing, thanks the visitor, points them to the Instagram DM and logs `newsletter_signup_intent`. |
-| `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
-| `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
+| `home.name` / `home.proof` | Your name, and the line under the photo in the hero. |
+| `home.formula` / `about.formula` | The big heading of each page, one entry per line, in formula notation (see below). |
+| `home.photo`, `about.photo` | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
-| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book between the bio and "Let's connect". `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown after the works (the Sabiduría Universal booklet). |
+| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book under the bio. `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown after the works (the Sabiduría Universal booklet). |
 
-The photos currently point at placeholders in `static/img/placeholders/`.
-Swap in the real files and update `src`, `width` and `height`.
+The photos live in `static/img/photos/`. To change one, add the file and update
+`src`, `alt`, `width` and `height`.
+
+### Headings as formulas
+
+Big headings are drawn as formulas. They are written in `site.json` like this:
+
+| Write | Get |
+|---|---|
+| `{word}` | the word in braces, in the sans |
+| `(word)` | the word in parentheses, in the sans |
+| `*word*` | the word in the sans, no brackets |
+| `word^t`, `{word}^n` | a small symbol above: `t n x i ∞ ! ∑ + × = ≠ √ ∅` |
+| `×` (or `∑ + = ≠ √ ∅ ∞`) with a space on each side | the symbol between words |
+
+A collection takes `formula` for its title (`"Shapes^t × with no {shadows}"`).
+It is optional: a title without one gets its last word in braces. Without the
+notation it must still read exactly as the `title`; if it doesn't, the build
+warns and uses the plain one.
+Screen readers and search engines get the plain words.
+
+### The look
+
+Colours, spaces and type sizes are the variables at the top of
+`static/style.css`, with the same names as in the Figma file. The symbols are in
+`static/symbols.svg`. The turning pyramids on the home page are
+`static/pyramids.js`, drawn from `data/hero-pyramids.json`: a settings file
+saved by the pyramid simulator. Save another one over it to change them; the
+build warns if it uses an effect the home page does not draw. How each pyramid
+is turned is not taken from the file: it is random on every visit. `SIZE` and
+`FILL`, at the top of the script, set how large they are and how far apart.
+Fonts are served from `static/fonts/`: Tagesschrift (SIL
+Open Font License, included) and General Sans (Fontshare's Free Font License).
 
 ### The book on the About page
 
