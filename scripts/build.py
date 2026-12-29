@@ -751,8 +751,11 @@ class Site:
         # directly, one tap fewer than the profile.
         self.dm_url = external_url(cfg.get("instagram_dm_url"), "instagram_dm_url") \
             or cfg["instagram_url"]
-        # Where the email signup posts. Unset until a backend exists: the form
-        # then has no name on its input (nothing to send) and the page script
+        # Where the email signup posts: a Kit form's
+        # https://app.kit.com/forms/<id>/subscriptions. Kit then redirects to
+        # /signal/?thanks, and its confirmation email links to
+        # /signal/?confirmed (both set in the Kit form's settings). Unset, the
+        # form has no name on its input (nothing to send) and the page script
         # answers the submit itself with a pointer to the DM.
         self.newsletter_action = external_url(cfg.get("newsletter_action"), "newsletter_action")
         # The artist's own photos and a press row. All optional, so a cfg
@@ -880,9 +883,12 @@ class Site:
             heading_html=formula("(Join)^n the newsletter", rel, "hero"),
             form_action=esc(self.newsletter_action if live else rel + "signal/"),
             form_method="post" if live else "get",
-            name_attr=' name="email"' if live else "",
+            name_attr=' name="email_address"' if live else "",
             pending_attr="" if live else " data-pending",
             dm_url=esc(self.dm_url),
+            # What /signal/ says when Kit sends people back to it.
+            states_html=read(os.path.join(TEMPLATES, "partials/signup_states.html"))
+                        if live else "",
         )
 
     def book_html(self, bk, rel):

@@ -888,6 +888,23 @@ class TestFormulas(unittest.TestCase):
             self.assertIn("Winter light", site.warnings[0])
 
 
+class TestSignupPosts(unittest.TestCase):
+    """With newsletter_action set, /signal/ posts to Kit and can answer its redirects."""
+
+    def test_the_form_is_live_and_has_its_messages(self):
+        import build
+        cfg = TestEtsyWinsInTheBuild.site_cfg(None)
+        cfg["newsletter_action"] = "https://app.kit.com/forms/1/subscriptions"
+        with tempfile.TemporaryDirectory() as out:
+            build.Site(cfg, m.empty_db(), out).build()
+            with open(os.path.join(out, "signal", "index.html"), encoding="utf-8") as fh:
+                page = fh.read()
+        self.assertIn('action="https://app.kit.com/forms/1/subscriptions" method="post"', page)
+        self.assertIn('name="email_address"', page)
+        self.assertIn('data-signup-state="thanks"', page)
+        self.assertIn('data-signup-state="confirmed"', page)
+
+
 class TestHeroPyramids(unittest.TestCase):
     """data/hero-pyramids.json, saved by the simulator, reaches the home page."""
 

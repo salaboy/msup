@@ -623,7 +623,8 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 }
 .signup-row input::placeholder { color: var(--color-text-muted); opacity: 1; }
 .signup-row input:focus-visible { outline-offset: 0; }
-.signup-row[hidden], .signup-status[hidden], .fine-print[hidden] { display: none; }
+.signup-row[hidden], .signup-status[hidden], .fine-print[hidden],
+.signup-form:has(.signup-row[hidden]) .label { display: none; }
 @media (max-width: 900px) { .signup { padding-top: var(--space-50); } }
 
 .signal-list {
