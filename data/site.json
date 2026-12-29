@@ -14,10 +14,12 @@
     {
       "slug": "shapes-with-no-shadows",
       "title": "Shapes with no shadows",
+      "formula": "Shapes^t × with no {shadows}",
       "enabled": true,
       "in_nav": true,
       "on_home": true,
       "intro": "Stories, theories and symbols cast no shadows.",
+      "intro_formula": "(Stories, theories and symbols)^n cast no shadows.",
       "banner": "img/collections/shapes-with-no-shadows.svg",
       "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, an upside-down pyramid of bars, a padlock, a drop, a polygon face, a gold bar inside a dotted outline, a battery, a cracked coin and an hourglass. None of them casts a shadow.",
       "banner_width": 900,
@@ -261,6 +263,7 @@
     {
       "slug": "sabiduria-universal",
       "title": "Sabiduría Universal",
+      "formula": "Sabiduría × {Universal}^∞",
       "enabled": true,
       "in_nav": true,
       "on_home": true,
@@ -604,6 +607,7 @@
     {
       "slug": "asian-questions",
       "title": "Asian questions",
+      "formula": "Asian^n × {questions}",
       "enabled": true,
       "nav_label": "Asian questions",
       "in_nav": true,
@@ -858,21 +862,23 @@
   ],
   "home": {
     "name": "Maryland Supreme",
+    "formula": ["Maryland × *Supreme!*", "Signal {hidden}^t", "in the noise."],
     "proof": "10+ years painting · Shown in London and Argentina",
     "photo": {
-      "src": "img/placeholders/hero.svg",
-      "alt": "Placeholder: Maryland Supreme in the pink shirt next to a piece.",
-      "width": 800,
-      "height": 1000
+      "src": "img/photos/painting.jpg",
+      "alt": "Maryland Supreme at the bench, leaning over a piece and working on it by hand, a cup of green paint beside it.",
+      "width": 494,
+      "height": 519
     }
   },
   "press": [],
   "about": {
+    "formula": ["Maryland ×", "{Supreme}"],
     "photo": {
-      "src": "img/placeholders/about-studio.svg",
-      "alt": "Placeholder: painting in the studio.",
-      "width": 800,
-      "height": 1000
+      "src": "img/photos/portrait.jpg",
+      "alt": "Maryland Supreme in profile, in black-rimmed glasses and a white T-shirt, in front of a painting of blue pyramids on a red and yellow pattern.",
+      "width": 1130,
+      "height": 1200
     },
     "book": {
       "id": "early-years",
@@ -880,14 +886,6 @@
       "intro": "The first catalogue, 2010 to 2023: the drawings, collections and experiments that came before the signal and the noise. Open it and turn the pages.",
       "pages": "img/books/ms-catalog",
       "cover_alt": "Cover of the Maryland Supreme 2010 / 2023 catalogue: the name in huge white letters over a black marker drawing of a smiling face on bright orange."
-    }
-  },
-  "contact": {
-    "photo": {
-      "src": "img/placeholders/contact-face.svg",
-      "alt": "Placeholder: Maryland Supreme.",
-      "width": 600,
-      "height": 600
     }
   }
 }

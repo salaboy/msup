@@ -1,0 +1,393 @@
+/* The home page pyramids: the pyramid simulator's own drawing, live.
+
+   The picture comes from data/hero-pyramids.json, a settings file saved by the
+   simulator and printed into the page by the build. The geometry, the camera
+   and the two glitches it uses — slices, and rows of pixels sorted by
+   brightness — follow the simulator step by step, random numbers included, so
+   a setting means the same thing in both places.
+
+   Some things differ. The simulator paints on black; here the ground is left
+   see-through. Glitch sizes follow the window, as the pyramids do, instead of
+   being fixed pixels. The pyramids are larger than in the file and stand
+   further apart, and the ring opens out to fill the window, over the words,
+   whatever the file's zoom. And the file's rotations are not used: every visit
+   gives each pyramid a random one, and it goes on tumbling around an axis of
+   its own.
+
+   It spins by itself; dragging orbits it. It stands still for anyone who asks
+   for reduced motion, and has a button to stop it for everyone. */
+(function () {
+  'use strict';
+
+  var RAD = Math.PI / 180;
+  var REFERENCE = 900; // the window side at which glitches are their set size
+  var SIZE = 2.6; // how much larger the pyramids are than the file says
+  var SPREAD = 1.4; // and how much wider the ring they stand on
+  var FILL = [0.76, 0.65]; // how much of the window's width and height the ring may open to
+  var TUMBLE = [12, 32]; // degrees a second, slowest and fastest
+
+  // Seeded, so the same settings always break in the same places.
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // A direction picked evenly from all around.
+  function anyAxis() {
+    var y = Math.random() * 2 - 1, a = Math.random() * 2 * Math.PI, r = Math.sqrt(1 - y * y);
+    return [Math.cos(a) * r, y, Math.sin(a) * r];
+  }
+
+  // v turned around an axis by so many degrees.
+  function turn(v, axis, degrees) {
+    var c = Math.cos(degrees * RAD), s = Math.sin(degrees * RAD);
+    var x = axis[0], y = axis[1], z = axis[2];
+    var d = (x * v[0] + y * v[1] + z * v[2]) * (1 - c);
+    return [
+      v[0] * c + (y * v[2] - z * v[1]) * s + x * d,
+      v[1] * c + (z * v[0] - x * v[2]) * s + y * d,
+      v[2] * c + (x * v[1] - y * v[0]) * s + z * d
+    ];
+  }
+
+  /* Every pyramid: where it stands, its corners around its own middle, and
+     which corners make each plane. `reach` and `rise` are the simulator's
+     measure of the scene, from which it sets the camera. */
+  function buildScene(data) {
+    var S = data.S, faces = data.faces, solids = [], reach = 1, rise = 0;
+    for (var i = 0; i < S.count; i++) {
+      var own = data.shapes[i] || {};
+      var get = function (k) { return k in own ? own[k] : S[k]; };
+      var n = get('sides'), h = get('height');
+      var at = [(i - (S.count - 1) / 2) * S.spacing, 0, 0];
+      if (S.layout === 'ring') {
+        var r = S.count > 1 ? Math.max(S.spacing * S.count / (2 * Math.PI), S.spacing * 0.6) * SPREAD : 0;
+        var around = 2 * Math.PI * i / S.count;
+        at = [Math.cos(around) * r, 0, Math.sin(around) * r];
+      }
+      var extent = Math.max(1, 0.65 * h) * SIZE;
+      reach = Math.max(reach, Math.hypot(at[0], at[2]) + extent);
+      rise = Math.max(rise, extent);
+
+      // Corners 0 to n-1 are the base, n is the tip.
+      var corners = [], base = [], planes = [];
+      for (var k = 0; k < n; k++) {
+        var a = -Math.PI / 2 - Math.PI / n + 2 * Math.PI * k / n;
+        corners.push([Math.cos(a), -0.35 * h, Math.sin(a)]);
+        base.unshift(k);
+      }
+      corners.push([0, 0.65 * h, 0]);
+      var add = function (index, key, ids) {
+        if (!faces[index].show) return;
+        planes.push({ ids: ids, fill: own.colors && own.colors[key] || faces[index].color });
+      };
+      for (k = 0; k < n; k++) add(k, k, [k, (k + 1) % n, n]);
+      add(faces.length - 1, 'b', base);
+
+      var axis = anyAxis(), angle = Math.random() * 360;
+      corners = corners.map(function (v) {
+        return turn([v[0] * SIZE, v[1] * SIZE, v[2] * SIZE], axis, angle);
+      });
+      solids.push({
+        at: at,
+        corners: corners,
+        planes: planes,
+        radius: Math.max.apply(null, corners.map(function (v) { return Math.hypot(v[0], v[1], v[2]); })),
+        axis: anyAxis(),
+        speed: (TUMBLE[0] + Math.random() * (TUMBLE[1] - TUMBLE[0])) * (Math.random() < 0.5 ? -1 : 1)
+      });
+    }
+    return { solids: solids, reach: reach, rise: rise };
+  }
+
+  function start(hero) {
+    var canvas = hero.querySelector('canvas');
+    var ctx = canvas && canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+    var data = JSON.parse(hero.querySelector('script[type="application/json"]').textContent);
+    var S = data.S, scene = buildScene(data);
+    var button = hero.querySelector('.hero-toggle');
+    var still = matchMedia('(prefers-reduced-motion: reduce)');
+
+    var yaw = S.yaw, pitch = S.pitch, time = 0; // time: seconds of tumbling so far
+    var W = 0, H = 0, dpr = 1, limit = 2, room = 1, open = [1, 1];
+    var shifts = null, sorted = null, maxShift = 0;
+    var playing = !still.matches, visible = true, drag = null;
+    var frame = 0, last = 0, cost = 0, count = 0;
+
+    // How much smaller than the reference window this one is.
+    function glitchScale() { return Math.max(0.4, Math.min(W, H) / REFERENCE); }
+
+    /* Which rows slide sideways, by how much, and which get sorted. */
+    function buildGlitch() {
+      var ph = canvas.height, shown = Math.round(H * dpr), px = dpr * glitchScale(), seed = S.seed * 7919, r, y;
+      shifts = new Int32Array(ph);
+      sorted = new Uint8Array(ph);
+      maxShift = 0;
+      if (S.slices) {
+        r = rng(seed * 17 + 2);
+        for (var s = 0; s < S.sliceCount; s++) {
+          var tall = Math.max(1, Math.round((2 + r() * r() * 70) * px));
+          var top = Math.floor(r() * shown);
+          var by = Math.round((r() * 2 - 1) * S.sliceShift * px);
+          for (y = top; y < Math.min(ph, top + tall); y++) {
+            shifts[y] += by;
+            maxShift = Math.max(maxShift, Math.abs(shifts[y]));
+          }
+        }
+      }
+      if (S.sort) {
+        r = rng(seed * 17 + 3);
+        for (y = 0; y < ph;) {
+          var band = Math.max(1, Math.round((3 + r() * 40) * px));
+          if (r() < S.sortAmt / 100) sorted.fill(1, y, Math.min(ph, y + band));
+          y += band;
+        }
+      }
+    }
+
+    /* The camera: a function from a corner of a pyramid, and where that pyramid
+       stands, to the window, as [x, y, depth, magnification]. `open` moves whole
+       pyramids away from the centre, so the ring stretches and they do not. */
+    function camera(yaw, pitch) {
+      var cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD);
+      var cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
+      var side = 0.2 * Math.min(W, H);
+      var fit = Math.max(1, scene.reach / (0.44 * W / side),
+        Math.max(scene.rise, scene.reach * 0.5) / (0.44 * H / side));
+      var scale = side * S.zoom / fit * room, eye = S.eye * fit;
+      function rotate(v) {
+        var z1 = v[2] * cy - v[0] * sy;
+        return [v[0] * cy + v[2] * sy, v[1] * cp - z1 * sp, v[1] * sp + z1 * cp];
+      }
+      return function (corner, at) {
+        var v = rotate(corner), o = rotate(at), z = v[2] + o[2];
+        var k = eye / Math.max(eye - z, 0.15) * scale;
+        return [W / 2 + (v[0] + o[0] * open[0]) * k, H / 2 - (v[1] + o[1] * open[1]) * k, z, k];
+      };
+    }
+
+    /* Every plane as it lands in the window, farthest first. */
+    function project() {
+      var see = camera(yaw, pitch), out = [];
+      scene.solids.forEach(function (solid) {
+        var corners = solid.corners.map(function (v) {
+          return see(turn(v, solid.axis, solid.speed * time), solid.at);
+        });
+        solid.planes.forEach(function (plane) {
+          var z = 0;
+          var pts = plane.ids.map(function (id) { z += corners[id][2]; return corners[id]; });
+          out.push({ pts: pts, z: z / pts.length, fill: plane.fill });
+        });
+      });
+      return out.sort(function (a, b) { return a.z - b.z; });
+    }
+
+    /* The pyramids fill the window without leaving it. Whichever way one
+       tumbles it stays inside a ball, so follow every ball through a whole turn:
+       first size the scene so that the farthest one touches an edge, then open
+       the ring along the side that still has room. Perspective can push a near
+       corner a little over; the canvas hangs below the hero so that it is not
+       cut there. */
+    function fitRoom() {
+      function each(visit) {
+        for (var a = 0; a < 360; a += 6) {
+          var see = camera(a, S.pitch);
+          scene.solids.forEach(function (solid) {
+            var q = see([0, 0, 0], solid.at);
+            visit(Math.abs(q[0] - W / 2), Math.abs(q[1] - H / 2), solid.radius * q[3]);
+          });
+        }
+      }
+      var far = 0, wide = Infinity, tall = Infinity;
+      room = 1;
+      open = [1, 1];
+      each(function (x, y, r) { far = Math.max(far, (x + r) / W, (y + r) / H); });
+      room = 0.5 / far;
+      each(function (x, y, r) {
+        if (x > 1) wide = Math.min(wide, (FILL[0] * W / 2 - r) / x);
+        if (y > 1) tall = Math.min(tall, (FILL[1] * H / 2 - r) / y);
+      });
+      open = [wide, tall].map(function (n) { return isFinite(n) ? Math.max(1, n) : 1; });
+    }
+
+    function trace(pts) {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+    }
+
+    /* Slide and sort the rows of one block of pixels. A run is a stretch of
+       pixels brighter than the threshold; its pixels are put in order of
+       brightness. Rows are mostly flat colour, so whole spans are sorted
+       instead of single pixels — same result, a fraction of the work. */
+    function glitch(x0, y0, w, h) {
+      var img = ctx.getImageData(x0, y0, w, h);
+      var px = new Uint32Array(img.data.buffer);
+      var min = S.sortThresh / 100 * 255;
+      function light(v) {
+        return ((v & 255) * 0.3 + (v >>> 8 & 255) * 0.59 + (v >>> 16 & 255) * 0.11) * (v >>> 24) / 255;
+      }
+      function byLight(a, b) { return a.l - b.l; }
+      for (var y = 0; y < h; y++) {
+        var from = y * w, to = from + w, by = shifts[y0 + y];
+        if (by) {
+          var row = px.slice(from, to);
+          px.fill(0, from, to);
+          if (by > 0) px.set(row.subarray(0, w - by), from + by);
+          else px.set(row.subarray(-by), from);
+        }
+        if (!sorted[y0 + y]) continue;
+        var i = from;
+        while (i < to) {
+          if (px[i] === 0) { i++; continue; }
+          var begin = i, spans = [];
+          while (i < to) {
+            var v = px[i], l = light(v), s = i;
+            if (l < min) break;
+            while (i < to && px[i] === v) i++;
+            spans.push({ v: v, n: i - s, l: l });
+          }
+          if (spans.length > 1) {
+            spans.sort(byLight);
+            for (var k = 0, o = begin; k < spans.length; k++) {
+              px.fill(spans[k].v, o, o + spans[k].n);
+              o += spans[k].n;
+            }
+          }
+          if (i < to) i++;
+        }
+      }
+      ctx.putImageData(img, x0, y0);
+    }
+
+    function draw() {
+      if (!W || !H) return;
+      var began = performance.now(), planes = project(), alpha = S.alpha / 100;
+      var x0 = W, y0 = H, x1 = 0, y1 = 0;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      // The simulator's black, only where there is a pyramid in front of it.
+      ctx.fillStyle = '#000';
+      planes.forEach(function (p) {
+        trace(p.pts);
+        ctx.fill();
+        p.pts.forEach(function (q) {
+          x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]);
+          y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+        });
+      });
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = S.stroke;
+      ctx.strokeStyle = '#000';
+      planes.forEach(function (p) {
+        trace(p.pts);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.fill;
+        ctx.fill();
+        if (!S.stroke) return;
+        ctx.globalAlpha = Math.min(1, alpha + 0.35);
+        ctx.stroke();
+      });
+      ctx.globalAlpha = 1;
+
+      var pad = S.stroke + 2;
+      x0 = Math.max(0, Math.floor((x0 - pad) * dpr) - maxShift);
+      x1 = Math.min(canvas.width, Math.ceil((x1 + pad) * dpr) + maxShift);
+      y0 = Math.max(0, Math.floor((y0 - pad) * dpr));
+      y1 = Math.min(canvas.height, Math.ceil((y1 + pad) * dpr));
+      if ((S.slices || S.sort) && x1 > x0 && y1 > y0) glitch(x0, y0, x1 - x0, y1 - y0);
+
+      // A machine that cannot keep up gets fewer pixels, not fewer frames.
+      cost += performance.now() - began;
+      if (++count === 20) {
+        if (cost / count > 12 && dpr > 1) {
+          limit = dpr > 1.5 ? 1.5 : 1;
+          requestAnimationFrame(resize);
+        }
+        cost = count = 0;
+      }
+    }
+
+    function tick(now) {
+      frame = 0;
+      var dt = Math.min(60, now - last) / 1000;
+      last = now;
+      if (playing && !drag) {
+        yaw = (yaw + S.spin * dt) % 360;
+        time += dt;
+      }
+      draw();
+      if (playing) wake();
+    }
+    function wake() {
+      if (!frame && visible) frame = requestAnimationFrame(tick);
+    }
+    function resize() {
+      W = canvas.clientWidth;
+      H = canvas.parentNode.clientHeight; // the canvas itself hangs lower
+      dpr = Math.min(window.devicePixelRatio || 1, limit);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(canvas.clientHeight * dpr);
+      if (!W || !H) return;
+      fitRoom();
+      buildGlitch();
+      draw();
+    }
+
+    function label() { button.textContent = playing ? 'Pause' : 'Play'; }
+    label();
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      playing = !playing;
+      label();
+      last = performance.now();
+      wake();
+    });
+    still.addEventListener('change', function () {
+      if (still.matches) { playing = false; label(); }
+    });
+
+    hero.addEventListener('pointerdown', function (e) {
+      if (e.button || e.target.closest('a, button')) return;
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+      hero.classList.add('is-dragging');
+      hero.setPointerCapture(e.pointerId);
+    });
+    hero.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      yaw = (yaw + (e.clientX - drag.x) * 0.4) % 360;
+      pitch = Math.max(-89, Math.min(89, pitch + (e.clientY - drag.y) * 0.4));
+      drag.x = e.clientX;
+      drag.y = e.clientY;
+      wake();
+    });
+    function drop(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      hero.classList.remove('is-dragging');
+    }
+    hero.addEventListener('pointerup', drop);
+    hero.addEventListener('pointercancel', drop);
+    hero.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+    // Nothing is drawn while the hero is scrolled away.
+    new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      last = performance.now();
+      wake();
+    }).observe(canvas);
+    new ResizeObserver(resize).observe(canvas);
+    document.documentElement.classList.add('js-pyramids');
+  }
+
+  document.querySelectorAll('[data-pyramids]').forEach(start);
+})();

@@ -33,6 +33,7 @@ import msuplib as m  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATES = os.path.join(ROOT, "templates")
 CONTENT = os.path.join(ROOT, "content")
+HERO_PYRAMIDS = os.path.join(ROOT, "data", "hero-pyramids.json")
 STATIC = os.path.join(ROOT, "static")
 DEFAULT_OUT = os.path.join(ROOT, "_site")
 IMAGES_DIR = os.path.join(ROOT, "data", "images")
@@ -73,6 +74,63 @@ def paragraphs(text):
 def rel_prefix(out_path):
     """'works/4565-fix/index.html' -> '../../' ; 'index.html' -> ''."""
     return "../" * out_path.count("/")
+
+
+def symbol(name, rel, cls):
+    """One symbol from the sprite. It takes the colour of the text around it."""
+    box = "0 0 17 53" if name.startswith(("brace", "parenthesis")) else "0 0 15 15"
+    return ('<svg class="%s" viewBox="%s" focusable="false"><use href="%ssymbols.svg#%s"></use></svg>'
+            % (cls, box, esc(rel), name))
+
+
+def formula_html(source, rel):
+    """Draw formula notation as HTML:
+
+        {word}   braces, sans          word^t   exponent (t n x i ∞ ! …)
+        (word)   parentheses, sans     ×        a symbol, when it stands alone
+        *word*   sans, no brackets     anything else is serif
+
+    An exponent that is not one of FORMULA_SYMBOLS is refused by name.
+    """
+    def exponent(char):
+        if not char:
+            return ""
+        if char not in FORMULA_SYMBOLS:
+            raise ValueError("formula %r: no symbol for exponent %r — use one of %s"
+                             % (source, char, " ".join(FORMULA_SYMBOLS)))
+        return symbol(FORMULA_SYMBOLS[char], rel, "f-exp")
+
+    out, at = [], 0
+    for match in FORMULA_RE.finditer(source):
+        out.append(esc(source[at:match.start()]))
+        at = match.end()
+        got = match.groupdict()
+        if got["sans"]:
+            out.append('<span class="f-sans">%s</span>' % esc(got["sans"]))
+        elif got["symbol"]:
+            out.append(symbol(FORMULA_SYMBOLS[got["symbol"]], rel, "f-symbol"))
+        elif got["word"]:
+            out.append('<span class="f-group">%s%s</span>'
+                       % (esc(got["word"]), exponent(got["word_exp"])))
+        else:
+            kind, name = ("brace", "brace") if got["brace"] else ("paren", "parenthesis")
+            out.append('<span class="f-group">%s<span class="f-sans">%s</span>%s%s</span>' % (
+                symbol(name + "-left", rel, "f-bracket"), esc(got[kind]),
+                symbol(name + "-right", rel, "f-bracket"), exponent(got[kind + "_exp"])))
+    out.append(esc(source[at:]))
+    return "".join(out)
+
+
+def formula(lines, rel, size, text=None):
+    """A formula with its plain reading beside it. The drawing is hidden from
+    assistive tech and the words are read instead, so a heading never comes
+    out as "Shapes t times with no shadows"."""
+    if isinstance(lines, str):
+        lines = [lines]
+    text = text or " ".join(formula_text(line) for line in lines)
+    return ('<span class="sr-only">%s</span><span class="formula formula-%s" aria-hidden="true">%s</span>'
+            % (esc(text), size, "".join(
+                '<span class="f-line">%s</span>' % formula_html(line, rel) for line in lines)))
 
 
 def json_ld(obj):
@@ -122,7 +180,42 @@ COLLECTION_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SPEC_LINES = ("type", "size")
 
 # How many works a home-page series teaser shows beside its words.
-TEASER_TILES = 4
+TEASER_TILES = 3
+
+# Headings are drawn as formulas: the words in the serif, one or two of them
+# in brackets in the sans, and small symbols between and above them. The
+# symbols live in static/symbols.svg, exported from the Figma components.
+# This maps what is typed in site.json to a symbol's id there.
+FORMULA_SYMBOLS = {
+    "∑": "sum", "+": "plus", "×": "times", "=": "equal", "≠": "not-equal",
+    "√": "root", "∅": "empty-set", "!": "factorial", "∞": "infinity",
+    "x": "x", "i": "i", "t": "t", "n": "n",
+}
+FORMULA_RE = re.compile(
+    r"\*(?P<sans>[^*]+)\*"
+    r"|\{(?P<brace>[^{}]+)\}(?:\^(?P<brace_exp>\S))?"
+    r"|\((?P<paren>[^()]+)\)(?:\^(?P<paren_exp>\S))?"
+    r"|(?P<word>[^\s*{}()^]+)\^(?P<word_exp>\S)"
+    r"|(?<!\S)(?P<symbol>[∑+×=≠√∅∞])(?!\S)"
+)
+
+
+def formula_text(source):
+    """What a formula says once its notation is taken away: the text a screen
+    reader gets, and what has to match the title it stands for."""
+    def words(match):
+        return next((match.group(k) for k in ("sans", "brace", "paren", "word")
+                     if match.group(k)), "")
+    return " ".join(FORMULA_RE.sub(words, source).split())
+
+
+def auto_formula(title):
+    """The formula of a title nobody wrote one for: its last word in braces."""
+    head, _, last = title.strip().rpartition(" ")
+    # A title that already uses the notation's characters is left as it is.
+    if not last or re.search(r"[*{}()^]", title):
+        return title
+    return ("%s {%s}" % (head, last)).strip()
 
 
 def capitalise(text):
@@ -669,7 +762,6 @@ class Site:
         about = cfg.get("about") or {}
         self.about_photo = photo(about.get("photo"), "about photo")
         self.about_book = book(about.get("book"))
-        self.contact_photo = photo((cfg.get("contact") or {}).get("photo"), "contact photo")
         self.press = []
         for i, item in enumerate(cfg.get("press") or []):
             if not isinstance(item, dict) or not item.get("name"):
@@ -718,14 +810,74 @@ class Site:
             instagram_url=esc(self.cfg["instagram_url"]),
         )
 
-    def signup(self, rel, page=False):
-        """The email signup: a band above the footer on every page, and the
-        body of /signal/, the page the Instagram bio links to."""
+    def cta(self, source, href, rel):
+        """A call to action: a line of formula that is a link."""
+        return '<a class="cta" href="%s"%s>%s</a>' % (
+            esc(href), ' rel="noopener"' if "://" in href else "", formula(source, rel, "title"))
+
+    def dm_cta(self, source, rel):
+        return self.cta(source, self.dm_url, rel)
+
+    def band(self, kind, rel):
+        """The coloured band above the footer: the newsletter, or — on the
+        pages about the work itself — an invitation to ask about a piece."""
+        if not kind:
+            return ""
+        if kind == "inquire":
+            # /contact/ redirects to this id on the About page.
+            anchor, label = "connect", "Inquire about a piece"
+            text = ("Interested in a piece, or want to know what's available? "
+                    "Send me a DM. I reply personally.")
+            cta_html = self.dm_cta("Inquire on (Instagram)^t", rel)
+        else:
+            anchor, label = "newsletter", "Newsletter"
+            text = ("Get the decoded signal first. Every new artwork, event, "
+                    "and random giveaways monthly.")
+            cta_html = self.cta("(Join)^n the newsletter", rel + "signal/", rel)
+        return template("partials/cta_banner.html").safe_substitute(
+            kind=kind, anchor=anchor, label=esc(label), text_html=esc(text), cta_html=cta_html)
+
+    def title_formula(self, title, source, what):
+        """The formula written for a title, as long as it still says the same
+        thing. A title edited without its formula falls back to the automatic
+        one, with a warning, rather than leaving the old name on the page."""
+        if source and formula_text(source) == title:
+            return source
+        if source:
+            self.warnings.append("%s: formula reads %r but the text is %r — using the plain version"
+                                 % (what, formula_text(source), title))
+        return None
+
+    def hero_pyramids(self):
+        """The settings of the home page's pyramids, for static/pyramids.js.
+
+        data/hero-pyramids.json is a file saved by the pyramid simulator,
+        untouched. The home page draws the parts of it that picture uses; one
+        that relies on anything else would look different here, so say so.
+        """
+        with open(HERO_PYRAMIDS, encoding="utf-8") as fh:
+            data = json.load(fh)
+        s = data["S"]
+        unsupported = [k for k in ("mirror", "hueDrift", "shade", "wire", "animate", "explode",
+                                   "jitter", "drift", "swap", "echo", "rgb", "blocks",
+                                   "crush", "noise", "scan") if s.get(k)]
+        if s.get("layout") not in ("ring", "row"):
+            unsupported.append("layout")
+        if s.get("sort") and s.get("sortDir") != "rows":
+            unsupported.append("sortDir")
+        if s.get("strokeMode") != "dark":
+            unsupported.append("strokeMode")
+        if unsupported:
+            self.warnings.append("data/hero-pyramids.json uses settings the home page does not draw: %s"
+                                 % ", ".join(unsupported))
+        return json_ld({k: data[k] for k in ("S", "faces", "shapes")})
+
+    def signup(self, rel):
+        """The email signup: the body of /signal/, which the Instagram bio and
+        the newsletter band link to."""
         live = bool(self.newsletter_action)
         return template("partials/signup.html").safe_substitute(
-            suffix="-page" if page else "",
-            signup_class=" signup-page" if page else "",
-            heading="h1" if page else "h2",
+            heading_html=formula("(Join)^n the newsletter", rel, "hero"),
             form_action=esc(self.newsletter_action if live else rel + "signal/"),
             form_method="post" if live else "get",
             name_attr=' name="email"' if live else "",
@@ -749,7 +901,7 @@ class Site:
         pages = ["%s%s/%s" % (rel, bk["pages"], f) for f in files]
         return template("partials/book.html").safe_substitute(
             title=esc(bk["title"]),
-            intro_html='<p class="lede">%s</p>' % esc(bk["intro"]) if bk["intro"] else "",
+            intro_html='<p>%s</p>' % esc(bk["intro"]) if bk["intro"] else "",
             cover_src=esc(pages[0]),
             cover_alt=esc(bk["cover_alt"] or "Cover of %s" % bk["title"]),
             width=size[0], height=size[1],
@@ -767,7 +919,7 @@ class Site:
     def render_page(self, out_path, main_html, title, description,
                     og_type="website", og_image=None, head_extra_html="",
                     active=None, changefreq="monthly", in_sitemap=True,
-                    signup=True):
+                    band="newsletter"):
         rel = rel_prefix(out_path)
         url_path = out_path[: -len("index.html")] if out_path.endswith("index.html") else out_path
         canonical = urllib.parse.urljoin(self.base_url, url_path)
@@ -788,7 +940,7 @@ class Site:
             analytics_html=self.analytics_html,
             nav_html=self.nav(rel, active),
             footer_html=self.footer(rel),
-            signup_html=self.signup(rel) if signup else "",
+            band_html=self.band(band, rel),
             main_html=main_html,
         )
         self.write(out_path, page)
@@ -1087,11 +1239,10 @@ class Site:
         way in, beside a few pieces from it — so the series is shown, not
         just named.
 
-        Tiles are works from the collection in canonical order, or its
-        placeholder works while it has none listed. An odd count is trimmed
-        to even so the 2×2 block never has a hole in it. A single piece is led
-        by the banner; with none the banner stands alone, which the
-        stylesheet widens back out.
+        Tiles are works from the collection in canonical order; with none
+        listed, the pieces it shows from its own images, then its placeholders. A single piece is led by
+        the banner; with none the banner stands alone. Tiles share the row
+        between however many there are.
 
         Tiles are pictures, not links: "Browse the series" is the one way in,
         which keeps the page to a handful of things to tap.
@@ -1100,29 +1251,29 @@ class Site:
         if members:
             for work in members[:TEASER_TILES]:
                 cover = work["cover"] or {}
-                srcset = ' srcset="%s" sizes="(max-width: 900px) 46vw, 22vw"' % esc(cover["srcset"]) \
+                srcset = ' srcset="%s" sizes="(max-width: 900px) 92vw, 30vw"' % esc(cover["srcset"]) \
                     if cover.get("srcset") else ""
                 tiles.append(
                     '<img src="%s"%s alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
                     % (esc(self.img_url(cover, rel)), srcset, esc(cover.get("alt") or work["alt"]))
                 )
         else:
-            for item in coll["placeholder_works"][:TEASER_TILES]:
-                if item.get("image"):
-                    tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
-                                 % (esc(rel + item["image"]["src"]), esc(item["image"]["alt"])))
-        if len(tiles) > 1:
-            tiles = tiles[:len(tiles) // 2 * 2]
-        tiles = ['    <li class="series-tile"><div class="frame">%s</div></li>' % t for t in tiles]
+            # Nothing on Etsy: the pieces that bring their own image, then the
+            # stand-ins for work that is not out yet.
+            shown = [i for i in coll["works"] + coll["placeholder_works"] if i.get("image")]
+            for item in shown[:TEASER_TILES]:
+                tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
+                             % (esc(rel + item["image"]["src"]), esc(item["image"]["alt"])))
+        tiles = ['    <li class="series-tile">%s</li>' % t for t in tiles]
         if len(tiles) < 2 and coll["banner"]:
-            tiles.insert(0, '    <li class="series-tile series-tile-banner"><div class="frame">%s</div></li>'
+            tiles.insert(0, '    <li class="series-tile series-tile-banner">%s</li>'
                          % self.banner_img(coll, rel, ' loading="lazy"'))
         return template("partials/series_teaser.html").safe_substitute(
             rel=rel,
             slug=esc(coll["slug"]),
             path=esc(coll["path"]),
             title=esc(coll["title"]),
-            intro_html='    <p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
+            intro_html='    <p>%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
             tiles_html="\n".join(tiles),
         )
 
@@ -1153,10 +1304,10 @@ class Site:
         media_html = ""
         if spot["image"]:
             media_html = (
-                '    <div class="banner-frame spotlight-frame">\n'
-                '      <img src="%s%s" alt="%s" width="1200" height="800" '
+                '  <div class="spotlight-image">\n'
+                '    <img src="%s%s" alt="%s" width="1200" height="800" '
                 'loading="lazy" decoding="async">\n'
-                '    </div>\n' % (rel, esc(spot["image"]), esc(spot.get("image_alt") or ""))
+                '  </div>\n' % (rel, esc(spot["image"]), esc(spot.get("image_alt") or ""))
             )
 
         return template("partials/collection_spotlight.html").safe_substitute(
@@ -1165,7 +1316,7 @@ class Site:
             source=esc(spot.get("source") or "Elsewhere"),
             kicker=esc(spot.get("kicker") or "Artist spotlight"),
             title=esc(spot.get("title") or ""),
-            note_html='<p class="spotlight-note">%s</p>' % esc(spot["note"])
+            note_html='    <p>%s</p>' % esc(spot["note"])
             if spot.get("note") else "",
             url=esc(spot["url"]),
             label=esc(spot.get("label") or "Read the interview"),
@@ -1208,10 +1359,19 @@ class Site:
         else:
             works_html = ""
 
+        what = "collection %r" % coll["slug"]
+        heading = self.title_formula(coll["title"], coll.get("formula"), what) \
+            or auto_formula(coll["title"])
+        intro_html = ""
+        if coll.get("intro"):
+            intro = self.title_formula(coll["intro"], coll.get("intro_formula"), what + " intro")
+            intro_html = '  <p class="lead">%s</p>' % (
+                formula(intro, rel, "lead") if intro else esc(coll["intro"]))
+
         main_html = template("collection.html").safe_substitute(
             rel=rel,
-            title=esc(coll["title"]),
-            intro_html='  <p class="lede">%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
+            heading_html=formula(heading, rel, "hero", coll["title"]),
+            intro_html=intro_html,
             hero_html=self.collection_hero(coll, rel),
             book_html=self.book_html(coll["book"], rel),
             statement_html=self.collection_statement(coll),
@@ -1219,7 +1379,6 @@ class Site:
             works_html=works_html,
             empty_html="" if works or unlisted or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
-            inquire_html=self.inquire_button(),
         )
 
         ld = {
@@ -1250,7 +1409,7 @@ class Site:
             description=summary[:300],
             og_image=urllib.parse.urljoin(self.base_url, coll["banner"]) if coll["banner"] else None,
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
-            active=coll["path"], changefreq="weekly",
+            active=coll["path"], changefreq="weekly", band="inquire",
         )
 
     @staticmethod
@@ -1289,7 +1448,7 @@ class Site:
                 continue
             hid = "section-%s" % sec["id"]
             head = ['  <header class="works-section-header">',
-                    '    <h3 class="works-section-title" id="%s">%s</h3>' % (esc(hid), esc(sec["title"]))]
+                    '    <h3 class="title" id="%s">%s</h3>' % (esc(hid), esc(sec["title"]))]
             if sec.get("subtitle"):
                 head.append('    <p class="works-section-subtitle">%s</p>' % esc(sec["subtitle"]))
             if sec.get("intro"):
@@ -1394,7 +1553,7 @@ class Site:
             dim_attrs=dims,
             heading_html=heading_html,
             meta_html=self.exhibition_meta(ex),
-            intro_html='<p class="lede">%s</p>' % esc(ex["intro"]) if ex.get("intro") else "",
+            intro_html='<p class="lead">%s</p>' % esc(ex["intro"]) if ex.get("intro") else "",
             cta_html=cta_html,
         )
 
@@ -1519,7 +1678,6 @@ class Site:
             statement_html=self.exhibition_statement(ex),
             photos_html=photos_html,
             empty_html=empty_html,
-            inquire_html=self.inquire_button(),
         )
 
         ld = {
@@ -1553,7 +1711,7 @@ class Site:
             og_type="article",
             og_image=urllib.parse.urljoin(self.base_url, ex["poster"]) if ex["poster"] else None,
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
-            active=EXHIBITIONS_PATH, changefreq="monthly",
+            active=EXHIBITIONS_PATH, changefreq="monthly", band="inquire",
         )
 
     def exhibition_statement(self, ex):
@@ -1759,6 +1917,7 @@ class Site:
             home_banners_html = '<div class="home-banners">\n%s\n</div>' % home_exhibitions
 
         home_cfg = self.cfg.get("home") or {}
+        home_name = home_cfg.get("name") or self.cfg["title"]
         press_html = ""
         if self.press:
             logos = "\n".join(
@@ -1772,16 +1931,17 @@ class Site:
                           '  <ul class="press-list">\n%s\n  </ul>\n</section>' % logos)
         home = template("home.html").safe_substitute(
             rel="",
-            name=esc(home_cfg.get("name") or self.cfg["title"]),
-            aka_html='<p class="hero-aka">%s</p>' % esc(home_cfg["aka"]) if home_cfg.get("aka") else "",
-            tagline=esc(self.cfg["tagline"]),
+            heading_html=formula(
+                home_cfg.get("formula") or [auto_formula(home_name), self.cfg["tagline"]],
+                "", "display", "%s. %s" % (home_name.rstrip("."), self.cfg["tagline"])),
             proof_html='<p class="hero-proof">%s</p>' % esc(home_cfg["proof"]) if home_cfg.get("proof") else "",
             hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
             press_html=press_html,
+            pyramids_json=self.hero_pyramids(),
             home_intro=esc(read(os.path.join(CONTENT, "home_intro.txt")).strip()),
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
-            inquire_html=self.inquire_button("DM me on Instagram"),
+            inquire_html=self.dm_cta("DM me on {Instagram}^t", ""),
         )
         self.render_page(
             "index.html", home,
@@ -1849,15 +2009,17 @@ class Site:
             about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
             about_photo_html=photo_html(self.about_photo, "../", "about-photo"),
             book_html=self.book_html(self.about_book, "../"),
-            photo_html=photo_html(self.contact_photo, "../", "contact-photo"),
-            inquire_html=self.inquire_button("DM me on Instagram"),
+            heading_html=formula(
+                (self.cfg.get("about") or {}).get("formula") or auto_formula(self.cfg["title"]),
+                "../", "hero", "About %s" % self.cfg["title"]),
+            inquire_html=self.dm_cta("DM me on (Instagram)^n", "../"),
         )
         self.render_page(
             "about/index.html", about,
             title="About — %s" % self.cfg["title"],
             description="About %s (%s), artist and software engineer based in London."
                         % (self.cfg["title"], self.cfg["author"]),
-            active="about/", changefreq="yearly",
+            active="about/", changefreq="yearly", band="inquire",
         )
 
         # The newsletter landing page: the link in the Instagram bio. It is the
@@ -1865,7 +2027,7 @@ class Site:
         series = next((c for c in self.collections if c.get("in_nav")), None)
         signal = template("signal.html").safe_substitute(
             rel="../",
-            signup_html=self.signup("../", page=True),
+            signup_html=self.signup("../"),
             series_html='<a href="../%s">%s</a>' % (esc(series["path"]), esc(series["title"]))
                         if series else "the current series",
         )
@@ -1874,7 +2036,7 @@ class Site:
             title="Newsletter — %s" % self.cfg["title"],
             description="New artworks, events and random giveaways from %s, "
                         "once a month by email." % self.cfg["title"],
-            signup=False,
+            band=None,
         )
 
         # Contact was merged into About; keep the old URL working for links

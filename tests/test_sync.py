@@ -837,6 +837,86 @@ class TestEtsyWinsInTheBuild(unittest.TestCase):
             self.assertIn("7777777777", grid)
 
 
+class TestFormulas(unittest.TestCase):
+    """Headings drawn as formulas: the notation in site.json, and what it reads as."""
+
+    def setUp(self):
+        import build
+        self.build = build
+
+    def test_the_plain_reading_drops_the_notation(self):
+        for source, text in (
+            ("Shapes^t × with no {shadows}", "Shapes with no shadows"),
+            ("(Stories, theories and symbols)^n cast no shadows.",
+             "Stories, theories and symbols cast no shadows."),
+            ("Maryland × *Supreme!*", "Maryland Supreme!"),
+            ("Winter", "Winter"),
+        ):
+            self.assertEqual(self.build.formula_text(source), text)
+
+    def test_a_title_without_a_formula_gets_its_last_word_in_braces(self):
+        self.assertEqual(self.build.auto_formula("Asian questions"), "Asian {questions}")
+        self.assertEqual(self.build.auto_formula("Winter"), "{Winter}")
+        self.assertEqual(self.build.auto_formula("Winter (2024)"), "Winter (2024)")
+
+    def test_the_drawing_is_hidden_and_the_words_are_read(self):
+        html_text = self.build.formula("Asian^n × {<b>}", "../", "hero")
+        self.assertIn('<span class="sr-only">Asian &lt;b&gt;</span>', html_text)
+        self.assertIn('aria-hidden="true"', html_text)
+        self.assertNotIn("<b>", html_text)
+        for name in ("n", "times", "brace-left", "brace-right"):
+            self.assertIn('href="../symbols.svg#%s"' % name, html_text)
+
+    def test_every_symbol_is_in_the_sprite(self):
+        with open(os.path.join(self.build.STATIC, "symbols.svg"), encoding="utf-8") as fh:
+            sprite = fh.read()
+        for name in list(self.build.FORMULA_SYMBOLS.values()) + [
+                "brace-left", "brace-right", "parenthesis-left", "parenthesis-right", "iso"]:
+            self.assertIn('<symbol id="%s"' % name, sprite)
+
+    def test_an_unknown_exponent_is_refused_by_name(self):
+        with self.assertRaisesRegex(ValueError, "'q'"):
+            self.build.formula_html("{Winter}^q", "")
+
+    def test_a_formula_that_no_longer_matches_its_title_warns_and_is_not_used(self):
+        cfg = TestEtsyWinsInTheBuild.site_cfg(None)
+        with tempfile.TemporaryDirectory() as out:
+            site = self.build.Site(cfg, m.empty_db(), out)
+            self.assertEqual(site.title_formula("Winter light", "Winter × {light}", "x"), "Winter × {light}")
+            self.assertEqual(site.warnings, [])
+            self.assertIsNone(site.title_formula("Summer light", "Winter × {light}", "x"))
+            self.assertIn("Winter light", site.warnings[0])
+
+
+class TestHeroPyramids(unittest.TestCase):
+    """data/hero-pyramids.json, saved by the simulator, reaches the home page."""
+
+    def build_with(self, **settings):
+        import build
+        with open(build.HERO_PYRAMIDS, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["S"].update(settings)
+        with tempfile.TemporaryDirectory() as out:
+            path = os.path.join(out, "pyramids.json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(data, fh)
+            site = build.Site(TestEtsyWinsInTheBuild.site_cfg(None), m.empty_db(), os.path.join(out, "site"))
+            with mock.patch.object(build, "HERO_PYRAMIDS", path):
+                site.build()
+            with open(os.path.join(out, "site", "index.html"), encoding="utf-8") as fh:
+                return fh.read(), [w for w in site.warnings if "hero-pyramids" in w]
+
+    def test_settings_are_printed_into_the_page(self):
+        page, warnings = self.build_with(spin=-26)
+        printed = page.split('<script type="application/json">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(printed)["S"]["spin"], -26)
+        self.assertEqual(warnings, [])
+
+    def test_an_effect_the_page_cannot_draw_warns(self):
+        _, warnings = self.build_with(noise=True, layout="stack")
+        self.assertIn("noise, layout", warnings[0])
+
+
 class TestAboutBook(unittest.TestCase):
     """The About page book: read from a folder of page images; its PDF stays unpublished."""
 
@@ -859,7 +939,7 @@ class TestAboutBook(unittest.TestCase):
                 build.Site(cfg, m.empty_db(), out).build()
             with open(os.path.join(out, "about", "index.html"), encoding="utf-8") as fh:
                 about = fh.read()
-            self.assertIn("<h2>Early years</h2>", about)
+            self.assertIn('<h2 class="title">Early years</h2>', about)
             self.assertIn('<dialog class="book-dialog" id="book-early"', about)
             self.assertIn('data-ratio="0.7000"', about)
             self.assertIn(json.dumps(["../img/books/early/%03d.jpg" % i for i in (1, 2, 3)])
@@ -1511,11 +1591,11 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn('<span class="work-spec">A3</span>', page)
         self.assertNotIn("work-spec", pages["works/index.html"])
 
-    def test_home_teaser_tiles_are_trimmed_to_an_even_block(self):
+    def test_home_teaser_shows_up_to_three_tiles_led_by_the_banner_when_short(self):
         site = self.build.Site(self.cfg([self.collection()]), self.db(), tempfile.mkdtemp())
         coll = self.build.collections(self.cfg([self.collection()]))[0]
         work = {"slug": "w", "alt": "a", "cover": {"src": "https://x/y.jpg"}}
-        for count, tiles in ((0, 1), (1, 2), (3, 2), (5, 4)):
+        for count, tiles in ((0, 1), (1, 2), (3, 3), (5, 3)):
             html_text = site.series_teaser(coll, [work] * count, "")
             self.assertEqual(html_text.count('class="series-tile'), tiles, count)
 
@@ -1530,7 +1610,7 @@ class TestBuildCollections(unittest.TestCase):
             own = site.collection_statement(self.collection())
             theirs = site.collection_statement(self.collection(foreword_by="Ana"))
             none = site.collection_statement(self.collection(slug="spring"))
-        self.assertIn('class="series-statement"', own)
+        self.assertIn('series-statement"', own)
         self.assertIn("Second &lt;b&gt;paragraph&lt;/b&gt;.", own)
         self.assertNotIn("series-byline", own)
         self.assertIn("series-byline", theirs)
@@ -1600,7 +1680,7 @@ class TestBuildCollections(unittest.TestCase):
         _, pages = self.render([self.collection(spotlight=self.SPOTLIGHT)])
         page = pages["collections/winter/index.html"]
         self.assertLess(page.index("work-grid"), page.index("spotlight"))
-        self.assertLess(page.index("spotlight"), page.index("series-inquire"))
+        self.assertLess(page.index("spotlight"), page.index("cta-banner-inquire"))
         self.assertIn("Read the interview", page)
         self.assertIn("The Holy Art", page)
         self.assertIn('href="https://example.org/journal/two-artists"', page)
@@ -1826,7 +1906,7 @@ class TestBuildExhibitions(unittest.TestCase):
         row = home[home.index('class="home-banners"'):home.index('class="home-series"')]
         self.assertIn("exhibition-banner", row)
         self.assertNotIn("series-teaser", row)
-        self.assertIn('class="series-teaser"', home[home.index('class="home-series"'):])
+        self.assertIn('series-teaser"', home[home.index('class="home-series"'):])
 
     def test_a_lone_teaser_still_gets_the_row_wrapper(self):
         """The :only-child rule in style.css is what widens a single teaser

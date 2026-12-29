@@ -1,17 +1,15 @@
-<section class="signup$signup_class" id="signup$suffix" aria-labelledby="signup-heading$suffix">
-  <div class="signup-inner">
-    <div class="signup-text">
-      <$heading id="signup-heading$suffix">Get the decoded signal first, join the newsletter:</$heading>
-      <p class="lede">Every new artwork, event, and random giveaways monthly.</p>
+<section class="signup" id="signup" aria-labelledby="signup-heading">
+  <header class="signup-text">
+    <h1 id="signup-heading">$heading_html</h1>
+    <p class="lead">Get the decoded signal first. Every new artwork, event, and random giveaways monthly.</p>
+  </header>
+  <form class="signup-form" action="$form_action" method="$form_method"$pending_attr>
+    <label class="label" for="signup-email">Email address</label>
+    <div class="signup-row">
+      <input id="signup-email" type="email"$name_attr autocomplete="email" inputmode="email" required placeholder="you@example.com">
+      <button class="button" type="submit">Join</button>
     </div>
-    <form class="signup-form" action="$form_action" method="$form_method"$pending_attr>
-      <label class="sr-only" for="signup-email$suffix">Email address</label>
-      <div class="signup-row">
-        <input id="signup-email$suffix" type="email"$name_attr autocomplete="email" inputmode="email" required placeholder="you@example.com">
-        <button class="button" type="submit">Join</button>
-      </div>
-      <p class="fine-print">Once a month updates. Unsubscribe any time.</p>
-      <p class="signup-status" role="status" hidden>Thank you. The list opens very soon. Until then, <a href="$dm_url" rel="noopener">DM me “SIGNAL” on Instagram</a> and you’ll be first on it.</p>
-    </form>
-  </div>
+    <p class="fine-print">Once a month updates. Unsubscribe any time.</p>
+    <p class="signup-status" role="status" hidden>Thank you. The list opens very soon. Until then, <a class="link" href="$dm_url" rel="noopener">DM me “SIGNAL” on Instagram</a> and you’ll be first on it.</p>
+  </form>
 </section>
