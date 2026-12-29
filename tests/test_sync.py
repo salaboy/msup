@@ -872,7 +872,7 @@ class TestFormulas(unittest.TestCase):
             sprite = fh.read()
         for name in list(self.build.FORMULA_SYMBOLS.values()) + [
                 "brace-left", "brace-right", "parenthesis-left", "parenthesis-right", "iso"]:
-            self.assertIn('<symbol id="%s"' % name, sprite)
+            self.assertRegex(sprite, '<(symbol|path) id="%s"' % name)
 
     def test_an_unknown_exponent_is_refused_by_name(self):
         with self.assertRaisesRegex(ValueError, "'q'"):
@@ -886,6 +886,45 @@ class TestFormulas(unittest.TestCase):
             self.assertEqual(site.warnings, [])
             self.assertIsNone(site.title_formula("Summer light", "Winter × {light}", "x"))
             self.assertIn("Winter light", site.warnings[0])
+
+
+class TestNumberedWords(unittest.TestCase):
+    """The home introduction, word by word, still reads as the same text."""
+
+    def test_words_run_from_zero_to_one_and_stay_escaped(self):
+        import build
+        got = build.numbered_words("One  <two>\nthree\n")
+        self.assertEqual(re.sub(r"</?span[^>]*>", "", got), "One &lt;two&gt; three")
+        self.assertEqual(re.findall(r"--at:([\d.]+)", got), ["0", "0.5", "1"])
+
+    def test_nothing_and_one_word(self):
+        import build
+        self.assertEqual(build.numbered_words(" "), "")
+        self.assertIn("--at:0", build.numbered_words("One"))
+
+
+class TestHeroSteps(unittest.TestCase):
+    """The home title comes in piece by piece: words first, then symbols."""
+
+    def test_words_come_in_reading_order_then_symbols_on_an_uneven_beat(self):
+        import build
+        plain = build.formula(["One × *Two*", "three {four}^t"], "", "display", "One two")
+        got = build.in_steps(plain)
+        words_in = re.findall(r'class="(?:f-word|f-sans)" style="--step:([\d.]+)">([^<]+)<', got)
+        symbols_in = re.findall(r'<svg style="--step:([\d.]+)" class="(f-\w+)', got)
+        self.assertEqual([w for _, w in words_in], ["One", "Two", "three", "four"])
+        self.assertEqual([c for _, c in symbols_in], ["f-symbol", "f-bracket", "f-bracket", "f-exp"])
+        steps = [float(at) for at, _ in words_in + symbols_in]
+        gaps = [b - a for a, b in zip(steps, steps[1:])]
+        self.assertEqual(steps[0], 0)
+        self.assertGreater(min(gaps), 0)
+        self.assertGreater(len({round(g, 1) for g in gaps}), 1)
+        self.assertEqual(got, build.in_steps(plain))
+        self.assertIn('<span class="sr-only">One two</span>', got)
+
+        def words(markup):
+            return re.sub(r"<[^>]+>", "", markup)
+        self.assertEqual(words(got), words(plain))
 
 
 class TestSignupPosts(unittest.TestCase):
@@ -1608,11 +1647,11 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn('<span class="work-spec">A3</span>', page)
         self.assertNotIn("work-spec", pages["works/index.html"])
 
-    def test_home_teaser_shows_up_to_three_tiles_led_by_the_banner_when_short(self):
+    def test_home_teaser_shows_up_to_two_tiles_led_by_the_banner_when_short(self):
         site = self.build.Site(self.cfg([self.collection()]), self.db(), tempfile.mkdtemp())
         coll = self.build.collections(self.cfg([self.collection()]))[0]
         work = {"slug": "w", "alt": "a", "cover": {"src": "https://x/y.jpg"}}
-        for count, tiles in ((0, 1), (1, 2), (3, 3), (5, 3)):
+        for count, tiles in ((0, 1), (1, 2), (2, 2), (5, 2)):
             html_text = site.series_teaser(coll, [work] * count, "")
             self.assertEqual(html_text.count('class="series-tile'), tiles, count)
 
@@ -1628,7 +1667,9 @@ class TestBuildCollections(unittest.TestCase):
             theirs = site.collection_statement(self.collection(foreword_by="Ana"))
             none = site.collection_statement(self.collection(slug="spring"))
         self.assertIn('series-statement"', own)
-        self.assertIn("Second &lt;b&gt;paragraph&lt;/b&gt;.", own)
+        # Word by word, for the scroll to light up; each paragraph on its own.
+        self.assertIn("Second &lt;b&gt;paragraph&lt;/b&gt;.", re.sub(r"</?span[^>]*>", "", own))
+        self.assertEqual(re.findall(r"--at:([\d.]+)", own), ["0", "1", "0", "1"])
         self.assertNotIn("series-byline", own)
         self.assertIn("series-byline", theirs)
         self.assertIn("Ana", theirs)

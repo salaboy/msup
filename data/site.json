@@ -20,7 +20,6 @@
       "in_nav": true,
       "on_home": true,
       "intro": "Stories, theories and symbols cast no shadows.",
-      "intro_formula": "(Stories, theories and symbols)^n cast no shadows.",
       "banner": "img/collections/shapes-with-no-shadows.svg",
       "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, an upside-down pyramid of bars, a padlock, a drop, a polygon face, a gold bar inside a dotted outline, a battery, a cracked coin and an hourglass. None of them casts a shadow.",
       "banner_width": 900,

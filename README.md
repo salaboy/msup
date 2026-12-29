@@ -53,10 +53,10 @@ Big headings are drawn as formulas. They are written in `site.json` like this:
 | `word^t`, `{word}^n` | a small symbol above: `t n x i ∞ ! ∑ + × = ≠ √ ∅` |
 | `×` (or `∑ + = ≠ √ ∅ ∞`) with a space on each side | the symbol between words |
 
-A collection takes `formula` for its title (`"Shapes^t × with no {shadows}"`)
-and `intro_formula` for its intro. Both are optional: a title without one gets
-its last word in braces. Without the notation they must still read exactly as
-the `title` or `intro`; if they don't, the build warns and uses the plain one.
+A collection takes `formula` for its title (`"Shapes^t × with no {shadows}"`).
+It is optional: a title without one gets its last word in braces. Without the
+notation it must still read exactly as the `title`; if it doesn't, the build
+warns and uses the plain one.
 Screen readers and search engines get the plain words.
 
 ### The look

@@ -19,6 +19,7 @@ import datetime
 import html
 import json
 import os
+import random
 import re
 import shutil
 import sys
@@ -133,6 +134,42 @@ def formula(lines, rel, size, text=None):
                 '<span class="f-line">%s</span>' % formula_html(line, rel) for line in lines)))
 
 
+def numbered_words(text):
+    """Plain text as HTML with each word in a span that knows how far along
+    it is, 0 to 1, so the stylesheet can bring them in one after another."""
+    words = text.split()
+    last = max(1, len(words) - 1)
+    return " ".join('<span class="word" style="--at:%.3g">%s</span>' % (i / last, esc(word))
+                    for i, word in enumerate(words))
+
+
+def in_steps(formula_markup):
+    """A drawn formula with every piece told when it comes in: the words as
+    they are read, then the symbols around them. The beat between two pieces is
+    uneven, a quarter to nearly three steps, but seeded, so a build is always the same."""
+    def wrap(match):
+        return "".join('<span class="f-word">%s</span>' % part if part.strip() else part
+                       for part in re.split(r"(\s+)", match.group()))
+
+    # Only the drawing: the plain reading before it stays one piece of text.
+    head, drawing = formula_markup.split('aria-hidden="true">', 1)
+    # Loose text is serif words; those in the sans already have their span.
+    drawing = re.sub(r'<span class="f-sans">[^<]*</span>|(?<=>)[^<]+',
+                     lambda m: m.group() if m.group().startswith("<") else wrap(m), drawing)
+    beat = random.Random(drawing)
+    at = 0.0
+
+    def timed(match):
+        nonlocal at
+        tag, now = match.group(), at
+        at += 0.25 + 2.5 * beat.random() ** 2  # mostly short, now and then a pause
+        return '%s style="--step:%.2f"%s' % (tag.rstrip(), now, " " if tag.endswith(" ") else "")
+
+    for piece in (r'<span class="f-(?:word|sans)"', r"<svg "):
+        drawing = re.sub(piece, timed, drawing)
+    return head + 'aria-hidden="true">' + drawing
+
+
 def json_ld(obj):
     """Serialise JSON-LD for embedding in a <script> block.
 
@@ -180,7 +217,7 @@ COLLECTION_SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SPEC_LINES = ("type", "size")
 
 # How many works a home-page series teaser shows beside its words.
-TEASER_TILES = 3
+TEASER_TILES = 2
 
 # Headings are drawn as formulas: the words in the serif, one or two of them
 # in brackets in the sans, and small symbols between and above them. The
@@ -814,9 +851,14 @@ class Site:
         )
 
     def cta(self, source, href, rel):
-        """A call to action: a line of formula that is a link."""
-        return '<a class="cta" href="%s"%s>%s</a>' % (
-            esc(href), ' rel="noopener"' if "://" in href else "", formula(source, rel, "title"))
+        """A call to action: a line of formula that is a link. Its classes say
+        which symbols stand at its ends, for the underline to leave out."""
+        end = re.search(r"([})])?(\^.)?$", source)
+        classes = ["cta"] + [name for name, there in (
+            ("cta-opens", source[:1] in ("{", "(")),
+            ("cta-closes", end.group(1)), ("cta-raised", end.group(2))) if there]
+        return '<a class="%s" href="%s"%s>%s</a>' % (
+            " ".join(classes), esc(href), ' rel="noopener"' if "://" in href else "", formula(source, rel, "title"))
 
     def dm_cta(self, source, rel):
         return self.cta(source, self.dm_url, rel)
@@ -834,11 +876,11 @@ class Site:
             cta_html = self.dm_cta("Inquire on (Instagram)^t", rel)
         else:
             anchor, label = "newsletter", "Newsletter"
-            text = ("Get the decoded signal first. Every new artwork, event, "
+            text = ("Get the decoded signal first.\nEvery new artwork, event, "
                     "and random giveaways monthly.")
             cta_html = self.cta("(Join)^n the newsletter", rel + "signal/", rel)
         return template("partials/cta_banner.html").safe_substitute(
-            kind=kind, anchor=anchor, label=esc(label), text_html=esc(text), cta_html=cta_html)
+            kind=kind, anchor=anchor, label=esc(label), text_html=esc(text).replace("\n", "<br>\n"), cta_html=cta_html)
 
     def title_formula(self, title, source, what):
         """The formula written for a title, as long as it still says the same
@@ -1226,7 +1268,8 @@ class Site:
         path = os.path.join(CONTENT, "collections", "%s.txt" % coll["slug"])
         if not os.path.exists(path):
             return ""
-        body = paragraphs(read(path))
+        body = "\n".join("<p>%s</p>" % numbered_words(p)
+                         for p in re.split(r"\n\s*\n", read(path)) if p.strip())
         if not body:
             return ""
         byline_html = ""
@@ -1257,7 +1300,7 @@ class Site:
         if members:
             for work in members[:TEASER_TILES]:
                 cover = work["cover"] or {}
-                srcset = ' srcset="%s" sizes="(max-width: 900px) 92vw, 30vw"' % esc(cover["srcset"]) \
+                srcset = ' srcset="%s" sizes="(max-width: 900px) 46vw, 36vw"' % esc(cover["srcset"]) \
                     if cover.get("srcset") else ""
                 tiles.append(
                     '<img src="%s"%s alt="%s" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
@@ -1370,13 +1413,11 @@ class Site:
             or auto_formula(coll["title"])
         intro_html = ""
         if coll.get("intro"):
-            intro = self.title_formula(coll["intro"], coll.get("intro_formula"), what + " intro")
-            intro_html = '  <p class="lead">%s</p>' % (
-                formula(intro, rel, "lead") if intro else esc(coll["intro"]))
+            intro_html = '  <p class="lead">%s</p>' % esc(coll["intro"])
 
         main_html = template("collection.html").safe_substitute(
             rel=rel,
-            heading_html=formula(heading, rel, "hero", coll["title"]),
+            heading_html=in_steps(formula(heading, rel, "hero", coll["title"])),
             intro_html=intro_html,
             hero_html=self.collection_hero(coll, rel),
             book_html=self.book_html(coll["book"], rel),
@@ -1937,14 +1978,14 @@ class Site:
                           '  <ul class="press-list">\n%s\n  </ul>\n</section>' % logos)
         home = template("home.html").safe_substitute(
             rel="",
-            heading_html=formula(
+            heading_html=in_steps(formula(
                 home_cfg.get("formula") or [auto_formula(home_name), self.cfg["tagline"]],
-                "", "display", "%s. %s" % (home_name.rstrip("."), self.cfg["tagline"])),
+                "", "display", "%s. %s" % (home_name.rstrip("."), self.cfg["tagline"]))),
             proof_html='<p class="hero-proof">%s</p>' % esc(home_cfg["proof"]) if home_cfg.get("proof") else "",
             hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
             press_html=press_html,
             pyramids_json=self.hero_pyramids(),
-            home_intro=esc(read(os.path.join(CONTENT, "home_intro.txt")).strip()),
+            home_intro=numbered_words(read(os.path.join(CONTENT, "home_intro.txt"))),
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
             inquire_html=self.dm_cta("DM me on {Instagram}^t", ""),

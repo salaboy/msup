@@ -58,28 +58,29 @@
   --font-size-label: 0.75rem;
 
   /* page */
-  --gutter: var(--space-50);
-  --page: 1700px;
-  --header: 130px; /* the home hero is one screen less this */
+  /* Margins follow the window: 50 up to 1440, the width the design is drawn
+     at, then growing evenly to 125 at 2260. */
+  --gutter-min: var(--space-50);
+  --gutter: clamp(var(--gutter-min), 50px + (100vw - 1440px) * 75 / 820, 125px);
+  --page: 2400px;
+  --header: calc(30px + 2 * var(--gutter)); /* logo and margins; the home hero is one screen less this */
   --measure: 780px;
-  /* the big vertical gaps, halved on a phone */
-  --gap-section: var(--space-200);
-  --gap-block: var(--space-100);
+  --strip: max(min(34.75vw, 500px), min(26vw, 680px)); /* pictures beside a column of words */
+  /* the big vertical gaps */
+  --gap-section: clamp(var(--space-100), 14vw, var(--space-200));
+  --gap-block: clamp(var(--space-50), 7vw, var(--space-100));
 }
 
 @media (max-width: 900px) {
   :root {
-    --gutter: var(--space-25);
-    --header: 80px;
-    --gap-section: var(--space-100);
-    --gap-block: var(--space-50);
+    --gutter-min: var(--space-25);
     --font-size-display: clamp(1.5rem, 8.6vw, 3.125rem);
     --font-size-title: 1.875rem;    /* 30 */
     --font-size-lead: 1.3125rem;    /* 21 */
   }
 }
 
-@media (max-width: 600px) { :root { --header: 114px; } }
+@media (max-width: 680px) { :root { --header: calc(64px + 2 * var(--gutter)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -216,9 +217,27 @@ h2, h3, .title {
   text-decoration: none;
   display: inline-block;
 }
-.cta .f-bracket { transition: translate 200ms ease; }
-.cta:hover .f-bracket:first-child { translate: -0.12em 0; }
-.cta:hover .f-sans + .f-bracket { translate: 0.12em 0; }
+/* A line draws itself under the words, left to right, and leaves the same way.
+   It runs from the first letter to the last: --before, --closing and
+   --raised are the widths of the bracket and exponent that may stand outside. It is a
+   background of inline text, so it follows a link that wraps. */
+.cta { --before: 0em; --closing: 0em; --raised: 0em; }
+.cta-opens { --before: calc(1.2em * 17 / 53 + 0.08em); }
+.cta-closes { --closing: calc(1.2em * 17 / 53 + 0.05em); }
+.cta-raised { --raised: 0.47em; }
+.cta .f-line {
+  --line: 0%;
+  --from: right calc(var(--closing) + var(--raised));
+  display: inline;
+  padding-bottom: 0.16em;
+  background: linear-gradient(currentColor, currentColor) no-repeat var(--from) bottom / var(--line) 0.05em;
+  transition: background-size 350ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cta:is(:focus-visible, :active) .f-line { --line: calc(100% - var(--before) - var(--closing) - var(--raised)); --from: left var(--before); }
+@media (hover: hover) {
+  .cta:hover .f-line { --line: calc(100% - var(--before) - var(--closing) - var(--raised)); --from: left var(--before); }
+}
+.cta:active { opacity: 0.7; }
 
 /* ---------- page frame ---------- */
 
@@ -234,7 +253,7 @@ main { display: flow-root; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-25);
-  padding-block: var(--space-50);
+  padding-block: var(--gutter);
   min-height: var(--header);
   position: relative;
   z-index: 3;
@@ -264,16 +283,19 @@ main { display: flow-root; }
 .site-header nav a[aria-current="page"] { color: var(--color-accent); }
 
 @media (max-width: 900px) {
-  .site-header { padding-block: var(--space-25); gap: var(--space-10); }
+  .site-header { gap: var(--space-10); }
 }
 /* On a phone the nav takes its own row under the logo. Home drops out: the
    logo already goes there, and five items do not fit. */
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .site-header nav { width: 100%; }
   .site-header nav ul { flex-wrap: nowrap; justify-content: space-between; gap: var(--space-10); }
   .site-header nav a { white-space: nowrap; font-size: min(var(--font-size-label), 3.2vw); }
   .nav-home { display: none; }
 }
+
+/* Whatever fades in, by time or by scroll. */
+@keyframes appear { from { opacity: 0; } }
 
 /* ---------- home hero ---------- */
 
@@ -285,12 +307,24 @@ main { display: flow-root; }
   grid-template-columns: minmax(0, 1fr) auto;
   height: calc(100vh - var(--header));
   height: calc(100svh - var(--header));
-  padding-bottom: var(--space-50);
+  padding-bottom: var(--gutter);
   /* a finger dragging sideways turns the pyramids, up and down still scrolls */
   touch-action: pan-y;
 }
-.hero-title { grid-area: 1 / 1; padding-top: var(--space-50); }
+/* The header's own margin is all the space above. The letters start a little
+   inside their boxes; pulling the lines out puts their ink under the logo's
+   edge. */
+.hero-title { grid-area: 1 / 1; margin-left: -0.035em; font-size: var(--font-size-display); }
 .hero .f-line { white-space: nowrap; }
+/* It comes in once, quickly: the words as they are read, then the symbols
+   around them, on an uneven beat the build sets. A collection's title does the
+   same, and the line under it follows. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.hero-title, .series-header h1) :is(.f-word, .f-sans, svg) {
+    animation: appear 350ms ease-out calc(var(--step) * 48ms) backwards;
+  }
+  .series-header .lead { animation: appear 500ms ease-out 400ms backwards; }
+}
 .hero-stage {
   position: absolute;
   z-index: 1;
@@ -319,7 +353,7 @@ main { display: flow-root; }
   position: absolute;
   z-index: 2;
   left: 0;
-  bottom: calc(var(--space-50) - var(--space-10));
+  bottom: calc(var(--gutter) - var(--space-10));
   padding: var(--space-10) 0;
   border: 0;
   background: none;
@@ -331,9 +365,6 @@ main { display: flow-root; }
 .js-pyramids .hero.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
 @media (max-width: 900px) {
-  .hero { padding-bottom: var(--space-25); }
-  .hero-title { padding-top: var(--space-25); }
-  .hero-toggle { bottom: calc(var(--space-25) - var(--space-10)); }
   .hero-aside { gap: var(--space-10); }
 }
 /* On a phone the line reads beside the photo instead of under it. */
@@ -364,6 +395,22 @@ main { display: flow-root; }
   text-align: center;
 }
 .home-about .lead { max-width: var(--measure); }
+/* The words light up one after another with the scroll, the link last. The
+   build numbers them: --at runs from 0, the first word, to 1, the last. All of
+   it is lit while the block still has a way to go to the middle of the window,
+   so whoever stops to read finds it whole. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes light-up { from { opacity: 0.12; } }
+    .home-about { view-timeline: --intro; }
+    .home-about .word, .home-about .cta {
+      --at: 1;
+      animation: light-up auto linear both;
+      animation-timeline: --intro;
+      animation-range: cover calc(18% + 17% * var(--at)) cover calc(25% + 17% * var(--at));
+    }
+  }
+}
 
 /* ---------- press ---------- */
 
@@ -382,41 +429,57 @@ main { display: flow-root; }
 
 /* ---------- series rows ---------- */
 
-/* Words in a narrow column beside a 500px strip of pictures, a rule between
-   one row and the next. Home bands, the interview and the books all use it. */
+/* Four equal columns: words in one, pictures sharing the other three. Home
+   bands, the interview and the books all use it. */
 .series-row {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: var(--space-50);
-  padding-block: var(--space-50);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-1);
+  padding-block: var(--gutter);
 }
-.series-row + .series-row, .statement + .series-row, .works + .series-row { border-top: 1px solid var(--color-border); }
+/* What comes before already leaves the space. */
+:is(.series-row, .statement, .works) + .series-row { padding-top: 0; }
+.series-row > :not(.series-row-text) { grid-column: span 3; }
 .series-row-text {
   display: grid;
   gap: var(--space-50);
   align-content: start;
-  padding-block: var(--space-50);
+  padding-block: var(--gutter) 0;
+  padding-inline-end: var(--inset);
+  --inset: clamp(var(--space-25), 3.5vw, var(--gutter)); /* keeps the words off the pictures */
 }
-.series-strip { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); height: 500px; }
+.series-strip { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); align-self: start; }
 .series-tile { flex: 1 1 0; min-width: 0; background: var(--color-surface); }
-.series-strip img { width: 100%; height: 100%; object-fit: cover; }
+.series-strip img { width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; }
+.series-tile:only-child img { aspect-ratio: 9 / 5; }
 
 @media (min-width: 901px) {
   /* Alternate sides down the page. */
-  .home-series > .series-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) 270px; }
-  .home-series > .series-row:nth-child(even) .series-row-text { order: 2; }
+  .home-series > .series-row:nth-child(even) .series-row-text { order: 2; padding-inline: var(--inset) 0; }
 }
 @media (max-width: 900px) {
-  .series-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-25); }
-  .series-row-text { padding-block: 0; gap: var(--space-25); }
-  /* One large picture with the rest under it. */
-  .series-strip { height: auto; flex-wrap: wrap; }
-  .series-tile { flex: 1 1 calc(50% - 1px); aspect-ratio: 1; }
-  .series-tile:first-child { flex-basis: 100%; }
+  /* On a phone the margin is too little to tell one row from the next. */
+  .series-row { grid-template-columns: minmax(0, 1fr); gap: var(--space-25); padding-block: var(--space-50); }
+  .series-row > :not(.series-row-text) { grid-column: auto; }
+  .series-row-text { padding: 0; gap: var(--space-25); }
+}
+
+/* On the home page a row comes up out of the dark as it enters, so it does not
+   pull the eye from the one still being looked at; on a collection's page so do
+   its pictures. Tabbing to a link inside brings it up at once. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    :is(.home-series > .series-row, .series-hero, .series-grid > .work-card,
+        .series-header ~ .series-row):not(:focus-within) {
+      animation: appear auto linear both;
+      animation-timeline: view();
+      animation-range: entry 25% entry 80%;
+    }
+  }
 }
 
 /* the interview */
-.spotlight-image img { width: 100%; height: 500px; object-fit: cover; object-position: center 30%; }
+.spotlight-image img { width: 100%; height: var(--strip); object-fit: cover; object-position: center 30%; }
 .spotlight .label { color: var(--color-text-muted); }
 .spotlight-source { display: flex; align-items: center; gap: var(--space-10); }
 .spotlight-logo { width: 22px; height: auto; flex: none; }
@@ -425,12 +488,12 @@ main { display: flow-root; }
 .book-cover {
   display: grid;
   place-items: center;
-  height: 500px;
+  height: var(--strip);
   background: var(--color-surface);
   perspective: 1200px;
 }
 .book-cover img {
-  height: 400px; width: auto;
+  height: calc(var(--strip) * 0.8); width: auto;
   box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
   transform-origin: left center;
   transition: transform 300ms ease;
@@ -451,12 +514,12 @@ main { display: flow-root; }
   align-items: center;
   justify-content: space-between;
   gap: var(--space-50);
-  padding: var(--space-50);
+  padding: var(--gutter);
   background: var(--color-accent);
   color: var(--color-text-on-accent);
 }
 .cta-banner-inquire { background: var(--color-accent-inquire); }
-.cta-banner .lead { max-width: 425px; }
+.cta-banner .lead { max-width: 50%; text-wrap: pretty; }
 .cta-banner .cta { color: inherit; flex: none; }
 /* the whole band is the link */
 .cta-banner .cta::after { content: ""; position: absolute; inset: 0; }
@@ -464,7 +527,8 @@ main { display: flow-root; }
 .cta-banner .cta:focus-visible::after { outline: 2px solid var(--color-text); outline-offset: 5px; }
 
 @media (max-width: 900px) {
-  .cta-banner { flex-direction: column; align-items: start; gap: var(--space-50); padding: var(--space-25); padding-block: var(--space-50); }
+  .cta-banner { flex-direction: column; align-items: start; gap: var(--space-50); padding-block: var(--space-50); }
+  .cta-banner .lead { max-width: none; }
 }
 @media (max-width: 600px) {
   .cta-banner .formula-title { font-size: min(var(--font-size-title), 6.5vw); }
@@ -473,7 +537,37 @@ main { display: flow-root; }
 /* ---------- footer ---------- */
 
 .site-footer { padding-top: var(--space-50); color: var(--color-text-muted); }
-.footer-iso { display: block; width: 100%; height: auto; fill: var(--color-surface); }
+/* The drawing is 805 wide in a box 3 larger on every side, room for its
+   outline; the margins take those 3 back, so the logo still ends where the
+   page does and the space around it is the same. */
+.footer-iso {
+  display: block;
+  width: calc(100% * 811 / 805);
+  height: auto;
+  margin: calc(-100% * 3 / 805);
+  fill: var(--color-text);
+}
+/* The logo is an outline that comes up from almost nothing as the footer
+   scrolls in, and fills only over the last stretch, solid at the very end of
+   the page. Where a browser
+   cannot tie that to the scroll, or the reader asks for less motion, it is
+   simply solid. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes fill-up {
+      from { stroke-opacity: 0.05; }
+      from, 65% { fill-opacity: 0; }
+    }
+    .site-footer { view-timeline: --footer; }
+    .footer-iso {
+      stroke: var(--color-text);
+      stroke-width: 1.5px;
+      animation: fill-up auto linear both;
+      animation-timeline: --footer;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
 .footer-bar {
   display: flex;
   flex-wrap: wrap;
@@ -496,8 +590,6 @@ main { display: flow-root; }
   padding-block: var(--gap-section) var(--space-50);
 }
 .series-header .lead { max-width: var(--measure); }
-/* a drawn intro stays on one line for as long as it fits */
-.series-header .lead:has(.formula) { max-width: none; }
 .series-hero { margin: 0; padding-block: var(--space-50); }
 .series-hero img { width: 100%; aspect-ratio: 1180 / 600; object-fit: cover; }
 
@@ -519,6 +611,19 @@ main { display: flow-root; }
   color: var(--color-text-muted);
 }
 .series-byline-name { color: var(--color-text); }
+/* Its words light up with the scroll like the home introduction's. This text
+   can be taller than the window, so each paragraph keeps its own time and a word
+   follows the line it is on: dim at the bottom edge, lit a third of the way up. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .series-statement p { view-timeline: --paragraph; }
+    .series-statement .word {
+      animation: light-up auto linear both;
+      animation-timeline: --paragraph;
+      animation-range: entry-crossing calc(100% * var(--at) + 12vh) entry-crossing calc(100% * var(--at) + 32vh);
+    }
+  }
+}
 
 @media (max-width: 900px) {
   .series-header { padding-block: var(--space-50) var(--space-25); }
@@ -917,7 +1022,7 @@ html:has(.book-dialog[open]) { overflow: hidden; }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .cta .f-bracket, .work-card a .frame img, .book-cover img { transition: none; }
-  .cta:hover .f-bracket, .work-card a:hover .frame img { translate: none; scale: none; }
+  .cta .f-line, .work-card a .frame img, .book-cover img { transition: none; }
+  .work-card a:hover .frame img { translate: none; scale: none; }
   .book-cover:hover img, .book-cover:focus-visible img { transform: none; }
 }
