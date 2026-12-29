@@ -62,6 +62,20 @@ document.addEventListener('submit', function (e) {
   form.querySelector('.fine-print').hidden = true;
   if (window.gtag) gtag('event', 'newsletter_signup_intent');
 });
+
+/* Kit sends people back to /signal/?thanks after they sign up, and its
+   confirmation email links to /signal/?confirmed: swap the form for the
+   matching message instead of asking for the email again. */
+(function () {
+  var state = /[?&](thanks|confirmed)\b/.exec(location.search);
+  var status = state && document.querySelector('[data-signup-state="' + state[1] + '"]');
+  if (!status) return;
+  var form = status.closest('form');
+  form.querySelector('.signup-row').hidden = true;
+  form.querySelector('.fine-print').hidden = true;
+  status.hidden = false;
+  if (window.gtag) gtag('event', state[1] === 'thanks' ? 'newsletter_signup' : 'newsletter_confirmed');
+})();
 </script>
 </body>
 </html>

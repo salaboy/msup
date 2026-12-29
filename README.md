@@ -18,7 +18,8 @@ photo beside it, the **Maryland Supreme early years** book, and a "Let's connect
 button). `/contact/` redirects to that section.
 **`/signal/`** is the newsletter page, the one the Instagram bio should link
 to, and every other page ends with the same signup band above the footer. The
-copy is in `templates/partials/signup.html`.
+copy is in `templates/partials/signup.html` (the after-signup messages on
+`/signal/` are in `signup_states.html`).
 `/works/` is an unlisted archive of everything on Etsy: it is not in the menu
 or the sitemap, and it is marked `noindex`.
 
@@ -28,7 +29,7 @@ or the sitemap, and it is marked `noindex`.
 |---|---|
 | `tagline` | The value line under your name. Keep it the same as on Instagram. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
-| `newsletter_action` | Where the email signup posts (`name="email"`, POST). Unset for now: the form sends nothing, thanks the visitor, points them to the Instagram DM and logs a `newsletter_signup_intent` event in Analytics. |
+| `newsletter_action` | Where the email signup posts: the Kit form `https://app.kit.com/forms/10400942/subscriptions` (`name="email_address"`, POST). In the Kit form's **Settings**, *General → Redirect to an external page* is `/signal/?thanks` and *Confirmation Email → After confirming redirect to* is `/signal/?confirmed`; `/signal/` shows a matching message for each and logs `newsletter_signup` / `newsletter_confirmed` in Analytics. Unset, the form sends nothing, thanks the visitor, points them to the Instagram DM and logs `newsletter_signup_intent`. |
 | `home.name` / `home.aka` / `home.proof` | The hero: your name, the "aka" line, one proof line. |
 | `home.photo`, `about.photo` (beside the bio), `contact.photo` (the "Let's connect" photo) | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
