@@ -317,13 +317,13 @@ main { display: flow-root; }
 .hero-title { grid-area: 1 / 1; margin-left: -0.035em; font-size: var(--font-size-display); }
 .hero .f-line { white-space: nowrap; }
 /* It comes in once, quickly: the words as they are read, then the symbols
-   around them, on an uneven beat the build sets. A collection's title does the
-   same, and the line under it follows. */
+   around them, on an uneven beat the build sets. The titles of a collection and
+   of the about page do the same, and what goes with them follows. */
 @media (prefers-reduced-motion: no-preference) {
-  :is(.hero-title, .series-header h1) :is(.f-word, .f-sans, svg) {
+  :is(.hero-title, .series-header h1, .about-hero h1) :is(.f-word, .f-sans, svg) {
     animation: appear 350ms ease-out calc(var(--step) * 48ms) backwards;
   }
-  .series-header .lead { animation: appear 500ms ease-out 400ms backwards; }
+  :is(.series-header .lead, .about-hero .lead, .about-hero .cta, .about-photo) { animation: appear 500ms ease-out 400ms backwards; }
 }
 .hero-stage {
   position: absolute;
@@ -465,12 +465,12 @@ main { display: flow-root; }
 }
 
 /* On the home page a row comes up out of the dark as it enters, so it does not
-   pull the eye from the one still being looked at; on a collection's page so do
-   its pictures. Tabbing to a link inside brings it up at once. */
+   pull the eye from the one still being looked at; on the other pages
+   so do the pictures. Tabbing to a link inside brings it up at once. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     :is(.home-series > .series-row, .series-hero, .series-grid > .work-card,
-        .series-header ~ .series-row):not(:focus-within) {
+        :is(.series-header, .about-hero) ~ .series-row):not(:focus-within) {
       animation: appear auto linear both;
       animation-timeline: view();
       animation-range: entry 25% entry 80%;
@@ -616,8 +616,8 @@ main { display: flow-root; }
    follows the line it is on: dim at the bottom edge, lit a third of the way up. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .series-statement p { view-timeline: --paragraph; }
-    .series-statement .word {
+    .statement p { view-timeline: --paragraph; }
+    .statement .word {
       animation: light-up auto linear both;
       animation-timeline: --paragraph;
       animation-range: entry-crossing calc(100% * var(--at) + 12vh) entry-crossing calc(100% * var(--at) + 32vh);
@@ -688,18 +688,28 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 
 /* ---------- about ---------- */
 
+/* One screen, menu included, like the home hero: the words stand at the bottom
+   of their half and the photo takes the height there is. It is out of the
+   flow, so only the words can make the block taller than the window. The
+   second limit is for tall windows, where the photo would be a thin strip. */
 .about-hero {
+  --tallest: 75vw;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-50);
-  padding-block: var(--space-50);
+  min-height: min(100vh - var(--header), var(--tallest));
+  min-height: min(100svh - var(--header), var(--tallest));
+  padding-bottom: var(--gutter);
 }
 .about-hero-text { align-self: end; display: grid; gap: var(--space-50); justify-items: start; }
-.about-photo { margin: 0; }
-.about-photo img { width: 100%; aspect-ratio: 565 / 600; object-fit: cover; }
+.about-hero h1 { margin-left: -0.035em; font-size: var(--font-size-hero); }
+.about-photo { position: relative; margin: 0; }
+.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 @media (max-width: 900px) {
-  .about-hero { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-25); }
-  .about-hero-text { gap: var(--space-25); }
+  .about-hero, .about-hero-text { gap: var(--space-25); }
+}
+@media (max-width: 900px) and (orientation: portrait) {
+  .about-hero { --tallest: calc(100vw + 300px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr); }
 }
 
 /* ---------- newsletter page ---------- */

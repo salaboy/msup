@@ -143,6 +143,12 @@ def numbered_words(text):
                     for i, word in enumerate(words))
 
 
+def numbered_paragraphs(text):
+    """paragraphs(), with the words of each numbered on their own."""
+    return "\n".join("<p>%s</p>" % numbered_words(p)
+                     for p in re.split(r"\n\s*\n", text) if p.strip())
+
+
 def in_steps(formula_markup):
     """A drawn formula with every piece told when it comes in: the words as
     they are read, then the symbols around them. The beat between two pieces is
@@ -1268,8 +1274,7 @@ class Site:
         path = os.path.join(CONTENT, "collections", "%s.txt" % coll["slug"])
         if not os.path.exists(path):
             return ""
-        body = "\n".join("<p>%s</p>" % numbered_words(p)
-                         for p in re.split(r"\n\s*\n", read(path)) if p.strip())
+        body = numbered_paragraphs(read(path))
         if not body:
             return ""
         byline_html = ""
@@ -2053,12 +2058,12 @@ class Site:
 
         about = template("about.html").safe_substitute(
             rel="../",
-            about_html=paragraphs(read(os.path.join(CONTENT, "about.txt"))),
-            about_photo_html=photo_html(self.about_photo, "../", "about-photo"),
+            about_html=numbered_paragraphs(read(os.path.join(CONTENT, "about.txt"))),
+            about_photo_html=photo_html(self.about_photo, "../", "about-photo", lazy=False),
             book_html=self.book_html(self.about_book, "../"),
-            heading_html=formula(
+            heading_html=in_steps(formula(
                 (self.cfg.get("about") or {}).get("formula") or auto_formula(self.cfg["title"]),
-                "../", "hero", "About %s" % self.cfg["title"]),
+                "../", "hero", "About %s" % self.cfg["title"])),
             inquire_html=self.dm_cta("DM me on (Instagram)^n", "../"),
         )
         self.render_page(
