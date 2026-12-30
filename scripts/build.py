@@ -482,6 +482,17 @@ def photo_html(image, rel, cls="photo", lazy=True):
     )
 
 
+def more_section(*items):
+    """The interview and the book that close a page, under a big "More", or ''
+    if there are none. Empty items are left out."""
+    items = [item for item in items if item]
+    if not items:
+        return ""
+    return ('<section class="more word-stage" aria-labelledby="more-heading">\n'
+            '  <div class="word-curtain"><h2 id="more-heading"><span>More</span></h2></div>\n'
+            '<div class="more-items">\n%s\n</div>\n</section>' % "\n\n".join(items))
+
+
 def collections(cfg):
     """Validate and normalise cfg['collections'].
 
@@ -875,7 +886,6 @@ class Site:
         if not kind:
             return ""
         if kind == "inquire":
-            # /contact/ redirects to this id on the About page.
             anchor, label = "connect", "Inquire about a piece"
             text = ("Interested in a piece, or want to know what's available? "
                     "Send me a DM. I reply personally.")
@@ -1280,8 +1290,8 @@ class Site:
         byline_html = ""
         if coll.get("foreword_by"):
             role = coll.get("foreword_role")
-            byline_html = '<p class="series-byline">Words by <span class="series-byline-name">' \
-                          '%s</span>%s</p>' % (
+            byline_html = '<p class="series-byline">Words by ' \
+                          '%s%s</p>' % (
                               esc(coll["foreword_by"]), esc(", %s" % role) if role else "")
         return template("partials/collection_statement.html").safe_substitute(
             body_html=body,
@@ -1425,9 +1435,8 @@ class Site:
             heading_html=in_steps(formula(heading, rel, "hero", coll["title"])),
             intro_html=intro_html,
             hero_html=self.collection_hero(coll, rel),
-            book_html=self.book_html(coll["book"], rel),
             statement_html=self.collection_statement(coll),
-            spotlight_html=self.collection_spotlight(coll, rel),
+            more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
             works_html=works_html,
             empty_html="" if works or unlisted or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
@@ -1504,7 +1513,7 @@ class Site:
             if sec.get("subtitle"):
                 head.append('    <p class="works-section-subtitle">%s</p>' % esc(sec["subtitle"]))
             if sec.get("intro"):
-                head.append('    <p class="works-section-intro">%s</p>' % esc(sec["intro"]))
+                head.append('    <p class="lead works-section-intro">%s</p>' % esc(sec["intro"]))
             head.append('  </header>')
             blocks.append('<section class="works-section" aria-labelledby="%s">\n%s\n%s\n</section>'
                           % (esc(hid), "\n".join(head), self.works_grid(cards(group))))
@@ -2060,7 +2069,7 @@ class Site:
             rel="../",
             about_html=numbered_paragraphs(read(os.path.join(CONTENT, "about.txt"))),
             about_photo_html=photo_html(self.about_photo, "../", "about-photo", lazy=False),
-            book_html=self.book_html(self.about_book, "../"),
+            more_html=more_section(self.book_html(self.about_book, "../")),
             heading_html=in_steps(formula(
                 (self.cfg.get("about") or {}).get("formula") or auto_formula(self.cfg["title"]),
                 "../", "hero", "About %s" % self.cfg["title"])),
@@ -2071,7 +2080,7 @@ class Site:
             title="About — %s" % self.cfg["title"],
             description="About %s (%s), artist and software engineer based in London."
                         % (self.cfg["title"], self.cfg["author"]),
-            active="about/", changefreq="yearly", band="inquire",
+            active="about/", changefreq="yearly",
         )
 
         # The newsletter landing page: the link in the Instagram bio. It is the
@@ -2097,8 +2106,8 @@ class Site:
             '<!doctype html>\n<meta charset="utf-8">\n<title>About — %s</title>\n'
             '<meta name="robots" content="noindex">\n'
             '<link rel="canonical" href="%s">\n'
-            '<meta http-equiv="refresh" content="0; url=../about/#connect">\n'
-            '<a href="../about/#connect">Let\'s connect</a>\n'
+            '<meta http-equiv="refresh" content="0; url=../about/">\n'
+            '<a href="../about/">Let\'s connect</a>\n'
         ) % (esc(self.cfg["title"]), esc(urllib.parse.urljoin(self.base_url, "about/"))))
 
         # 404 — base_path-absolute, never relative (see module docstring)
