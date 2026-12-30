@@ -279,7 +279,7 @@
         "source": "The Holy Art",
         "logo": "img/press/the-holy-art.png",
         "kicker": "Artist spotlight",
-        "title": "Sebastián Andía & Maryland Supreme",
+        "title": "Sebastián Andía & Maryland\u00a0Supreme",
         "note": "A ten-question interview about the series — how the collaboration started, what the two of them are chasing, and where it goes next.",
         "label": "Read the interview",
         "image": "img/press/sabiduria-universal-spotlight.jpg",
@@ -865,10 +865,10 @@
     "formula": ["Maryland × *Supreme!*", "Signal {hidden}^t", "in the noise."],
     "proof": "10+ years painting · Shown in London and Argentina",
     "photo": {
-      "src": "img/photos/painting.jpg",
-      "alt": "Maryland Supreme at the bench, leaning over a piece and working on it by hand, a cup of green paint beside it.",
-      "width": 494,
-      "height": 519
+      "src": "img/photos/speaking.jpg",
+      "alt": "Maryland Supreme in black-rimmed glasses and a black sweater, smiling and looking to one side, holding an envelope.",
+      "width": 885,
+      "height": 1170
     }
   },
   "press": [],

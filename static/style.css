@@ -148,6 +148,7 @@ h2, h3, .title {
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
+/* A link inside a sentence. One that stands alone is a .cta. */
 .link {
   color: var(--color-accent);
   text-decoration: underline;
@@ -211,7 +212,8 @@ h2, h3, .title {
   .formula-lead .f-line { flex-wrap: wrap; }
 }
 
-/* A call to action is a formula that links. */
+/* A link that stands on its own: a formula, or a plain line of text
+   ("Browse the series") in an .f-line. */
 .cta {
   color: var(--color-accent);
   text-decoration: none;
@@ -230,7 +232,7 @@ h2, h3, .title {
   --from: right calc(var(--closing) + var(--raised));
   display: inline;
   padding-bottom: 0.16em;
-  background: linear-gradient(currentColor, currentColor) no-repeat var(--from) bottom / var(--line) 0.05em;
+  background: linear-gradient(currentColor, currentColor) no-repeat var(--from) bottom / var(--line) max(1px, 0.05em);
   transition: background-size 350ms cubic-bezier(0.65, 0, 0.35, 1);
 }
 .cta:is(:focus-visible, :active) .f-line { --line: calc(100% - var(--before) - var(--closing) - var(--raised)); --from: left var(--before); }
@@ -348,7 +350,7 @@ main { display: flow-root; }
   text-align: center;
 }
 .hero-photo { margin: 0; }
-.hero-photo img { width: 100%; aspect-ratio: 295 / 310; object-fit: cover; }
+.hero-photo img { width: 100%; aspect-ratio: 295 / 390; object-fit: cover; }
 .hero-toggle {
   position: absolute;
   z-index: 2;
@@ -469,7 +471,7 @@ main { display: flow-root; }
    so do the pictures. Tabbing to a link inside brings it up at once. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    :is(.home-series > .series-row, .series-hero, .series-grid > .work-card,
+    :is(.home-series > .series-row, .series-hero, .series-grid > .work-card, .works-section-header,
         :is(.series-header, .about-hero) ~ .series-row):not(:focus-within) {
       animation: appear auto linear both;
       animation-timeline: view();
@@ -480,7 +482,7 @@ main { display: flow-root; }
 
 /* the interview */
 .spotlight-image img { width: 100%; height: var(--strip); object-fit: cover; object-position: center 30%; }
-.spotlight .label { color: var(--color-text-muted); }
+.spotlight-kicker { color: var(--color-text-muted); }
 .spotlight-source { display: flex; align-items: center; gap: var(--space-10); }
 .spotlight-logo { width: 22px; height: auto; flex: none; }
 
@@ -504,6 +506,54 @@ main { display: flow-root; }
   .spotlight-image img { height: auto; aspect-ratio: 3 / 2; }
   .book-cover { height: auto; padding-block: var(--space-50); }
   .book-cover img { height: auto; width: 60%; }
+}
+
+/* What goes under "More": each its picture, then its words, one to a column of
+   the work grid. Fewer than three stand in the middle. */
+.more-items {
+  --columns: 3;
+  --gap: var(--space-50);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-100) var(--gap);
+  padding-bottom: max(var(--gutter), var(--space-50));
+}
+.more-items > .series-row {
+  flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-50);
+  padding: 0;
+}
+.more-items .series-row > :not(.series-row-text) { grid-column: auto; }
+/* the same space below the words as between them and the picture */
+.more-items .series-row-text { order: 1; gap: var(--space-25); padding: 0 0 var(--space-50); }
+/* Title and words share one measure, and fill it: evened out line by line they
+   would end up at different widths again. */
+.more-items .series-row-text > * { max-width: 28rem; text-wrap: wrap; }
+.more-items .spotlight-image img { height: auto; aspect-ratio: 1; }
+.more-items .book-cover { container-type: inline-size; height: auto; aspect-ratio: 1; padding: 0; }
+.more-items .book-cover img { width: auto; height: 80cqi; }
+@media (max-width: 900px) {
+  .more-items { --columns: 2; --gap: var(--space-25); }
+  .more-items > .series-row { gap: var(--space-25); }
+  .more-items .series-row-text { padding: 0; }
+  .more-items .series-row-text > .title { text-wrap: balance; }
+  .more-items .series-row-text > p { text-wrap: pretty; }
+}
+@media (max-width: 600px) { .more-items { --columns: 1; } }
+/* One alone takes two columns: the picture in one, the words in the other. */
+@media (min-width: 601px) {
+  .more-items > .series-row:only-of-type {
+    flex-basis: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns) * 2 + var(--gap));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: var(--gap);
+  }
+  .more-items > .series-row:only-of-type .series-row-text { align-content: center; padding: 0; }
+  .more-items > .series-row:only-of-type .title { text-wrap: balance; }
 }
 
 /* ---------- coloured band ---------- */
@@ -577,7 +627,7 @@ main { display: flow-root; }
 }
 .footer-bar ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-25); }
 .footer-bar a { text-decoration: none; }
-.footer-bar a:hover { color: var(--color-text); text-decoration: underline; }
+.footer-bar a:hover { color: var(--color-text); }
 @media (max-width: 900px) { .footer-bar { padding-block: var(--space-25); } }
 
 /* ---------- collection ---------- */
@@ -610,7 +660,6 @@ main { display: flow-root; }
   letter-spacing: 0.03125em;
   color: var(--color-text-muted);
 }
-.series-byline-name { color: var(--color-text); }
 /* Its words light up with the scroll like the home introduction's. This text
    can be taller than the window, so each paragraph keeps its own time and a word
    follows the line it is on: dim at the bottom edge, lit a third of the way up. */
@@ -675,15 +724,94 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   .work-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* On a collection page "Works" and, over the interview and the book, "More"
+   head their block: each is as wide as the page and only drawn in
+   outline. It scrolls up to the top margin of the window, stops there and goes
+   out while the first pieces come up over it. */
+.word-stage {
+  --fit: 0.319; /* type size over page width that takes "Works" from margin to margin */
+  --word: min(var(--fit) * min(100vw - 2 * var(--gutter), var(--page)), 100vh);
+  --caps: calc(0.7 * var(--word)); /* how tall the word stands */
+  --stand: calc(var(--caps) + var(--gap-block)); /* and the space under it */
+  --fade: max(var(--stand), 30vh);
+  --screen: 100vh;
+  position: relative;
+  padding-top: var(--stand);
+  view-timeline: --stage;
+}
+@supports (height: 1svh) {
+  .word-stage {
+    --word: min(var(--fit) * min(100vw - 2 * var(--gutter), var(--page)), 100svh);
+    --fade: max(var(--stand), 30svh);
+    --screen: 100svh;
+  }
+}
+.word-stage > :not(.word-curtain, dialog) { position: relative; }
+.word-curtain {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--caps) + var(--fade)); /* it stays put until it is out */
+  max-height: 100%;
+  pointer-events: none;
+}
+.word-curtain h2 {
+  position: sticky;
+  top: var(--gutter);
+  height: var(--caps);
+  display: grid;
+  place-content: end center;
+}
+.word-curtain span {
+  font: var(--word)/1 var(--font-serif); /* 376px on a page 1180 wide */
+  letter-spacing: 0.03125em;
+  margin-right: -0.03125em;
+  white-space: nowrap;
+  text-box: trim-both cap alphabetic;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-text);
+  opacity: 0.25;
+}
+/* Only the opacity changes, so it also runs with reduced motion. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @keyframes go-out { to { opacity: 0; } }
+  .word-curtain span {
+    animation: go-out auto linear both;
+    animation-timeline: --stage;
+    animation-range: cover calc(var(--screen) - var(--gutter)) cover calc(var(--screen) - var(--gutter) + var(--fade));
+  }
+}
+
+.more { --fit: 0.4; } /* the same for "More" */
+:is(.statement, .works):has(+ .word-stage) { padding-bottom: var(--gap-section); }
+/* The first row covers the word as it goes out, so it comes in solid: two
+   things fading through each other look muddy. The rest still fade in. What
+   stands under "More" is a single row, so none of it does. */
+:is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:first-child { animation: none; }
+@media (min-width: 601px) {
+  :is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:nth-child(2) { animation: none; }
+}
+@media (min-width: 901px) {
+  :is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:nth-child(3) { animation: none; }
+}
+
 /* Sections within a series (Sabiduría's rings). */
-.works-section { display: grid; gap: var(--space-50); }
-.works-section + .works-section { border-top: 1px solid var(--color-border); padding-top: var(--space-50); margin-top: var(--space-50); }
-.works-section-header { display: grid; gap: var(--space-10) var(--space-50); grid-template-columns: 270px minmax(0, 1fr); }
-.works-section-subtitle { color: var(--color-text-muted); grid-column: 1; }
-.works-section-intro { max-width: var(--measure); grid-area: 1 / 2 / span 2; }
+.works-section { display: grid; gap: calc(var(--space-50) + var(--space-25)); }
+/* Space alone parts one section from the next. */
+.works-section + .works-section { margin-top: calc(var(--gap-section) + var(--space-50)); }
+/* The columns of the work grid below: title and details over the first piece,
+   the description over the other two. */
+.works-section-header {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: var(--space-10) var(--space-50);
+}
+.works-section-header .title { text-box: trim-start cap alphabetic; }
+.works-section-subtitle { color: var(--color-text-muted); grid-column: 1; text-wrap: balance; }
+.works-section-intro { max-width: var(--measure); grid-area: 1 / 2 / span 2 / span 2; text-box: trim-both cap alphabetic; }
 @media (max-width: 900px) {
-  .works-section-header { grid-template-columns: minmax(0, 1fr); }
-  .works-section-intro { grid-area: auto; }
+  .works-section-header { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .works-section-intro { grid-area: auto; margin-top: var(--space-10); }
 }
 
 /* ---------- about ---------- */
