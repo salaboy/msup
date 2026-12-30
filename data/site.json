@@ -600,6 +600,7 @@
       "book": {
         "id": "booklet",
         "title": "Sabiduría Universal Booklet",
+        "intro": "The booklet of the series, made with Sebastián Andía in 2024: the paintings, their details and the transformations that grew out of them. Open it and turn the pages.",
         "pages": "img/books/sabiduria-universal",
         "cover_alt": "Cover of the Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme: the title in white over a painting of layered lines in cyan, pink, black and ochre.",
         "photos": [
@@ -902,10 +903,10 @@
           "height": 1066
         },
         {
-          "src": "img/photos/book-open-exodo.jpg",
-          "alt": "A printed book open on a wooden table: Exodo, a red line drawing of a face over blue, pink and black, faces a page titled Transformación.",
+          "src": "img/photos/book-open-in-hands.jpg",
+          "alt": "Two hands holding a printed book open over a wooden table: La física de lo lindo, a white figure outlined in yellow, pink and black, fills the right page.",
           "width": 1600,
-          "height": 1066
+          "height": 1116
         }
       ]
     }

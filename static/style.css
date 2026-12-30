@@ -526,6 +526,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .spotlight-image img { width: 100%; height: var(--strip); object-fit: cover; object-position: center 30%; }
 .spotlight-kicker { color: var(--color-text-muted); }
 .spotlight-source { display: flex; align-items: center; gap: var(--space-10); }
+/* who published it goes with the title, closer than the words that follow */
+@media (min-width: 901px) { .title + .spotlight-source { margin-top: calc(var(--space-25) - var(--space-50)); } }
 .spotlight-logo { width: 22px; height: auto; flex: none; }
 
 /* a book: its cover, which opens a little on hover */
@@ -576,7 +578,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .more-items .series-row > :not(.series-row-text) { grid-column: auto; }
 /* the same space below the words as between them and the picture */
-.more-items .series-row-text { order: 1; gap: var(--space-25); padding: 0 0 var(--space-50); }
+.more-items .series-row-text { order: 1; padding: 0 0 var(--space-50); }
 /* Title and words share one measure, and fill it: evened out line by line they
    would end up at different widths again. */
 .more-items .series-row-text > * { max-width: 28rem; text-wrap: wrap; }
@@ -1256,6 +1258,8 @@ html:has(.book-dialog[open]) { overflow: hidden; }
 
 .book-bar { display: flex; align-items: baseline; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(var(--corner), env(safe-area-inset-bottom)); }
 .book-counter { margin: 0; min-width: 9.5rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+/* its figures hang below the baseline: raised a little, it looks level with the capitals beside it */
+.book-counter { position: relative; top: -1px; }
 .book-nav:disabled { opacity: 0.3; color: var(--color-text); cursor: default; }
 .book-dialog form { position: absolute; top: var(--corner); right: var(--corner-side); margin: 0; z-index: 3; }
 
