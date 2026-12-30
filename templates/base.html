@@ -53,6 +53,26 @@ document.addEventListener('click', function (e) {
   if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
 });
 
+/* On a phone the header comes back when scrolling up, and goes when scrolling
+   down. The page bouncing at either end does not count as scrolling. */
+(function () {
+  var header = document.querySelector('.site-header');
+  var last = scrollY;
+  addEventListener('scroll', function () {
+    var end = document.documentElement.scrollHeight - innerHeight;
+    var y = Math.max(0, Math.min(scrollY, end));
+    if (y > 0 && Math.abs(y - last) < 8) return;
+    header.classList.toggle('is-back', y > 0 && y < last);
+    last = y;
+  }, { passive: true });
+})();
+
+/* Going back to a page left through its menu should not find the menu open. */
+window.addEventListener('pagehide', function () {
+  var menu = document.getElementById('site-menu');
+  if (menu && menu.open) menu.close();
+});
+
 /* Until the newsletter backend exists the signup form sends nothing: say
    thanks, point to the DM, and count the intent in analytics. */
 document.addEventListener('submit', function (e) {

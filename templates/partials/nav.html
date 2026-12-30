@@ -7,4 +7,22 @@
 $nav_items_html
     </ul>
   </nav>
+  <button class="menu-button" type="button" data-dialog="site-menu" aria-haspopup="dialog">Menu</button>
 </header>
+<dialog class="site-menu" id="site-menu" aria-label="Menu" autofocus tabindex="-1">
+  <div class="site-menu-bar">
+    <a class="brand" href="${rel}">
+      <img src="${rel}logo.svg" alt="Maryland Supreme" width="162" height="30" decoding="async">
+    </a>
+    <form method="dialog"><button class="menu-button">Close</button></form>
+  </div>
+  <nav aria-label="Menu">
+    <ul>
+$nav_items_html
+    </ul>
+  </nav>
+  <div class="site-menu-more">
+    $dm_html
+    $newsletter_html
+  </div>
+</dialog>
