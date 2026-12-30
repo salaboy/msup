@@ -12,7 +12,7 @@ email address. Every inquiry goes to an Instagram DM
 (`instagram_dm_url`, `https://ig.me/m/marylandsupreme`). Etsy is still where
 the artworks' data comes from.
 
-Pages: **Home** (hero, "As seen in", one band per series, the short bio),
+Pages: **Home** (hero with "DM me on Instagram" under the pyramids, "As seen in", one band per series),
 one page per **series** in the menu, **About** (a portrait, the long bio and
 the **Maryland Supreme early years** book). `/contact/` redirects to the
 "Inquire on Instagram" band at the foot of About.
@@ -489,7 +489,7 @@ data/images/*.json┘      (upsert)     (source of truth)   (templates/)
 | `tools/grab-photos.js` | The bookmarklet source, compiled into `/tools/` at build time. |
 | `data/images/` | Captured galleries, one file per listing. Yours to edit. Applied by both the sync and the build, so committing one is enough. |
 | `data/site.json` | Titles, URLs, nav, collections, exhibitions, analytics ID. |
-| `content/*.txt` | Bio and page intro, as plain text. |
+| `content/*.txt` | The About bio, as plain text. |
 | `static/img/exhibitions/` | A poster per show, plus a folder of photos per show. Yours to edit; see the note in that folder. |
 
 ### Why the site is built this way

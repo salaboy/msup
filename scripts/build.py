@@ -864,7 +864,7 @@ class Site:
     def footer(self, rel):
         return template("partials/footer.html").safe_substitute(
             rel=rel,
-            instagram_url=esc(self.cfg["instagram_url"]),
+            dm_url=esc(self.dm_url),
         )
 
     def cta(self, source, href, rel):
@@ -892,8 +892,8 @@ class Site:
             cta_html = self.dm_cta("Inquire on (Instagram)^t", rel)
         else:
             anchor, label = "newsletter", "Newsletter"
-            text = ("Get the decoded signal first.\nEvery new artwork, event, "
-                    "and random giveaways monthly.")
+            text = ("Get the decoded signal first.\nNew artworks, events and "
+                    "random giveaways, once a month.")
             cta_html = self.cta("(Join)^n the newsletter", rel + "signal/", rel)
         return template("partials/cta_banner.html").safe_substitute(
             kind=kind, anchor=anchor, label=esc(label), text_html=esc(text).replace("\n", "<br>\n"), cta_html=cta_html)
@@ -1999,7 +1999,6 @@ class Site:
             hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
             press_html=press_html,
             pyramids_json=self.hero_pyramids(),
-            home_intro=numbered_words(read(os.path.join(CONTENT, "home_intro.txt"))),
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
             inquire_html=self.dm_cta("DM me on {Instagram}^t", ""),
@@ -2115,7 +2114,7 @@ class Site:
             analytics_html=self.analytics_html,
             base_path=esc(self.base_path),
             site_title=esc(self.cfg["title"]),
-            instagram_url=esc(self.cfg["instagram_url"]),
+            dm_url=esc(self.dm_url),
         ))
 
         urls = "\n".join(

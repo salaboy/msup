@@ -277,7 +277,7 @@ class TestView(unittest.TestCase):
 
     def test_generated_alt_text_is_descriptive(self):
         v = m.view(self.build_db()["works"][0])
-        self.assertEqual(v["alt"], "FIX — hand drawn original, A3 (29.7 x 42.0 cm)")
+        self.assertEqual(v["alt"], "FIX — hand-drawn original, A3 (29.7 x 42.0 cm)")
         self.assertEqual(v["cover"]["alt"], v["alt"])
 
     def test_status_override_beats_feed(self):

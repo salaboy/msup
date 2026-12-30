@@ -267,7 +267,7 @@
       "enabled": true,
       "in_nav": true,
       "on_home": true,
-      "intro": "Drawings exploring the universe, our surrounding and the expansion of life. By Sebastian Andia & Maryland Supreme",
+      "intro": "Drawings exploring the universe, our surroundings and the expansion of life. By Sebastián Andía & Maryland Supreme.",
       "foreword_by": "Sofia Jacky-Rosell",
       "foreword_role": "2024",
       "banner": "img/collections/sabiduria-universal.jpg",
@@ -612,7 +612,7 @@
       "nav_label": "Asian questions",
       "in_nav": true,
       "on_home": true,
-      "intro": "New shapes, loads of people. What better scenery than a densely populated city to find abstract shapes, backgrounds, and undecipherable conversations?",
+      "intro": "New shapes, loads of people. What better place to find abstract shapes, backgrounds and indecipherable conversations than a densely populated city?",
       "banner": "img/collections/asian-questions/visual-anagram-5-10.jpg",
       "banner_alt": "Visual Anagram 5/10: thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL.",
       "banner_width": 1600,
@@ -627,7 +627,7 @@
           ],
           "image": {
             "src": "img/collections/asian-questions/the-mysterious-story-of-the-ancient.jpg",
-            "alt": "Loose black brushstrokes traced in pale grey on white: a round, mask-like form with a small figure holding a torch at its side.",
+            "alt": "Loose black brushstrokes traced in pale gray on white: a round, mask-like form with a small figure holding a torch at its side.",
             "width": 1600,
             "height": 1600
           }
@@ -641,7 +641,7 @@
           ],
           "image": {
             "src": "img/collections/asian-questions/are-you-talking-to-me-i-am-not-sure.jpg",
-            "alt": "Dense black brushwork traced in pale grey on white, a face half hidden among tangled shapes and letters.",
+            "alt": "Dense black brushwork traced in pale gray on white, a face half hidden among tangled shapes and letters.",
             "width": 1600,
             "height": 1600
           }
@@ -655,7 +655,7 @@
           ],
           "image": {
             "src": "img/collections/asian-questions/skills-and-patience.jpg",
-            "alt": "Dense black brushstrokes traced in pale grey on white, a face half lost among tangled loops.",
+            "alt": "Dense black brushstrokes traced in pale gray on white, a face half lost among tangled loops.",
             "width": 1600,
             "height": 1600
           }
@@ -669,7 +669,7 @@
           ],
           "image": {
             "src": "img/collections/asian-questions/wisdom-and-rules.jpg",
-            "alt": "A scribbled black and grey head in profile on white, with a toothed jaw and a stippled chin.",
+            "alt": "A scribbled black and gray head in profile on white, with a toothed jaw and a stippled chin.",
             "width": 1600,
             "height": 1600
           }
@@ -863,7 +863,7 @@
   "home": {
     "name": "Maryland Supreme",
     "formula": ["Maryland × *Supreme!*", "Signal {hidden}^t", "in the noise."],
-    "proof": "10+ years painting · Shown in London and Argentina",
+    "proof": "Originals and limited editions in acrylic and screen print. Shown in London and Argentina. 10+ years exploring shapes, characters and colors.",
     "photo": {
       "src": "img/photos/speaking.jpg",
       "alt": "Maryland Supreme in black-rimmed glasses and a black sweater, smiling and looking to one side, holding an envelope.",

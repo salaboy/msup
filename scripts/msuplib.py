@@ -910,6 +910,8 @@ def view(work):
     if not alt_hint:
         bits = [title] + [fields[k] for k in ("type", "size") if fields.get(k)]
         alt_hint = bits[0] if len(bits) == 1 else "%s — %s" % (bits[0], ", ".join(bits[1:]))
+        # Etsy's "type" says "hand drawn original"; before a noun it takes a hyphen.
+        alt_hint = re.sub(r"\b([Hh])and drawn\b", r"\1and-drawn", alt_hint)
 
     # Schema 1 stored a single `image`; keep reading it so an un-synced file
     # still builds.
