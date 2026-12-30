@@ -552,10 +552,9 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .book-cover img { height: auto; width: 60%; }
 }
 
-/* or photos of it: one, square, or two side by side like the pieces of a collection */
+/* or a photo of it, square like the interview's; more than one share the space */
 .book-photos { display: flex; gap: var(--space-1); align-self: start; }
-.book-photos img { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 9 / 10; object-fit: cover; }
-.book-photos img:only-child { aspect-ratio: 1; }
+.book-photos img { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 1; object-fit: cover; }
 
 /* What goes under "More": each its picture, then its words, one to a column of
    the work grid. Fewer than three stand in the middle. */
@@ -607,12 +606,6 @@ html:has(.site-menu[open]) { overflow: hidden; }
   }
   .more-items > .series-row:only-of-type .series-row-text { align-content: center; padding: 0; }
   .more-items > .series-row:only-of-type .title { text-wrap: balance; }
-}
-/* Two photos of a book take two columns by themselves, with the words in the third;
-   where there are only two columns, the words go below. */
-@media (min-width: 601px) {
-  .more-items > .series-row:only-of-type:has(.book-photos img + img) { flex-basis: 100%; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
-  .more-items > .series-row:only-of-type .book-photos:has(img + img) { grid-column: span 2; }
 }
 
 /* ---------- coloured band ---------- */

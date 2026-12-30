@@ -884,10 +884,10 @@
   "about": {
     "formula": ["Maryland ×", "{Supreme}"],
     "photo": {
-      "src": "img/photos/printing.jpg",
-      "alt": "Maryland Supreme in a black hoodie and a paint-stained apron, washing out a backlit green screen-printing screen with a hose. The stencil shows a field of small symbols and a pyramid of triangles.",
-      "width": 980,
-      "height": 900
+      "src": "img/photos/about.jpg",
+      "alt": "Maryland Supreme smiling, with curly hair, a beard, black-rimmed glasses and a black T-shirt, in a warmly lit room beside a framed piece in pink and blue.",
+      "width": 1077,
+      "height": 1143
     },
     "book": {
       "id": "early-years",
@@ -901,12 +901,6 @@
           "alt": "The printed Maryland Supreme 2010 / 2023 catalogue on a wooden table: the name in huge white letters over a black marker drawing on bright orange.",
           "width": 1600,
           "height": 1066
-        },
-        {
-          "src": "img/photos/book-open-in-hands.jpg",
-          "alt": "Two hands holding a printed book open over a wooden table: La física de lo lindo, a white figure outlined in yellow, pink and black, fills the right page.",
-          "width": 1600,
-          "height": 1116
         }
       ]
     }
