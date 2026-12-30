@@ -875,10 +875,10 @@
   "about": {
     "formula": ["Maryland ×", "{Supreme}"],
     "photo": {
-      "src": "img/photos/portrait.jpg",
-      "alt": "Maryland Supreme in profile, in black-rimmed glasses and a white T-shirt, in front of a painting of blue pyramids on a red and yellow pattern.",
-      "width": 1130,
-      "height": 1200
+      "src": "img/photos/printing.jpg",
+      "alt": "Maryland Supreme in a black hoodie and a paint-stained apron, washing out a backlit green screen-printing screen with a hose. The stencil shows a field of small symbols and a pyramid of triangles.",
+      "width": 980,
+      "height": 900
     },
     "book": {
       "id": "early-years",
