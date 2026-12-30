@@ -280,7 +280,7 @@
         "logo": "img/press/the-holy-art.png",
         "kicker": "Artist spotlight",
         "title": "Sebastián Andía & Maryland\u00a0Supreme",
-        "note": "A ten-question interview about the series — how the collaboration started, what the two of them are chasing, and where it goes next.",
+        "note": "Check out the interview about the collection with The Holy Art gallery, after the show in London in 2026.",
         "label": "Read the interview",
         "image": "img/press/sabiduria-universal-spotlight.jpg",
         "image_alt": "Maryland Supreme and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
@@ -600,7 +600,7 @@
       "book": {
         "id": "booklet",
         "title": "Sabiduría Universal Booklet",
-        "intro": "The booklet of the series, made with Sebastián Andía in 2024: the paintings, their details and the transformations that grew out of them. Open it and turn the pages.",
+        "intro": "The booklet covers 30 artworks created between 2023 and 2024 by Maryland Supreme and Sebastián Andía.",
         "pages": "img/books/sabiduria-universal",
         "cover_alt": "Cover of the Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme: the title in white over a painting of layered lines in cyan, pink, black and ochre.",
         "photos": [
@@ -884,10 +884,10 @@
   "about": {
     "formula": ["Maryland ×", "{Supreme}"],
     "photo": {
-      "src": "img/photos/portrait.jpg",
-      "alt": "Maryland Supreme in profile, in black-rimmed glasses and a white T-shirt, in front of a painting of blue pyramids on a red and yellow pattern.",
-      "width": 1130,
-      "height": 1200
+      "src": "img/photos/printing.jpg",
+      "alt": "Maryland Supreme in a black hoodie and a paint-stained apron, washing out a backlit green screen-printing screen with a hose. The stencil shows a field of small symbols and a pyramid of triangles.",
+      "width": 980,
+      "height": 900
     },
     "book": {
       "id": "early-years",
