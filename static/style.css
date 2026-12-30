@@ -80,7 +80,9 @@
   }
 }
 
+@media (max-width: 600px) { :root { --font-size-lead: 1.125rem; } }  /* 18 */
 @media (max-width: 680px) { :root { --header: calc(64px + 2 * var(--gutter)); } }
+@media (max-width: 680px) and (scripting: enabled) { :root { --header: calc(30px + 2 * var(--gutter)); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -287,13 +289,80 @@ main { display: flow-root; }
 @media (max-width: 900px) {
   .site-header { gap: var(--space-10); }
 }
-/* On a phone the nav takes its own row under the logo. Home drops out: the
-   logo already goes there, and five items do not fit. */
+/* On a phone the nav goes into a menu, below. This is for when there is no
+   script to open it: a row of its own under the logo, without Home — the logo
+   already goes there, and five items do not fit. */
 @media (max-width: 680px) {
   .site-header nav { width: 100%; }
   .site-header nav ul { flex-wrap: nowrap; justify-content: space-between; gap: var(--space-10); }
   .site-header nav a { white-space: nowrap; font-size: min(var(--font-size-label), 3.2vw); }
-  .nav-home { display: none; }
+  .site-header .nav-home { display: none; }
+}
+
+/* The phone menu: a full screen, with Close exactly where Menu was. */
+.menu-button {
+  display: none;
+  margin: calc(-1 * var(--space-10));
+  padding: var(--space-10); /* a 44px target around a 12px label */
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: 600 var(--font-size-label)/2 var(--font-sans);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.site-menu .menu-button { display: block; }
+@media (max-width: 680px) and (scripting: enabled) {
+  .site-header nav { display: none; }
+  .menu-button { display: block; }
+  /* It leaves with the page and waits above the screen; scrolling back up
+     (base.html adds .is-back) brings it down, on a ground of its own.
+     Safari on the iPhone shows the page behind the clock too, above what it
+     calls the top. It fills that strip with the colour of a bar stuck there,
+     only if the bar itself has it and goes from side to side. The extra 100px
+     keep the waiting bar clear of the strip. */
+  .site-header {
+    position: sticky; top: calc(-100px - var(--header));
+    width: 100%; padding-inline: var(--gutter);
+  }
+  .site-header.is-back, .site-header:has(:focus-visible) { top: 0; background-color: var(--color-bg); }
+}
+@media (max-width: 680px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* the ground comes at once, and stays until the bar is gone */
+  .site-header { transition: top 250ms ease-out, background-color 0s 250ms; }
+  .site-header.is-back { transition: top 250ms ease-out; }
+}
+html:has(.site-menu[open]) { overflow: hidden; }
+.site-menu {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--color-bg); color: var(--color-text);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.site-menu:focus-visible { outline: none; } /* opening focuses the menu itself */
+.site-menu[open] { display: flex; flex-direction: column; }
+.site-menu::backdrop { background: var(--color-bg); }
+.site-menu-bar {
+  flex: none;
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: var(--header);
+  padding: var(--gutter);
+}
+.site-menu nav { flex: 1 0 auto; padding: var(--space-25) var(--gutter); }
+.site-menu nav ul { list-style: none; margin: 0; padding: 0; }
+.site-menu nav a {
+  display: block;
+  padding-block: var(--space-10);
+  font: 600 var(--font-size-display)/1.1 var(--font-sans);
+  color: inherit;
+  text-decoration: none;
+}
+.site-menu nav a:hover, .site-menu nav a[aria-current="page"] { color: var(--color-accent); }
+.site-menu-more { flex: none; display: grid; justify-items: start; gap: var(--space-25); padding: var(--space-25) var(--gutter) var(--space-50); }
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu[open] { animation: appear 200ms ease-out; }
 }
 
 /* Whatever fades in, by time or by scroll. */
@@ -537,13 +606,17 @@ main { display: flow-root; }
 .more-items .book-cover { container-type: inline-size; height: auto; aspect-ratio: 1; padding: 0; }
 .more-items .book-cover img { width: auto; height: 80cqi; }
 @media (max-width: 900px) {
-  .more-items { --columns: 2; --gap: var(--space-25); }
+  .more-items { --columns: 2; --gap: var(--space-25); padding-bottom: var(--space-100); }
   .more-items > .series-row { gap: var(--space-25); }
   .more-items .series-row-text { padding: 0; }
   .more-items .series-row-text > .title { text-wrap: balance; }
   .more-items .series-row-text > p { text-wrap: pretty; }
 }
-@media (max-width: 600px) { .more-items { --columns: 1; } }
+@media (max-width: 600px) {
+  .more-items { --columns: 1; row-gap: calc(var(--space-100) + var(--space-50)); }
+  /* a phone is narrow enough already: let the lines run the whole width */
+  .more-items .series-row-text > :is(.title, p) { max-width: none; text-wrap: wrap; }
+}
 /* One alone takes two columns: the picture in one, the words in the other. */
 @media (min-width: 601px) {
   .more-items > .series-row:only-of-type {
@@ -577,7 +650,7 @@ main { display: flow-root; }
 .cta-banner .cta:focus-visible::after { outline: 2px solid var(--color-text); outline-offset: 5px; }
 
 @media (max-width: 900px) {
-  .cta-banner { flex-direction: column; align-items: start; gap: var(--space-50); padding-block: var(--space-50); }
+  .cta-banner { flex-direction: column; align-items: start; gap: var(--space-25); }
   .cta-banner .lead { max-width: none; }
 }
 @media (max-width: 600px) {

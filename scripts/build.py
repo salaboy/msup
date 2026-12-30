@@ -858,7 +858,9 @@ class Site:
                    esc(rel + entry["path"]) or "./", current, esc(entry["label"]))
             )
         return template("partials/nav.html").safe_substitute(
-            rel=rel, nav_items_html="\n".join(items)
+            rel=rel, nav_items_html="\n".join(items),
+            dm_html=self.dm_cta("DM me on (Instagram)^n", rel),
+            newsletter_html=self.cta("(Join)^n the newsletter", rel + "signal/", rel),
         )
 
     def footer(self, rel):
