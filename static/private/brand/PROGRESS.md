@@ -122,7 +122,7 @@ Against [Website 101](<../ABL/ABL - Website 101 Checklist.pdf>) and the
 |---|---|---|
 | **Home:** readable logo | ✅ | |
 | **Home:** headline that states value | 🟡 | "Signal hidden in the noise." is on brand but doesn't say what you do. Add a plain descriptor under it (e.g. what the work is and for whom) |
-| **Home:** social proof above the fold | ✅ | "10+ years painting · Shown in London and Argentina", The Holy Art |
+| **Home:** social proof above the fold | ✅ | "Originals and limited editions in acrylic and screen print. Shown in London and Argentina. 10+ years exploring shapes, characters and colors.", The Holy Art |
 | **Home:** strong image of you + your art | ❌ | Placeholder |
 | **Artworks** by series | ✅ | Shapes + Sabiduría Universal |
 | Real images for *shapes* | ❌ | 9 placeholders |
