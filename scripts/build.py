@@ -870,12 +870,16 @@ class Site:
         )
 
     def cta(self, source, href, rel):
-        """A call to action: a line of formula that is a link. Its classes say
-        which symbols stand at its ends, for the underline to leave out."""
+        """A call to action: a line of formula that is a link — or, with no
+        href, the button that sends a form. Its classes say which symbols stand
+        at its ends, for the underline to leave out."""
         end = re.search(r"([})])?(\^.)?$", source)
         classes = ["cta"] + [name for name, there in (
             ("cta-opens", source[:1] in ("{", "(")),
             ("cta-closes", end.group(1)), ("cta-raised", end.group(2))) if there]
+        if href is None:
+            return '<button class="%s" type="submit">%s</button>' % (
+                " ".join(classes), formula(source, rel, "title"))
         return '<a class="%s" href="%s"%s>%s</a>' % (
             " ".join(classes), esc(href), ' rel="noopener"' if "://" in href else "", formula(source, rel, "title"))
 
@@ -889,7 +893,7 @@ class Site:
             return ""
         if kind == "inquire":
             anchor, label = "connect", "Inquire about a piece"
-            text = ("Interested in a piece, or want to know what's available? "
+            text = ("Interested in a piece, or want to know what's available?\n"
                     "Send me a DM. I reply personally.")
             cta_html = self.dm_cta("Inquire on (Instagram)^t", rel)
         else:
@@ -941,14 +945,17 @@ class Site:
         live = bool(self.newsletter_action)
         return template("partials/signup.html").safe_substitute(
             heading_html=formula("(Join)^n the newsletter", rel, "hero"),
+            join_html=self.cta("*Join*", None, rel),
             form_action=esc(self.newsletter_action if live else rel + "signal/"),
             form_method="post" if live else "get",
             name_attr=' name="email_address"' if live else "",
             pending_attr="" if live else " data-pending",
             dm_url=esc(self.dm_url),
             # What /signal/ says when Kit sends people back to it.
-            states_html=read(os.path.join(TEMPLATES, "partials/signup_states.html"))
-                        if live else "",
+            states_html=template("partials/signup_states.html").safe_substitute(
+                thanks_html=formula("(Thanks)^∞", rel, "hero"),
+                confirmed_html=formula("(Welcome)^∑", rel, "hero"),
+            ) if live else "",
         )
 
     def book_html(self, bk, rel):
@@ -1158,7 +1165,7 @@ class Site:
         )
         if not has_dialog:
             return card
-        img_html = ('    <div class="work-dialog-image"><img src=%s sizes="(max-width: 760px) 92vw, 50vw" '
+        img_html = ('    <div class="work-dialog-image"><img src=%s sizes="(max-width: 900px) 92vw, 50vw" '
                     'loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>\n' % img_attrs)
         head, tail = card.rsplit("</li>", 1)
         return head + self.work_dialog(wid, work["title"], img_html, detail, sold_html) + "\n</li>" + tail
@@ -1217,14 +1224,15 @@ class Site:
         large image, the title, subtitle, size, the story behind the piece
         and, if it has one, the lyric chosen for it."""
         wid = esc(wid)
-        lines = ['<dialog class="work-dialog" id="%s" aria-labelledby="%s-title">' % (wid, wid),
+        lines = ['<dialog class="work-dialog" id="%s" aria-labelledby="%s-title" autofocus tabindex="-1">' % (wid, wid),
                  '  <div class="work-dialog-body">', img_html.rstrip("\n"),
-                 '    <div class="work-dialog-text">',
-                 '      <h2 class="work-dialog-title" id="%s-title">%s%s</h2>' % (wid, esc(title), sold_html)]
-        if item.get("subtitle"):
-            lines.append('      <p class="work-dialog-subtitle">%s</p>' % esc(item["subtitle"]))
+                 '    <div class="work-dialog-text">', '      <div class="work-dialog-heading">']
         if item.get("dimensions"):
-            lines.append('      <p class="work-dialog-dimensions">%s</p>' % esc(item["dimensions"]))
+            lines.append('        <p class="work-dialog-dimensions">%s</p>' % esc(item["dimensions"]))
+        lines.append('        <h2 class="work-dialog-title" id="%s-title">%s%s</h2>' % (wid, esc(title), sold_html))
+        if item.get("subtitle"):
+            lines.append('        <p class="work-dialog-subtitle">%s</p>' % esc(item["subtitle"]))
+        lines.append('      </div>')
         lines += ['      <p>%s</p>' % esc(s) for s in item.get("story", [])]
         quote = item.get("quote")
         if quote:
@@ -1235,8 +1243,11 @@ class Site:
                       % (esc(quote["artist"]), esc(quote["song"]), esc(quote["album"]), year),
                       '      </blockquote>']
         lines += ['    </div>', '  </div>',
-                  '  <form method="dialog"><button class="work-dialog-close" aria-label="Close">'
-                  '&times;</button></form>',
+                  '  <div class="work-dialog-steps">'
+                  '<button type="button" class="label" data-work-step="-1" aria-label="Previous work">Prev</button>'
+                  '<button type="button" class="label" data-work-step="1" aria-label="Next work">Next</button></div>',
+                  '  <form method="dialog"><button class="work-dialog-close label">Close'
+                  '</button></form>',
                   '</dialog>']
         return "\n".join(l for l in lines if l)
 
@@ -2003,7 +2014,7 @@ class Site:
             pyramids_json=self.hero_pyramids(),
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
-            inquire_html=self.dm_cta("DM me on {Instagram}^t", ""),
+            dm_url=esc(self.dm_url),
         )
         self.render_page(
             "index.html", home,
@@ -2086,13 +2097,7 @@ class Site:
 
         # The newsletter landing page: the link in the Instagram bio. It is the
         # signup itself, so it skips the band above the footer.
-        series = next((c for c in self.collections if c.get("in_nav")), None)
-        signal = template("signal.html").safe_substitute(
-            rel="../",
-            signup_html=self.signup("../"),
-            series_html='<a href="../%s">%s</a>' % (esc(series["path"]), esc(series["title"]))
-                        if series else "the current series",
-        )
+        signal = template("signal.html").safe_substitute(signup_html=self.signup("../"))
         self.render_page(
             "signal/index.html", signal,
             title="Newsletter — %s" % self.cfg["title"],

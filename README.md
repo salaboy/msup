@@ -12,7 +12,7 @@ email address. Every inquiry goes to an Instagram DM
 (`instagram_dm_url`, `https://ig.me/m/marylandsupreme`). Etsy is still where
 the artworks' data comes from.
 
-Pages: **Home** (hero with "DM me on Instagram" under the pyramids, "As seen in", one band per series),
+Pages: **Home** (hero with "DM me on Instagram" under the photo, "As seen in", one band per series),
 one page per **series** in the menu, **About** (a portrait, the long bio and
 the **Maryland Supreme early years** book). `/contact/` redirects to the
 "Inquire on Instagram" band at the foot of About.

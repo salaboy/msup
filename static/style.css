@@ -419,6 +419,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
   text-align: center;
 }
 .hero-photo { margin: 0; }
+.hero-words { display: grid; gap: var(--space-10); }
+.hero-cta { position: relative; z-index: 2; } /* over the pyramids, to stay in reach */
 .hero-photo img { width: 100%; aspect-ratio: 295 / 390; object-fit: cover; }
 .hero-toggle {
   position: absolute;
@@ -432,16 +434,6 @@ html:has(.site-menu[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .hero-toggle:hover { color: var(--color-text); }
-/* The way to get in touch, under the pyramids: centred on the window, like
-   them, on the line of the pause button. */
-.hero-cta {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: var(--gutter);
-  translate: -50%;
-  white-space: nowrap;
-}
 .js-pyramids .hero { cursor: grab; }
 .js-pyramids .hero.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
@@ -460,12 +452,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
     text-align: left;
   }
   .hero-photo { order: 2; }
-  /* No room beside the photo: it gets a row of its own, above it. */
-  .hero { grid-template-rows: auto 1fr auto auto; }
-  .hero-cta { position: relative; left: auto; bottom: auto; translate: none; grid-area: 3 / 1; justify-self: center; padding-bottom: var(--space-25); }
-  .hero-aside { grid-area: 4 / 1; }
-  /* room for the pause button under the line, however many rows it takes */
-  .hero-aside > :not(.hero-photo) { padding-bottom: calc(var(--space-25) + var(--space-10)); line-height: 1.3; }
+  /* room for the pause button under the words, however many rows they take */
+  .hero-words { padding-bottom: calc(var(--space-25) + var(--space-10)); line-height: 1.3; }
 }
 
 /* ---------- press ---------- */
@@ -627,14 +615,15 @@ html:has(.site-menu[open]) { overflow: hidden; }
   color: var(--color-text-on-accent);
 }
 .cta-banner-inquire { background: var(--color-accent-inquire); }
-.cta-banner .lead { max-width: 50%; text-wrap: pretty; }
+.cta-banner .lead { width: 100%; max-width: var(--measure); text-wrap: pretty; }
 .cta-banner .cta { color: inherit; flex: none; }
 /* the whole band is the link */
 .cta-banner .cta::after { content: ""; position: absolute; inset: 0; }
 .cta-banner .cta:focus-visible { outline: none; }
 .cta-banner .cta:focus-visible::after { outline: 2px solid var(--color-text); outline-offset: 5px; }
 
-@media (max-width: 900px) {
+/* Below this the newsletter line no longer fits next to its link. */
+@media (max-width: 1279px) {
   .cta-banner { flex-direction: column; align-items: start; gap: var(--space-25); }
   .cta-banner .lead { max-width: none; }
 }
@@ -905,39 +894,40 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-50);
   justify-items: center;
-  padding-block: var(--gap-section) var(--gap-block);
+  /* with the header, a whole window: the footer waits below it */
+  align-content: center;
+  min-height: calc(100vh - var(--header));
+  min-height: calc(100svh - var(--header));
+  padding-block: var(--space-50);
 }
 .signup-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-25); justify-items: center; text-align: center; }
 .signup-text .lead { max-width: min(560px, 100%); }
 .signup-form { width: min(100%, 560px); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
-.signup-row { display: flex; }
+/* The address on a line, and the word that sends it. */
+.signup-row { display: flex; align-items: end; gap: var(--space-25); }
 .signup-row input {
   flex: 1;
   min-width: 0;
-  padding: var(--space-10) var(--space-25);
-  border: 1px solid var(--color-border);
-  border-right: 0;
+  padding: var(--space-10) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0;
   background: none;
   color: var(--color-text);
-  font: 500 var(--font-size-lead)/1.6 var(--font-sans);
+  font: 400 var(--font-size-lead)/1.6 var(--font-serif);
+  letter-spacing: 0.03125em;
 }
 .signup-row input::placeholder { color: var(--color-text-muted); opacity: 1; }
-.signup-row input:focus-visible { outline-offset: 0; }
-.signup-row[hidden], .signup-status[hidden], .fine-print[hidden],
-.signup-form:has(.signup-row[hidden]) .label { display: none; }
-@media (max-width: 900px) { .signup { padding-top: var(--space-50); } }
-
-.signal-list {
-  list-style: none;
-  margin: 0;
-  padding: var(--space-50) 0;
-  display: grid;
-  gap: var(--space-50);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  border-top: 1px solid var(--color-border);
-}
-.signal-list h2 { margin-bottom: var(--space-25); }
+/* the line itself, in colour, marks where the writing goes */
+.signup-row input:focus { outline: none; border-color: var(--color-accent); }
+/* no pale box behind an address the browser filled in */
+.signup-row input:autofill { -webkit-text-fill-color: var(--color-text); transition: background-color 0s 100000s; }
+.signup-row .cta { flex: none; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; cursor: pointer; }
+/* as blocks, the line under the word ends where the button does: level with the address's */
+.signup-row .cta :is(.formula, .f-line) { display: block; }
+/* and the padding stands the word on the same baseline as the address */
+.signup-row .cta .f-line { padding-bottom: 0.42em; background-size: var(--line) 1px; }
+.signup-text[hidden], .signup-form[hidden], .signup-row[hidden], .signup-status[hidden], .signup-form:has(.signup-row[hidden]) label { display: none; }
 
 /* ---------- buttons, prose ---------- */
 
@@ -1116,36 +1106,88 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 
+/* A work's story: the whole screen inside a wide grey frame. The picture is as
+   large as fits and stays while a long story scrolls; the frame never moves. */
+html:has(.work-dialog[open]) { overflow: hidden; }
 .work-dialog {
-  width: min(1180px, calc(100vw - 2 * var(--gutter)));
-  max-width: none;
-  max-height: calc(100dvh - 2 * var(--gutter));
-  padding: 0;
-  border: 1px solid var(--color-border);
+  --frame: var(--space-50);
+  --inside: var(--space-50);
+  --room: calc(100dvh - 2 * (var(--frame) + var(--inside)));
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0;
+  border: var(--frame) solid var(--color-surface);
   background: var(--color-bg);
   color: var(--color-text);
   overflow: auto;
 }
-.work-dialog::backdrop { background: rgb(24 23 25 / 0.85); }
-.work-dialog-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--space-50); padding: var(--space-50); }
-.work-dialog-image img { width: 100%; }
-.work-dialog-text { align-self: center; display: grid; gap: var(--space-25); }
-.work-dialog-subtitle { font: 600 var(--font-size-body)/1.5625 var(--font-sans); letter-spacing: 0; }
-.work-dialog-dimensions { color: var(--color-text-muted); padding-bottom: var(--space-25); border-bottom: 1px solid var(--color-border); }
-.work-dialog-quote { margin: 0; padding-left: var(--space-25); border-left: 1px solid var(--color-accent); display: grid; gap: var(--space-10); }
+.work-dialog:focus-visible { outline: none; } /* opening focuses the dialog itself */
+.work-dialog::backdrop { background: var(--color-surface); }
+.work-dialog-body {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-50);
+  padding: var(--inside);
+}
+.work-dialog-image { position: sticky; top: var(--inside); align-self: start; }
+.work-dialog-image img { width: 100%; height: var(--room); object-fit: contain; }
+/* The size, the title in the serif and its translation in the sans, as in the
+   grid; well apart, the story and the lyric. The gaps are the design's, from
+   letters to letters. */
+.work-dialog-text { --apart: var(--space-100); align-self: center; max-width: 36rem; }
+.work-dialog-text :is(p, h2, footer) { text-box: trim-both cap alphabetic; }
+.work-dialog-text > * + * { margin-top: 40px; }
+.work-dialog-text > .work-dialog-heading + * { margin-top: var(--apart); }
+.work-dialog-dimensions { margin-bottom: 40px; color: var(--color-text-muted); }
+.work-dialog-title { font: 400 var(--font-size-title)/1.143 var(--font-serif); letter-spacing: 0; }
+.work-dialog-subtitle { margin-top: var(--space-25); font: 600 var(--font-size-body)/1.5625 var(--font-sans); letter-spacing: 0; }
+.work-dialog-text > .work-dialog-quote { margin: 32px 0 0; padding: var(--space-25) 0 var(--space-25) var(--space-25); border-left: 1px solid var(--color-border); display: grid; gap: var(--space-25); }
+.work-dialog-text > .work-dialog-heading + .work-dialog-quote { margin-top: var(--apart); }
 .work-dialog-quote footer { color: var(--color-text-muted); }
-.work-dialog form { position: absolute; top: 0; right: 0; margin: 0; }
-.work-dialog-close {
-  width: 50px; height: 50px;
+/* The buttons in the corners: 25px from the letters themselves, not from their
+   line, to both edges. The letters are 0.75 of their size tall, in the middle
+   of a button of 40. */
+.work-dialog, .book-dialog {
+  --corner: calc(var(--space-25) + 0.375 * var(--font-size-label) - 20px);
+  --corner-side: calc(var(--space-25) - var(--space-10));
+}
+/* over whatever scrolls */
+.work-dialog form {
+  position: fixed;
+  top: calc(var(--frame) + var(--corner));
+  right: calc(var(--frame) + var(--corner-side));
+  margin: 0;
+}
+/* Its pair at the bottom: from one work to the next. The strip they stand on
+   keeps them off the words when these scroll. */
+.work-dialog-steps {
+  position: fixed;
+  left: var(--frame); right: var(--frame); bottom: var(--frame);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-10);
+  padding: 0 var(--corner-side) var(--corner);
+  background: var(--color-bg);
+}
+.work-dialog-close, .work-dialog-steps button, .book-close {
+  height: 40px;
+  padding: 0 var(--space-10);
   border: 0;
   background: var(--color-bg);
   color: var(--color-text);
-  font: 1.75rem/1 var(--font-sans);
   cursor: pointer;
 }
-.work-dialog-close:hover { color: var(--color-accent); }
-@media (max-width: 760px) {
-  .work-dialog-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-25); padding: var(--space-50) var(--space-25) var(--space-25); }
+:is(.work-dialog-close, .work-dialog-steps button, .book-close):hover { color: var(--color-accent); }
+@media (max-width: 900px) {
+  .work-dialog-body { grid-template-columns: minmax(0, 1fr); align-content: start; padding-block: var(--space-50) calc(var(--space-50) + var(--space-25)); }
+  .work-dialog-image { position: static; }
+  .work-dialog-text { --apart: var(--space-50); }
+  .work-dialog-image img { height: auto; max-height: 75dvh; }
+}
+@media (max-height: 760px) { .work-dialog-text { --apart: var(--space-50); } }
+@media (max-width: 600px) {
+  .work-dialog { --frame: var(--space-10); --inside: var(--space-25); }
+  .work-dialog-body { gap: var(--space-25); }
 }
 
 /* ---------- the book reader ---------- */
@@ -1163,7 +1205,7 @@ html:has(.book-dialog[open]) { overflow: hidden; }
 .book-stage {
   flex: 1; min-height: 0;
   display: flex; align-items: center; justify-content: center;
-  padding: clamp(0.75rem, 4vw, 3rem) clamp(0.75rem, 4vw, 4rem) 0.75rem;
+  padding: var(--space-50) clamp(0.75rem, 4vw, 4rem) 0.75rem; /* Close stands in the space above */
   touch-action: pinch-zoom;
   user-select: none; -webkit-user-select: none;
   cursor: pointer;
@@ -1200,17 +1242,16 @@ html:has(.book-dialog[open]) { overflow: hidden; }
 
 .book-bar { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom)); }
 .book-counter { margin: 0; min-width: 9.5rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-.book-nav, .book-close {
+.book-nav {
   width: 44px; height: 44px;
   border: 1px solid rgb(255 255 255 / 0.25); border-radius: 0;
   background: transparent; color: inherit;
   font: inherit; font-size: 1.25rem; line-height: 1;
   cursor: pointer;
 }
-.book-nav:hover:not(:disabled), .book-close:hover { background: rgb(255 255 255 / 0.12); }
+.book-nav:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
 .book-nav:disabled { opacity: 0.3; cursor: default; }
-.book-dialog form { position: absolute; top: 0.75rem; right: 0.75rem; margin: 0; z-index: 3; }
-.book-close { border: 0; font-size: 1.75rem; }
+.book-dialog form { position: absolute; top: var(--corner); right: var(--corner-side); margin: 0; z-index: 3; }
 
 @media (prefers-reduced-motion: reduce) {
   .book { transition: none; }

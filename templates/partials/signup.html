@@ -1,16 +1,15 @@
 <section class="signup" id="signup" aria-labelledby="signup-heading">
-  <header class="signup-text">
+  <header class="signup-text" data-signup-ask>
     <h1 id="signup-heading">$heading_html</h1>
-    <p class="lead">Get the decoded signal first. New artworks, events and random giveaways, once a month.</p>
+    <p class="lead">Get the decoded signal first. New artworks, events and random giveaways, once a month. Unsubscribe any time.</p>
   </header>
   <form class="signup-form" action="$form_action" method="$form_method"$pending_attr>
-    <label class="label" for="signup-email">Email address</label>
+    <label class="sr-only" for="signup-email">Email address</label>
     <div class="signup-row">
-      <input id="signup-email" type="email"$name_attr autocomplete="email" inputmode="email" required placeholder="you@example.com">
-      <button class="button" type="submit">Join</button>
+      <input id="signup-email" type="email"$name_attr autocomplete="email" inputmode="email" required placeholder="Your email address">
+      $join_html
     </div>
-    <p class="fine-print">Once a month updates. Unsubscribe any time.</p>
     <p class="signup-status" role="status" hidden>Thank you. The list opens very soon. Until then, <a class="link" href="$dm_url" rel="noopener">DM me “SIGNAL” on Instagram</a> and you’ll be first on it.</p>
-$states_html
   </form>
+$states_html
 </section>
