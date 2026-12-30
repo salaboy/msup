@@ -334,10 +334,12 @@ def photo(data, what):
 
 
 def book(data, what="about book"):
-    """Validate the About page's book — {"title", "intro", "pages", "cover_alt"} — or None.
+    """Validate the About page's book — {"title", "intro", "pages", "cover_alt", "photos"} — or None.
 
     `pages` is a folder under static/ of numbered JPEGs, one per page, made
     from the PDF by tools/pdf-pages.swift. The PDF itself is not published.
+    `photos`, optional, are pictures of the printed book, shown side by side
+    in place of its cover.
     """
     if not data:
         return None
@@ -349,6 +351,7 @@ def book(data, what="about book"):
         raise ValueError("%s needs pages (a folder under static/)" % what)
     out["intro"] = data.get("intro") or ""
     out["cover_alt"] = data.get("cover_alt") or ""
+    out["photos"] = [photo(p, "%s photo" % what) for p in data.get("photos") or []]
     return out
 
 
@@ -972,12 +975,20 @@ class Site:
             return ""
         size = jpeg_size(os.path.join(folder, files[0])) or (700, 1000)
         pages = ["%s%s/%s" % (rel, bk["pages"], f) for f in files]
+        if bk["photos"]:
+            look, images = "book-photos", [(rel + p["src"], p["alt"], p.get("width"), p.get("height"))
+                                           for p in bk["photos"]]
+        else:
+            look, images = "book-cover", [(pages[0], bk["cover_alt"] or "Cover of %s" % bk["title"], *size)]
         return template("partials/book.html").safe_substitute(
+            look=look,
+            images_html="\n    ".join(
+                '<img src="%s" alt="%s"%s loading="lazy" decoding="async">'
+                % (esc(src), esc(alt), ' width="%d" height="%d"' % (w, h) if w and h else "")
+                for src, alt, w, h in images),
             title=esc(bk["title"]),
             intro_html='<p>%s</p>' % esc(bk["intro"]) if bk["intro"] else "",
             cover_src=esc(pages[0]),
-            cover_alt=esc(bk["cover_alt"] or "Cover of %s" % bk["title"]),
-            width=size[0], height=size[1],
             ratio="%.4f" % (size[0] / size[1]),
             page_count=len(pages),
             pages_json=esc(json.dumps(pages)),

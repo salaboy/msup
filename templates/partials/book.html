@@ -4,11 +4,11 @@
     $intro_html
     <p><a class="cta" href="$cover_src" data-book-open="$dialog_id" aria-haspopup="dialog"><span class="f-line">Open the book</span></a></p>
   </div>
-  <a class="book-cover" href="$cover_src" data-book-open="$dialog_id" aria-haspopup="dialog" aria-label="Open the book: $title">
-    <img src="$cover_src" alt="$cover_alt" width="$width" height="$height" loading="lazy" decoding="async">
+  <a class="$look" href="$cover_src" data-book-open="$dialog_id" aria-haspopup="dialog" aria-label="Open the book: $title">
+    $images_html
   </a>
 </section>
-<dialog class="book-dialog" id="$dialog_id" aria-label="$title" data-ratio="$ratio" data-pages="$pages_json">
+<dialog class="book-dialog" id="$dialog_id" aria-label="$title" data-ratio="$ratio" data-pages="$pages_json" autofocus tabindex="-1">
   <div class="book-stage">
     <div class="book">
       <div class="book-page is-left"><img alt="" draggable="false"></div>
@@ -20,9 +20,9 @@
     </div>
   </div>
   <div class="book-bar">
-    <button type="button" class="book-nav" data-book-prev aria-label="Previous page">&larr;</button>
+    <button type="button" class="book-nav label" data-book-prev aria-label="Previous page">Prev</button>
     <p class="book-counter" aria-live="polite"></p>
-    <button type="button" class="book-nav" data-book-next aria-label="Next page" autofocus>&rarr;</button>
+    <button type="button" class="book-nav label" data-book-next aria-label="Next page">Next</button>
   </div>
   <form method="dialog"><button class="book-close label" aria-label="Close the book">Close</button></form>
 </dialog>
