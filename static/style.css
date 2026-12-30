@@ -526,6 +526,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .spotlight-image img { width: 100%; height: var(--strip); object-fit: cover; object-position: center 30%; }
 .spotlight-kicker { color: var(--color-text-muted); }
 .spotlight-source { display: flex; align-items: center; gap: var(--space-10); }
+/* who published it goes with the title, closer than the words that follow */
+@media (min-width: 901px) { .title + .spotlight-source { margin-top: calc(var(--space-25) - var(--space-50)); } }
 .spotlight-logo { width: 22px; height: auto; flex: none; }
 
 /* a book: its cover, which opens a little on hover */
@@ -550,6 +552,10 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .book-cover img { height: auto; width: 60%; }
 }
 
+/* or a photo of it, square like the interview's; more than one share the space */
+.book-photos { display: flex; gap: var(--space-1); align-self: start; }
+.book-photos img { flex: 1 1 0; min-width: 0; height: auto; aspect-ratio: 1; object-fit: cover; }
+
 /* What goes under "More": each its picture, then its words, one to a column of
    the work grid. Fewer than three stand in the middle. */
 .more-items {
@@ -571,7 +577,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .more-items .series-row > :not(.series-row-text) { grid-column: auto; }
 /* the same space below the words as between them and the picture */
-.more-items .series-row-text { order: 1; gap: var(--space-25); padding: 0 0 var(--space-50); }
+.more-items .series-row-text { order: 1; padding: 0 0 var(--space-50); }
 /* Title and words share one measure, and fill it: evened out line by line they
    would end up at different widths again. */
 .more-items .series-row-text > * { max-width: 28rem; text-wrap: wrap; }
@@ -1169,7 +1175,7 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   padding: 0 var(--corner-side) var(--corner);
   background: var(--color-bg);
 }
-.work-dialog-close, .work-dialog-steps button, .book-close {
+.work-dialog-close, .work-dialog-steps button, .book-close, .book-nav {
   height: 40px;
   padding: 0 var(--space-10);
   border: 0;
@@ -1177,7 +1183,9 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   color: var(--color-text);
   cursor: pointer;
 }
-:is(.work-dialog-close, .work-dialog-steps button, .book-close):hover { color: var(--color-accent); }
+:is(.work-dialog-close, .work-dialog-steps button, .book-close, .book-nav):is(:hover, :focus-visible) { color: var(--color-accent); }
+/* reached with the keyboard: a line under the word, not a box around it */
+:is(.work-dialog-close, .work-dialog-steps button, .book-close, .book-nav):focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 @media (max-width: 900px) {
   .work-dialog-body { grid-template-columns: minmax(0, 1fr); align-content: start; padding-block: var(--space-50) calc(var(--space-50) + var(--space-25)); }
   .work-dialog-image { position: static; }
@@ -1200,6 +1208,7 @@ html:has(.book-dialog[open]) { overflow: hidden; }
   background: var(--color-bg); color: var(--color-text);
   overflow: hidden;
 }
+.book-dialog:focus-visible { outline: none; } /* opening focuses the dialog itself */
 .book-dialog[open] { display: flex; flex-direction: column; }
 .book-dialog::backdrop { background: var(--color-bg); }
 .book-stage {
@@ -1240,17 +1249,11 @@ html:has(.book-dialog[open]) { overflow: hidden; }
 .book.is-single .book-leaf { transform-origin: left center; }
 .book.is-single .book-page::after, .book.is-single .book-leaf-face::after { display: none; }
 
-.book-bar { display: flex; align-items: center; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+.book-bar { display: flex; align-items: baseline; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(var(--corner), env(safe-area-inset-bottom)); }
 .book-counter { margin: 0; min-width: 9.5rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
-.book-nav {
-  width: 44px; height: 44px;
-  border: 1px solid rgb(255 255 255 / 0.25); border-radius: 0;
-  background: transparent; color: inherit;
-  font: inherit; font-size: 1.25rem; line-height: 1;
-  cursor: pointer;
-}
-.book-nav:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
-.book-nav:disabled { opacity: 0.3; cursor: default; }
+/* its figures hang below the baseline: raised a little, it looks level with the capitals beside it */
+.book-counter { position: relative; top: -1px; }
+.book-nav:disabled { opacity: 0.3; color: var(--color-text); cursor: default; }
 .book-dialog form { position: absolute; top: var(--corner); right: var(--corner-side); margin: 0; z-index: 3; }
 
 @media (prefers-reduced-motion: reduce) {

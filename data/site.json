@@ -599,10 +599,18 @@
       ],
       "book": {
         "id": "booklet",
-        "title": "Sabiduria Universal Booklet",
+        "title": "Sabiduría Universal Booklet",
         "intro": "The booklet covers 30 artworks created between 2023 and 2024 by Maryland Supreme and Sebastián Andía.",
         "pages": "img/books/sabiduria-universal",
-        "cover_alt": "Cover of the Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme: the title in white over a painting of layered lines in cyan, pink, black and ochre."
+        "cover_alt": "Cover of the Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme: the title in white over a painting of layered lines in cyan, pink, black and ochre.",
+        "photos": [
+          {
+            "src": "img/photos/book-sabiduria-universal-cover.jpg",
+            "alt": "The printed Sabiduría Universal booklet (Universal Understandings, 2024) by Sebastian Andia and Maryland Supreme on a wooden table: the title in white over a painting of layered lines in cyan, pink, black and ochre.",
+            "width": 1600,
+            "height": 1018
+          }
+        ]
       }
     },
     {
@@ -876,17 +884,25 @@
   "about": {
     "formula": ["Maryland ×", "{Supreme}"],
     "photo": {
-      "src": "img/photos/printing.jpg",
-      "alt": "Maryland Supreme in a black hoodie and a paint-stained apron, washing out a backlit green screen-printing screen with a hose. The stencil shows a field of small symbols and a pyramid of triangles.",
-      "width": 980,
-      "height": 900
+      "src": "img/photos/about.jpg",
+      "alt": "Maryland Supreme smiling, with curly hair, a beard, black-rimmed glasses and a black T-shirt, in a warmly lit room beside a framed piece in pink and blue.",
+      "width": 1077,
+      "height": 1143
     },
     "book": {
       "id": "early-years",
       "title": "Maryland Supreme early years",
       "intro": "The first catalogue, 2010 to 2023: the drawings, collections and experiments that came before the signal and the noise. Open it and turn the pages.",
       "pages": "img/books/ms-catalog",
-      "cover_alt": "Cover of the Maryland Supreme 2010 / 2023 catalogue: the name in huge white letters over a black marker drawing of a smiling face on bright orange."
+      "cover_alt": "Cover of the Maryland Supreme 2010 / 2023 catalogue: the name in huge white letters over a black marker drawing of a smiling face on bright orange.",
+      "photos": [
+        {
+          "src": "img/photos/book-early-years-cover.jpg",
+          "alt": "The printed Maryland Supreme 2010 / 2023 catalogue on a wooden table: the name in huge white letters over a black marker drawing on bright orange.",
+          "width": 1600,
+          "height": 1066
+        }
+      ]
     }
   }
 }

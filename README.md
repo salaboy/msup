@@ -36,7 +36,7 @@ or the sitemap, and it is marked `noindex`.
 | `home.formula` / `about.formula` | The big heading of each page, one entry per line, in formula notation (see below). |
 | `home.photo`, `about.photo` | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
-| `about.book` | `{"id", "title", "intro", "pages", "cover_alt"}`: the book under the bio. `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown after the works (the Sabiduría Universal booklet). |
+| `about.book` | `{"id", "title", "intro", "pages", "cover_alt", "photos"}`: the book under the bio. `photos` (optional, `{"src", "alt", "width", "height"}` each) are pictures of the printed book, shown in place of its cover, side by side if there are two. `pages` is a folder under `static/` of page images (see below); `id` is the section's anchor (`/about/#early-years`). A collection takes the same `book` key, shown after the works (the Sabiduría Universal booklet). |
 
 The photos live in `static/img/photos/`. To change one, add the file and update
 `src`, `alt`, `width` and `height`.
