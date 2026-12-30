@@ -42,14 +42,45 @@ document.addEventListener('error', function (e) {
   if (img.closest('figure')) img.closest('figure').classList.add('img-missing');
 }, true);
 
+/* From one work to the next without closing, in the order of the page and round
+   again at the ends: the Prev and Next buttons, or the arrow keys. */
+function workBeside(dlg, by) {
+  var all = Array.prototype.slice.call(document.querySelectorAll('.work-dialog'));
+  return all[(all.indexOf(dlg) + by + all.length) % all.length];
+}
+/* Their pictures load ahead, so that a step does not land on an empty one. */
+function readyBeside(dlg) {
+  if (!dlg.classList.contains('work-dialog')) return;
+  [-1, 1].forEach(function (by) {
+    var img = workBeside(dlg, by).querySelector('img');
+    if (img) img.loading = 'eager';
+  });
+}
+function stepWork(dlg, by, byKey) {
+  var next = workBeside(dlg, by);
+  if (next === dlg) return;
+  dlg.close();
+  next.showModal();
+  next.scrollTop = 0;
+  if (byKey) next.querySelector('[data-work-step="' + by + '"]').focus();
+  readyBeside(next);
+}
+document.addEventListener('keydown', function (e) {
+  var by = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  var dlg = by && !e.altKey && !e.ctrlKey && !e.metaKey && document.querySelector('.work-dialog[open]');
+  if (dlg) { e.preventDefault(); stepWork(dlg, by); }
+});
+
 /* Placeholder works open a <dialog> with the story behind the piece. */
 document.addEventListener('click', function (e) {
   var link = e.target.closest && e.target.closest('[data-dialog]');
   if (link) {
     var dlg = document.getElementById(link.dataset.dialog);
-    if (dlg && dlg.showModal) { e.preventDefault(); dlg.showModal(); }
+    if (dlg && dlg.showModal) { e.preventDefault(); dlg.showModal(); readyBeside(dlg); }
     return;
   }
+  var step = e.target.closest && e.target.closest('[data-work-step]');
+  if (step) { stepWork(step.closest('dialog'), +step.dataset.workStep, e.detail === 0); return; }
   if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
 });
 
@@ -82,21 +113,23 @@ document.addEventListener('submit', function (e) {
   var status = form.querySelector('.signup-status');
   if (status) status.hidden = false;
   form.querySelector('.signup-row').hidden = true;
-  form.querySelector('.fine-print').hidden = true;
   if (window.gtag) gtag('event', 'newsletter_signup_intent');
 });
 
 /* Kit sends people back to /signal/?thanks after they sign up, and its
-   confirmation email links to /signal/?confirmed: swap the form for the
-   matching message instead of asking for the email again. */
+   confirmation email links to /signal/?confirmed: swap the title and the form
+   for the matching message instead of asking for the email again. */
 (function () {
   var state = /[?&](thanks|confirmed)\b/.exec(location.search);
   var status = state && document.querySelector('[data-signup-state="' + state[1] + '"]');
   if (!status) return;
-  var form = status.closest('form');
-  form.querySelector('.signup-row').hidden = true;
-  form.querySelector('.fine-print').hidden = true;
+  var section = status.closest('.signup');
+  section.querySelector('[data-signup-ask]').hidden = true;
+  section.querySelector('.signup-form').hidden = true;
   status.hidden = false;
+  var title = section.querySelector('#signup-heading');
+  title.removeAttribute('id');
+  status.querySelector('h1').id = 'signup-heading';
   if (window.gtag) gtag('event', state[1] === 'thanks' ? 'newsletter_signup' : 'newsletter_confirmed');
 })();
 </script>
