@@ -1654,6 +1654,17 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn('class="series-row series-teaser"', index)
         self.assertNotIn("Spring", index)
 
+    def test_series_title_and_every_tile_link_to_the_collection(self):
+        _, pages = self.render([self.collection()])
+        for page, href in ((pages["index.html"], "collections/winter/"),
+                           (pages["collections/index.html"], "../collections/winter/")):
+            teaser = page.split('class="series-row series-teaser"', 1)[1].split("</section>", 1)[0]
+            self.assertIn('class="title"><a href="%s">Winter Series</a>' % href, teaser)
+            tiles = re.findall(r'<li class="series-tile[^"]*">(.*?)</li>', teaser, re.S)
+            self.assertTrue(tiles)
+            for tile in tiles:
+                self.assertTrue(tile.startswith('<a href="%s" tabindex="-1">' % href), tile)
+
     def test_no_collections_page_or_entry_when_none_is_in_nav(self):
         _, pages = self.render([self.collection(in_nav=False)])
         self.assertNotIn("collections/index.html", pages)

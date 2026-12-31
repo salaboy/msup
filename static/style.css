@@ -630,6 +630,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .series-strip { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); align-self: start; }
 .series-tile { flex: 1 1 0; min-width: 0; }
+.series-tile > a { display: block; }
+.series-row-text > .title a { text-decoration: none; }
 .series-strip img { width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; }
 .series-tile:only-child img { aspect-ratio: 9 / 5; }
 

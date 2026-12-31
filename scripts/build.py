@@ -1392,8 +1392,10 @@ class Site:
         the banner; with none the banner stands alone. Tiles share the row
         between however many there are.
 
-        Tiles are pictures, not links: "Browse the series" is the one way in,
-        which keeps the page to a handful of things to tap.
+        The title and every tile link to the collection too. The tile links
+        are left out of the tab order, so the keyboard way in stays the title
+        and "Browse the series" rather than a run of identical links; the
+        images keep their alt text for screen readers.
         """
         tiles = []
         if members:
@@ -1412,10 +1414,15 @@ class Site:
             for item in shown[:TEASER_TILES]:
                 tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
                              % (esc(rel + item["image"]["src"]), esc(item["image"]["alt"])))
-        tiles = ['    <li class="series-tile">%s</li>' % t for t in tiles]
         if len(tiles) < 2 and coll["banner"]:
-            tiles.insert(0, '    <li class="series-tile series-tile-banner">%s</li>'
-                         % self.banner_img(coll, rel, ' loading="lazy"'))
+            tiles.insert(0, self.banner_img(coll, rel, ' loading="lazy"'))
+            banner = True
+        else:
+            banner = False
+        href = esc(rel + coll["path"])
+        tiles = ['    <li class="series-tile%s"><a href="%s" tabindex="-1">%s</a></li>'
+                 % (" series-tile-banner" if banner and i == 0 else "", href, t)
+                 for i, t in enumerate(tiles)]
         return template("partials/series_teaser.html").safe_substitute(
             rel=rel,
             slug=esc(coll["slug"]),
