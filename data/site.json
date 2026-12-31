@@ -24,7 +24,6 @@
       "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, an upside-down pyramid of bars, a padlock, a drop, a polygon face, a gold bar inside a dotted outline, a battery, a cracked coin and an hourglass. None of them casts a shadow.",
       "banner_width": 900,
       "banner_height": 600,
-      "nav_label": "Shapes",
       "placeholder_works": [
         {
           "title": "Pecunia Circularis",
@@ -285,7 +284,6 @@
         "image": "img/press/sabiduria-universal-spotlight.jpg",
         "image_alt": "Maryland Supreme and Sebastián Andía sitting side by side mid-conversation, with drawings from the series spread across the floor in front of them."
       },
-      "nav_label": "Sabiduría",
       "sections": [
         {
           "id": "macro",
@@ -618,7 +616,6 @@
       "title": "Asian questions",
       "formula": "Asian^n × {questions}",
       "enabled": true,
-      "nav_label": "Asian questions",
       "in_nav": true,
       "on_home": true,
       "intro": "New shapes, loads of people. What better place to find abstract shapes, backgrounds and indecipherable conversations than a densely populated city?",
