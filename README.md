@@ -270,8 +270,8 @@ and the build prints a warning naming the piece. Nothing is lost to a typo.
 ## Exhibitions and events
 
 A show has a date, a place and a poster — and, once it has happened, photos.
-Each one gets a page at `/exhibitions/<slug>/`, a card on `/exhibitions/`, and
-moves itself from **Upcoming** to **Past** on its own as the date passes.
+Each one gets a page at `/exhibitions/<slug>/`, a row on `/exhibitions/`, and
+moves itself from **Next** to **Now** to **Past** on its own as the dates pass.
 
 **To announce a show**, add an entry to `data/site.json`:
 
@@ -310,6 +310,8 @@ moves itself from **Upcoming** to **Past** on its own as the date passes.
 | `poster` | The image, relative to `static/` — no leading slash, same rule as a collection banner. Portrait works best; it is never cropped. |
 | `poster_alt` | Alt text. Leave empty if the poster is decorative. |
 | `date_label` | Overrides the written-out date, for something the fields can't say ("Every Thursday in June"). |
+| `teaser_photo` | File name of the photo shown beside the poster on `/exhibitions/`. Default: the first one. |
+| `lead_photos` | File names of the three photos that open the show's page, in order. Default: the first three. Until there are photos, the poster opens it. |
 | `photo_credit` / `photo_credit_url` | "Photos by …" above the show's photos, linked when a URL (`http(s)`) is given. |
 
 The date is the only field that can stop a build, and deliberately so — a show

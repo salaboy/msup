@@ -896,7 +896,14 @@ class Site:
 
     # -- shared chrome ---------------------------------------------------
 
-    def nav(self, rel, active):
+    def nav(self, rel, active, out_path=""):
+        # One collection or one show: only the way back to its index.
+        for entry in self.nav_items:
+            if (entry["path"] in (COLLECTIONS_PATH, EXHIBITIONS_PATH)
+                    and out_path.startswith(entry["path"])
+                    and out_path != entry["path"] + "index.html"):
+                return template("partials/nav_back.html").safe_substitute(
+                    rel=rel, href=esc(rel + entry["path"]), label=esc(entry["label"]))
         items = []
         for entry in self.nav_items:
             # An index entry stays lit on the pages it leads to.
@@ -1073,7 +1080,7 @@ class Site:
             analytics_html=self.analytics_html,
             theme_attr=self.theme_attr,
             theme_preview_html=self.theme_preview,
-            nav_html=self.nav(rel, active),
+            nav_html=self.nav(rel, active, out_path),
             footer_html=self.footer(rel),
             band_html=self.band(band, rel),
             main_html=main_html,
@@ -1664,7 +1671,7 @@ class Site:
             # the link still opens the full photo.
             thumb = ("%s/thumbs/%s" % (ex["photos_dir"], quoted)
                      if os.path.isfile(os.path.join(thumbs, name)) else src)
-            photos.append({"src": src, "thumb": thumb, "alt": alts.get(name, "")})
+            photos.append({"name": name, "src": src, "thumb": thumb, "alt": alts.get(name, "")})
         return photos
 
     def exhibition_meta(self, ex):
@@ -1708,30 +1715,76 @@ class Site:
             cta_html=cta_html,
         )
 
-    def exhibition_card(self, ex, rel):
-        meta = " · ".join(b for b in (ex["date_label"], ex.get("place")) if b)
-        return template("partials/exhibition_card.html").safe_substitute(
-            rel=rel,
-            path=esc(ex["path"]),
-            poster_src=esc(rel + ex["poster"]) if ex["poster"] else
-            esc(rel + "img/placeholder.svg"),
-            poster_alt=esc(ex.get("poster_alt") or ""),
+    def exhibition_opening(self, ex, rel, photos, cta_html=""):
+        """How a show with photos opens: three of them side by side, then its
+        details set like the head of a section of a collection."""
+        when = '<time datetime="%s">%s</time>' % (esc(ex["start"].isoformat()), esc(ex["date_label"]))
+        if ex.get("time"):
+            when += " · " + esc(ex["time"])
+        return template("partials/exhibition_opening.html").safe_substitute(
+            photos_html="\n".join(
+                '  <li><a href="%s"><img src="%s" alt="%s" decoding="async"></a></li>'
+                % (esc(rel + p["src"]), esc(rel + p["src"]), esc(p["alt"]))
+                for p in photos),
             title=esc(ex["title"]),
-            meta=esc(meta),
+            meta_html="<br>".join([when] + [esc(ex[k]) for k in ("place", "address") if ex.get(k)]),
+            intro_html='<p class="lead works-section-intro">%s</p>' % esc(ex["intro"]) if ex.get("intro") else "",
+            cta_html=cta_html,
+        )
+
+    def lead_photos(self, ex, photos):
+        """The three that open the page: "lead_photos", or the first ones."""
+        named = {p["name"]: p for p in photos}
+        picks = ex.get("lead_photos") or []
+        if photos:
+            for name in picks:
+                if name not in named:
+                    self.warnings.append("exhibition %r: lead photo %r is not among its photos"
+                                         % (ex["slug"], name))
+        return ([named[n] for n in picks if n in named] or photos)[:3]
+
+    def exhibition_row(self, ex, rel):
+        """A show on the index, laid out like a collection on theirs: words in
+        one column, and beside them the poster and a photo of the evening —
+        "teaser_photo", or the first. The poster stands alone until there are
+        photos."""
+        photos = self.exhibition_photos(ex)
+        pick = ex.get("teaser_photo")
+        photo = next((p for p in photos if p["name"] == pick), None)
+        if pick and photos and not photo:
+            self.warnings.append("exhibition %r: teaser_photo %r is not among its photos"
+                                 % (ex["slug"], pick))
+        photo = photo or (photos[0] if photos else None)
+        images = []
+        if ex["poster"] or not photo:
+            images.append((ex["poster"] or "img/placeholder.svg", ex.get("poster_alt") or ""))
+        if photo:
+            images.append((photo["src"], photo["alt"]))
+        return template("partials/exhibition_row.html").safe_substitute(
+            rel=rel,
+            slug=esc(ex["slug"]),
+            path=esc(ex["path"]),
+            title=esc(ex["title"]),
+            meta_html="<br>".join(esc(b) for b in (ex["date_label"], ex.get("place")) if b),
+            intro_html='    <p>%s</p>' % esc(ex["intro"]) if ex.get("intro") else "",
+            tiles_html="\n".join(
+                '    <li class="series-tile"><img src="%s" alt="%s" loading="lazy" decoding="async"></li>'
+                % (esc(rel + src), esc(alt)) for src, alt in images),
         )
 
     def exhibition_section(self, heading, slug, items, rel):
-        """One half of the index. An empty half renders nothing at all rather
+        """One part of the index, under its big word like those of a
+        collection. An empty part renders nothing at all rather
         than a heading over a void — a site with no past shows yet should not
         advertise the fact."""
         if not items:
             return ""
         return (
-            '<section class="works" aria-labelledby="%s-heading">\n'
-            '  <h2 id="%s-heading" class="section-heading">%s</h2>\n'
-            '  <ul class="exhibition-grid">\n%s\n  </ul>\n</section>'
-            % (slug, slug, esc(heading),
-               "\n".join(self.exhibition_card(e, rel) for e in items))
+            '<section class="works word-stage shows-%s" aria-labelledby="%s-heading">\n'
+            '  <div class="word-curtain"><h2 id="%s-heading"><span>%s</span></h2></div>\n'
+            '<div class="home-series">\n%s\n</div>\n</section>'
+            % (slug, slug, slug, esc(heading),
+               "\n".join(self.exhibition_row(e, rel) for e in items))
         )
 
     def check_poster(self, ex):
@@ -1796,17 +1849,25 @@ class Site:
                 "exhibition %r: collection %r matches no entry in site.json — link omitted"
                 % (ex["slug"], ex["collection"])
             )
-        cta_html = self.exhibition_cta(ex, [
-            '<a class="button button-quiet" href="%s%s">See the collection</a>'
-            % (rel, esc(coll["path"])) if coll else ""
-        ])
+        see = ('<a class="cta" href="%s%s"><span class="f-line">See the collection</span></a>' if photos
+               else '<a class="button button-quiet" href="%s%s">See the collection</a>')
+        cta_html = self.exhibition_cta(ex, [see % (rel, esc(coll["path"])) if coll else ""])
+        leads = self.lead_photos(ex, photos)
 
-        # The <ul> is built here rather than sitting in the template so that a
-        # show with no photos yet emits no empty list at all — an empty <ul>
-        # is a node in the accessibility tree announcing nothing.
-        photos_html, empty_html = "", ""
-        if photos:
-            photos_html = '  <ul class="photo-grid">\n%s\n  </ul>' % "\n".join(
+        credit_html = ""
+        if photos and ex.get("photo_credit"):
+            credit = esc(ex["photo_credit"])
+            if ex.get("photo_credit_url"):
+                credit = '<a href="%s" rel="noopener">%s</a>' % (
+                    esc(ex["photo_credit_url"]), credit)
+            credit_html = '<p class="photo-credit">Photos by %s</p>' % credit
+
+        # The photos that do not open the page. With none left over there is no
+        # section, and the credit goes with the details instead.
+        rest = [p for p in photos if p not in leads]
+        shown = ""
+        if rest:
+            shown = '  <ul class="photo-grid" data-photos>\n%s\n  </ul>' % "\n".join(
                 '    <li class="photo-card">\n'
                 '      <a href="%s%s">\n'
                 '        <div class="frame">\n'
@@ -1814,28 +1875,26 @@ class Site:
                 '        </div>\n'
                 '      </a>\n'
                 '    </li>' % (rel, esc(p["src"]), rel, esc(p["thumb"]), esc(p["alt"]))
-                for p in photos
+                for p in rest
             )
-            if ex.get("photo_credit"):
-                credit = esc(ex["photo_credit"])
-                if ex.get("photo_credit_url"):
-                    credit = '<a href="%s" rel="noopener">%s</a>' % (
-                        esc(ex["photo_credit_url"]), credit)
-                photos_html = '  <p class="photo-credit">Photos by %s</p>\n%s' % (
-                    credit, photos_html)
+        elif photos:
+            cta_html += credit_html
         elif self.is_past(ex):
-            empty_html = '<p class="empty-note">Photos from this show are still being added.</p>'
+            shown = '<p class="empty-note">Photos from this show are still being added.</p>'
         else:
-            empty_html = '<p class="empty-note">Photos will appear here after the show.</p>'
+            shown = '<p class="empty-note">Photos will appear here after the show.</p>'
+        photos_html = shown and (
+            '<section class="works word-stage show-gallery" aria-labelledby="photos-heading">\n'
+            '  <div class="word-curtain"><h2 id="photos-heading"><span>Photos</span></h2>%s</div>\n'
+            '%s\n</section>' % (credit_html if rest else "", shown))
 
         main_html = template("exhibition.html").safe_substitute(
             rel=rel,
-            banner_html=self.exhibition_banner(
-                ex, rel, "<h1>%s</h1>" % esc(ex["title"]), cta_html
-            ),
+            banner_html=self.exhibition_opening(ex, rel, leads, cta_html) if photos else
+            self.exhibition_banner(ex, rel, "<h1>%s</h1>" % esc(ex["title"]), cta_html),
             statement_html=self.exhibition_statement(ex),
             photos_html=photos_html,
-            empty_html=empty_html,
+            viewer_html=template("partials/photo_viewer.html").safe_substitute(rel=rel) if photos else "",
         )
 
         ld = {
@@ -1905,7 +1964,9 @@ class Site:
             self.series_teaser(coll, members.get(coll["slug"], []), rel) for coll in listed)
         main_html = template("collections_index.html").safe_substitute(
             rel=rel,
-            intro=esc("Series of work, each with its own story."),
+            heading_html=in_steps(formula(
+                ["(Collections)^!", "Series of works each with", "its own {stories}^t"], rel, "hero",
+                "Collections. Series of works each with its own stories.")),
             series_html=series_html,
         )
         ld = {
@@ -1934,11 +1995,16 @@ class Site:
         out_path = "%sindex.html" % EXHIBITIONS_PATH
         rel = rel_prefix(out_path)
         upcoming, past = self.upcoming(), self.past()
+        now = [e for e in upcoming if e["start"] <= self.today]
+        coming = [e for e in upcoming if e["start"] > self.today]
 
         main_html = template("exhibitions_index.html").safe_substitute(
             rel=rel,
-            intro=esc("Shows, openings and events. Dates and places as they are confirmed."),
-            upcoming_html=self.exhibition_section("Upcoming", "upcoming", upcoming, rel),
+            heading_html=in_steps(formula(
+                ["(Exhibitions)^∑", "Shows, openings and events"], rel, "hero",
+                "Exhibitions. Shows, openings and events.")),
+            now_html=self.exhibition_section("Now", "now", now, rel),
+            next_html=self.exhibition_section("Next", "next", coming, rel),
             past_html=self.exhibition_section("Past", "past", past, rel),
             empty_html="" if self.exhibitions else
             '<p class="empty-note">Nothing in the diary right now.</p>',
