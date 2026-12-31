@@ -32,11 +32,15 @@
   --color-surface: var(--neutral-800);
   --color-text: var(--neutral-50);
   --color-text-muted: var(--neutral-50-alpha-50);
+  --color-text-muted-title: var(--color-text-muted); /* the same, at the size of a title */
   --color-text-on-accent: var(--neutral-900);
   --color-accent: var(--pink-500);         /* links and lines */
   --color-accent-ground: var(--pink-500);  /* what is filled with it: the newsletter band, buttons */
   --color-accent-inquire: var(--coral-500);
   --color-border: var(--neutral-50);
+  --color-frame: var(--color-surface);     /* around a work's story */
+  --logo-filter: none;                     /* on the logos of others */
+  --outline-opacity: 0.25;                 /* of the big outlined words, "Works" and "More" */
 
   /* space */
   --space-1: 1px;
@@ -73,7 +77,8 @@
 }
 
 /* Themes. Each only gives the colour tokens other values; nothing else in this
-   file knows which one is on. data/site.json picks it ("theme"). */
+   file knows which one is on, but for the links of pink and coral ("Links in
+   ink"). data/site.json picks it ("theme"). */
 [data-theme="light"] {
   color-scheme: light;
   --color-bg: var(--neutral-50);
@@ -104,11 +109,15 @@
   --color-surface: color-mix(in srgb, var(--neutral-900) 12%, var(--color-bg));
   --color-text: var(--neutral-900);
   --color-text-muted: rgb(24 23 25 / 0.85);
+  --color-text-muted-title: rgb(24 23 25 / 0.65); /* big letters stay readable with less */
   --color-text-on-accent: var(--neutral-50);
   --color-accent: var(--neutral-900);
   --color-accent-ground: var(--neutral-900);
   --color-accent-inquire: var(--neutral-900);
   --color-border: var(--neutral-900);
+  --color-frame: var(--neutral-900);
+  --logo-filter: brightness(0); /* black: their own colours get lost here */
+  --outline-opacity: 0.7; /* a thin dark line on colour shows far less than a light one on black */
 }
 [data-theme="pink"] { --color-bg: var(--pink-500); }
 [data-theme="coral"] { --color-bg: var(--coral-500); }
@@ -288,6 +297,56 @@ h2, h3, .title {
   .cta .f-line { --line: calc(100% - var(--before) - var(--closing) - var(--raised)); --from: left var(--before); }
 }
 .cta:active { opacity: 0.7; }
+
+/* Links in ink. On pink and coral a link has the colour of the text, so the
+   line is what tells it apart: always there, and on hover it leaves to the
+   right and draws itself again from the left. The page one is on is underlined
+   in the menu, for the same reason. */
+:is([data-theme="pink"], [data-theme="coral"]) {
+  .cta .f-line, .link, .footer-bar a {
+    --line: calc(100% - var(--before) - var(--closing) - var(--raised));
+    --from: left var(--before);
+  }
+  .link, .footer-bar a {
+    --before: 0em; --closing: 0em; --raised: 0em;
+    padding-bottom: 0.16em;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat var(--from) bottom / var(--line) max(1px, 0.05em);
+  }
+  :is(.site-header, .site-menu) nav a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: max(1px, 0.05em);
+    text-underline-offset: 0.35em;
+  }
+  /* the line one writes on cannot change colour either, so it gets thicker */
+  .signup-row input:focus { box-shadow: 0 1px 0 var(--color-border); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is([data-theme="pink"], [data-theme="coral"]) :is(.cta:hover .f-line, .link:hover, .footer-bar a:hover) {
+    animation: redraw 700ms;
+  }
+}
+@keyframes redraw {
+  from {
+    background-size: var(--line) max(1px, 0.05em);
+    background-position: right calc(var(--closing) + var(--raised)) bottom;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  50% {
+    background-size: 0% max(1px, 0.05em);
+    background-position: right calc(var(--closing) + var(--raised)) bottom;
+    animation-timing-function: step-end;
+  }
+  50.1% {
+    background-size: 0% max(1px, 0.05em);
+    background-position: left var(--before) bottom;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  to {
+    background-size: var(--line) max(1px, 0.05em);
+    background-position: left var(--before) bottom;
+  }
+}
 
 /* ---------- page frame ---------- */
 
@@ -603,11 +662,11 @@ html:has(.site-menu[open]) { overflow: hidden; }
 
 /* the interview */
 .spotlight-image img { width: 100%; height: var(--strip); object-fit: cover; object-position: center 30%; }
-.spotlight-kicker { color: var(--color-text-muted); }
+.spotlight-kicker { color: var(--color-text-muted-title); }
 .spotlight-source { display: flex; align-items: center; gap: var(--space-10); }
 /* who published it goes with the title, closer than the words that follow */
 @media (min-width: 901px) { .title + .spotlight-source { margin-top: calc(var(--space-25) - var(--space-50)); } }
-.spotlight-logo { width: 22px; height: auto; flex: none; }
+.spotlight-logo { width: 22px; height: auto; flex: none; filter: var(--logo-filter); }
 
 /* a book: its cover, which opens a little on hover */
 .book-cover {
@@ -903,7 +962,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   text-box: trim-both cap alphabetic;
   color: transparent;
   -webkit-text-stroke: 1px var(--color-text);
-  opacity: 0.25;
+  opacity: var(--outline-opacity);
 }
 /* Only the opacity changes, so it also runs with reduced motion. */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
@@ -1202,13 +1261,13 @@ html:has(.work-dialog[open]) { overflow: hidden; }
   --room: calc(100dvh - 2 * (var(--frame) + var(--inside)));
   width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0;
-  border: var(--frame) solid var(--color-surface);
+  border: var(--frame) solid var(--color-frame);
   background: var(--color-bg);
   color: var(--color-text);
   overflow: auto;
 }
 .work-dialog:focus-visible { outline: none; } /* opening focuses the dialog itself */
-.work-dialog::backdrop { background: var(--color-surface); }
+.work-dialog::backdrop { background: var(--color-frame); }
 .work-dialog-body {
   min-height: 100%;
   display: grid;
