@@ -1,6 +1,6 @@
 {
   "title": "Maryland Supreme",
-  "tagline": "Decoding signals in the noise.",
+  "tagline": "Decoding signals hidden in the noise.",
   "description": "Original hand drawn work by Maryland Supreme, exploring the interconnections between the natural world and the unknown.",
   "author": "Mauricio Salatino",
   "base_url": "https://www.marylandsupreme.com/",
@@ -873,13 +873,13 @@
     "name": "Maryland Supreme",
     "formula": [
       "Maryland × *Supreme!*",
-      "Decoding {signals}^t",
-      "in the noise."
+      "Decoding signals",
+      "{hidden}^t in the noise."
     ],
     "proof": [
       "My name is Mauricio Salatino, also known as Maryland Supreme.",
-      "I do original paintings of impossible spaces, each hiding a cryptic message.",
-      "Shown in London and Argentina. 10+ years painting the unknown."
+      "I do original paintings decoding messages from a very noisy world.",
+      "Shown in London and Argentina."
     ],
     "photo": {
       "src": "img/photos/speaking.jpg",
