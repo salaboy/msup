@@ -1965,8 +1965,8 @@ class Site:
         main_html = template("collections_index.html").safe_substitute(
             rel=rel,
             heading_html=in_steps(formula(
-                ["(Collections)^!", "Series of works each with", "its own {stories}^t"], rel, "hero",
-                "Collections. Series of works each with its own stories.")),
+                ["(Collections)^!", "Each collection decodes", "a different {signal}^t"], rel, "hero",
+                "Collections. Each collection decodes a different signal.")),
             series_html=series_html,
         )
         ld = {
@@ -2001,8 +2001,8 @@ class Site:
         main_html = template("exhibitions_index.html").safe_substitute(
             rel=rel,
             heading_html=in_steps(formula(
-                ["(Exhibitions)^∑", "Shows, openings and events"], rel, "hero",
-                "Exhibitions. Shows, openings and events.")),
+                ["(Exhibitions)^∑", "Where the {noise}^t", "meets the wall."], rel, "hero",
+                "Exhibitions. Where the noise meets the wall.")),
             now_html=self.exhibition_section("Now", "now", now, rel),
             next_html=self.exhibition_section("Next", "next", coming, rel),
             past_html=self.exhibition_section("Past", "past", past, rel),
