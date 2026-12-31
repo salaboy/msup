@@ -1694,7 +1694,8 @@ class Site:
         if not proof:
             return ""
         lines = [proof] if isinstance(proof, str) else proof
-        return '<p class="hero-proof">%s</p>' % "<br>".join(esc(l) for l in lines)
+        # The newline after each <br> is a space when phones hide the breaks.
+        return '<p class="hero-proof">%s</p>' % "<br>\n".join(esc(l) for l in lines)
 
     def exhibition_banner(self, ex, rel, heading_html, cta_html=""):
         """One poster beside its details. `rel` is an argument for the same

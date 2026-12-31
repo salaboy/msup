@@ -580,6 +580,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   }
   .hero-words { display: contents; }
   .hero-proof { grid-area: 1 / 1; line-height: 1.3; }
+  .hero-proof br { display: none; } /* one flowing paragraph on a phone */
   .hero-photo { grid-area: 1 / 2; }
   .hero-cta {
     grid-area: 2 / 1 / auto / span 2;
