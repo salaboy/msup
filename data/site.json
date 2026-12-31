@@ -1,6 +1,8 @@
 {
   "title": "Maryland Supreme",
   "tagline": "Signal hidden in the noise.",
+  "theme": "dark",
+  "theme_preview": true,
   "description": "Original hand drawn work by Maryland Supreme, exploring the interconnections between the natural world and the unknown.",
   "author": "Mauricio Salatino",
   "base_url": "https://www.marylandsupreme.com/",

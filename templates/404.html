@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"$theme_attr>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
      paths would resolve differently depending on the URL that failed. These must
      be base_path-absolute or the error page renders unstyled about half the time. -->
 <link rel="icon" href="${base_path}favicon.svg" type="image/svg+xml">
+$theme_preview_html
 <link rel="stylesheet" href="${base_path}style.css">
 $analytics_html
 </head>
@@ -16,7 +17,7 @@ $analytics_html
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="$base_path">
-    <img src="${base_path}logo.svg" alt="Maryland Supreme" width="162" height="30">
+    <span class="brand-logo" role="img" aria-label="Maryland Supreme"></span>
   </a>
 </header>
 <main id="main" tabindex="-1">

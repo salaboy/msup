@@ -733,6 +733,30 @@ def exhibitions(cfg):
     return out
 
 
+# With "theme_preview" on, ?theme=light on any page shows that theme and keeps it
+# while the tab is open, to compare them. ?theme=dark goes back to the default.
+THEME_PREVIEW = """<script>
+(function () {
+  var theme = new URLSearchParams(location.search).get('theme');
+  try {
+    if (theme) sessionStorage.setItem('theme', theme);
+    theme = sessionStorage.getItem('theme');
+  } catch (e) {}
+  if (theme) document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>"""
+
+
+def theme_name(name):
+    """The colour theme in site.json: "dark", or one style.css defines as
+    [data-theme="..."]."""
+    themes = ["dark"] + sorted(set(re.findall(r'\[data-theme="([\w-]+)"\]',
+                                              read(os.path.join(STATIC, "style.css")))))
+    if name not in themes:
+        raise ValueError("theme %r is not in static/style.css — use one of %s" % (name, ", ".join(themes)))
+    return name
+
+
 def nav_entries(cfg, colls, exhibs):
     """Primary nav: site.json's own entries with in_nav collections and, if any
     exhibition asks for it, a single Exhibitions link spliced in just before
@@ -802,6 +826,9 @@ class Site:
         # file, so "today" is an argument and not a call to the clock buried
         # three frames down. main() leaves it unset; tests pin it.
         self.today = today or datetime.date.today()
+        theme = theme_name(cfg["theme"]) if cfg.get("theme") else "dark"
+        self.theme_attr = "" if theme == "dark" else ' data-theme="%s"' % esc(theme)
+        self.theme_preview = THEME_PREVIEW if cfg.get("theme_preview") else ""
         self.nav_items = nav_entries(cfg, self.collections, self.exhibitions)
         # Every inquiry goes to an Instagram DM — the site carries no email
         # address and no shop. ig.me/m/<handle> opens the conversation
@@ -1022,6 +1049,8 @@ class Site:
             og_image_html=og_image_html,
             head_extra_html=head_extra_html,
             analytics_html=self.analytics_html,
+            theme_attr=self.theme_attr,
+            theme_preview_html=self.theme_preview,
             nav_html=self.nav(rel, active),
             footer_html=self.footer(rel),
             band_html=self.band(band, rel),
@@ -2130,6 +2159,8 @@ class Site:
         # 404 — base_path-absolute, never relative (see module docstring)
         self.write("404.html", template("404.html").safe_substitute(
             analytics_html=self.analytics_html,
+            theme_attr=self.theme_attr,
+            theme_preview_html=self.theme_preview,
             base_path=esc(self.base_path),
             site_title=esc(self.cfg["title"]),
             dm_url=esc(self.dm_url),

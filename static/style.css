@@ -1,4 +1,4 @@
-/* Maryland Supreme — dark ground, two typefaces, formulas for headings.
+/* Maryland Supreme — themes by token, dark ground by default, two typefaces, formulas for headings.
 
    Every colour, space and type size is a token below, with the same names as
    the variables in the Figma file ("Web en limpio"). Change it there and here. */
@@ -33,7 +33,8 @@
   --color-text: var(--neutral-50);
   --color-text-muted: var(--neutral-50-alpha-50);
   --color-text-on-accent: var(--neutral-900);
-  --color-accent: var(--pink-500);
+  --color-accent: var(--pink-500);         /* links and lines */
+  --color-accent-ground: var(--pink-500);  /* what is filled with it: the newsletter band, buttons */
   --color-accent-inquire: var(--coral-500);
   --color-border: var(--neutral-50);
 
@@ -70,6 +71,47 @@
   --gap-section: clamp(var(--space-100), 14vw, var(--space-200));
   --gap-block: clamp(var(--space-50), 7vw, var(--space-100));
 }
+
+/* Themes. Each only gives the colour tokens other values; nothing else in this
+   file knows which one is on. data/site.json picks it ("theme"). */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: var(--neutral-50);
+  --color-surface: color-mix(in srgb, var(--neutral-900) 8%, var(--neutral-50));
+  --color-text: var(--neutral-900);
+  --color-text-muted: rgb(24 23 25 / 0.65);
+  --color-accent: #b81f82; /* the pink, dark enough to read on this ground */
+  --color-border: var(--neutral-900);
+}
+/* Pastels: the light theme on a tinted ground. */
+[data-theme^="pastel-"] {
+  color-scheme: light;
+  --color-surface: color-mix(in srgb, var(--neutral-900) 8%, var(--color-bg));
+  --color-text: var(--neutral-900);
+  --color-text-muted: rgb(24 23 25 / 0.7);
+  --color-accent: #a3176f;
+  --color-border: var(--neutral-900);
+}
+[data-theme="pastel-pink"] { --color-bg: #f9d5e8; }
+[data-theme="pastel-peach"] { --color-bg: #fbdccb; }
+[data-theme="pastel-yellow"] { --color-bg: #f8ebb8; }
+[data-theme="pastel-mint"] { --color-bg: #cfebdc; }
+[data-theme="pastel-blue"] { --color-bg: #cfe2f6; }
+[data-theme="pastel-lilac"] { --color-bg: #dfd6f5; }
+/* On a ground of colour the accent is the ink itself, and the bands turn dark. */
+[data-theme="pink"], [data-theme="coral"] {
+  color-scheme: light;
+  --color-surface: color-mix(in srgb, var(--neutral-900) 12%, var(--color-bg));
+  --color-text: var(--neutral-900);
+  --color-text-muted: rgb(24 23 25 / 0.85);
+  --color-text-on-accent: var(--neutral-50);
+  --color-accent: var(--neutral-900);
+  --color-accent-ground: var(--neutral-900);
+  --color-accent-inquire: var(--neutral-900);
+  --color-border: var(--neutral-900);
+}
+[data-theme="pink"] { --color-bg: var(--pink-500); }
+[data-theme="coral"] { --color-bg: var(--coral-500); }
 
 @media (max-width: 900px) {
   :root {
@@ -121,7 +163,7 @@ main:focus { outline: none; }
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--color-accent);
+  background: var(--color-accent-ground);
   color: var(--color-text-on-accent);
   padding: var(--space-10) var(--space-25);
   z-index: 10;
@@ -263,7 +305,8 @@ main { display: flow-root; }
   z-index: 3;
 }
 .brand { display: block; }
-.brand img { width: 162px; height: 30px; }
+/* the drawing is only a stencil here, so it takes the colour of the text */
+.brand-logo { display: block; width: 162px; height: 30px; background: var(--color-text); -webkit-mask: url("logo.svg") center / contain no-repeat; mask: url("logo.svg") center / contain no-repeat; }
 
 .site-header nav ul {
   list-style: none;
@@ -617,7 +660,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   justify-content: space-between;
   gap: var(--space-50);
   padding: var(--gutter);
-  background: var(--color-accent);
+  background: var(--color-accent-ground);
   color: var(--color-text-on-accent);
 }
 .cta-banner-inquire { background: var(--color-accent-inquire); }
@@ -943,9 +986,9 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   justify-content: center;
   min-height: 44px;
   padding: var(--space-10) var(--space-25);
-  background: var(--color-accent);
+  background: var(--color-accent-ground);
   color: var(--color-text-on-accent);
-  border: 1px solid var(--color-accent);
+  border: 1px solid var(--color-accent-ground);
   border-radius: 0;
   font: 600 var(--font-size-body)/1.5 var(--font-sans);
   letter-spacing: 0;
@@ -953,9 +996,8 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   cursor: pointer;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
-.button:hover { background: var(--color-text); border-color: var(--color-text); }
+.button:hover { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
 .button-quiet { background: none; color: var(--color-text); border-color: var(--color-border); }
-.button-quiet:hover { color: var(--color-text-on-accent); }
 
 .work-actions, .cta-row { display: flex; flex-wrap: wrap; gap: var(--space-10); margin-top: var(--space-25); }
 
@@ -1005,7 +1047,7 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
   overflow: hidden;
   cursor: pointer;
   /* One custom property drives both the ring and the dimming. */
-  outline: 1px solid rgb(239 241 245 / var(--thumb-active));
+  outline: 1px solid color-mix(in srgb, var(--color-text) calc(var(--thumb-active) * 100%), transparent);
   outline-offset: 2px;
 }
 .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: calc(0.55 + 0.45 * var(--thumb-active)); transition: opacity 140ms ease; }

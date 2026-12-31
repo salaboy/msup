@@ -30,6 +30,8 @@ or the sitemap, and it is marked `noindex`.
 | Key | Effect |
 |---|---|
 | `tagline` | The value line under your name. Keep it the same as on Instagram. |
+| `theme` | The colours of the site: `dark` (the default), `light`, `pink`, `coral`, or a pastel: `pastel-pink`, `pastel-peach`, `pastel-yellow`, `pastel-mint`, `pastel-blue`, `pastel-lilac`. Each is a set of values for the colour tokens at the top of `static/style.css`. |
+| `theme_preview` | `true` lets any page be seen in another theme by adding `?theme=light` (it stays on while the tab is open). For trying them out; leave it off on the live site. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
 | `newsletter_action` | Where the email signup posts: the Kit form `https://app.kit.com/forms/10400942/subscriptions` (`name="email_address"`, POST). In the Kit form's **Settings**, *General → Redirect to an external page* is `/signal/?thanks` and *Confirmation Email → After confirming redirect to* is `/signal/?confirmed`; `/signal/` shows a matching message for each and logs `newsletter_signup` / `newsletter_confirmed` in Analytics. Unset, the form sends nothing, thanks the visitor, points them to the Instagram DM and logs `newsletter_signup_intent`. |
 | `home.name` / `home.proof` | Your name, and the line under the photo in the hero. |
