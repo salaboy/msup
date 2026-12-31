@@ -2,7 +2,6 @@
   "slug": "{slug}",
   "title": "{title}",
   "enabled": false,
-  "nav_label": "{nav_label}",
   "in_nav": true,
   "on_home": true,
   "intro": "TODO: one line about the series, the way 'Stories, theories and symbols cast no shadows.' does for Shapes.",

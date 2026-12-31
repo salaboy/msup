@@ -634,6 +634,7 @@ def collection_members(views, keys):
 
 
 EXHIBITIONS_PATH = "exhibitions/"
+COLLECTIONS_PATH = "collections/"
 
 # Spelled out rather than taken from strftime("%B"), which is locale-dependent:
 # the same build must read "10 November 2026" on a laptop and on CI.
@@ -772,19 +773,19 @@ def theme_name(name):
 
 
 def nav_entries(cfg, colls, exhibs):
-    """Primary nav: site.json's own entries with in_nav collections and, if any
-    exhibition asks for it, a single Exhibitions link spliced in just before
-    About, which reads better last.
+    """Primary nav: site.json's own entries with a single Collections link if
+    any collection is `in_nav`, and a single Exhibitions link if any show asks
+    for it, spliced in just before About, which reads better last.
 
-    Collections contribute one entry each — they are destinations in their own
-    right. Exhibitions contribute at most one, pointing at the index: shows
-    accumulate over the years and a nav that grew with them would be unusable.
+    Both point at an index rather than growing an entry per collection or
+    show: they accumulate over the years and a nav that grew with them would
+    be unusable.
     """
     items = [dict(e) for e in cfg["nav"]]
-    extra = [
-        {"label": c.get("nav_label") or c["title"], "path": c["path"]}
-        for c in colls if c.get("in_nav")
-    ]
+    extra = []
+    if any(c.get("in_nav") for c in colls):
+        extra.append({"label": cfg.get("collections_nav_label") or "Collections",
+                      "path": COLLECTIONS_PATH})
     if any(e.get("in_nav") for e in exhibs):
         extra.append({"label": cfg.get("exhibitions_nav_label") or "Exhibitions",
                       "path": EXHIBITIONS_PATH})
@@ -895,7 +896,11 @@ class Site:
     def nav(self, rel, active):
         items = []
         for entry in self.nav_items:
-            current = ' aria-current="page"' if entry["path"] == active else ""
+            # An index entry stays lit on the pages it leads to.
+            here = active is not None and (entry["path"] == active or (
+                entry["path"] in (COLLECTIONS_PATH, EXHIBITIONS_PATH)
+                and active.startswith(entry["path"])))
+            current = ' aria-current="page"' if here else ""
             items.append(
                 '      <li%s><a href="%s"%s>%s</a></li>'
                 % ('' if entry["path"] else ' class="nav-home"',
@@ -1871,6 +1876,43 @@ class Site:
             '<span class="foreword-date">%s</span>' % esc(" · %s" % role) if role else "",
         )
 
+    def build_collections_index(self, members):
+        """Every `in_nav` collection, each in the same band the home page
+        gives it. With none, no page — and no menu entry pointing at it."""
+        listed = [c for c in self.collections if c.get("in_nav")]
+        if not listed:
+            return
+        out_path = "%sindex.html" % COLLECTIONS_PATH
+        rel = rel_prefix(out_path)
+        series_html = "\n\n".join(
+            self.series_teaser(coll, members.get(coll["slug"], []), rel) for coll in listed)
+        main_html = template("collections_index.html").safe_substitute(
+            rel=rel,
+            intro=esc("Series of work, each with its own story."),
+            series_html=series_html,
+        )
+        ld = {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": "Collections",
+            "url": urllib.parse.urljoin(self.base_url, COLLECTIONS_PATH),
+            "mainEntity": {
+                "@type": "ItemList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": i + 1,
+                     "url": urllib.parse.urljoin(self.base_url, c["path"]), "name": c["title"]}
+                    for i, c in enumerate(listed)
+                ],
+            },
+        }
+        self.render_page(
+            out_path, main_html,
+            title="Collections — %s" % self.cfg["title"],
+            description="Collections of work by %s." % self.cfg["title"],
+            head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
+            active=COLLECTIONS_PATH, changefreq="weekly",
+        )
+
     def build_exhibitions_index(self):
         out_path = "%sindex.html" % EXHIBITIONS_PATH
         rel = rel_prefix(out_path)
@@ -2117,6 +2159,7 @@ class Site:
 
         for coll in self.collections:
             self.build_collection_page(coll, members.get(coll["slug"], []))
+        self.build_collections_index(members)
 
         # The index exists whenever any show is configured; a site with none
         # keeps the section — and its nav entry — off entirely.

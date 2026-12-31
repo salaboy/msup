@@ -173,7 +173,6 @@ Or add an entry to `data/site.json` by hand:
     "slug": "sabiduria-universal",
     "title": "Sabiduría Universal",
     "enabled": true,
-    "nav_label": "Sabiduría",
     "in_nav": true,
     "on_home": true,
     "intro": "A 2024 book of drawings.",
@@ -190,8 +189,7 @@ Or add an entry to `data/site.json` by hand:
 | `slug` | The URL: `/collections/<slug>/`. Lowercase words joined by `-`. |
 | `title` | The heading. **Also matched against the Etsy label**, so typing either the title or the slug on a listing works. |
 | `enabled` | `true` or `false` (no quotes). Off hides the collection everywhere; see above. Defaults to `true`. |
-| `nav_label` | Shorter label for the menu. Defaults to the title. |
-| `in_nav` / `on_home` | Show in the menu / give it a band on the home page. |
+| `in_nav` / `on_home` | List it on the **Collections** page (`/collections/`) / give it a band on the home page. The menu has a single **Collections** entry, shown when any collection is `in_nav`. |
 | `intro` | One or two sentences under the title, on its page and on the home page. |
 | `foreword_by` / `foreword_role` | Who wrote the statement, and the line after their name. Leave out for your own words — no byline is shown. Only used if the collection has a statement file — see below. |
 | `banner` | The image, relative to `static/` — **no leading slash**. |
@@ -224,7 +222,8 @@ only way onward is a single **Inquire on Instagram** button under the series.
 On the home page, each `on_home` collection gets its own band: title, intro
 and a **Browse the series** button beside up to four of its pieces (or its
 placeholder works). A collection with fewer than two pieces shows its banner
-there instead. Collections appear in the order they are listed in `site.json`.
+there instead. The Collections page shows the same band for each `in_nav`
+collection. Collections appear in the order they are listed in `site.json`.
 
 The banner is the one image that doesn't come from Etsy: put the file in
 `static/img/collections/` and commit it. Everything in the grid below it is the

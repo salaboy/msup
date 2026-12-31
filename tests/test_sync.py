@@ -1604,13 +1604,29 @@ class TestBuildCollections(unittest.TestCase):
         for path, html_text in pages.items():
             self.assertNotRegex(html_text, r"\$[a-z_]+", path)
 
-    def test_nav_entry_sits_before_about_and_marks_the_current_page(self):
-        _, pages = self.render([self.collection()])
+    def test_one_collections_entry_before_about_lit_on_its_pages(self):
+        _, pages = self.render([self.collection(), self.collection(slug="spring", title="Spring")])
         page = pages["collections/winter/index.html"]
-        self.assertIn('href="../../collections/winter/" aria-current="page"', page)
-        self.assertLess(page.index(">Winter Series<"), page.index(">About<"))
+        nav = page.split("</nav>")[0]
+        self.assertIn('href="../../collections/" aria-current="page">Collections<', nav)
+        self.assertNotIn(">Winter Series<", nav)
+        self.assertLess(nav.index(">Collections<"), nav.index(">About<"))
+        self.assertIn('aria-current="page">Collections<', pages["collections/index.html"])
         self.assertNotIn("aria-current", pages["works/index.html"].split("</nav>")[0]
                          .replace('href="../works/" aria-current="page"', ""))
+
+    def test_collections_page_shows_the_in_nav_series_like_the_home_page(self):
+        _, pages = self.render([self.collection(),
+                                self.collection(slug="spring", title="Spring", in_nav=False)])
+        index = pages["collections/index.html"]
+        self.assertIn('href="../collections/winter/"', index)
+        self.assertIn('class="series-row series-teaser"', index)
+        self.assertNotIn("Spring", index)
+
+    def test_no_collections_page_or_entry_when_none_is_in_nav(self):
+        _, pages = self.render([self.collection(in_nav=False)])
+        self.assertNotIn("collections/index.html", pages)
+        self.assertNotIn(">Collections<", pages["index.html"])
 
     def test_member_work_page_links_back_and_drops_the_spec_row(self):
         """A resolved collection reads better as a link than as a table row —

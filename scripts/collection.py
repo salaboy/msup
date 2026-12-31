@@ -2,7 +2,7 @@
 """Add a collection, or switch one on and off, without hand-editing site.json.
 
     python3 scripts/collection.py list
-    python3 scripts/collection.py new "Asian questions" [--slug asian-questions] [--nav-label Asian]
+    python3 scripts/collection.py new "Asian questions" [--slug asian-questions]
     python3 scripts/collection.py on asian-questions
     python3 scripts/collection.py off asian-questions
 
@@ -102,7 +102,7 @@ def cmd_new(cfg, args):
     if any(c.get("slug") == slug or m.slugify(c.get("title") or "") == slug for c in colls):
         sys.exit("error: a collection called %r already exists" % slug)
 
-    tokens = {"slug": slug, "title": title, "nav_label": args.nav_label or title}
+    tokens = {"slug": slug, "title": title}
     entry = fill(load(TEMPLATE_JSON), tokens)
     colls.append(entry)
     save(cfg)
@@ -138,7 +138,6 @@ def main(argv=None):
     new = sub.add_parser("new", help="add a collection from the template, switched off")
     new.add_argument("title")
     new.add_argument("--slug", help="URL name; defaults to the title, lowercased and joined by '-'")
-    new.add_argument("--nav-label", help="shorter menu label; defaults to the title")
     for name in ("on", "off"):
         sub.add_parser(name, help="switch a collection %s" % name).add_argument("slug")
     args = ap.parse_args(argv)
