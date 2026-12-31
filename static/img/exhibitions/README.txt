@@ -13,6 +13,9 @@ Commit them and they publish — there is no JSON to edit. The build lists the
 folder and uses filename order as the running order, so number the files to
 control it. Anything that isn't an image (.DS_Store, a notes file) is ignored.
 
+A smaller copy with the same name in a thumbs/ subfolder is shown in the grid
+instead; the link still opens the full photo.
+
 Until the folder exists the show's page says photos will follow, so there is
 nothing to create ahead of time.
 

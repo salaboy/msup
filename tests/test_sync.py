@@ -2111,6 +2111,27 @@ class TestBuildExhibitions(unittest.TestCase):
         page = pages["exhibitions/%s/index.html" % self.SLUG]
         self.assertIn('<a href="../../img/exhibitions/%s/01.jpg">' % self.SLUG, page)
 
+    def test_a_thumb_of_the_same_name_is_shown_and_the_link_keeps_the_full_photo(self):
+        root = self.static(photos=["01.jpg", "02.jpg"])
+        thumbs = os.path.join(root, "img", "exhibitions", self.SLUG, "thumbs")
+        os.makedirs(thumbs)
+        open(os.path.join(thumbs, "01.jpg"), "wb").close()
+        _, pages = self.render([self.exhibition()], today="2026-12-01")
+        page = pages["exhibitions/%s/index.html" % self.SLUG]
+        base = "../../img/exhibitions/%s/" % self.SLUG
+        self.assertIn('<a href="%s01.jpg">' % base, page)
+        self.assertIn('src="%sthumbs/01.jpg"' % base, page)
+        self.assertIn('src="%s02.jpg"' % base, page)
+
+    def test_photo_credit_sits_above_the_photos_and_links_when_given_a_url(self):
+        self.static(photos=["01.jpg"])
+        ex = self.exhibition(photo_credit="Ana <B>", photo_credit_url="https://example.com/g/")
+        _, pages = self.render([ex], today="2026-12-01")
+        page = pages["exhibitions/%s/index.html" % self.SLUG]
+        self.assertIn('<p class="photo-credit">Photos by '
+                      '<a href="https://example.com/g/" rel="noopener">Ana &lt;B&gt;</a></p>', page)
+        self.assertLess(page.index("photo-credit"), page.index("photo-grid"))
+
     def test_photo_alt_is_applied_and_an_unlisted_photo_is_decorative(self):
         """An invented description is worse than none, so a photo with no alt
         configured is marked decorative rather than guessed at."""

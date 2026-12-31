@@ -735,6 +735,9 @@ def exhibitions(cfg):
         ex["rsvp_url"] = external_url(
             ex.get("rsvp_url"), "exhibition %r: rsvp_url" % slug
         )
+        ex["photo_credit_url"] = external_url(
+            ex.get("photo_credit_url"), "exhibition %r: photo_credit_url" % slug
+        )
 
         ex["slug"] = slug
         ex["poster"] = poster
@@ -1646,16 +1649,23 @@ class Site:
         if not os.path.isdir(folder):
             return []
         alts = ex.get("photo_alt") or {}
-        return [
+        thumbs = os.path.join(folder, "thumbs")
+        photos = []
+        for name in sorted(os.listdir(folder)):
+            if name.startswith(".") or not name.lower().endswith(PHOTO_EXTS):
+                continue
             # The filename is percent-encoded, not just HTML-escaped: these are
             # named by hand, and a '#' or '?' in one would otherwise be read as
             # a fragment or query and 404 the photo. esc() does not help here —
             # it is the wrong layer.
-            {"src": "%s/%s" % (ex["photos_dir"], urllib.parse.quote(name, safe="")),
-             "alt": alts.get(name, "")}
-            for name in sorted(os.listdir(folder))
-            if not name.startswith(".") and name.lower().endswith(PHOTO_EXTS)
-        ]
+            quoted = urllib.parse.quote(name, safe="")
+            src = "%s/%s" % (ex["photos_dir"], quoted)
+            # A smaller copy under thumbs/ (same name) keeps a long grid light;
+            # the link still opens the full photo.
+            thumb = ("%s/thumbs/%s" % (ex["photos_dir"], quoted)
+                     if os.path.isfile(os.path.join(thumbs, name)) else src)
+            photos.append({"src": src, "thumb": thumb, "alt": alts.get(name, "")})
+        return photos
 
     def exhibition_meta(self, ex):
         """Date, time and place. The written-out date carries a machine-readable
@@ -1803,9 +1813,16 @@ class Site:
                 '          <img src="%s%s" alt="%s" loading="lazy" decoding="async">\n'
                 '        </div>\n'
                 '      </a>\n'
-                '    </li>' % (rel, esc(p["src"]), rel, esc(p["src"]), esc(p["alt"]))
+                '    </li>' % (rel, esc(p["src"]), rel, esc(p["thumb"]), esc(p["alt"]))
                 for p in photos
             )
+            if ex.get("photo_credit"):
+                credit = esc(ex["photo_credit"])
+                if ex.get("photo_credit_url"):
+                    credit = '<a href="%s" rel="noopener">%s</a>' % (
+                        esc(ex["photo_credit_url"]), credit)
+                photos_html = '  <p class="photo-credit">Photos by %s</p>\n%s' % (
+                    credit, photos_html)
         elif self.is_past(ex):
             empty_html = '<p class="empty-note">Photos from this show are still being added.</p>'
         else:

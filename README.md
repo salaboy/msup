@@ -310,6 +310,7 @@ moves itself from **Upcoming** to **Past** on its own as the date passes.
 | `poster` | The image, relative to `static/` — no leading slash, same rule as a collection banner. Portrait works best; it is never cropped. |
 | `poster_alt` | Alt text. Leave empty if the poster is decorative. |
 | `date_label` | Overrides the written-out date, for something the fields can't say ("Every Thursday in June"). |
+| `photo_credit` / `photo_credit_url` | "Photos by …" above the show's photos, linked when a URL (`http(s)`) is given. |
 
 The date is the only field that can stop a build, and deliberately so — a show
 is a thing people travel to.
@@ -333,6 +334,11 @@ That's the whole job — no JSON to edit, so it works from a phone the same way
 artwork photos do. Filename order is the running order, so number them.
 Anything that isn't an image is ignored. Until the folder exists the page says
 photos will follow, so there is nothing to set up in advance.
+
+A smaller copy with the same name in a `thumbs/` subfolder is shown in the grid
+instead, and the link still opens the full photo — worth it for a long set
+(the London show has 173: 1024 px photos, 640 px thumbs, both downloaded from
+the photographer's Pixieset gallery).
 
 Alt text for them is optional, under `photo_alt` on the show:
 

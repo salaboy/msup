@@ -1175,6 +1175,7 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 .exhibition-card a { text-decoration: none; display: block; }
 .exhibition-card figure { margin: 0; display: grid; gap: var(--space-25); }
 .photo-card .frame { aspect-ratio: 1; }
+.photo-credit { margin: 0 0 var(--space-25); color: var(--color-text-muted); }
 .photo-card .frame img { height: 100%; object-fit: cover; }
 
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
