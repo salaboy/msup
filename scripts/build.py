@@ -136,11 +136,25 @@ def formula(lines, rel, size, text=None):
 
 def numbered_words(text):
     """Plain text as HTML with each word in a span that knows how far along
-    it is, 0 to 1, so the stylesheet can bring them in one after another."""
-    words = text.split()
+    it is, 0 to 1, so the stylesheet can bring them in one after another.
+    `[words](url)` becomes a link around those words."""
+    parts = re.split(r"\[([^\]]+)\]\(([^)\s]+)\)", text)
+    words = []  # [word, href or None, glued to the previous word]
+    for i in range(0, len(parts), 3):
+        for j, w in enumerate(parts[i].split()):
+            words.append([w, None, j == 0 and i > 0 and not parts[i][:1].isspace()])
+        if i + 2 < len(parts):
+            words += [[w, parts[i + 2], False] for w in parts[i + 1].split()]
     last = max(1, len(words) - 1)
-    return " ".join('<span class="word" style="--at:%.3g">%s</span>' % (i / last, esc(word))
-                    for i, word in enumerate(words))
+    out = ""
+    for i, (word, href, glued) in enumerate(words):
+        span = '<span class="word" style="--at:%.3g">%s</span>' % (i / last, esc(word))
+        if href and (i == 0 or words[i - 1][1] != href):
+            span = '<a href="%s">%s' % (esc(href), span)
+        if href and (i == len(words) - 1 or words[i + 1][1] != href):
+            span += "</a>"
+        out += span if glued or not out else " " + span
+    return out
 
 
 def numbered_paragraphs(text):
@@ -1621,6 +1635,14 @@ class Site:
                 bits.append('<span class="%s">%s</span>' % (cls, esc(ex[key])))
         return '<p class="exhibition-meta">%s</p>' % "".join(bits)
 
+    @staticmethod
+    def hero_proof(proof):
+        """The line under the home photo: text, or a list of lines kept apart."""
+        if not proof:
+            return ""
+        lines = [proof] if isinstance(proof, str) else proof
+        return '<p class="hero-proof">%s</p>' % "<br>".join(esc(l) for l in lines)
+
     def exhibition_banner(self, ex, rel, heading_html, cta_html=""):
         """One poster beside its details. `rel` is an argument for the same
         reason as banner_img()'s: the home teaser renders at '' and the
@@ -2019,7 +2041,7 @@ class Site:
             heading_html=in_steps(formula(
                 home_cfg.get("formula") or [auto_formula(home_name), self.cfg["tagline"]],
                 "", "display", "%s. %s" % (home_name.rstrip("."), self.cfg["tagline"]))),
-            proof_html='<p class="hero-proof">%s</p>' % esc(home_cfg["proof"]) if home_cfg.get("proof") else "",
+            proof_html=self.hero_proof(home_cfg.get("proof")),
             hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
             press_html=press_html,
             pyramids_json=self.hero_pyramids(),
