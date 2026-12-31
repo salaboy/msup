@@ -34,7 +34,7 @@ or the sitemap, and it is marked `noindex`.
 | `theme_preview` | `true` lets any page be seen in another theme by adding `?theme=light` (it stays on while the tab is open). For trying them out; leave it off on the live site. |
 | `instagram_dm_url` | Where every inquiry button points. Falls back to `instagram_url`. |
 | `newsletter_action` | Where the email signup posts: the Kit form `https://app.kit.com/forms/10400942/subscriptions` (`name="email_address"`, POST). In the Kit form's **Settings**, *General → Redirect to an external page* is `/signal/?thanks` and *Confirmation Email → After confirming redirect to* is `/signal/?confirmed`; `/signal/` shows a matching message for each and logs `newsletter_signup` / `newsletter_confirmed` in Analytics. Unset, the form sends nothing, thanks the visitor, points them to the Instagram DM and logs `newsletter_signup_intent`. |
-| `home.name` / `home.proof` | Your name, and the line under the photo in the hero. |
+| `home.name` / `home.proof` | Your name, and the text under the photo in the hero — a string, or a list of strings shown one per line. |
 | `home.formula` / `about.formula` | The big heading of each page, one entry per line, in formula notation (see below). |
 | `home.photo`, `about.photo` | `{"src", "alt", "width", "height"}`, with `src` relative to `static/`. |
 | `press[]` | `{"name", "logo"}` for the "As seen in" row on the home page. |
@@ -209,8 +209,9 @@ the title, `subtitle` (the translation), `dimensions` (written like
 is the model. A work with no `story` or `dimensions` has no modal.
 
 **To add a statement**, put the text in `content/collections/<slug>.txt`, one
-blank line between paragraphs, same as `content/about.txt`. A collection with
-no such file shows nothing, so this is opt-in.
+blank line between paragraphs, same as `content/about.txt`. Both accept
+`[words](url)` for a link. A collection with no such file shows nothing, so
+this is opt-in.
 
 Collections are laid out the way a gallery hangs a series (modelled on
 [rudymeyer.com](https://rudymeyer.com)). The page is a large uppercase title

@@ -902,6 +902,13 @@ class TestNumberedWords(unittest.TestCase):
         self.assertEqual(build.numbered_words(" "), "")
         self.assertIn("--at:0", build.numbered_words("One"))
 
+    def test_link_wraps_its_words_and_keeps_punctuation_attached(self):
+        import build
+        got = build.numbered_words("See [the show](../x/?a&b). Now")
+        self.assertEqual(re.sub(r"</?span[^>]*>", "", got),
+                         'See <a href="../x/?a&amp;b">the show</a>. Now')
+        self.assertEqual(len(re.findall(r"--at:", got)), 5)
+
 
 class TestHeroSteps(unittest.TestCase):
     """The home title comes in piece by piece: words first, then symbols."""
