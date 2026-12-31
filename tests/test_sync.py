@@ -1002,6 +1002,7 @@ class TestHeroPyramids(unittest.TestCase):
 
     def test_an_effect_the_page_cannot_draw_warns(self):
         _, warnings = self.build_with(noise=True, layout="stack")
+        self.assertEqual(len(warnings), 1)
         self.assertIn("noise, layout", warnings[0])
 
 

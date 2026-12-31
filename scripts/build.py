@@ -16,6 +16,7 @@ Two rules shape most of the code here:
 
 import argparse
 import datetime
+import functools
 import html
 import json
 import os
@@ -974,8 +975,9 @@ class Site:
                                  % (what, formula_text(source), title))
         return None
 
+    @functools.cached_property
     def hero_pyramids(self):
-        """The settings of the home page's pyramids, for static/pyramids.js.
+        """The settings of the pyramids behind the heroes, for static/pyramids.js.
 
         data/hero-pyramids.json is a file saved by the pyramid simulator,
         untouched. The home page draws the parts of it that picture uses; one
@@ -1967,6 +1969,7 @@ class Site:
             heading_html=in_steps(formula(
                 ["(Collections)^!", "Each collection decodes", "a different {signal}^t"], rel, "hero",
                 "Collections. Each collection decodes a different signal.")),
+            pyramids_json=self.hero_pyramids,
             series_html=series_html,
         )
         ld = {
@@ -2003,6 +2006,7 @@ class Site:
             heading_html=in_steps(formula(
                 ["(Exhibitions)^∑", "Where the {noise}^t", "meets the wall."], rel, "hero",
                 "Exhibitions. Where the noise meets the wall.")),
+            pyramids_json=self.hero_pyramids,
             now_html=self.exhibition_section("Now", "now", now, rel),
             next_html=self.exhibition_section("Next", "next", coming, rel),
             past_html=self.exhibition_section("Past", "past", past, rel),
@@ -2198,7 +2202,7 @@ class Site:
             proof_html=self.hero_proof(home_cfg.get("proof")),
             hero_photo_html=photo_html(self.hero_photo, "", "hero-photo", lazy=False),
             press_html=press_html,
-            pyramids_json=self.hero_pyramids(),
+            pyramids_json=self.hero_pyramids,
             home_banners_html=home_banners_html,
             home_series_html=home_series_html,
             dm_url=esc(self.dm_url),

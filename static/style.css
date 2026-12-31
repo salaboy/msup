@@ -541,8 +541,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
   cursor: pointer;
 }
 .hero-toggle:hover { color: var(--color-text); }
-.js-pyramids .hero { cursor: grab; }
-.js-pyramids .hero.is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.js-pyramids [data-pyramids] { cursor: grab; }
+.js-pyramids [data-pyramids].is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 
 @media (max-width: 900px) {
   .hero-aside { gap: var(--space-10); }
@@ -855,7 +855,12 @@ html:has(.site-menu[open]) { overflow: hidden; }
   grid-template-rows: minmax(calc(var(--header) + var(--space-25)), 1fr) auto minmax(calc(var(--gutter) + var(--space-50)), 1fr);
   padding-block: 0;
 }
-.page-header h1 { grid-row: 2; }
+.page-header h1 { grid-row: 2; position: relative; z-index: 1; }
+/* The pyramid behind it fills the screen, and on a phone more than its width. */
+.page-header { touch-action: pan-y; }
+.page-header .hero-stage { z-index: 0; top: 0; bottom: auto; translate: -50%; height: 100%; }
+.page-header .hero-toggle { position: absolute; grid-area: auto; bottom: calc(var(--gutter) - 18px); margin: 0; } /* level with "Scroll" */
+@media (max-width: 600px) { .page-header .hero-stage { width: 190vw; } }
 /* As far from the bottom as from the side, measured to the letters. */
 .page-scroll {
   position: absolute;

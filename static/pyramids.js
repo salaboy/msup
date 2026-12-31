@@ -1,4 +1,4 @@
-/* The home page pyramids: the pyramid simulator's own drawing, live.
+/* The pyramids behind the heroes: the pyramid simulator's own drawing, live.
 
    The picture comes from data/hero-pyramids.json, a settings file saved by the
    simulator and printed into the page by the build. The geometry, the camera
@@ -11,9 +11,12 @@
    being fixed pixels. The first pyramid stands apart from the others, in
    the middle on its tip, large, and turns slowly. The others are small and go
    around it, all over a sphere that opens out to fill the window, over the words,
-   whatever the file's zoom. The file's rotations are not used: every visit
-   gives each small one a random turn, size and distance, and it goes on
-   tumbling around an axis of its own.
+   whatever the file's zoom. The file's colours are not used, FILLS are, nor its
+   rotations: every visit gives each small one a random turn, size and distance,
+   and it goes on tumbling around an axis of its own.
+
+   Collections and Exhibitions have a single one behind the title, on its tip
+   (data-pyramids="down") or on its base ("up").
 
    It spins by itself; dragging orbits it. It stands still for anyone who asks
    for reduced motion, and has a button to stop it for everyone. */
@@ -30,12 +33,20 @@
      included, closer to a ring than to a sphere — `flat` is the share of its
      height they use — and less of the window's height for them. */
   var PHONE = { window: '(max-width: 600px)', count: 8, flat: 0.25, tall: 0.42 };
+  /* The colours, the last one for the base, and how much they cover: hardly
+     see-through, so that they stay clear and none turns brown or green over
+     another. On the home page one plane of each pyramid is black instead, not
+     the same one in each. The pyramid that stands alone has none, as its title
+     is in ink and must be read over every plane. */
+  var FILLS = ['#ff2d95', '#ff7a00', '#ffc914', '#ff5a5f', '#ffa51f'];
+  var BLACK = '#000000';
+  var COVER = 0.94;
+  /* The camera looks from above, so the one that stands alone would come out
+     high on its tip and low on its base: this evens them out. */
+  var ALONE_DROP = 0.45;
   var SPHERE = 5; // the radius of the sphere they stand on
   var STRAY = 0.12; // and how far off it, in or out, as a share of it
   var FILL = [0.76, 0.65]; // how much of the window's width and height the sphere may open to
-  /* Yellow seen through black, or black through yellow, turns olive. These two
-     let less through than the file's alpha, so nothing comes out green. */
-  var DENSE = { '#000000': 1, '#ffc914': 0.94 };
   var TUMBLE = [12, 32]; // degrees a second, slowest and fastest
 
   // Seeded, so the same settings always break in the same places.
@@ -71,14 +82,14 @@
   /* Every pyramid: where it stands, its corners around its own middle, and
      which corners make each plane. `reach` and `rise` are the simulator's
      measure of the scene, from which it sets the camera. */
-  function buildScene(data, total, flat) {
+  function buildScene(data, total, flat, alone) {
     var S = data.S, faces = data.faces, solids = [], reach = 1, rise = 0;
-    var start = Math.random() * 2 * Math.PI;
+    var start = Math.random() * 2 * Math.PI, tip = alone === 'up' ? -1 : 1;
     for (var i = 0; i < total; i++) {
       var own = data.shapes[i] || {};
       var get = function (k) { return k in own ? own[k] : S[k]; };
       var n = get('sides'), h = get('height');
-      var middle = i === 0, at = [0, -CENTRE_DROP, 0], size = CENTRE;
+      var middle = i === 0, at = [0, alone ? -ALONE_DROP * tip : -CENTRE_DROP, 0], size = CENTRE;
       if (!middle) {
         size = SMALL[0] + Math.random() * (SMALL[1] - SMALL[0]);
         // Evenly over the sphere: each a step lower than the last, and turned
@@ -96,16 +107,16 @@
       var corners = [], base = [], planes = [];
       for (var k = 0; k < n; k++) {
         var a = -Math.PI / 2 - Math.PI / n + 2 * Math.PI * k / n;
-        corners.push([Math.cos(a), middle ? 0.5 * h : -0.35 * h, Math.sin(a)]);
+        corners.push([Math.cos(a), middle ? 0.5 * h * tip : -0.35 * h, Math.sin(a)]);
         base.unshift(k);
       }
-      corners.push([0, middle ? -0.5 * h : 0.65 * h, 0]);
-      var add = function (index, key, ids) {
+      corners.push([0, middle ? -0.5 * h * tip : 0.65 * h, 0]);
+      var add = function (index, ids) {
         if (!faces[index].show) return;
-        planes.push({ ids: ids, fill: own.colors && own.colors[key] || faces[index].color });
+        planes.push({ ids: ids, fill: !alone && index === (i + 3) % FILLS.length ? BLACK : FILLS[index % FILLS.length] });
       };
-      for (k = 0; k < n; k++) add(k, k, [k, (k + 1) % n, n]);
-      add(faces.length - 1, 'b', base);
+      for (k = 0; k < n; k++) add(k, [k, (k + 1) % n, n]);
+      add(faces.length - 1, base);
 
       var axis = anyAxis(), angle = middle ? 0 : Math.random() * 360;
       corners = corners.map(function (v) {
@@ -129,6 +140,7 @@
     var ctx = canvas && canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
     var data = JSON.parse(hero.querySelector('script[type="application/json"]').textContent);
+    var alone = hero.dataset.pyramids; // 'down' or 'up', or nothing for all of them
     var S = data.S, scene = null, phone = matchMedia(PHONE.window), small = null;
     var button = hero.querySelector('.hero-toggle');
     var still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -288,7 +300,7 @@
 
     function draw() {
       if (!W || !H) return;
-      var began = performance.now(), planes = project(), alpha = S.alpha / 100;
+      var began = performance.now(), planes = project();
       var x0 = W, y0 = H, x1 = 0, y1 = 0;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -308,11 +320,11 @@
       ctx.strokeStyle = '#000';
       planes.forEach(function (p) {
         trace(p.pts);
-        ctx.globalAlpha = DENSE[p.fill] || alpha;
+        ctx.globalAlpha = p.fill === BLACK ? 1 : COVER;
         ctx.fillStyle = p.fill;
         ctx.fill();
         if (!S.stroke) return;
-        ctx.globalAlpha = Math.min(1, alpha + 0.35);
+        ctx.globalAlpha = 1;
         ctx.stroke();
       });
       ctx.globalAlpha = 1;
@@ -358,7 +370,7 @@
       if (!W || !H) return;
       if (small !== phone.matches) {
         small = phone.matches;
-        scene = small ? buildScene(data, Math.min(S.count, PHONE.count), PHONE.flat) : buildScene(data, S.count, 1);
+        scene = alone ? buildScene(data, 1, 1, alone) : small ? buildScene(data, Math.min(S.count, PHONE.count), PHONE.flat) : buildScene(data, S.count, 1);
       }
       fitRoom();
       buildGlitch();
