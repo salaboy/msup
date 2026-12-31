@@ -1005,6 +1005,18 @@ class TestHeroPyramids(unittest.TestCase):
         self.assertEqual(len(warnings), 1)
         self.assertIn("noise, layout", warnings[0])
 
+    def test_every_way_a_page_asks_for_is_one_the_script_knows(self):
+        import build
+        with open(os.path.join(build.STATIC, "pyramids.js"), encoding="utf-8") as fh:
+            script = fh.read()
+        ways = set()
+        for name in os.listdir(build.TEMPLATES):
+            if name.endswith(".html"):
+                ways.update(re.findall(r'data-pyramids="(\w+)"', build.read(os.path.join(build.TEMPLATES, name))))
+        self.assertTrue(ways)
+        for way in ways:
+            self.assertIn("way === '%s'" % way, script)
+
 
 class TestAboutBook(unittest.TestCase):
     """The About page book: read from a folder of page images; its PDF stays unpublished."""

@@ -72,7 +72,8 @@ build warns if it uses an effect the home page does not draw. The first
 pyramid stands in the middle on its tip and the others go around it; how each
 of those is turned is random on every visit. `CENTRE`, `SMALL`, `SPHERE` and `FILL`, at
 the top of the script, set how large they are and how far apart.
-Collections and Exhibitions have a single one behind the title. The colours of
+Collections and Exhibitions have a single one behind the title, and About only
+small ones that come out of the link in the `CORNER`. The colours of
 all of them are `FILLS`, not the file's; only the home page adds black.
 Fonts are served from `static/fonts/`: Tagesschrift (SIL
 Open Font License, included) and General Sans (Fontshare's Free Font License).
