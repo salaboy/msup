@@ -68,9 +68,10 @@ Colours, spaces and type sizes are the variables at the top of
 `static/symbols.svg`. The turning pyramids on the home page are
 `static/pyramids.js`, drawn from `data/hero-pyramids.json`: a settings file
 saved by the pyramid simulator. Save another one over it to change them; the
-build warns if it uses an effect the home page does not draw. How each pyramid
-is turned is not taken from the file: it is random on every visit. `SIZE` and
-`FILL`, at the top of the script, set how large they are and how far apart.
+build warns if it uses an effect the home page does not draw. The first
+pyramid stands in the middle on its tip and the others go around it; how each
+of those is turned is random on every visit. `CENTRE`, `SMALL`, `SPHERE` and `FILL`, at
+the top of the script, set how large they are and how far apart.
 Fonts are served from `static/fonts/`: Tagesschrift (SIL
 Open Font License, included) and General Sans (Fontshare's Free Font License).
 

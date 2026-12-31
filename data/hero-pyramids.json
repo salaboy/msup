@@ -10,21 +10,21 @@
     "rx": 73,
     "ry": -76,
     "rz": 37,
-    "count": 7,
+    "count": 14,
     "layout": "ring",
     "spacing": 3.16,
     "mirror": false,
     "mirrorGap": 0.81,
     "hueDrift": 0,
     "yaw": 35.300812499979656,
-    "pitch": 41.75625000000004,
-    "spin": -26,
+    "pitch": 20,
+    "spin": -16,
     "eye": 7.7,
     "zoom": 0.7430625640996961,
     "ground": "#000000",
-    "alpha": 50,
+    "alpha": 68,
     "shade": 0,
-    "stroke": 2,
+    "stroke": 0,
     "strokeMode": "dark",
     "wire": false,
     "highlight": true,
@@ -71,7 +71,7 @@
       "tilt": 0,
       "spin": 0,
       "scale": 100,
-      "color": "#ff40ff"
+      "color": "#ff2d95"
     },
     {
       "show": true,
@@ -81,7 +81,7 @@
       "tilt": 0,
       "spin": 0,
       "scale": 100,
-      "color": "#ffaa00"
+      "color": "#ff7a00"
     },
     {
       "show": true,
@@ -91,7 +91,7 @@
       "tilt": 0,
       "spin": 0,
       "scale": 100,
-      "color": "#ffd400"
+      "color": "#ffc914"
     },
     {
       "show": true,
@@ -101,7 +101,7 @@
       "tilt": 0,
       "spin": 0,
       "scale": 100,
-      "color": "#b51a00"
+      "color": "#000000"
     },
     {
       "show": true,
@@ -111,12 +111,12 @@
       "tilt": 0,
       "spin": 0,
       "scale": 100,
-      "color": "#00c7fc"
+      "color": "#ff2d95"
     }
   ],
   "shapes": [
     {
-      "height": 1.58,
+      "height": 2.3,
       "sides": 4,
       "ry": 102,
       "rz": 81
@@ -127,9 +127,9 @@
       "ry": 12,
       "rz": -33,
       "colors": {
-        "2": "#f5ec00",
-        "3": "#e32400",
-        "b": "#00c7fc"
+        "2": "#ffc914",
+        "3": "#ff7a00",
+        "b": "#000000"
       }
     },
     {
