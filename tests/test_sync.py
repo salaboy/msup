@@ -951,6 +951,31 @@ class TestSignupPosts(unittest.TestCase):
         self.assertIn('data-signup-state="confirmed"', page)
 
 
+class TestTheme(unittest.TestCase):
+    """site.json picks one of the colour themes in static/style.css."""
+
+    def home_with(self, **extra):
+        import build
+        cfg = dict(TestEtsyWinsInTheBuild.site_cfg(None), **extra)
+        with tempfile.TemporaryDirectory() as out:
+            build.Site(cfg, m.empty_db(), out).build()
+            with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
+                return fh.read()
+
+    def test_dark_is_the_default_and_there_is_no_preview(self):
+        page = self.home_with()
+        self.assertIn('<html lang="en">', page)
+        self.assertNotIn("sessionStorage", page)
+
+    def test_a_theme_is_named_on_the_page(self):
+        self.assertIn('<html lang="en" data-theme="light">', self.home_with(theme="light"))
+        self.assertIn("sessionStorage", self.home_with(theme_preview=True))
+
+    def test_an_unknown_theme_stops_the_build(self):
+        with self.assertRaisesRegex(ValueError, "purple"):
+            self.home_with(theme="purple")
+
+
 class TestHeroPyramids(unittest.TestCase):
     """data/hero-pyramids.json, saved by the simulator, reaches the home page."""
 
