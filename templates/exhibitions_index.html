@@ -1,7 +1,13 @@
-<header class="series-header page-header">
+<header class="series-header page-header" data-pyramids="up">
+  <div class="hero-stage">
+    <canvas aria-hidden="true"></canvas>
+    <script type="application/json">$pyramids_json</script>
+  </div>
   <h1>$heading_html</h1>
   <a class="label page-scroll" href="#list" aria-label="Scroll to the exhibitions">Scroll</a>
+  <button class="hero-toggle label" type="button" hidden>Pause</button>
 </header>
+<script src="${rel}pyramids.js" defer></script>
 
 <div id="list" class="shows">
 $now_html
