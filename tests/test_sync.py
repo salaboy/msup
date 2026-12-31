@@ -1597,6 +1597,18 @@ class TestBuildCollections(unittest.TestCase):
                 self.assertNotIn('href="/', html_text, path)
                 self.assertNotIn('src="/', html_text, path)
 
+    def test_every_animation_in_the_stylesheet_has_its_keyframes(self):
+        """A name without @keyframes fails silently: nothing moves."""
+        with open(os.path.join(self.build.STATIC, "style.css"), encoding="utf-8") as f:
+            css = re.sub(r"/\*.*?\*/", "", f.read(), flags=re.S)
+        defined = set(re.findall(r"@keyframes ([\w-]+)", css))
+        used = set()
+        for value in re.findall(r"[{;\s]animation:([^;}]+)", css):
+            value = value.replace("var(--enter, appear)", "appear")
+            for one in re.split(r",(?![^(]*\))", value):
+                used.add(one.split()[0])
+        self.assertEqual(used - defined - {"none"}, set())
+
     def test_no_template_placeholder_survives(self):
         """safe_substitute leaves an unknown $name in place silently, so a
         typo'd slot would ship to production unnoticed."""
@@ -1604,14 +1616,20 @@ class TestBuildCollections(unittest.TestCase):
         for path, html_text in pages.items():
             self.assertNotRegex(html_text, r"\$[a-z_]+", path)
 
-    def test_one_collections_entry_before_about_lit_on_its_pages(self):
+    def test_one_collection_swaps_the_menu_for_the_way_back(self):
+        _, pages = self.render([self.collection()])
+        header = pages["collections/winter/index.html"].split("</header>")[0]
+        self.assertIn('<a href="../../collections/">Back to Collections</a>', header)
+        self.assertNotIn(">About<", header)
+        self.assertNotIn("site-menu", header)
+        self.assertIn(">About<", pages["collections/index.html"].split("</header>")[0])
+
+    def test_one_collections_entry_before_about_lit_on_its_page(self):
         _, pages = self.render([self.collection(), self.collection(slug="spring", title="Spring")])
-        page = pages["collections/winter/index.html"]
-        nav = page.split("</nav>")[0]
-        self.assertIn('href="../../collections/" aria-current="page">Collections<', nav)
+        nav = pages["collections/index.html"].split("</nav>")[0]
+        self.assertIn('href="../collections/" aria-current="page">Collections<', nav)
         self.assertNotIn(">Winter Series<", nav)
         self.assertLess(nav.index(">Collections<"), nav.index(">About<"))
-        self.assertIn('aria-current="page">Collections<', pages["collections/index.html"])
         self.assertNotIn("aria-current", pages["works/index.html"].split("</nav>")[0]
                          .replace('href="../works/" aria-current="page"', ""))
 
@@ -1963,26 +1981,64 @@ class TestBuildExhibitions(unittest.TestCase):
 
     # -- upcoming vs past ------------------------------------------------
 
-    def test_a_show_stays_upcoming_throughout_the_day_it_happens(self):
+    def test_the_index_shows_the_poster_beside_the_chosen_photo(self):
+        self.static(photos=("01.jpg", "02.jpg"))
+        folder = "../img/exhibitions/%s/" % self.SLUG
+        for over, photo in (({}, "01.jpg"), ({"teaser_photo": "02.jpg"}, "02.jpg"),
+                            ({"teaser_photo": "gone.jpg"}, "01.jpg")):
+            site, pages = self.render([self.exhibition(**over)])
+            index = pages["exhibitions/index.html"]
+            self.assertEqual(index.count('class="series-tile"'), 2)
+            self.assertLess(index.index(self.POSTER), index.index(folder + photo))
+            self.assertEqual(any("teaser_photo" in w for w in site.warnings),
+                             over.get("teaser_photo") == "gone.jpg")
+
+    def test_a_show_opens_with_three_photos_and_leaves_them_out_of_the_grid(self):
+        names = ["%02d.jpg" % i for i in range(1, 6)]
+        self.static(photos=names)
+        _, pages = self.render([self.exhibition(lead_photos=["04.jpg", "02.jpg", "05.jpg"])])
+        page = pages["exhibitions/%s/index.html" % self.SLUG]
+        opening, grid = page.split('class="photo-grid"')
+        self.assertEqual(re.findall(r'<img src="[^"]*/(\d\d\.jpg)"', opening), ["04.jpg", "02.jpg", "05.jpg"])
+        self.assertEqual(re.findall(r'<img src="[^"]*/(\d\d\.jpg)"', grid), ["01.jpg", "03.jpg"])
+        self.assertNotIn(self.POSTER + '" alt', page)
+
+    def test_the_photo_viewer_comes_only_with_photos(self):
+        for photos, there in ((("01.jpg",), True), ((), False)):
+            self.static(photos=photos)
+            _, pages = self.render([self.exhibition()])
+            page = pages["exhibitions/%s/index.html" % self.SLUG]
+            self.assertEqual('id="photo-viewer"' in page, there)
+            self.assertEqual('src="../../photos.js"' in page, there)
+
+    def test_a_show_is_next_until_the_day_it_opens(self):
+        self.static()
+        _, pages = self.render([self.exhibition()], today="2026-11-09")
+        index = pages["exhibitions/index.html"]
+        self.assertIn(">Next<", index)
+        self.assertNotIn(">Now<", index)
+        self.assertNotIn(">Past<", index)
+
+    def test_a_show_is_on_now_throughout_the_day_it_happens(self):
         self.static()
         _, pages = self.render([self.exhibition()], today="2026-11-10")
-        self.assertIn("Upcoming", pages["exhibitions/index.html"])
+        self.assertIn(">Now<", pages["exhibitions/index.html"])
         self.assertNotIn(">Past<", pages["exhibitions/index.html"])
 
     def test_a_show_becomes_past_the_day_after(self):
         self.static()
         _, pages = self.render([self.exhibition()], today="2026-11-11")
         index = pages["exhibitions/index.html"]
-        self.assertIn("Past", index)
-        self.assertNotIn("Upcoming", index)
+        self.assertIn(">Past<", index)
+        self.assertNotIn(">Now<", index)
 
-    def test_an_end_date_keeps_a_run_upcoming_until_it_closes(self):
+    def test_an_end_date_keeps_a_run_on_until_it_closes(self):
         self.static()
         ex = self.exhibition(end_date="2026-11-20")
         _, pages = self.render([ex], today="2026-11-15")
-        self.assertIn("Upcoming", pages["exhibitions/index.html"])
+        self.assertIn(">Now<", pages["exhibitions/index.html"])
         _, pages = self.render([ex], today="2026-11-21")
-        self.assertIn("Past", pages["exhibitions/index.html"])
+        self.assertIn(">Past<", pages["exhibitions/index.html"])
 
     def test_an_empty_half_renders_no_heading(self):
         """A site with no past shows should not advertise the fact."""
@@ -2112,11 +2168,11 @@ class TestBuildExhibitions(unittest.TestCase):
         self.assertIn('<a href="../../img/exhibitions/%s/01.jpg">' % self.SLUG, page)
 
     def test_a_thumb_of_the_same_name_is_shown_and_the_link_keeps_the_full_photo(self):
-        root = self.static(photos=["01.jpg", "02.jpg"])
+        root = self.static(photos=["01.jpg", "02.jpg", "03.jpg"])
         thumbs = os.path.join(root, "img", "exhibitions", self.SLUG, "thumbs")
         os.makedirs(thumbs)
         open(os.path.join(thumbs, "01.jpg"), "wb").close()
-        _, pages = self.render([self.exhibition()], today="2026-12-01")
+        _, pages = self.render([self.exhibition(lead_photos=["03.jpg"])], today="2026-12-01")
         page = pages["exhibitions/%s/index.html" % self.SLUG]
         base = "../../img/exhibitions/%s/" % self.SLUG
         self.assertIn('<a href="%s01.jpg">' % base, page)
@@ -2124,7 +2180,7 @@ class TestBuildExhibitions(unittest.TestCase):
         self.assertIn('src="%s02.jpg"' % base, page)
 
     def test_photo_credit_sits_above_the_photos_and_links_when_given_a_url(self):
-        self.static(photos=["01.jpg"])
+        self.static(photos=["01.jpg", "02.jpg", "03.jpg", "04.jpg"])
         ex = self.exhibition(photo_credit="Ana <B>", photo_credit_url="https://example.com/g/")
         _, pages = self.render([ex], today="2026-12-01")
         page = pages["exhibitions/%s/index.html" % self.SLUG]
@@ -2181,7 +2237,7 @@ class TestBuildExhibitions(unittest.TestCase):
                          ["works/", "exhibitions/", "about/"])
         self.assertIn('href="../exhibitions/" aria-current="page"',
                       pages["exhibitions/index.html"])
-        self.assertIn('href="../../exhibitions/" aria-current="page"',
+        self.assertIn('<a href="../../exhibitions/">Back to Exhibitions</a>',
                       pages["exhibitions/%s/index.html" % self.SLUG])
 
     def test_many_shows_still_contribute_one_nav_entry(self):

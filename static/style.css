@@ -115,7 +115,7 @@
   --color-accent-ground: var(--neutral-900);
   --color-accent-inquire: var(--neutral-900);
   --color-border: var(--neutral-900);
-  --color-frame: var(--neutral-900);
+  --color-turned: var(--color-bg); /* see "Turned round" */
   --logo-filter: brightness(0); /* black: their own colours get lost here */
   --outline-opacity: 0.7; /* a thin dark line on colour shows far less than a light one on black */
 }
@@ -390,6 +390,7 @@ main { display: flow-root; }
   transition: color 150ms ease;
 }
 .site-header nav a:hover { color: var(--color-text); }
+.site-header .nav-back { margin-block: calc(-1 * var(--space-10)); }
 .site-header nav a[aria-current="page"] { color: var(--color-accent); }
 
 @media (max-width: 900px) {
@@ -399,7 +400,7 @@ main { display: flow-root; }
    script to open it: a row of its own under the logo, without Home — the logo
    already goes there, and five items do not fit. */
 @media (max-width: 680px) {
-  .site-header nav { width: 100%; }
+  .site-header nav:not(.nav-back) { width: 100%; }
   .site-header nav ul { flex-wrap: nowrap; justify-content: space-between; gap: var(--space-10); }
   .site-header nav a { white-space: nowrap; font-size: min(var(--font-size-label), 3.2vw); }
   .site-header .nav-home { display: none; }
@@ -420,7 +421,7 @@ main { display: flow-root; }
 }
 .site-menu .menu-button { display: block; }
 @media (max-width: 680px) and (scripting: enabled) {
-  .site-header nav { display: none; }
+  .site-header nav:not(.nav-back) { display: none; }
   .menu-button { display: block; }
   /* It leaves with the page and waits above the screen; scrolling back up
      (base.html adds .is-back) brings it down, on a ground of its own.
@@ -626,7 +627,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   --inset: clamp(var(--space-25), 3.5vw, var(--gutter)); /* keeps the words off the pictures */
 }
 .series-strip { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); align-self: start; }
-.series-tile { flex: 1 1 0; min-width: 0; background: var(--color-surface); }
+.series-tile { flex: 1 1 0; min-width: 0; }
 .series-strip img { width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; }
 .series-tile:only-child img { aspect-ratio: 9 / 5; }
 
@@ -646,15 +647,21 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .home-series .series-strip { order: -1; }
 }
 
-/* On the home page a row comes up out of the dark as it enters, so it does not
-   pull the eye from the one still being looked at; on the other pages
-   so do the pictures. Tabbing to a link inside brings it up at once. */
+/* What comes in with the scroll. The place of each picture is there from the
+   start, a solid black, so the ground of the page never shows through it; the
+   picture comes up out of that, and the words out of the page, both in time
+   with the row or card they are in. Tabbing to a link inside brings it all up
+   at once, and --enter: none leaves one out. */
+.series-tile, .series-hero, .series-grid .frame, .photo-card .frame { background: var(--neutral-900); }
+.series-hero { background-clip: content-box; }
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    :is(.home-series > .series-row, .series-hero, .series-grid > .work-card, .works-section-header,
-        :is(.series-header, .about-hero) ~ .series-row):not(:focus-within) {
-      animation: appear auto linear both;
-      animation-timeline: view();
+    .home-series > .series-row, .series-hero, .series-grid > .work-card, .photo-card, .works-section-header { view-timeline: --entering; }
+    :is(.home-series > .series-row, .series-grid > .work-card, .photo-card, .works-section-header):focus-within { --enter: none; }
+    .home-series > .series-row > .series-row-text, .home-series .series-tile img, .series-hero img,
+    .series-grid > .work-card :is(.frame img, figcaption), .photo-card img, .works-section-header {
+      animation: var(--enter, appear) auto linear both;
+      animation-timeline: --entering;
       animation-range: entry 25% entry 80%;
     }
   }
@@ -833,6 +840,51 @@ html:has(.site-menu[open]) { overflow: hidden; }
   padding-block: var(--gap-section) var(--space-50);
 }
 .series-header .lead { max-width: var(--measure); }
+/* The pages that list collections and exhibitions: several lines, set apart
+   enough for the tall brackets to clear the words above and below. */
+.page-header {
+  position: relative;
+  /* One whole screen, reaching up behind the menu, so the title is centred in
+     the window and not in what the menu leaves. The space above and below is
+     the same unless the window is too low; then each keeps its least, to clear
+     the menu and "Scroll". */
+  margin-top: calc(-1 * var(--header));
+  min-height: 100vh;
+  min-height: 100svh;
+  gap: 0;
+  grid-template-rows: minmax(calc(var(--header) + var(--space-25)), 1fr) auto minmax(calc(var(--gutter) + var(--space-50)), 1fr);
+  padding-block: 0;
+}
+.page-header h1 { grid-row: 2; }
+/* As far from the bottom as from the side, measured to the letters. */
+.page-scroll {
+  position: absolute;
+  right: 0;
+  bottom: var(--gutter);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  text-box: trim-both cap alphabetic;
+}
+.page-scroll::before { content: ""; position: absolute; inset: -18px; } /* a 44px target around a 12px label */
+.page-scroll:hover { color: var(--color-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .page-scroll { animation: appear 500ms ease-out 400ms backwards, blink 900ms ease-in-out 900ms infinite alternate; }
+  .page-scroll:is(:hover, :focus-visible) { animation: none; }
+  /* It goes as the page starts to move. A filter, so that it adds to the
+     blinking, which has the opacity. */
+  @supports (animation-timeline: scroll()) {
+    .page-scroll {
+      animation: appear 500ms ease-out 400ms backwards, blink 900ms ease-in-out 900ms infinite alternate, scroll-away auto linear both;
+      animation-timeline: auto, auto, scroll();
+      animation-range: normal, normal, 0 30vh;
+    }
+    .page-scroll:is(:hover, :focus-visible) { animation-name: none, none, scroll-away; }
+    @keyframes scroll-away { from { filter: opacity(1); } to { filter: opacity(0); } }
+  }
+  html:has(.page-scroll) { scroll-behavior: smooth; }
+  @keyframes blink { to { opacity: 0.1; } }
+}
+.page-header .formula-hero { line-height: 1.23; }
 .series-hero { margin: 0; padding-block: var(--space-50); }
 .series-hero img { width: 100%; aspect-ratio: 1180 / 600; object-fit: cover; }
 
@@ -853,11 +905,12 @@ html:has(.site-menu[open]) { overflow: hidden; }
   letter-spacing: 0.03125em;
   color: var(--color-text-muted);
 }
-/* Its words light up with the scroll like the home introduction's. This text
+/* Its words light up one after another with the scroll. This text
    can be taller than the window, so each paragraph keeps its own time and a word
    follows the line it is on: dim at the bottom edge, lit a third of the way up. */
 @media (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes light-up { from { opacity: 0.12; } }
     .statement p { view-timeline: --paragraph; }
     .statement .word {
       animation: light-up auto linear both;
@@ -869,6 +922,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
 
 @media (max-width: 900px) {
   .series-header { padding-block: var(--space-50) var(--space-25); }
+  .page-header { padding-block: 0; }
+  .page-header + .home-series { padding-top: 0; }
   .series-hero { padding-block: var(--space-25); }
   .series-hero img { aspect-ratio: 4 / 3; }
 }
@@ -887,7 +942,8 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 /* Each card spans two rows — picture, caption — shared by its neighbours, so
    pieces of different heights stand on the same line, as on a wall. */
-.work-card { grid-row: span 2; margin-bottom: calc(var(--space-100) - var(--space-25)); }
+.work-grid { --under: calc(var(--space-100) - var(--space-25)); }
+.work-card { grid-row: span 2; margin-bottom: var(--under); }
 .work-card, .work-card > a, .work-card figure {
   display: grid;
   grid-template-rows: subgrid;
@@ -899,7 +955,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .frame img { width: 100%; height: auto; }
 .work-card a .frame img { transition: scale 300ms ease; }
 .work-card a:hover .frame img { scale: 1.03; }
-figure.img-missing .frame { display: grid; place-items: center; aspect-ratio: 1; }
+figure.img-missing .frame { background: var(--color-surface); display: grid; place-items: center; aspect-ratio: 1; }
 figure.img-missing .frame img { width: 40%; opacity: 0.35; }
 
 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-content: start; justify-content: space-between; gap: 0 var(--space-25); }
@@ -911,7 +967,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 @media (max-width: 900px) {
   .works { gap: var(--space-25); }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10) var(--space-25); }
-  .work-card { margin-bottom: calc(var(--space-50) - var(--space-10)); }
+  .work-grid { --under: calc(var(--space-50) - var(--space-10)); }
 }
 @media (max-width: 600px) {
   .work-grid { grid-template-columns: minmax(0, 1fr); }
@@ -967,7 +1023,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 /* Only the opacity changes, so it also runs with reduced motion. */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   @keyframes go-out { to { opacity: 0; } }
-  .word-curtain span {
+  .word-curtain :is(span, .photo-credit) {
     animation: go-out auto linear both;
     animation-timeline: --stage;
     animation-range: cover calc(var(--screen) - var(--gutter)) cover calc(var(--screen) - var(--gutter) + var(--fade));
@@ -975,17 +1031,13 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 }
 
 .more { --fit: 0.4; } /* the same for "More" */
-:is(.statement, .works):has(+ .word-stage) { padding-bottom: var(--gap-section); }
-/* The first row covers the word as it goes out, so it comes in solid: two
-   things fading through each other look muddy. The rest still fade in. What
-   stands under "More" is a single row, so none of it does. */
-:is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:first-child { animation: none; }
-@media (min-width: 601px) {
-  :is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:nth-child(2) { animation: none; }
-}
-@media (min-width: 901px) {
-  :is(.word-curtain + .series-grid, .word-curtain + * > .series-grid) > .work-card:nth-child(3) { animation: none; }
-}
+/* and for those of the exhibitions */
+.shows-now { --fit: 0.457; }
+.shows-next { --fit: 0.442; }
+.shows-past { --fit: 0.5; }
+.show-gallery { --fit: 0.316; padding-bottom: var(--space-50); } /* the band below stands as far from the photos as from the logo of the footer */
+.shows { scroll-margin-top: var(--gutter); } /* "Scroll" stops where the word does */
+:is(.statement, .works, .show-header):has(+ .word-stage) { padding-bottom: var(--gap-section); }
 
 /* Sections within a series (Sabiduría's rings). */
 .works-section { display: grid; gap: calc(var(--space-50) + var(--space-25)); }
@@ -1006,6 +1058,19 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
   .works-section-header { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .works-section-intro { grid-area: auto; margin-top: var(--space-10); }
 }
+
+/* On the pages of collections, shows and works, what comes last stands as far
+   from the band as the band from the logo of the footer. The cards of the last
+   row carry a margin for a next one; the grid takes it back. */
+main:has(+ .cta-banner) > .works:last-child,
+.shows > .works:last-child,
+.page-header + .home-series > .series-row:last-child,
+.series-header ~ .more:last-child .more-items { padding-bottom: var(--space-50); }
+.series-header ~ .more:last-child .series-row-text { padding-bottom: 0; }
+main:has(+ .cta-banner) > .works:last-child > .work-grid,
+main:has(+ .cta-banner) > .works:last-child > .works-section:last-child > .work-grid { margin-bottom: calc(-1 * var(--under)); }
+main:has(+ .cta-banner) > .works:last-child > .work-grid > .work-card:last-child,
+main:has(+ .cta-banner) > .works:last-child > .works-section:last-child > .work-grid > .work-card:last-child { margin-bottom: var(--under); }
 
 /* ---------- about ---------- */
 
@@ -1223,18 +1288,55 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 .exhibition-place { margin-top: var(--space-10); }
 .exhibition-address { color: var(--color-text-muted); }
 .exhibition-actions { display: flex; flex-wrap: wrap; gap: var(--space-10); }
-.exhibition-grid, .photo-grid {
+/* A show with photos opens with three of them, and its details under them. */
+.show-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--space-1); }
+.show-photos a { display: block; background: var(--neutral-900); }
+.show-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.show-photos > :only-child img { aspect-ratio: 9 / 5; }
+.show-header { --enter: none; grid-template-rows: none; padding-block: calc(var(--space-50) + var(--space-25)) var(--space-50); }
+.show-header h1 { font: 400 var(--font-size-display)/1.1 var(--font-serif); text-box: trim-start cap alphabetic; }
+.show-details { display: grid; gap: var(--space-25); align-content: start; }
+.show-header .works-section-intro { grid-row: 1; }
+@media (max-width: 900px) { .show-header .works-section-intro { grid-row: auto; margin-top: var(--space-25); } }
+@media (max-width: 600px) {
+  /* three abreast are too small here: the first over the other two */
+  .show-photos:has(> :nth-child(3)) { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .show-photos > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .show-header { padding-block: var(--space-50) var(--space-25); }
+}
+.photo-grid {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-  gap: var(--space-50);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-1);
 }
-.exhibition-card a { text-decoration: none; display: block; }
-.exhibition-card figure { margin: 0; display: grid; gap: var(--space-25); }
+@media (max-width: 1100px) { .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* A show on the index is a row like those of the collections. The strip takes
+   the shape of a poster, which carries type to its very edges. */
+.show-meta { font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.show-row .series-strip img { aspect-ratio: 4 / 5; }
+.show-row .series-tile:only-child img { aspect-ratio: 9 / 5; object-fit: contain; }
+/* The big word and the section already leave the space at either end. */
+.word-curtain + .home-series { padding-top: 0; }
+.word-curtain + .home-series > .series-row:first-child { padding-top: 0; }
+.word-curtain + .home-series > .series-row:last-child { padding-bottom: 0; }
 .photo-card .frame { aspect-ratio: 1; }
-.photo-credit { margin: 0 0 var(--space-25); color: var(--color-text-muted); }
+.photo-credit { color: var(--color-text-muted); }
+/* In the middle of the big word, and going with it. Its own ground keeps the
+   outline of the letters from crossing the words. */
+.word-curtain .photo-credit {
+  position: sticky;
+  top: calc(var(--gutter) + var(--caps) / 2 - 1lh / 2);
+  width: fit-content;
+  margin: calc((var(--caps) + 1lh) / -2) auto 0;
+  padding-inline: var(--space-10);
+  background: var(--color-bg);
+  color: var(--color-text);
+  pointer-events: auto;
+}
 .photo-card .frame img { height: 100%; object-fit: cover; }
 
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
@@ -1252,11 +1354,11 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 dialog:modal { overscroll-behavior: contain; }
 dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
 
-/* A work's story: the whole screen inside a wide grey frame. The picture is as
+/* A work's story: the whole screen inside a frame. The picture is as
    large as fits and stays while a long story scrolls; the frame never moves. */
 html:has(.work-dialog[open]) { overflow: hidden; }
 .work-dialog {
-  --frame: var(--space-50);
+  --frame: var(--space-25);
   --inside: var(--space-50);
   --room: calc(100dvh - 2 * (var(--frame) + var(--inside)));
   width: 100vw; height: 100dvh; max-width: none; max-height: none;
@@ -1347,6 +1449,22 @@ html:has(.work-dialog[open]) { overflow: hidden; }
 
 /* ---------- the book reader ---------- */
 
+/* Turned round. On pink and coral a work's story and the reader swap the
+   colours of the page: ink for the ground, the words white, and the page's own
+   colour for the frame, the lines and the buttons. */
+:is([data-theme="pink"], [data-theme="coral"]) :is(.work-dialog, .book-dialog) {
+  color-scheme: dark;
+  --color-bg: var(--neutral-900);
+  --color-surface: var(--neutral-800);
+  --color-text: var(--neutral-50);
+  --color-text-muted: rgb(239 241 245 / 0.65);
+  --color-accent: var(--color-turned);
+  --color-border: var(--color-turned);
+  --color-frame: var(--color-turned);
+}
+:is([data-theme="pink"], [data-theme="coral"]) :is(.work-dialog-close, .work-dialog-steps button, .book-close, .book-nav) { color: var(--color-accent); }
+:is([data-theme="pink"], [data-theme="coral"]) :is(.work-dialog-close, .work-dialog-steps button, .book-close, .book-nav):is(:hover, :focus-visible):not(:disabled) { color: var(--color-text); }
+
 /* The reader: full screen, no scrolling — the book is sized to fit by book.js. */
 html:has(.book-dialog[open]) { overflow: hidden; }
 .book-dialog {
@@ -1366,6 +1484,9 @@ html:has(.book-dialog[open]) { overflow: hidden; }
   user-select: none; -webkit-user-select: none;
   cursor: pointer;
 }
+/* the photos of a show open in the same room, one at a time */
+.photo-view { width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+@media (prefers-reduced-motion: no-preference) { .photo-view { animation: appear 300ms ease-out; } }
 .book { --flip: 700ms; position: relative; perspective: 3000px; transition: transform var(--flip) ease; }
 .book.is-closed-front { transform: translateX(-25%); }
 .book.is-closed-back { transform: translateX(25%); }

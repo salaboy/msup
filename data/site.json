@@ -856,6 +856,15 @@
       "poster_alt": "Poster for Sabiduría Universal: white hand-lettered type over a close-up of a painting in olive and ochre, with a band of blue, magenta and black strokes across the lower half.",
       "poster_width": 1280,
       "poster_height": 1600,
+      "teaser_photo": "001-01052.jpg",
+      "lead_photos": ["001-01052.jpg", "002.jpg", "073-00997.jpg"],
+      "photo_alt": {
+        "001-01052.jpg": "Two printed cards for El Profeta Iluminado on a dark wooden table: one with the painting, the other with its story and portraits of Sebastián Andía and Mauricio Salatino.",
+        "018-00918.jpg": "Visitors talk under two chandeliers in a panelled room, with framed drawings on easels around them.",
+        "002.jpg": "Two people dressed in black stand beside a large framed painting lettered PROFETA, in front of a marble fireplace.",
+        "073-00997.jpg": "A framed drawing in pink, blue and yellow on an easel, seen at an angle in warm light.",
+        "082-01010.jpg": "A visitor in a blue sequinned jacket looks at framed drawings on easels, in a panelled room with a chandelier and a large tapestry."
+      },
       "photo_credit": "Natalia Ruszczuk",
       "photo_credit_url": "https://images.nataliaruszczuk.com/sabiduriauniversal/"
     }
