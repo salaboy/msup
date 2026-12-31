@@ -16,7 +16,8 @@
    and it goes on tumbling around an axis of its own.
 
    Collections and Exhibitions have a single one behind the title, on its tip
-   (data-pyramids="down") or on its base ("up").
+   (data-pyramids="down") or on its base ("up"). About has only small ones,
+   that come out of the corner where the link is ("corner").
 
    It spins by itself; dragging orbits it. It stands still for anyone who asks
    for reduced motion, and has a button to stop it for everyone. */
@@ -36,14 +37,21 @@
   /* The colours, the last one for the base, and how much they cover: hardly
      see-through, so that they stay clear and none turns brown or green over
      another. On the home page one plane of each pyramid is black instead, not
-     the same one in each. The pyramid that stands alone has none, as its title
-     is in ink and must be read over every plane. */
+     the same one in each. The other pages have none, as their titles are in ink
+     and must be read over every plane. */
   var FILLS = ['#ff2d95', '#ff7a00', '#ffc914', '#ff5a5f', '#ffa51f'];
   var BLACK = '#000000';
   var COVER = 0.94;
   /* The camera looks from above, so the one that stands alone would come out
      high on its tip and low on its base: this evens them out. */
   var ALONE_DROP = 0.45;
+  /* About: they come out of the first word of the link in the corner, `from` so
+     many letters of it. That is the middle of their sphere, of which only the
+     top is used, from `low` up, so none goes down over the text below; the
+     camera looks from a little above for the same reason. Then how many, their
+     size next to SMALL, and how much of the space above and beside the word
+     they open to; the second of each pair is for a phone. */
+  var CORNER = { from: 2, low: 0.12, pitch: 8, count: [44, 30], size: [0.28, 0.5], fill: [0.92, 0.86] };
   var SPHERE = 5; // the radius of the sphere they stand on
   var STRAY = 0.12; // and how far off it, in or out, as a share of it
   var FILL = [0.76, 0.65]; // how much of the window's width and height the sphere may open to
@@ -82,20 +90,24 @@
   /* Every pyramid: where it stands, its corners around its own middle, and
      which corners make each plane. `reach` and `rise` are the simulator's
      measure of the scene, from which it sets the camera. */
-  function buildScene(data, total, flat, alone) {
+  function buildScene(data, total, flat, way, scale) {
     var S = data.S, faces = data.faces, solids = [], reach = 1, rise = 0;
-    var start = Math.random() * 2 * Math.PI, tip = alone === 'up' ? -1 : 1;
-    for (var i = 0; i < total; i++) {
+    var start = Math.random() * 2 * Math.PI, tip = way === 'up' ? -1 : 1;
+    var alone = way === 'up' || way === 'down';
+    // Without the one in the middle, the count starts at the next.
+    for (var i = way === 'corner' ? 1 : 0; i < total; i++) {
       var own = data.shapes[i] || {};
       var get = function (k) { return k in own ? own[k] : S[k]; };
       var n = get('sides'), h = get('height');
       var middle = i === 0, at = [0, alone ? -ALONE_DROP * tip : -CENTRE_DROP, 0], size = CENTRE;
       if (!middle) {
-        size = SMALL[0] + Math.random() * (SMALL[1] - SMALL[0]);
+        size = (SMALL[0] + Math.random() * (SMALL[1] - SMALL[0])) * (scale || 1);
         // Evenly over the sphere: each a step lower than the last, and turned
         // by the golden angle, so that none falls under another.
         var r = SPHERE * (1 + (Math.random() * 2 - 1) * STRAY);
-        var up = 1 - (2 * i - 1) / (total - 1), out = Math.sqrt(1 - up * up * flat * flat);
+        var up = 1 - (2 * i - 1) / (total - 1);
+        if (way === 'corner') up = CORNER.low + (1 - CORNER.low) * (up + 1) / 2;
+        var out = Math.sqrt(1 - up * up * flat * flat);
         var around = start + i * Math.PI * (3 - Math.sqrt(5));
         at = [Math.cos(around) * out * r, up * r * flat, Math.sin(around) * out * r];
       }
@@ -113,7 +125,7 @@
       corners.push([0, middle ? -0.5 * h * tip : 0.65 * h, 0]);
       var add = function (index, ids) {
         if (!faces[index].show) return;
-        planes.push({ ids: ids, fill: !alone && index === (i + 3) % FILLS.length ? BLACK : FILLS[index % FILLS.length] });
+        planes.push({ ids: ids, fill: !way && index === (i + 3) % FILLS.length ? BLACK : FILLS[index % FILLS.length] });
       };
       for (k = 0; k < n; k++) add(k, [k, (k + 1) % n, n]);
       add(faces.length - 1, base);
@@ -140,12 +152,14 @@
     var ctx = canvas && canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
     var data = JSON.parse(hero.querySelector('script[type="application/json"]').textContent);
-    var alone = hero.dataset.pyramids; // 'down' or 'up', or nothing for all of them
+    var way = hero.dataset.pyramids; // 'down', 'up' or 'corner', or nothing for all of them
     var S = data.S, scene = null, phone = matchMedia(PHONE.window), small = null;
     var button = hero.querySelector('.hero-toggle');
     var still = matchMedia('(prefers-reduced-motion: reduce)');
 
-    var yaw = S.yaw, pitch = S.pitch, time = 0; // time: seconds of tumbling so far
+    var corner = way === 'corner' && hero.querySelector('.cta .f-line');
+    var yaw = S.yaw, pitch = corner ? CORNER.pitch : S.pitch, time = 0; // time: seconds of tumbling so far
+    var X = 0, Y = 0, halfW = 0, halfH = 0; // the centre of the scene, and the room there is around it
     var W = 0, H = 0, dpr = 1, limit = 2, room = 1, open = [1, 1];
     var shifts = null, sorted = null, maxShift = 0;
     var playing = !still.matches, visible = true, drag = null;
@@ -188,9 +202,9 @@
     function camera(yaw, pitch) {
       var cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD);
       var cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
-      var side = 0.2 * Math.min(W, H);
-      var fit = Math.max(1, scene.reach / (0.44 * W / side),
-        Math.max(scene.rise, scene.reach * 0.5) / (0.44 * H / side));
+      var side = 0.4 * Math.min(halfW, halfH);
+      var fit = Math.max(1, scene.reach / (0.88 * halfW / side),
+        Math.max(scene.rise, scene.reach * 0.5) / (0.88 * halfH / side));
       var scale = side * S.zoom / fit * room, eye = S.eye * fit;
       function rotate(v) {
         var z1 = v[2] * cy - v[0] * sy;
@@ -199,7 +213,7 @@
       return function (corner, at) {
         var v = rotate(corner), o = rotate(at), z = v[2] + o[2];
         var k = eye / Math.max(eye - z, 0.15) * scale;
-        return [W / 2 + (v[0] + o[0] * open[0]) * k, H / 2 - (v[1] + o[1] * open[1]) * k, z, k];
+        return [X + (v[0] + o[0] * open[0]) * k, Y - (v[1] + o[1] * open[1]) * k, z, k];
       };
     }
 
@@ -219,6 +233,20 @@
       return out.sort(function (a, b) { return a.z - b.z; });
     }
 
+    /* The middle of the stage, or of the word in the corner. */
+    function place() {
+      X = halfW = W / 2;
+      Y = halfH = H / 2;
+      if (!corner) return;
+      var word = document.createRange(), box = canvas.getBoundingClientRect();
+      word.setStart(corner.firstChild, 0);
+      word.setEnd(corner.firstChild, CORNER.from);
+      word = word.getBoundingClientRect();
+      X = word.left + word.width / 2 - box.left;
+      Y = halfH = word.top + word.height / 2 - box.top;
+      halfW = W - X;
+    }
+
     /* The pyramids fill the window without leaving it. Whichever way one
        tumbles it stays inside a ball, so follow every ball through a whole turn:
        first size the scene so that the farthest one touches an edge, then open
@@ -228,21 +256,22 @@
     function fitRoom() {
       function each(visit) {
         for (var a = 0; a < 360; a += 6) {
-          var see = camera(a, S.pitch);
+          var see = camera(a, corner ? CORNER.pitch : S.pitch);
           scene.solids.forEach(function (solid) {
             var q = see([0, 0, 0], solid.at);
-            visit(Math.abs(q[0] - W / 2), Math.abs(q[1] - H / 2), solid.radius * q[3]);
+            visit(Math.abs(q[0] - X), Math.abs(q[1] - Y), solid.radius * q[3]);
           });
         }
       }
       var far = 0, wide = Infinity, tall = Infinity;
+      var fill = corner ? CORNER.fill : small ? [FILL[0], PHONE.tall] : FILL;
       room = 1;
       open = [1, 1];
-      each(function (x, y, r) { far = Math.max(far, (x + r) / W, (y + r) / H); });
-      room = 0.5 / far;
+      each(function (x, y, r) { far = Math.max(far, (x + r) / halfW, (y + r) / halfH); });
+      room = (corner ? CORNER.fill[1] : 1) / far;
       each(function (x, y, r) {
-        if (x > 1) wide = Math.min(wide, (FILL[0] * W / 2 - r) / x);
-        if (y > 1) tall = Math.min(tall, ((small ? PHONE.tall : FILL[1]) * H / 2 - r) / y);
+        if (x > 1) wide = Math.min(wide, (fill[0] * halfW - r) / x);
+        if (y > 1) tall = Math.min(tall, (fill[1] * halfH - r) / y);
       });
       open = [wide, tall].map(function (n) { return isFinite(n) ? Math.max(1, n) : 1; });
     }
@@ -370,14 +399,20 @@
       if (!W || !H) return;
       if (small !== phone.matches) {
         small = phone.matches;
-        scene = alone ? buildScene(data, 1, 1, alone) : small ? buildScene(data, Math.min(S.count, PHONE.count), PHONE.flat) : buildScene(data, S.count, 1);
+        scene = corner ? buildScene(data, 1 + CORNER.count[+small], 1, way, CORNER.size[+small]) : way ? buildScene(data, 1, 1, way) : small ? buildScene(data, Math.min(S.count, PHONE.count), PHONE.flat) : buildScene(data, S.count, 1);
       }
+      place();
       fitRoom();
       buildGlitch();
       draw();
     }
 
-    function label() { button.textContent = playing ? 'Pause' : 'Play'; }
+    // The button shows, and says, what it will do.
+    var icon = button.querySelector('use');
+    function label() {
+      button.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      icon.setAttribute('href', icon.getAttribute('href').replace(/#.*/, playing ? '#pause' : '#play'));
+    }
     label();
     button.hidden = false;
     button.addEventListener('click', function () {
@@ -420,6 +455,7 @@
       wake();
     }).observe(canvas);
     new ResizeObserver(resize).observe(canvas);
+    if (corner) document.fonts.ready.then(resize); // the word moves when its letters come
     document.documentElement.classList.add('js-pyramids');
   }
 

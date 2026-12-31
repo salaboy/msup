@@ -2278,6 +2278,7 @@ class Site:
                 (self.cfg.get("about") or {}).get("formula") or auto_formula(self.cfg["title"]),
                 "../", "hero", "About %s" % self.cfg["title"])),
             inquire_html=self.dm_cta("DM me on (Instagram)^n", "../"),
+            pyramids_json=self.hero_pyramids,
         )
         self.render_page(
             "about/index.html", about,

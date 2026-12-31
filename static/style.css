@@ -533,13 +533,15 @@ html:has(.site-menu[open]) { overflow: hidden; }
   position: absolute;
   z-index: 2;
   left: 0;
-  bottom: calc(var(--gutter) - var(--space-10));
-  padding: var(--space-10) 0;
+  bottom: calc(var(--gutter) - 2px); /* the drawing stands 2px inside its box */
+  padding: 0;
   border: 0;
   background: none;
   color: var(--color-text-muted);
   cursor: pointer;
 }
+.hero-toggle::before { content: ""; position: absolute; inset: -15px; } /* a 45px target around a 15px drawing */
+.hero-toggle svg { display: block; width: 15px; height: 15px; fill: currentColor; }
 .hero-toggle:hover { color: var(--color-text); }
 .js-pyramids [data-pyramids] { cursor: grab; }
 .js-pyramids [data-pyramids].is-dragging { cursor: grabbing; user-select: none; -webkit-user-select: none; }
@@ -556,8 +558,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
     height: auto;
     min-height: min(692px, 100svh - var(--header));
   }
-  /* 44px to touch, in the 37px of one more line of the title */
-  .hero-toggle { position: relative; grid-area: 2 / 1; justify-self: start; bottom: auto; margin-block: -3.5px; }
+  .hero-toggle { position: relative; grid-area: 2 / 1; justify-self: start; bottom: auto; margin-block: 11px; } /* with the drawing, one more line of the title */
   /* The pyramids are larger than the window and leave it at the sides. Their
      centre is a little above the middle of the screen, between the title and
      the photo. */
@@ -859,7 +860,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
 /* The pyramid behind it fills the screen, and on a phone more than its width. */
 .page-header { touch-action: pan-y; }
 .page-header .hero-stage { z-index: 0; top: 0; bottom: auto; translate: -50%; height: 100%; }
-.page-header .hero-toggle { position: absolute; grid-area: auto; bottom: calc(var(--gutter) - 18px); margin: 0; } /* level with "Scroll" */
+.page-header .hero-toggle { position: absolute; grid-area: auto; bottom: calc(var(--gutter) - 3px); margin: 0; } /* level with "Scroll" */
 @media (max-width: 600px) { .page-header .hero-stage { width: 190vw; } }
 /* As far from the bottom as from the side, measured to the letters. */
 .page-scroll {
@@ -1085,6 +1086,8 @@ main:has(+ .cta-banner) > .works:last-child > .works-section:last-child > .work-
    second limit is for tall windows, where the photo would be a thin strip. */
 .about-hero {
   --tallest: 75vw;
+  position: relative;
+  touch-action: pan-y;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-50);
@@ -1092,15 +1095,24 @@ main:has(+ .cta-banner) > .works:last-child > .works-section:last-child > .work-
   min-height: min(100svh - var(--header), var(--tallest));
   padding-bottom: var(--gutter);
 }
-.about-hero-text { align-self: end; display: grid; gap: var(--space-50); justify-items: start; }
+.about-hero-text { position: relative; z-index: 1; align-self: end; display: grid; gap: var(--space-50); justify-items: start; }
 .about-hero h1 { margin-left: -0.035em; font-size: var(--font-size-hero); }
 .about-photo { position: relative; margin: 0; }
+/* The pyramids come out of the link in the corner, over their half of the screen
+   and up behind the menu; the photo is in front of those that reach it. */
+.about-hero .hero-stage { z-index: 0; left: calc(-1 * var(--gutter)); top: calc(-1 * var(--header)); bottom: auto; translate: none; width: calc(50% + var(--gutter) + var(--space-25)); height: calc(100% + var(--header)); }
+/* Outside the photo, by its top left corner: placed in the photo's own cell, so
+   it follows it, with the drawing level with the photo's edge. */
+.about-hero .hero-toggle { position: absolute; grid-area: 1 / 2; margin: 0; left: -25px; top: -2px; bottom: auto; }
 .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 @media (max-width: 900px) {
   .about-hero, .about-hero-text { gap: var(--space-25); }
+  .about-hero .hero-toggle { left: -20px; }
 }
 @media (max-width: 900px) and (orientation: portrait) {
   .about-hero { --tallest: calc(100vw + 300px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 1fr); }
+  .about-hero .hero-toggle { grid-area: 2 / 1; }
+  .about-hero .hero-stage { top: 0; width: calc(100% + 2 * var(--gutter)); height: 270px; }
 }
 
 /* ---------- newsletter page ---------- */
