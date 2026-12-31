@@ -8,11 +8,12 @@
 
    Some things differ. The simulator paints on black; here the ground is left
    see-through. Glitch sizes follow the window, as the pyramids do, instead of
-   being fixed pixels. The pyramids are larger than in the file and stand
-   further apart, and the ring opens out to fill the window, over the words,
-   whatever the file's zoom. And the file's rotations are not used: every visit
-   gives each pyramid a random one, and it goes on tumbling around an axis of
-   its own.
+   being fixed pixels. The first pyramid stands apart from the others, in
+   the middle on its tip, large, and turns slowly. The others are small and go
+   around it, all over a sphere that opens out to fill the window, over the words,
+   whatever the file's zoom. The file's rotations are not used: every visit
+   gives each small one a random turn, size and distance, and it goes on
+   tumbling around an axis of its own.
 
    It spins by itself; dragging orbits it. It stands still for anyone who asks
    for reduced motion, and has a button to stop it for everyone. */
@@ -21,9 +22,20 @@
 
   var RAD = Math.PI / 180;
   var REFERENCE = 900; // the window side at which glitches are their set size
-  var SIZE = 2.6; // how much larger the pyramids are than the file says
-  var SPREAD = 1.4; // and how much wider the ring they stand on
-  var FILL = [0.76, 0.65]; // how much of the window's width and height the ring may open to
+  var CENTRE = 2.9; // how much larger than the file says the one in the middle is
+  var CENTRE_DROP = 0.8; // how far under the middle, clear of the title
+  var CENTRE_TURN = -7; // and the degrees a second it turns
+  var SMALL = [0.8, 1.3]; // the same for those around it, smallest and largest
+  /* On a phone the words are above and below: fewer pyramids, the middle one
+     included, closer to a ring than to a sphere — `flat` is the share of its
+     height they use — and less of the window's height for them. */
+  var PHONE = { window: '(max-width: 600px)', count: 8, flat: 0.25, tall: 0.42 };
+  var SPHERE = 5; // the radius of the sphere they stand on
+  var STRAY = 0.12; // and how far off it, in or out, as a share of it
+  var FILL = [0.76, 0.65]; // how much of the window's width and height the sphere may open to
+  /* Yellow seen through black, or black through yellow, turns olive. These two
+     let less through than the file's alpha, so nothing comes out green. */
+  var DENSE = { '#000000': 1, '#ffc914': 0.94 };
   var TUMBLE = [12, 32]; // degrees a second, slowest and fastest
 
   // Seeded, so the same settings always break in the same places.
@@ -59,30 +71,35 @@
   /* Every pyramid: where it stands, its corners around its own middle, and
      which corners make each plane. `reach` and `rise` are the simulator's
      measure of the scene, from which it sets the camera. */
-  function buildScene(data) {
+  function buildScene(data, total, flat) {
     var S = data.S, faces = data.faces, solids = [], reach = 1, rise = 0;
-    for (var i = 0; i < S.count; i++) {
+    var start = Math.random() * 2 * Math.PI;
+    for (var i = 0; i < total; i++) {
       var own = data.shapes[i] || {};
       var get = function (k) { return k in own ? own[k] : S[k]; };
       var n = get('sides'), h = get('height');
-      var at = [(i - (S.count - 1) / 2) * S.spacing, 0, 0];
-      if (S.layout === 'ring') {
-        var r = S.count > 1 ? Math.max(S.spacing * S.count / (2 * Math.PI), S.spacing * 0.6) * SPREAD : 0;
-        var around = 2 * Math.PI * i / S.count;
-        at = [Math.cos(around) * r, 0, Math.sin(around) * r];
+      var middle = i === 0, at = [0, -CENTRE_DROP, 0], size = CENTRE;
+      if (!middle) {
+        size = SMALL[0] + Math.random() * (SMALL[1] - SMALL[0]);
+        // Evenly over the sphere: each a step lower than the last, and turned
+        // by the golden angle, so that none falls under another.
+        var r = SPHERE * (1 + (Math.random() * 2 - 1) * STRAY);
+        var up = 1 - (2 * i - 1) / (total - 1), out = Math.sqrt(1 - up * up * flat * flat);
+        var around = start + i * Math.PI * (3 - Math.sqrt(5));
+        at = [Math.cos(around) * out * r, up * r * flat, Math.sin(around) * out * r];
       }
-      var extent = Math.max(1, 0.65 * h) * SIZE;
+      var extent = Math.max(1, 0.65 * h) * size;
       reach = Math.max(reach, Math.hypot(at[0], at[2]) + extent);
-      rise = Math.max(rise, extent);
+      rise = Math.max(rise, Math.abs(at[1]) + extent);
 
       // Corners 0 to n-1 are the base, n is the tip.
       var corners = [], base = [], planes = [];
       for (var k = 0; k < n; k++) {
         var a = -Math.PI / 2 - Math.PI / n + 2 * Math.PI * k / n;
-        corners.push([Math.cos(a), -0.35 * h, Math.sin(a)]);
+        corners.push([Math.cos(a), middle ? 0.5 * h : -0.35 * h, Math.sin(a)]);
         base.unshift(k);
       }
-      corners.push([0, 0.65 * h, 0]);
+      corners.push([0, middle ? -0.5 * h : 0.65 * h, 0]);
       var add = function (index, key, ids) {
         if (!faces[index].show) return;
         planes.push({ ids: ids, fill: own.colors && own.colors[key] || faces[index].color });
@@ -90,17 +107,18 @@
       for (k = 0; k < n; k++) add(k, k, [k, (k + 1) % n, n]);
       add(faces.length - 1, 'b', base);
 
-      var axis = anyAxis(), angle = Math.random() * 360;
+      var axis = anyAxis(), angle = middle ? 0 : Math.random() * 360;
       corners = corners.map(function (v) {
-        return turn([v[0] * SIZE, v[1] * SIZE, v[2] * SIZE], axis, angle);
+        return turn([v[0] * size, v[1] * size, v[2] * size], axis, angle);
       });
       solids.push({
         at: at,
         corners: corners,
         planes: planes,
         radius: Math.max.apply(null, corners.map(function (v) { return Math.hypot(v[0], v[1], v[2]); })),
-        axis: anyAxis(),
-        speed: (TUMBLE[0] + Math.random() * (TUMBLE[1] - TUMBLE[0])) * (Math.random() < 0.5 ? -1 : 1)
+        axis: middle ? [0, 1, 0] : anyAxis(),
+        // The whole scene spins; what the middle one adds leaves it at its own pace.
+        speed: middle ? CENTRE_TURN - S.spin : (TUMBLE[0] + Math.random() * (TUMBLE[1] - TUMBLE[0])) * (Math.random() < 0.5 ? -1 : 1)
       });
     }
     return { solids: solids, reach: reach, rise: rise };
@@ -111,7 +129,7 @@
     var ctx = canvas && canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
     var data = JSON.parse(hero.querySelector('script[type="application/json"]').textContent);
-    var S = data.S, scene = buildScene(data);
+    var S = data.S, scene = null, phone = matchMedia(PHONE.window), small = null;
     var button = hero.querySelector('.hero-toggle');
     var still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -154,7 +172,7 @@
 
     /* The camera: a function from a corner of a pyramid, and where that pyramid
        stands, to the window, as [x, y, depth, magnification]. `open` moves whole
-       pyramids away from the centre, so the ring stretches and they do not. */
+       pyramids away from the centre, so the sphere stretches and they do not. */
     function camera(yaw, pitch) {
       var cy = Math.cos(yaw * RAD), sy = Math.sin(yaw * RAD);
       var cp = Math.cos(pitch * RAD), sp = Math.sin(pitch * RAD);
@@ -192,7 +210,7 @@
     /* The pyramids fill the window without leaving it. Whichever way one
        tumbles it stays inside a ball, so follow every ball through a whole turn:
        first size the scene so that the farthest one touches an edge, then open
-       the ring along the side that still has room. Perspective can push a near
+       the sphere along the side that still has room. Perspective can push a near
        corner a little over; the canvas hangs below the hero so that it is not
        cut there. */
     function fitRoom() {
@@ -212,7 +230,7 @@
       room = 0.5 / far;
       each(function (x, y, r) {
         if (x > 1) wide = Math.min(wide, (FILL[0] * W / 2 - r) / x);
-        if (y > 1) tall = Math.min(tall, (FILL[1] * H / 2 - r) / y);
+        if (y > 1) tall = Math.min(tall, ((small ? PHONE.tall : FILL[1]) * H / 2 - r) / y);
       });
       open = [wide, tall].map(function (n) { return isFinite(n) ? Math.max(1, n) : 1; });
     }
@@ -290,7 +308,7 @@
       ctx.strokeStyle = '#000';
       planes.forEach(function (p) {
         trace(p.pts);
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = DENSE[p.fill] || alpha;
         ctx.fillStyle = p.fill;
         ctx.fill();
         if (!S.stroke) return;
@@ -338,6 +356,10 @@
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(canvas.clientHeight * dpr);
       if (!W || !H) return;
+      if (small !== phone.matches) {
+        small = phone.matches;
+        scene = small ? buildScene(data, Math.min(S.count, PHONE.count), PHONE.flat) : buildScene(data, S.count, 1);
+      }
       fitRoom();
       buildGlitch();
       draw();
