@@ -1583,8 +1583,9 @@ class TestBuildCollections(unittest.TestCase):
         page = pages["collections/winter/index.html"]
         self.assertIn('<h2 class="title" id="wip-heading">Work in progress</h2>', page)
         self.assertIn('<p class="wip-intro">On the table.</p>', page)
-        self.assertIn('<li><img src="../../img/wip/a.jpg" alt="First." width="1440" height="1440"', page)
-        self.assertIn('<li><img src="../../img/wip/b.jpg" alt="Second."', page)
+        self.assertIn('<ul class="photo-grid" role="list">', page)
+        self.assertIn('<div class="frame">\n        <img src="../../img/wip/a.jpg" alt="First."', page)
+        self.assertEqual(page.count('<li class="photo-card">'), 2)
         # Shapes on test, not named works: no captions, links or viewer.
         gallery = page[page.index('<section class="wip"'):]
         gallery = gallery[:gallery.index("</section>")]

@@ -1733,27 +1733,27 @@ class Site:
         )
 
     def wip_gallery(self, coll, rel):
-        """The photos of the making, a tight grid of same-size squares: no
-        captions, links or viewer, as they are shapes on test, not named
-        works. '' if none."""
+        """The photos of the making, in the grid of an exhibition's photos:
+        squares of one size, but with no captions, links or viewer, as they
+        are shapes on test, not named works. '' if none."""
         wip = coll["work_in_progress"]
         if not wip:
             return ""
-        cells = []
-        for ph in wip["photos"]:
-            dims = ""
-            if ph.get("width") and ph.get("height"):
-                dims = ' width="%d" height="%d"' % (int(ph["width"]), int(ph["height"]))
-            cells.append('    <li><img src="%s%s" alt="%s"%s loading="lazy" decoding="async"></li>'
-                         % (rel, esc(ph["src"]), esc(ph["alt"]), dims))
+        cells = "\n".join(
+            '    <li class="photo-card">\n'
+            '      <div class="frame">\n'
+            '        <img src="%s%s" alt="%s" loading="lazy" decoding="async">\n'
+            '      </div>\n'
+            '    </li>' % (rel, esc(ph["src"]), esc(ph["alt"]))
+            for ph in wip["photos"])
         intro = '\n    <p class="wip-intro">%s</p>' % esc(wip["intro"]) if wip["intro"] else ""
         return (
             '<section class="wip" aria-labelledby="wip-heading">\n'
             '  <header class="wip-header">\n'
             '    <h2 class="title" id="wip-heading">%s</h2>%s\n'
             '  </header>\n'
-            '  <ul class="wip-grid" role="list">\n%s\n  </ul>\n'
-            '</section>\n' % (esc(wip["title"]), intro, "\n".join(cells))
+            '  <ul class="photo-grid" role="list">\n%s\n  </ul>\n'
+            '</section>\n' % (esc(wip["title"]), intro, cells)
         )
 
     def progress_banner(self, coll, works):

@@ -1392,22 +1392,12 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 }
 .photo-card .frame img { height: 100%; object-fit: cover; }
 
-/* Photos of the works being made: squares of one size, three abreast, two on
-   a phone. Each opens full screen with the others. */
+/* Photos of the works being made, in the grid of an exhibition's photos
+   (.photo-grid), but none of them opens. */
 .wip { display: grid; gap: var(--space-25); padding-block: var(--space-50); }
 .wip-header { display: grid; gap: var(--space-10); max-width: var(--measure); }
 .wip-header .title { margin: 0; }
 .wip-intro { margin: 0; color: var(--color-text-muted); text-wrap: pretty; }
-.wip-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-.wip-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-@media (max-width: 600px) { .wip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } }
 
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
 .home-banners { display: grid; gap: var(--space-50); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--gap-block); }
