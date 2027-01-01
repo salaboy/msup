@@ -1524,11 +1524,13 @@ class Site:
             # stand-ins for work that is not out yet.
             # A work in progress shows its newest process photo, and those
             # lead: they are the real thing, the stand-ins are not.
-            process = [((p.get("making") or {}).get("photos") or [None])[-1]
-                       for p in coll["placeholder_works"]]
+            # In progress, only the stand-ins the collection page shows.
+            stand_ins = self.shown_placeholders(coll, []) if coll["in_progress"] \
+                else coll["placeholder_works"]
+            process = [((p.get("making") or {}).get("photos") or [None])[-1] for p in stand_ins]
             shown = [ph for ph in process if ph] + \
                 [i["image"] for i in coll["works"] if i.get("image")] + \
-                [p["image"] for p, ph in zip(coll["placeholder_works"], process) if not ph and p.get("image")]
+                [p["image"] for p, ph in zip(stand_ins, process) if not ph and p.get("image")]
             for image in shown[:TEASER_TILES]:
                 tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
                              % (esc(rel + image["src"]), esc(image["alt"])))
@@ -1626,8 +1628,9 @@ class Site:
         out_path = "collections/%s/index.html" % coll["slug"]
         rel = rel_prefix(out_path)
 
-        if works or unlisted:
-            works_html = self.collection_works(coll, works, unlisted, rel)
+        making_now = self.shown_placeholders(coll, works) if coll["in_progress"] else []
+        if works or unlisted or making_now:
+            works_html = self.collection_works(coll, works, unlisted, rel, making_now)
         elif coll["placeholder_works"]:
             works_html = self.works_grid("\n".join(
                 self.placeholder_card(p, rel, bool(coll["in_progress"])) for p in coll["placeholder_works"]))
@@ -1650,7 +1653,7 @@ class Site:
             statement_html=self.collection_statement(coll),
             more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
             works_html=works_html,
-            empty_html="" if works or unlisted or coll["placeholder_works"] else
+            empty_html="" if works or unlisted or making_now or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
         )
 
@@ -1740,10 +1743,26 @@ class Site:
     def works_grid(cards_html):
         return '  <ul class="work-grid series-grid">\n%s\n  </ul>' % cards_html
 
-    def collection_works(self, coll, works, unlisted, rel):
+    def shown_placeholders(self, coll, works):
+        """The stand-ins an in-progress collection shows: the works finished
+        or being made, and not yet on Etsy; with none being made, the next
+        one to start. Works still to come are only marks in the banner."""
+        listed = {m.slugify(w["title"]) for w in works}
+        waiting = [p for p in coll["placeholder_works"] if m.slugify(p["title"]) not in listed]
+        states = [self.making_state(p)[0] for p in waiting]
+        shown = [p for p, key in zip(waiting, states) if key != "planned"]
+        if "planned" in states and all(k in ("planned", "finished") for k in states):
+            todo = [p for p, key in zip(waiting, states) if key == "planned"]
+            dated = [p for p in todo if (p.get("making") or {}).get("start")]
+            nxt = min(dated, key=lambda p: p["making"]["start"]) if dated else todo[0]
+            shown = [p for p in waiting if p is nxt or p in shown]
+        return shown
+
+    def collection_works(self, coll, works, unlisted, rel, making_now=()):
         """The grid of a collection page: Etsy pieces in canonical order, then
         pieces that aren't on Etsy, split into the collection's sections (if
-        it has any) and, with landscape_first, landscapes before portraits."""
+        it has any) and, with landscape_first, landscapes before portraits.
+        An in-progress collection ends with the stand-ins in `making_now`."""
         details = coll["work_details"]
         items = []  # (section id, is landscape, card html)
         for w in works:
@@ -1757,6 +1776,8 @@ class Site:
             items.append((p.get("section"),
                           (image.get("width") or 0) > (image.get("height") or 0),
                           self.placeholder_card(p, rel)))
+        for p in making_now:
+            items.append((None, False, self.placeholder_card(p, rel, True)))
 
         def cards(group):
             if coll["landscape_first"]:

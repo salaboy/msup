@@ -1509,14 +1509,28 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn('<p class="progress-note">Being made now.</p>', page)
         self.assertIn("0 of 3 finished · Now: Sine Umbra (test drawings)", page)
         self.assertIn('work-stage-tests label">Test drawings</span>', page)
-        self.assertIn('work-stage-planned label">From February 2027</span>', page)
-        self.assertIn('work-stage-planned label">To come</span>', page)
         self.assertIn('class="progress-flag label">In progress</p>', home)
-        # The "more" week pushes the reveal of the late work back a week.
+        # Only the work being made is shown; the ones to come are marks in the banner.
+        self.assertNotIn('<span class="work-title">Later</span>', page)
+        self.assertNotIn('<span class="work-title">Undated</span>', page)
+        self.assertEqual(page.count('class="progress-mark '), 3)
+        # The "more" week pushes the reveal of the late work back a week; a
+        # finished work stays.
         _, page, _ = self.render_on("2027-03-01", [coll])
         self.assertIn("1 of 3 finished · Now: Later (the reveal)", page)
-        _, page, _ = self.render_on("2026-12-20", [coll])
+        self.assertIn('<span class="work-title">Sine Umbra</span>', page)
+        self.assertIn('<span class="work-title">Later</span>', page)
+        self.assertNotIn('<span class="work-title">Undated</span>', page)
+        # Before anything starts, the next one to start stands alone.
+        _, page, home = self.render_on("2026-12-20", [coll])
         self.assertIn("0 of 3 finished · Next: Sine Umbra, from January 2027", page)
+        self.assertIn('work-stage-planned label">From January 2027</span>', page)
+        self.assertNotIn('<span class="work-title">Later</span>', page)
+        self.assertNotIn("img/placeholders/t.svg", home)
+        # Once Etsy lists a finished work, the one being made follows it.
+        _, page, _ = self.render_on("2027-02-10", [self.in_progress_collection()], db=self.db("Winter Series"))
+        self.assertIn('<span class="work-title">T</span>', page)
+        self.assertIn('<span class="work-title">Later</span>', page)
         # Without the flag, placeholders carry no stage and there is no banner.
         coll.pop("in_progress")
         _, page, home = self.render_on("2027-01-13", [coll])
