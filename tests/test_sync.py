@@ -1548,6 +1548,19 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn('src="img/process/b.jpg"', home)
         self.assertTrue(any("process photo for 'Sine Umbra' missing" in w for w in site.warnings))
 
+    def test_banner_and_works_heading_can_be_left_off_the_collection_page(self):
+        coll = self.collection(show_banner=False, works_heading=False, placeholder_works=[
+            {"title": "Sine Umbra", "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder."}}])
+        _, pages = self.render([coll], db=self.db("Something Else"))
+        page = pages["collections/winter/index.html"]
+        self.assertNotIn('class="series-hero"', page)
+        self.assertNotIn("word-curtain", page)
+        self.assertIn('<section class="works" aria-label="Works">', page)
+        self.assertIn('<span class="work-title">Sine Umbra</span>', page)
+        # The banner still leads the home-page row and the link preview.
+        self.assertIn(self.BANNER, pages["index.html"])
+        self.assertIn('content="https://example.com/%s"' % self.BANNER, page)
+
     def test_making_calendar_entries_are_validated(self):
         for making in ({"start": "January"}, {"stages": ["story", "party"]}, {"photos": [{"alt": "x"}]}):
             with self.assertRaises(ValueError):

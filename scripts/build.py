@@ -636,6 +636,12 @@ def collections(cfg):
         coll["work_details"] = work_details(coll["placeholder_works"], coll["works"])
         coll["sections"] = work_sections(coll, slug, coll["works"])
         coll["landscape_first"] = coll.get("landscape_first", False)
+        # Switches for the collection page only: the banner still leads the
+        # home-page row and the link previews.
+        for key in ("show_banner", "works_heading"):
+            coll[key] = coll.get(key, True)
+            if not isinstance(coll[key], bool):
+                raise ValueError("collection %r: %s must be true or false" % (slug, key))
         coll["book"] = book(coll.get("book"), "collection %r: book" % slug)
         out.append(coll)
     return out
@@ -1649,8 +1655,12 @@ class Site:
             heading_html=in_steps(formula(heading, rel, "hero", coll["title"])),
             intro_html=intro_html,
             progress_html=self.progress_banner(coll, works),
-            hero_html=self.collection_hero(coll, rel),
+            hero_html=self.collection_hero(coll, rel) if coll["show_banner"] else "",
             statement_html=self.collection_statement(coll),
+            works_class=" word-stage" if coll["works_heading"] else "",
+            works_label=' aria-labelledby="collection-heading"' if coll["works_heading"] else ' aria-label="Works"',
+            works_heading_html='  <div class="word-curtain"><h2 id="collection-heading"><span>Works</span></h2></div>'
+            if coll["works_heading"] else "",
             more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
             works_html=works_html,
             empty_html="" if works or unlisted or making_now or coll["placeholder_works"] else

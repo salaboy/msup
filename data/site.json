@@ -26,6 +26,8 @@
         "label": "In progress",
         "note": "This collection is being made now, one work a month through 2027. The stories are here already; the test drawings and the making follow as each work is drawn."
       },
+      "show_banner": false,
+      "works_heading": false,
       "banner": "img/collections/shapes-with-no-shadows.svg",
       "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, an upside-down pyramid of bars, a padlock, a drop, a polygon face, a gold bar inside a dotted outline, a battery, a cracked coin and an hourglass. None of them casts a shadow.",
       "banner_width": 900,
