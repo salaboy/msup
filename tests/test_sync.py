@@ -1571,7 +1571,7 @@ class TestBuildCollections(unittest.TestCase):
         self.assertNotIn('class="work-title">Sine Umbra', page)
         self.assertNotIn('<section class="works', page)
         self.assertNotIn("img/placeholders/s.svg", pages["index.html"])
-        self.assertIn('<section class="wip"', page)
+        self.assertIn('<section class="wip word-stage"', page)
         with self.assertRaises(ValueError):
             self.render([self.collection(show_making="no")])
 
@@ -1581,13 +1581,13 @@ class TestBuildCollections(unittest.TestCase):
             {"src": "img/wip/b.jpg", "alt": "Second."}]})
         site, pages = self.render([coll])
         page = pages["collections/winter/index.html"]
-        self.assertIn('<h2 class="title" id="wip-heading">Work in progress</h2>', page)
-        self.assertIn('<p class="wip-intro">On the table.</p>', page)
+        self.assertIn('<div class="word-curtain"><h2 id="wip-heading"><span>Progress</span></h2>'
+                      '<p class="wip-intro">On the table.</p></div>', page)
         self.assertIn('<ul class="photo-grid" role="list">', page)
         self.assertIn('<div class="frame">\n        <img src="../../img/wip/a.jpg" alt="First."', page)
         self.assertEqual(page.count('<li class="photo-card">'), 2)
         # Shapes on test, not named works: no captions, links or viewer.
-        gallery = page[page.index('<section class="wip"'):]
+        gallery = page[page.index('<section class="wip word-stage"'):]
         gallery = gallery[:gallery.index("</section>")]
         for absent in ("<figcaption", "<a ", "data-photos"):
             self.assertNotIn(absent, gallery)

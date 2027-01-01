@@ -845,8 +845,9 @@ html:has(.site-menu[open]) { overflow: hidden; }
 }
 .series-header .lead { max-width: var(--measure); }
 
-/* A collection still being made: a flag, a line about it and one mark per
-   work — filled when finished, in the accent while being made. */
+/* A collection still being made: a band with a flag, a line about it and one
+   mark per work — bright when finished, in the ground of the page while being
+   made, faint when still to come. */
 .progress-flag {
   justify-self: start;
   padding: 0 var(--space-10);
@@ -858,18 +859,17 @@ html:has(.site-menu[open]) { overflow: hidden; }
   display: grid;
   gap: var(--space-25);
   justify-items: center;
-  width: min(100%, var(--measure));
-  margin-top: var(--space-25);
-  padding: var(--space-50) var(--space-25);
-  border: 1px solid var(--color-accent);
+  width: 100%;
+  padding: var(--gap-block) var(--space-25);
+  background: var(--color-accent-ground);
+  color: var(--color-text-on-accent);
 }
+.progress-banner .link, .progress-banner .link:hover { color: inherit; }
 .progress-note { max-width: 36rem; text-wrap: pretty; }
-.progress-track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-10); width: min(100%, 28rem); }
-.progress-mark { flex: 1 1 0; height: 6px; border: 1px solid var(--color-border); }
-.progress-mark-done { background: var(--color-text); }
-.progress-mark-now { background: var(--color-accent); border-color: var(--color-accent); }
+.progress-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: var(--space-10); width: min(100%, 28rem); height: var(--space-50); }
+.progress-mark { flex: 1 1 0; height: 2px; background: currentColor; }
+.progress-mark-now { background: var(--color-bg); }
 .progress-mark-todo { opacity: 0.4; }
-.progress-summary { color: var(--color-text-muted); font-weight: 600; }
 .work-stage { flex-basis: 100%; color: var(--color-text-muted); }
 :is(.work-stage, .work-dialog-stage):is(.work-stage-story, .work-stage-tests, .work-stage-making, .work-stage-more, .work-stage-reveal) { color: var(--color-accent); }
 .work-dialog-stage { margin-bottom: var(--space-25); }
@@ -1065,7 +1065,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 /* Only the opacity changes, so it also runs with reduced motion. */
 @supports ((animation-timeline: view()) and (animation-range: entry)) {
   @keyframes go-out { to { opacity: 0; } }
-  .word-curtain :is(span, .photo-credit) {
+  .word-curtain :is(span, .photo-credit, .wip-intro) {
     animation: go-out auto linear both;
     animation-timeline: --stage;
     animation-range: cover calc(var(--screen) - var(--gutter)) cover calc(var(--screen) - var(--gutter) + var(--fade));
@@ -1079,7 +1079,8 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; align-conten
 .shows-past { --fit: 0.5; }
 .show-gallery { --fit: 0.316; padding-bottom: var(--space-50); } /* the band below stands as far from the photos as from the logo of the footer */
 .shows { scroll-margin-top: var(--gutter); } /* "Scroll" stops where the word does */
-:is(.statement, .works, .show-header):has(+ .word-stage) { padding-bottom: var(--gap-section); }
+:is(.statement, .works, .wip, .show-header):has(+ .word-stage) { padding-bottom: var(--gap-section); }
+.statement:has(+ .wip) { padding-bottom: var(--gap-block); }
 
 /* Sections within a series (Sabiduría's rings). */
 .works-section { display: grid; gap: calc(var(--space-50) + var(--space-25)); }
@@ -1393,11 +1394,39 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 .photo-card .frame img { height: 100%; object-fit: cover; }
 
 /* Photos of the works being made, in the grid of an exhibition's photos
-   (.photo-grid), but none of them opens. */
-.wip { display: grid; gap: var(--space-25); padding-block: var(--space-50); }
-.wip-header { display: grid; gap: var(--space-10); max-width: var(--measure); }
-.wip-header .title { margin: 0; }
-.wip-intro { margin: 0; color: var(--color-text-muted); text-wrap: pretty; }
+   (.photo-grid), but none of them opens. They stand closer to the big word than
+   elsewhere, so the tail of its "g" goes in behind them. */
+.wip { --fit: 0.243; --stand: calc(var(--caps) + var(--space-50)); padding-bottom: var(--space-50); }
+/* The intro is written over the word, at the middle of its small letters, and
+   goes with it. A rim of the ground keeps the outline off the words; it is made
+   of shadows because a stroke would cover them in browsers without paint-order. */
+.wip .word-curtain { display: grid; align-items: start; }
+.wip .word-curtain > * { grid-area: 1 / 1; }
+.wip-intro {
+  --middle: calc(var(--caps) * 0.6);
+  --rim: var(--color-bg);
+  position: sticky;
+  top: calc(var(--gutter) + var(--middle));
+  justify-self: center;
+  max-width: 30rem;
+  margin-top: var(--middle);
+  translate: 0 -50%;
+  text-align: center;
+  text-shadow:
+    4px 0 var(--rim), -4px 0 var(--rim), 0 4px var(--rim), 0 -4px var(--rim),
+    3px 3px var(--rim), -3px 3px var(--rim), 3px -3px var(--rim), -3px -3px var(--rim),
+    8px 0 var(--rim), -8px 0 var(--rim), 0 8px var(--rim), 0 -8px var(--rim),
+    7px 4px var(--rim), -7px 4px var(--rim), 7px -4px var(--rim), -7px -4px var(--rim),
+    4px 7px var(--rim), -4px 7px var(--rim), 4px -7px var(--rim), -4px -7px var(--rim);
+  pointer-events: auto;
+}
+/* On a phone the word is lower than the intro, which goes under it. */
+@media (max-width: 680px) {
+  .wip { padding-top: 0; }
+  .wip .word-curtain { position: relative; height: auto; max-height: none; gap: var(--space-25); margin-bottom: var(--space-25); }
+  .wip .word-curtain > * { grid-area: auto; position: static; animation: none; }
+  .wip-intro { justify-self: start; max-width: none; margin-top: 0; translate: none; text-align: start; text-wrap: pretty; text-shadow: none; }
+}
 
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
 .home-banners { display: grid; gap: var(--space-50); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--gap-block); }
