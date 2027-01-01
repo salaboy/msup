@@ -844,6 +844,39 @@ html:has(.site-menu[open]) { overflow: hidden; }
   padding-block: var(--gap-section) var(--space-50);
 }
 .series-header .lead { max-width: var(--measure); }
+
+/* A collection still being made: a flag, a line about it and one mark per
+   work — filled when finished, in the accent while being made. */
+.progress-flag {
+  justify-self: start;
+  padding: 0 var(--space-10);
+  background: var(--color-accent-ground);
+  color: var(--color-text-on-accent);
+}
+.series-header .progress-flag { justify-self: center; }
+.progress-banner {
+  display: grid;
+  gap: var(--space-25);
+  justify-items: center;
+  width: min(100%, var(--measure));
+  margin-top: var(--space-25);
+  padding: var(--space-50) var(--space-25);
+  border: 1px solid var(--color-accent);
+}
+.progress-note { max-width: 36rem; text-wrap: pretty; }
+.progress-track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-10); width: min(100%, 28rem); }
+.progress-mark { flex: 1 1 0; height: 6px; border: 1px solid var(--color-border); }
+.progress-mark-done { background: var(--color-text); }
+.progress-mark-now { background: var(--color-accent); border-color: var(--color-accent); }
+.progress-mark-todo { opacity: 0.4; }
+.progress-summary { color: var(--color-text-muted); font-weight: 600; }
+.work-stage { flex-basis: 100%; color: var(--color-text-muted); }
+:is(.work-stage, .work-dialog-stage):is(.work-stage-story, .work-stage-tests, .work-stage-making, .work-stage-more, .work-stage-reveal) { color: var(--color-accent); }
+.work-dialog-stage { margin-bottom: var(--space-25); }
+.work-dialog-process ol { list-style: none; margin: var(--space-10) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-10); }
+.work-dialog-process figure { margin: 0; display: grid; gap: var(--space-10); }
+.work-dialog-process img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--color-surface); }
+.work-dialog-process figcaption { display: block; font-size: var(--font-size-label); color: var(--color-text-muted); }
 /* The pages that list collections and exhibitions: several lines, set apart
    enough for the tall brackets to clear the words above and below. */
 .page-header {

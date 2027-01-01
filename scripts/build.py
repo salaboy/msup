@@ -433,10 +433,78 @@ def placeholder_works(entry, slug):
     """
     out = []
     for i, p in enumerate(work_texts(entry, slug, "placeholder_works")):
-        p["image"] = photo(p.get("image"), "collection %r: placeholder_works[%d] image" % (slug, i))
+        where = "collection %r: placeholder_works[%d]" % (slug, i)
+        p["image"] = photo(p.get("image"), "%s image" % where)
+        p["making"] = making(p.get("making"), where)
         p["id"] = "work-%02d" % (i + 1)
         out.append(p)
     return out
+
+
+# The weekly stages of the making calendar (static/private/symbols-calendar),
+# named for a visitor. A work's arc is one stage a week from its start date.
+MAKING_STAGES = {
+    "story": "The story",
+    "tests": "Test drawings",
+    "making": "The making",
+    "more": "Still making",
+    "reveal": "The reveal",
+}
+MAKING_ARC = ["story", "tests", "making", "reveal"]
+
+
+def making(data, where):
+    """A placeholder work's place in the making calendar — or None.
+
+    {"start": "YYYY-MM-DD", "stages": [...], "photos": [...]}: `start` is the
+    Monday its arc begins; `stages`, one per week, defaults to MAKING_ARC (add
+    a "more" to it when a work runs late, as the calendar does). `photos` are
+    test drawings and process shots, oldest first, each a photo() entry with
+    an optional `caption`; the newest stands in for the placeholder image.
+    """
+    if not data:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError("%s making must be an object, got %r" % (where, data))
+    out = dict(data)
+    start = data.get("start")
+    if start is not None:
+        try:
+            out["start"] = datetime.date.fromisoformat(start)
+        except (TypeError, ValueError):
+            raise ValueError("%s making start must be a date (YYYY-MM-DD), got %r" % (where, start))
+    stages = data.get("stages", MAKING_ARC)
+    if not isinstance(stages, list) or not stages or any(s not in MAKING_STAGES for s in stages):
+        raise ValueError("%s making stages must be a list of %s"
+                         % (where, ", ".join(MAKING_STAGES)))
+    out["stages"] = stages
+    photos = data.get("photos") or []
+    if not isinstance(photos, list):
+        raise ValueError("%s making photos must be a list" % where)
+    out["photos"] = []
+    for j, ph in enumerate(photos):
+        ph = photo(ph, "%s making photos[%d]" % (where, j))
+        if ph is None or not isinstance(ph.get("caption") or "", str):
+            raise ValueError("%s making photos[%d] needs a src, and its caption must be text"
+                             % (where, j))
+        out["photos"].append(ph)
+    return out
+
+
+def in_progress(entry, slug):
+    """`in_progress`: true, or {"label", "note"} — the collection is still
+    being made, and says so on its page and its home-page row."""
+    data = entry.get("in_progress")
+    if not data:
+        return None
+    if data is True:
+        data = {}
+    if not isinstance(data, dict):
+        raise ValueError("collection %r: in_progress must be true or an object" % slug)
+    for field in ("label", "note"):
+        if not isinstance(data.get(field) or "", str):
+            raise ValueError("collection %r: in_progress %s must be text" % (slug, field))
+    return {"label": data.get("label") or "In progress", "note": data.get("note") or ""}
 
 
 def work_sections(entry, slug, works):
@@ -558,6 +626,7 @@ def collections(cfg):
         coll["path"] = "collections/%s/" % slug
         coll["spotlight"] = spotlight(coll, slug)
         coll["placeholder_works"] = placeholder_works(coll, slug)
+        coll["in_progress"] = in_progress(coll, slug)
         coll["works"] = work_texts(coll, slug, "works")
         for i, p in enumerate(coll["works"]):
             # A piece that isn't on Etsy brings its own image and is shown
@@ -1248,9 +1317,28 @@ class Site:
             for w in works
         )
 
-    def placeholder_card(self, item, rel):
-        """A stand-in for a work that has a title but is not released yet."""
-        image = item.get("image")
+    def making_state(self, item):
+        """Where a placeholder work is on the making calendar today:
+        (key, label), key being a MAKING_STAGES key, "planned" or "finished"."""
+        mk = item.get("making") or {}
+        start = mk.get("start")
+        if not start:
+            return "planned", "To come"
+        if self.today < start:
+            return "planned", "From %s %d" % (MONTHS[start.month - 1], start.year)
+        week = (self.today - start).days // 7
+        if week < len(mk["stages"]):
+            key = mk["stages"][week]
+            return key, MAKING_STAGES[key]
+        return "finished", "Finished"
+
+    def placeholder_card(self, item, rel, in_progress=False):
+        """A stand-in for a work that has a title but is not released yet.
+
+        In a collection that is in progress it carries its stage, and its
+        newest process photo stands in for the placeholder image."""
+        photos = (item.get("making") or {}).get("photos") or []
+        image = photos[-1] if photos else item.get("image")
         img_html = ""
         if image:
             dims = ""
@@ -1262,7 +1350,10 @@ class Site:
             '        <span class="work-spec">%s</span>\n' % esc(item[key])
             for key in ("subtitle", "note") if item.get(key)
         )
-        has_detail = bool(item.get("story") or item.get("dimensions"))
+        if in_progress:
+            key, label = self.making_state(item)
+            spec_html += '        <span class="work-stage work-stage-%s label">%s</span>\n' % (key, esc(label))
+        has_detail = bool(item.get("story") or item.get("dimensions") or photos)
         card = template("partials/work_card.html").safe_substitute(
             link_open='<a href="#%s" data-dialog="%s" aria-haspopup="dialog">'
                       % (esc(item["id"]), esc(item["id"])) if has_detail else "",
@@ -1276,11 +1367,10 @@ class Site:
         if not has_detail:
             return card
         head, tail = card.rsplit("</li>", 1)
-        return head + self.placeholder_dialog(item, rel) + "\n</li>" + tail
+        return head + self.placeholder_dialog(item, rel, image, in_progress) + "\n</li>" + tail
 
-    def placeholder_dialog(self, item, rel):
+    def placeholder_dialog(self, item, rel, image, in_progress=False):
         """The detail view behind a placeholder tile."""
-        image = item.get("image")
         img_html = ""
         if image:
             dims = ""
@@ -1288,16 +1378,37 @@ class Site:
                 dims = ' width="%d" height="%d"' % (int(image["width"]), int(image["height"]))
             img_html = ('    <div class="work-dialog-image"><img src="%s" alt="%s"%s loading="lazy" '
                         'decoding="async"></div>\n' % (esc(rel + image["src"]), esc(image["alt"]), dims))
-        return self.work_dialog(item["id"], item["title"], img_html, item)
+        stage_html, extra = "", []
+        if in_progress:
+            key, label = self.making_state(item)
+            prefix = "" if key in ("planned", "finished") else "In progress · "
+            stage_html = ('        <p class="work-dialog-stage work-stage-%s label">%s%s</p>'
+                          % (key, prefix, esc(label)))
+        photos = (item.get("making") or {}).get("photos") or []
+        if photos:
+            extra.append('      <section class="work-dialog-process" aria-label="From the studio">')
+            extra.append('        <p class="label">From the studio</p>')
+            extra.append('        <ol role="list">')
+            for ph in reversed(photos):
+                dims = ""
+                if ph.get("width") and ph.get("height"):
+                    dims = ' width="%d" height="%d"' % (int(ph["width"]), int(ph["height"]))
+                cap = '<figcaption>%s</figcaption>' % esc(ph["caption"]) if ph.get("caption") else ""
+                extra.append('          <li><figure><img src="%s" alt="%s"%s loading="lazy" '
+                             'decoding="async">%s</figure></li>'
+                             % (esc(rel + ph["src"]), esc(ph["alt"]), dims, cap))
+            extra += ['        </ol>', '      </section>']
+        return self.work_dialog(item["id"], item["title"], img_html, item,
+                                stage_html=stage_html, extra_html="\n".join(extra))
 
-    def work_dialog(self, wid, title, img_html, item, sold_html=""):
+    def work_dialog(self, wid, title, img_html, item, sold_html="", stage_html="", extra_html=""):
         """The detail view behind a tile, the same for every collection: a
         large image, the title, subtitle, size, the story behind the piece
         and, if it has one, the lyric chosen for it."""
         wid = esc(wid)
         lines = ['<dialog class="work-dialog" id="%s" aria-labelledby="%s-title" autofocus tabindex="-1">' % (wid, wid),
                  '  <div class="work-dialog-body">', img_html.rstrip("\n"),
-                 '    <div class="work-dialog-text">', '      <div class="work-dialog-heading">']
+                 '    <div class="work-dialog-text">', '      <div class="work-dialog-heading">', stage_html]
         if item.get("dimensions"):
             lines.append('        <p class="work-dialog-dimensions">%s</p>' % esc(item["dimensions"]))
         lines.append('        <h2 class="work-dialog-title" id="%s-title">%s%s</h2>' % (wid, esc(title), sold_html))
@@ -1313,6 +1424,7 @@ class Site:
                       '        <footer>%s, &ldquo;%s&rdquo;, from <cite>%s</cite>%s</footer>'
                       % (esc(quote["artist"]), esc(quote["song"]), esc(quote["album"]), year),
                       '      </blockquote>']
+        lines.append(extra_html)
         lines += ['    </div>', '  </div>',
                   '  <div class="work-dialog-steps">'
                   '<button type="button" class="label" data-work-step="-1" aria-label="Previous work">Prev</button>'
@@ -1410,10 +1522,16 @@ class Site:
         else:
             # Nothing on Etsy: the pieces that bring their own image, then the
             # stand-ins for work that is not out yet.
-            shown = [i for i in coll["works"] + coll["placeholder_works"] if i.get("image")]
-            for item in shown[:TEASER_TILES]:
+            # A work in progress shows its newest process photo, and those
+            # lead: they are the real thing, the stand-ins are not.
+            process = [((p.get("making") or {}).get("photos") or [None])[-1]
+                       for p in coll["placeholder_works"]]
+            shown = [ph for ph in process if ph] + \
+                [i["image"] for i in coll["works"] if i.get("image")] + \
+                [p["image"] for p, ph in zip(coll["placeholder_works"], process) if not ph and p.get("image")]
+            for image in shown[:TEASER_TILES]:
                 tiles.append('<img src="%s" alt="%s" loading="lazy" decoding="async">'
-                             % (esc(rel + item["image"]["src"]), esc(item["image"]["alt"])))
+                             % (esc(rel + image["src"]), esc(image["alt"])))
         if len(tiles) < 2 and coll["banner"]:
             tiles.insert(0, self.banner_img(coll, rel, ' loading="lazy"'))
             banner = True
@@ -1428,6 +1546,8 @@ class Site:
             slug=esc(coll["slug"]),
             path=esc(coll["path"]),
             title=esc(coll["title"]),
+            flag_html='    <p class="progress-flag label">%s</p>\n' % esc(coll["in_progress"]["label"])
+            if coll.get("in_progress") else "",
             intro_html='    <p>%s</p>' % esc(coll["intro"]) if coll.get("intro") else "",
             tiles_html="\n".join(tiles),
         )
@@ -1509,8 +1629,8 @@ class Site:
         if works or unlisted:
             works_html = self.collection_works(coll, works, unlisted, rel)
         elif coll["placeholder_works"]:
-            works_html = self.works_grid(
-                "\n".join(self.placeholder_card(p, rel) for p in coll["placeholder_works"]))
+            works_html = self.works_grid("\n".join(
+                self.placeholder_card(p, rel, bool(coll["in_progress"])) for p in coll["placeholder_works"]))
         else:
             works_html = ""
 
@@ -1525,6 +1645,7 @@ class Site:
             rel=rel,
             heading_html=in_steps(formula(heading, rel, "hero", coll["title"])),
             intro_html=intro_html,
+            progress_html=self.progress_banner(coll, works),
             hero_html=self.collection_hero(coll, rel),
             statement_html=self.collection_statement(coll),
             more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
@@ -1563,6 +1684,57 @@ class Site:
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
             active=coll["path"], changefreq="weekly", band="inquire",
         )
+
+    def progress_banner(self, coll, works):
+        """The notice at the top of a collection that is still being made:
+        a line about it, one mark per work — finished, being made, to come —
+        and where to follow the making.
+
+        A placeholder counts as finished once its arc is over or Etsy lists
+        a piece of the same title."""
+        prog = coll["in_progress"]
+        if not prog:
+            return ""
+        listed = {m.slugify(w["title"]) for w in works}
+        marks, now, done, upcoming = [], [], 0, None
+        for p in coll["placeholder_works"]:
+            key, label = self.making_state(p)
+            if m.slugify(p["title"]) in listed:
+                key, label = "finished", "Finished"
+            if key == "finished":
+                done += 1
+                state = "done"
+            elif key == "planned":
+                state = "todo"
+                start = (p.get("making") or {}).get("start")
+                if start and start > self.today and (not upcoming or start < upcoming[1]):
+                    upcoming = (p["title"], start, label)
+            else:
+                state = "now"
+                now.append("%s (%s)" % (p["title"], label.lower()))
+            marks.append('    <li class="progress-mark progress-mark-%s" title="%s: %s"></li>'
+                         % (state, esc(p["title"]), esc(label)))
+        summary = []
+        if marks:
+            summary.append("%d of %d finished" % (done, len(marks)))
+        if now:
+            summary.append("Now: %s" % ", ".join(now))
+        elif upcoming:
+            summary.append("Next: %s, %s" % (upcoming[0], upcoming[2].replace("From", "from")))
+        lines = ['<aside class="progress-banner" aria-labelledby="progress-flag">',
+                 '  <p class="progress-flag label" id="progress-flag">%s</p>' % esc(prog["label"])]
+        if prog["note"]:
+            lines.append('  <p class="progress-note">%s</p>' % esc(prog["note"]))
+        if marks:
+            lines += ['  <ol class="progress-track" role="list" aria-hidden="true">'] + marks + ['  </ol>']
+        if summary:
+            lines.append('  <p class="progress-summary">%s</p>' % esc(" · ".join(summary)))
+        follow = self.cfg.get("instagram_url")
+        if follow:
+            lines.append('  <p><a class="link" href="%s" rel="me noopener">Follow the making on Instagram</a></p>'
+                         % esc(follow))
+        lines.append('</aside>')
+        return "\n".join(lines)
 
     @staticmethod
     def works_grid(cards_html):
@@ -1641,6 +1813,11 @@ class Site:
             if p["image"] and not os.path.exists(os.path.join(STATIC, p["image"]["src"])):
                 self.warnings.append("collection %r: image for %r missing — expected static/%s"
                                      % (coll["slug"], p["title"], p["image"]["src"]))
+        for p in coll["placeholder_works"]:
+            for ph in (p.get("making") or {}).get("photos") or []:
+                if not os.path.exists(os.path.join(STATIC, ph["src"])):
+                    self.warnings.append("collection %r: process photo for %r missing — expected static/%s"
+                                         % (coll["slug"], p["title"], ph["src"]))
         if not coll["banner"]:
             self.warnings.append("collection %r has no banner image" % coll["slug"])
         elif not os.path.exists(os.path.join(STATIC, coll["banner"])):

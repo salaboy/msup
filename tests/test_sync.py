@@ -1479,6 +1479,66 @@ class TestBuildCollections(unittest.TestCase):
         site, _ = self.render([self.collection(works=[{"title": "Typo", "story": ["x"]}])])
         self.assertTrue(any("'Typo' matches no listed piece" in w for w in site.warnings))
 
+    def render_on(self, day, collections, db=None):
+        out = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, out, True)
+        site = self.build.Site(self.cfg(collections), db or self.db("Something Else"), out,
+                               today=datetime.date.fromisoformat(day))
+        site.build()
+        with open(os.path.join(out, "collections/winter/index.html"), encoding="utf-8") as fh:
+            page = fh.read()
+        with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
+            home = fh.read()
+        return site, page, home
+
+    def in_progress_collection(self):
+        return self.collection(in_progress={"note": "Being made now."}, placeholder_works=[
+            {"title": "Sine Umbra", "story": ["Watch the wall."],
+             "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder."},
+             "making": {"start": "2027-01-04", "photos": [
+                 {"src": "img/process/a.jpg", "alt": "First test.", "caption": "Test #1"},
+                 {"src": "img/process/b.jpg", "alt": "Second test."}]}},
+            {"title": "Later", "image": {"src": "img/placeholders/t.svg", "alt": "Placeholder."},
+             "making": {"start": "2027-02-01", "stages": ["story", "tests", "making", "more", "reveal"]}},
+            {"title": "Undated", "image": {"src": "img/placeholders/u.svg", "alt": "Placeholder."}},
+        ])
+
+    def test_in_progress_collection_follows_the_making_calendar(self):
+        coll = self.in_progress_collection()
+        _, page, home = self.render_on("2027-01-13", [coll])
+        self.assertIn('<p class="progress-note">Being made now.</p>', page)
+        self.assertIn("0 of 3 finished · Now: Sine Umbra (test drawings)", page)
+        self.assertIn('work-stage-tests label">Test drawings</span>', page)
+        self.assertIn('work-stage-planned label">From February 2027</span>', page)
+        self.assertIn('work-stage-planned label">To come</span>', page)
+        self.assertIn('class="progress-flag label">In progress</p>', home)
+        # The "more" week pushes the reveal of the late work back a week.
+        _, page, _ = self.render_on("2027-03-01", [coll])
+        self.assertIn("1 of 3 finished · Now: Later (the reveal)", page)
+        _, page, _ = self.render_on("2026-12-20", [coll])
+        self.assertIn("0 of 3 finished · Next: Sine Umbra, from January 2027", page)
+        # Without the flag, placeholders carry no stage and there is no banner.
+        coll.pop("in_progress")
+        _, page, home = self.render_on("2027-01-13", [coll])
+        self.assertNotIn("progress-", page + home)
+        self.assertNotIn("work-stage", page)
+
+    def test_process_photos_replace_the_placeholder(self):
+        site, page, home = self.render_on("2027-01-13", [self.in_progress_collection()])
+        self.assertNotIn("img/placeholders/s.svg", page + home)
+        # The newest photo is the tile and the dialog image; all are in the dialog, newest first.
+        self.assertIn('<img src="../../img/process/b.jpg" alt="Second test."', page)
+        self.assertLess(page.index('src="../../img/process/b.jpg" alt="Second test." loading="lazy" '
+                                   'decoding="async"></figure>'),
+                        page.index("<figcaption>Test #1</figcaption>"))
+        self.assertIn('src="img/process/b.jpg"', home)
+        self.assertTrue(any("process photo for 'Sine Umbra' missing" in w for w in site.warnings))
+
+    def test_making_calendar_entries_are_validated(self):
+        for making in ({"start": "January"}, {"stages": ["story", "party"]}, {"photos": [{"alt": "x"}]}):
+            with self.assertRaises(ValueError):
+                self.render([self.collection(placeholder_works=[{"title": "T", "making": making}])])
+
     def test_works_text_with_its_own_image_is_shown_until_listed(self):
         """A piece that was never on Etsy still hangs in the series, after the
         listed ones, with the same modal; listing it hands over to Etsy."""

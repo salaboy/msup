@@ -22,6 +22,10 @@
       "in_nav": true,
       "on_home": true,
       "intro": "Stories, theories and symbols cast no shadows. This collection explores the contemporary narrative around the rapid advance of technology and growing international tensions.",
+      "in_progress": {
+        "label": "In progress",
+        "note": "This collection is being made now, one work a month through 2027. The stories are here already; the test drawings and the making follow as each work is drawn."
+      },
       "banner": "img/collections/shapes-with-no-shadows.svg",
       "banner_alt": "Nine flat pale shapes on near-black: a ring of arrows, an upside-down pyramid of bars, a padlock, a drop, a polygon face, a gold bar inside a dotted outline, a battery, a cracked coin and an hourglass. None of them casts a shadow.",
       "banner_width": 900,
@@ -37,6 +41,10 @@
             "height": 750
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
+          "making": {
+            "start": "2027-01-04",
+            "photos": []
+          },
           "story": [
             "A coin passes from hand to hand around a table. Everyone is a guest at this table, but no one is the host. The coin keeps changing hands, but no new shadow falls on the wall.",
             "The guests start to ask: when the music stops, whose hand will be holding the coin?"
@@ -62,6 +70,10 @@
             "height": 750
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
+          "making": {
+            "start": "2027-02-01",
+            "photos": []
+          },
           "story": [
             "Cathedrals are rising in the fields: windowless, humming, lit all night. Every stone is bought with a promise signed in a name that belongs to no one.",
             "To keep things running, someone has to keep bringing new people in. Promises cast no shadow, but the collector keeps his ledger, and he is expected any time now."
@@ -87,6 +99,10 @@
             "height": 750
           },
           "dimensions": "A1 · 59.4 × 84.1 cm",
+          "making": {
+            "start": "2027-03-01",
+            "photos": []
+          },
           "story": [
             "Look around your room. Nothing is missing, but nothing works on its own anymore. Far away, someone holds the keys to unlock things that you depend on and has put a price on them.",
             "If everything you own requires a key to unlock it, you own nothing."
