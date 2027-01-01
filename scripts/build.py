@@ -507,6 +507,29 @@ def in_progress(entry, slug):
     return {"label": data.get("label") or "In progress", "note": data.get("note") or ""}
 
 
+def work_in_progress(entry, slug):
+    """`work_in_progress`: {"title", "intro", "photos": [...]} — photos of the
+    works as they are being made, shown as a gallery on the collection page —
+    or None. Each photo is an image entry with an optional `caption`."""
+    data = entry.get("work_in_progress")
+    if not data:
+        return None
+    where = "collection %r: work_in_progress" % slug
+    if not isinstance(data, dict) or not isinstance(data.get("photos"), list) or not data["photos"]:
+        raise ValueError("%s needs a list of photos" % where)
+    for field in ("title", "intro"):
+        if not isinstance(data.get(field) or "", str):
+            raise ValueError("%s %s must be text" % (where, field))
+    photos = []
+    for i, ph in enumerate(data["photos"]):
+        ph = photo(ph, "%s photos[%d]" % (where, i))
+        if not ph or not isinstance(ph.get("caption") or "", str):
+            raise ValueError("%s photos[%d] needs a src, and its caption must be text" % (where, i))
+        photos.append(ph)
+    return {"title": data.get("title") or "Work in progress", "intro": data.get("intro") or "",
+            "photos": photos}
+
+
 def work_sections(entry, slug, works):
     """Optional rings/chapters a collection's works are hung in, each with a
     heading: `sections` is [{"id", "title", "subtitle", "intro"}] and a
@@ -627,6 +650,7 @@ def collections(cfg):
         coll["spotlight"] = spotlight(coll, slug)
         coll["placeholder_works"] = placeholder_works(coll, slug)
         coll["in_progress"] = in_progress(coll, slug)
+        coll["work_in_progress"] = work_in_progress(coll, slug)
         coll["works"] = work_texts(coll, slug, "works")
         for i, p in enumerate(coll["works"]):
             # A piece that isn't on Etsy brings its own image and is shown
@@ -1662,6 +1686,7 @@ class Site:
             works_heading_html='  <div class="word-curtain"><h2 id="collection-heading"><span>Works</span></h2></div>'
             if coll["works_heading"] else "",
             more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
+            wip_html=self.wip_gallery(coll, rel),
             works_html=works_html,
             empty_html="" if works or unlisted or making_now or coll["placeholder_works"] else
             '<p class="empty-note">Nothing from this collection is listed right now.</p>',
@@ -1696,6 +1721,38 @@ class Site:
             og_image=urllib.parse.urljoin(self.base_url, coll["banner"]) if coll["banner"] else None,
             head_extra_html='<script type="application/ld+json">%s</script>' % json_ld(ld),
             active=coll["path"], changefreq="weekly", band="inquire",
+        )
+
+    def wip_gallery(self, coll, rel):
+        """The photos of the works being made, a grid of squares of one size.
+        Touching one opens them full screen (static/photos.js). '' if none."""
+        wip = coll["work_in_progress"]
+        if not wip:
+            return ""
+        cards = []
+        for ph in wip["photos"]:
+            dims = ""
+            if ph.get("width") and ph.get("height"):
+                dims = ' width="%d" height="%d"' % (int(ph["width"]), int(ph["height"]))
+            caption = '\n        <figcaption>%s</figcaption>' % esc(ph["caption"]) if ph.get("caption") else ""
+            cards.append(
+                '    <li class="photo-card">\n'
+                '      <figure>\n'
+                '        <a href="%s%s"><div class="frame"><img src="%s%s" alt="%s"%s loading="lazy" '
+                'decoding="async"></div></a>%s\n'
+                '      </figure>\n'
+                '    </li>' % (rel, esc(ph["src"]), rel, esc(ph["src"]), esc(ph["alt"]), dims, caption))
+        intro = '\n    <p class="wip-intro">%s</p>' % esc(wip["intro"]) if wip["intro"] else ""
+        return (
+            '<section class="wip" aria-labelledby="wip-heading">\n'
+            '  <header class="wip-header">\n'
+            '    <h2 class="title" id="wip-heading">%s</h2>%s\n'
+            '  </header>\n'
+            '  <ul class="wip-grid" role="list" data-photos>\n%s\n  </ul>\n'
+            '</section>\n%s'
+            % (esc(wip["title"]), intro, "\n".join(cards),
+               template("partials/photo_viewer.html").safe_substitute(
+                   rel=rel, viewer_label=esc("%s: %s" % (coll["title"], wip["title"]))))
         )
 
     def progress_banner(self, coll, works):
@@ -1849,6 +1906,10 @@ class Site:
                 if not os.path.exists(os.path.join(STATIC, ph["src"])):
                     self.warnings.append("collection %r: process photo for %r missing — expected static/%s"
                                          % (coll["slug"], p["title"], ph["src"]))
+        for ph in (coll["work_in_progress"] or {}).get("photos") or []:
+            if not os.path.exists(os.path.join(STATIC, ph["src"])):
+                self.warnings.append("collection %r: work in progress photo missing — expected static/%s"
+                                     % (coll["slug"], ph["src"]))
         if not coll["banner"]:
             self.warnings.append("collection %r has no banner image" % coll["slug"])
         elif not os.path.exists(os.path.join(STATIC, coll["banner"])):
@@ -2112,7 +2173,8 @@ class Site:
             self.exhibition_banner(ex, rel, "<h1>%s</h1>" % esc(ex["title"]), cta_html),
             statement_html=self.exhibition_statement(ex),
             photos_html=photos_html,
-            viewer_html=template("partials/photo_viewer.html").safe_substitute(rel=rel) if photos else "",
+            viewer_html=template("partials/photo_viewer.html").safe_substitute(
+                rel=rel, viewer_label="Photos from the show") if photos else "",
         )
 
         ld = {

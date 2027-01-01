@@ -26,6 +26,61 @@
         "label": "In progress",
         "note": "This collection is being made now, one work a month through 2027. The stories are here already; the test drawings and the making follow as each work is drawn."
       },
+      "work_in_progress": {
+        "title": "Work in progress",
+        "intro": "Test rounds for the larger works coming later this year. Collage, lettering and the black shapes are tried small first. Photos are added as the testing goes on.",
+        "photos": [
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/01-pecunia-circularis-letters.jpg",
+            "alt": "Close-up of Pecunia Circularis in progress: the words PECUNIA and CIRCULARIS in black capitals curve around a black bar, over yellow and pink collage with Spanish newsprint and orange glyphs.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Pecunia Circularis: the title, letter by letter"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/02-pecunia-circularis-arrow.jpg",
+            "alt": "A thick black arrow curves back on itself over bursts of yellow, pink and red, with the lyric END UP WHERE lettered along the top edge.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Pecunia Circularis: the arrow comes back round"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/03-pecunia-circularis-lyric.jpg",
+            "alt": "The hand-lettered line COME I END UP runs along a black arrow across pink, yellow and red triangles in Pecunia Circularis.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Pecunia Circularis: “How come I end up where I started?”"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/04-exactor-debitorum-bars.jpg",
+            "alt": "Black painted bars stacked into an upside-down pyramid over red and orange stripes covered in red symbols, for Exactor Debitorum MMXXVII.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Exactor Debitorum MMXXVII: the black bars go down"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/05-exactor-debitorum-lyric.jpg",
+            "alt": "BOW DOWN BEFORE THE ONE lettered in black over red brushwork and book pages, above three wide black bars.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Exactor Debitorum MMXXVII: “Bow down before the one you serve”"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/06-clavis-venalis-padlock.jpg",
+            "alt": "A flat black padlock over orange triangles and Catalan book pages, with cut-out letters spelling YOUR SHIT down the left side, for Clavis Venalis.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Clavis Venalis: the padlock"
+          },
+          {
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/07-clavis-venalis-collage.jpg",
+            "alt": "The black padlock of Clavis Venalis on yellow and orange collage, with cut-out letters spelling GONE, beside the red sheets of the next work.",
+            "width": 1440,
+            "height": 1440,
+            "caption": "Clavis Venalis: the padlock among the other works"
+          }
+        ]
+      },
       "show_banner": false,
       "works_heading": false,
       "banner": "img/collections/shapes-with-no-shadows.svg",

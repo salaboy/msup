@@ -1561,6 +1561,27 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn(self.BANNER, pages["index.html"])
         self.assertIn('content="https://example.com/%s"' % self.BANNER, page)
 
+    def test_work_in_progress_photos_are_a_gallery(self):
+        coll = self.collection(work_in_progress={"intro": "On the table.", "photos": [
+            {"src": "img/wip/a.jpg", "alt": "First.", "width": 1440, "height": 1440, "caption": "Sine Umbra"},
+            {"src": "img/wip/b.jpg", "alt": "Second."}]})
+        site, pages = self.render([coll])
+        page = pages["collections/winter/index.html"]
+        self.assertIn('<h2 class="title" id="wip-heading">Work in progress</h2>', page)
+        self.assertIn('<p class="wip-intro">On the table.</p>', page)
+        self.assertIn('<a href="../../img/wip/a.jpg"><div class="frame"><img src="../../img/wip/a.jpg" '
+                      'alt="First." width="1440" height="1440"', page)
+        self.assertIn("<figcaption>Sine Umbra</figcaption>", page)
+        self.assertEqual(page.count('<li class="photo-card">'), 2)
+        self.assertIn('id="photo-viewer" aria-label="Winter Series: Work in progress"', page)
+        self.assertTrue(any("work in progress photo missing" in w for w in site.warnings))
+        # Without photos there is no gallery, and no viewer.
+        _, pages = self.render([self.collection()])
+        self.assertNotIn("photo-viewer", pages["collections/winter/index.html"])
+        for bad in ({"photos": []}, {"photos": [{"alt": "x"}]}, {"photos": [{"src": "a.jpg", "caption": 3}]}):
+            with self.assertRaises(ValueError):
+                self.render([self.collection(work_in_progress=bad)])
+
     def test_making_calendar_entries_are_validated(self):
         for making in ({"start": "January"}, {"stages": ["story", "party"]}, {"photos": [{"alt": "x"}]}):
             with self.assertRaises(ValueError):

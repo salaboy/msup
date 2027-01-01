@@ -1392,6 +1392,26 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 }
 .photo-card .frame img { height: 100%; object-fit: cover; }
 
+/* Photos of the works being made: squares of one size, three abreast, two on
+   a phone. Each opens full screen with the others. */
+.wip { display: grid; gap: var(--space-50); padding-block: var(--gap-block); }
+.wip-header { display: grid; gap: var(--space-25); max-width: var(--measure); }
+.wip-header .title { margin: 0; }
+.wip-intro { margin: 0; color: var(--color-text-muted); text-wrap: pretty; }
+.wip-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-50) var(--space-25);
+}
+.wip-grid figure { margin: 0; display: grid; gap: var(--space-10); }
+.wip-grid a { display: block; }
+.wip-grid img { display: block; width: 100%; }
+.wip-grid figcaption { font-size: var(--font-size-label); font-weight: 600; color: var(--color-text-muted); }
+@media (max-width: 600px) { .wip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-25) var(--space-10); } }
+
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
 .home-banners { display: grid; gap: var(--space-50); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--gap-block); }
 .home-banners .exhibition-banner { grid-template-columns: minmax(0, 1fr); padding-block: 0; align-content: start; }
