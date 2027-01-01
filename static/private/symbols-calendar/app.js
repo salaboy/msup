@@ -152,7 +152,10 @@
         '<div class="wh"><div class="wn">Week<b>' + w.n + '</b></div>' +
         '<div><div class="wt">' + esc(w.work.title) + ' <em>— ' + esc(st.name) + '</em></div>' +
         '<div class="hook">“' + esc(w.work.hook) + '”</div>' +
-        '<div class="note">' + esc(st.goal) + (w.note ? ' ' + esc(w.note) : '') + '</div></div>' +
+        '<div class="note">' + esc(st.goal) + (w.note ? ' ' + esc(w.note) : '') + '</div>' +
+        (w.work.posts && w.work.posts[w.stage] ? '<div class="anchors"><a href="' + C.meta.workPage +
+          encodeURIComponent(w.work.slug) + '#' + w.work.posts[w.stage] + '">scripts &amp; links for this week →</a></div>' : '') +
+        '</div>' +
         '<div class="meta">' + esc(fmt(w.from)) + ' – ' + esc(fmt(w.to)) + '<br>' +
         '<span class="pill">arc ' + w.arc + '</span> <span class="pill">' + esc(w.work.tag) + '</span> ' +
         '<span class="pill">' + cnt + '/' + w.tasks.length + '</span></div></div>' +

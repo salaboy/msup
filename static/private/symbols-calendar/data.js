@@ -23,6 +23,8 @@ CAL.works = {
     title: 'Pecunia Circularis', en: 'Circular money', slug: 'pecunia-circularis',
     tag: 'AI finance', who: 'Nvidia, OpenAI, Oracle, AMD, CoreWeave',
     hook: 'The money goes round once and comes back as revenue.',
+    // Stage → heading anchor on the work page with ready scripts for that week.
+    posts: { story: 'week-1-the-story', tests: 'week-2-the-tests' },
     ideas: {
       A: 'The ring of arrows draws itself, one deal per arrow, and loops back to the start without a seam.',
       B: '"Nvidia invests in OpenAI. OpenAI buys from Oracle. Oracle buys from Nvidia."',
