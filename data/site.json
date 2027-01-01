@@ -31,53 +31,46 @@
         "intro": "Test rounds for the larger works coming later this year. Collage, lettering and the black shapes are tried small first. Photos are added as the testing goes on.",
         "photos": [
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/01-pecunia-circularis-letters.jpg",
-            "alt": "Close-up of Pecunia Circularis in progress: the words PECUNIA and CIRCULARIS in black capitals curve around a black bar, over yellow and pink collage with Spanish newsprint and orange glyphs.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-01.jpg",
+            "alt": "Close-up of a test round: black capital letters curve around a black bar, over yellow and pink collage with newsprint and orange glyphs.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Pecunia Circularis: the title, letter by letter"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/02-pecunia-circularis-arrow.jpg",
-            "alt": "A thick black arrow curves back on itself over bursts of yellow, pink and red, with the lyric END UP WHERE lettered along the top edge.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-02.jpg",
+            "alt": "A thick black arrow curves back on itself over bursts of yellow, pink and red, with hand lettering along the top edge.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Pecunia Circularis: the arrow comes back round"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/03-pecunia-circularis-lyric.jpg",
-            "alt": "The hand-lettered line COME I END UP runs along a black arrow across pink, yellow and red triangles in Pecunia Circularis.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-03.jpg",
+            "alt": "Hand lettering runs along a black arrow across pink, yellow and red triangles.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Pecunia Circularis: “How come I end up where I started?”"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/04-exactor-debitorum-bars.jpg",
-            "alt": "Black painted bars stacked into an upside-down pyramid over red and orange stripes covered in red symbols, for Exactor Debitorum MMXXVII.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-04.jpg",
+            "alt": "Black painted bars stacked into an upside-down pyramid over red and orange stripes covered in red symbols.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Exactor Debitorum MMXXVII: the black bars go down"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/05-exactor-debitorum-lyric.jpg",
-            "alt": "BOW DOWN BEFORE THE ONE lettered in black over red brushwork and book pages, above three wide black bars.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-05.jpg",
+            "alt": "Black lettering over red brushwork and book pages, above three wide black bars.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Exactor Debitorum MMXXVII: “Bow down before the one you serve”"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/06-clavis-venalis-padlock.jpg",
-            "alt": "A flat black padlock over orange triangles and Catalan book pages, with cut-out letters spelling YOUR SHIT down the left side, for Clavis Venalis.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-06.jpg",
+            "alt": "A flat black padlock shape over orange triangles and book pages, with cut-out letters down the left side.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Clavis Venalis: the padlock"
+            "height": 1440
           },
           {
-            "src": "img/collections/shapes-with-no-shadows/work-in-progress/07-clavis-venalis-collage.jpg",
-            "alt": "The black padlock of Clavis Venalis on yellow and orange collage, with cut-out letters spelling GONE, beside the red sheets of the next work.",
+            "src": "img/collections/shapes-with-no-shadows/work-in-progress/test-round-07.jpg",
+            "alt": "A black padlock shape on yellow and orange collage with cut-out letters, beside red sheets.",
             "width": 1440,
-            "height": 1440,
-            "caption": "Clavis Venalis: the padlock among the other works"
+            "height": 1440
           }
         ]
       },

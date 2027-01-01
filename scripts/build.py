@@ -510,7 +510,7 @@ def in_progress(entry, slug):
 def work_in_progress(entry, slug):
     """`work_in_progress`: {"title", "intro", "photos": [...]} — photos of the
     works as they are being made, shown as a gallery on the collection page —
-    or None. Each photo is an image entry with an optional `caption`."""
+    or None. Each photo is an image entry (src, alt, width, height)."""
     data = entry.get("work_in_progress")
     if not data:
         return None
@@ -523,8 +523,8 @@ def work_in_progress(entry, slug):
     photos = []
     for i, ph in enumerate(data["photos"]):
         ph = photo(ph, "%s photos[%d]" % (where, i))
-        if not ph or not isinstance(ph.get("caption") or "", str):
-            raise ValueError("%s photos[%d] needs a src, and its caption must be text" % (where, i))
+        if not ph:
+            raise ValueError("%s photos[%d] needs a src" % (where, i))
         photos.append(ph)
     return {"title": data.get("title") or "Work in progress", "intro": data.get("intro") or "",
             "photos": photos}
@@ -1724,35 +1724,27 @@ class Site:
         )
 
     def wip_gallery(self, coll, rel):
-        """The photos of the works being made, a grid of squares of one size.
-        Touching one opens them full screen (static/photos.js). '' if none."""
+        """The photos of the making, a tight grid of same-size squares: no
+        captions, links or viewer, as they are shapes on test, not named
+        works. '' if none."""
         wip = coll["work_in_progress"]
         if not wip:
             return ""
-        cards = []
+        cells = []
         for ph in wip["photos"]:
             dims = ""
             if ph.get("width") and ph.get("height"):
                 dims = ' width="%d" height="%d"' % (int(ph["width"]), int(ph["height"]))
-            caption = '\n        <figcaption>%s</figcaption>' % esc(ph["caption"]) if ph.get("caption") else ""
-            cards.append(
-                '    <li class="photo-card">\n'
-                '      <figure>\n'
-                '        <a href="%s%s"><div class="frame"><img src="%s%s" alt="%s"%s loading="lazy" '
-                'decoding="async"></div></a>%s\n'
-                '      </figure>\n'
-                '    </li>' % (rel, esc(ph["src"]), rel, esc(ph["src"]), esc(ph["alt"]), dims, caption))
+            cells.append('    <li><img src="%s%s" alt="%s"%s loading="lazy" decoding="async"></li>'
+                         % (rel, esc(ph["src"]), esc(ph["alt"]), dims))
         intro = '\n    <p class="wip-intro">%s</p>' % esc(wip["intro"]) if wip["intro"] else ""
         return (
             '<section class="wip" aria-labelledby="wip-heading">\n'
             '  <header class="wip-header">\n'
             '    <h2 class="title" id="wip-heading">%s</h2>%s\n'
             '  </header>\n'
-            '  <ul class="wip-grid" role="list" data-photos>\n%s\n  </ul>\n'
-            '</section>\n%s'
-            % (esc(wip["title"]), intro, "\n".join(cards),
-               template("partials/photo_viewer.html").safe_substitute(
-                   rel=rel, viewer_label=esc("%s: %s" % (coll["title"], wip["title"]))))
+            '  <ul class="wip-grid" role="list">\n%s\n  </ul>\n'
+            '</section>\n' % (esc(wip["title"]), intro, "\n".join(cells))
         )
 
     def progress_banner(self, coll, works):

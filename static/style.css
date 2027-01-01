@@ -1394,8 +1394,8 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
 
 /* Photos of the works being made: squares of one size, three abreast, two on
    a phone. Each opens full screen with the others. */
-.wip { display: grid; gap: var(--space-50); padding-block: var(--gap-block); }
-.wip-header { display: grid; gap: var(--space-25); max-width: var(--measure); }
+.wip { display: grid; gap: var(--space-25); padding-block: var(--space-50); }
+.wip-header { display: grid; gap: var(--space-10); max-width: var(--measure); }
 .wip-header .title { margin: 0; }
 .wip-intro { margin: 0; color: var(--color-text-muted); text-wrap: pretty; }
 .wip-grid {
@@ -1403,14 +1403,11 @@ main > .prose:last-child, main > .work-actions:last-child { padding-bottom: var(
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-50) var(--space-25);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
 }
-.wip-grid figure { margin: 0; display: grid; gap: var(--space-10); }
-.wip-grid a { display: block; }
-.wip-grid img { display: block; width: 100%; }
-.wip-grid figcaption { font-size: var(--font-size-label); font-weight: 600; color: var(--color-text-muted); }
-@media (max-width: 600px) { .wip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-25) var(--space-10); } }
+.wip-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+@media (max-width: 600px) { .wip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; } }
 
 /* Upcoming shows share one row on the home page; a lone one takes it all. */
 .home-banners { display: grid; gap: var(--space-50); grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: var(--gap-block); }
