@@ -964,6 +964,10 @@ class Site:
         # without them still builds — the page just leaves the slot out.
         home = cfg.get("home") or {}
         self.hero_photo = photo(home.get("photo"), "home photo")
+        # The link preview card for the home page, and for any page without an
+        # image of its own. 1200×630, the size the share previews crop to.
+        share = asset_path(cfg.get("share_image"), "share_image")
+        self.share_image = urllib.parse.urljoin(self.base_url, share) if share else None
         about = cfg.get("about") or {}
         self.about_photo = photo(about.get("photo"), "about photo")
         self.about_book = book(about.get("book"))
@@ -975,6 +979,8 @@ class Site:
             entry["logo"] = asset_path(item.get("logo"), "press[%d] logo" % i)
             self.press.append(entry)
         self.warnings = []
+        if share and not os.path.isfile(os.path.join(STATIC, share)):
+            self.warnings.append("share_image missing — expected static/%s" % share)
 
     # -- exhibition dates ------------------------------------------------
 
@@ -1165,9 +1171,11 @@ class Site:
         url_path = out_path[: -len("index.html")] if out_path.endswith("index.html") else out_path
         canonical = urllib.parse.urljoin(self.base_url, url_path)
 
+        og_image = og_image or self.share_image
         og_image_html = ""
         if og_image:
-            og_image_html = '<meta property="og:image" content="%s">' % esc(og_image)
+            og_image_html = ('<meta property="og:image" content="%s">\n'
+                             '<meta name="twitter:image" content="%s">' % (esc(og_image), esc(og_image)))
 
         page = template("base.html").safe_substitute(
             rel=rel,
@@ -2490,7 +2498,7 @@ class Site:
             "index.html", home,
             title="%s — %s" % (self.cfg["title"], self.cfg["tagline"]),
             description=self.cfg["description"],
-            og_image=self.abs_img(featured[0]) if featured else None,
+            og_image=self.share_image or (self.abs_img(featured[0]) if featured else None),
             changefreq="weekly", active="",
         )
 
