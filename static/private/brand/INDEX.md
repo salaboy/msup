@@ -21,7 +21,7 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 | Page | What it's for | Edit |
 |---|---|---|
 | [Collection](collection.html) | Collection idea, texts, and the works. Each work page has its live image, story, sources, structure and checklist | `brand/SHAPES-WITH-NO-SHADOWS.md`, `brand/works/` |
-| [Launch calendar](../symbols-calendar/) | Weekly website + Instagram plan and ideas for the five *shapes with no shadows* works | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
+| [Making calendar](../symbols-calendar/) | One *shapes with no shadows* work a month, documented as it is made: daily ≤30-min Instagram, research and ABL items | `symbols-calendar/data.js` + `symbols-with-no-shadows/CALENDAR.md` |
 | [Dictionary](../symbols-with-no-shadows/) | The live collection description, Reels recommendations, and 78 terms behind the old *symbols with no shadows* concept: dictionary, combine, provoke | `symbols-with-no-shadows/data/*.js` |
 
 ## Others

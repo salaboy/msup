@@ -8,12 +8,12 @@ Edit this file to refine them; the page updates on push.
 - **Renamed** from *symbols with no shadows* in December 2026. Everything was
   restarted: the old ten works, their stories and their audio were removed.
   The website (menu "Shapes") shows all nine works as placeholders, and the
-  [launch calendar](../symbols-calendar/) schedules works 1–5
-  (Tue 22 Dec – Tue 26 Jan, wrap-up 2 Feb). The
+  [making calendar](../symbols-calendar/) documents one work a month as it is
+  made, from 4 Jan 2027: works 1–3 in the first 90 days, works 4–9 after. The
   [dictionary](../symbols-with-no-shadows/) still describes the old concept
   and will be redone later.
-- **Works:** 2 drafted, 7 proposed. Works 6–9 are new ideas, not yet in the
-  launch calendar.
+- **Works:** 2 drafted, 7 proposed. No shape is made yet; each work gets
+  mini tests before the final piece, logged on its page.
 
 ---
 

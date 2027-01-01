@@ -1,9 +1,10 @@
 (function () {
   'use strict';
   var C = window.CAL;
-  var DONE_KEY = 'swnscal.done.v1';
+  var DONE_KEY = 'swnscal.done.v2';
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var STAGE_IDEAS = { story: ['B', 'E'], tests: ['E'], making: ['C'], more: ['C'], reveal: ['A', 'D', 'F'] };
 
   // ---------- storage (degrades to memory in private windows) ----------
   var done = {};
@@ -27,38 +28,71 @@
     });
   }
 
-  // ---------- build the task list ----------
-  function weekTasks(w) {
-    var tasks = [];
-    if (w.rhythm !== false) {
-      C.rhythm.forEach(function (r) {
-        if (w.skip && w.skip.indexOf(r.key) >= 0) return;
-        tasks.push({ date: add(w.tue, r.d), time: r.time, ch: r.ch, what: r.what, big: r.big });
-      });
-    }
-    (w.tasks || []).concat(w.extra || []).forEach(function (t) { tasks.push(t); });
-    tasks.sort(function (a, b) {
-      return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '99') < (b.time || '99') ? -1 : 1;
+  function fill(text, work, next) {
+    return String(text).replace(/\{(\w+)\}/g, function (m, k) {
+      if (k === 'title') return work.title;
+      if (k === 'hook') return work.hook;
+      if (k === 'next') return next ? next.title : 'the next work';
+      if (work.ideas && work.ideas[k]) return work.ideas[k];
+      return m;
     });
-    tasks.forEach(function (t, i) {
-      // Stable id: date + channel + first words, so reordering data doesn't lose ticks.
-      t.id = t.date + '|' + t.ch + '|' + t.what.slice(0, 40);
-    });
-    return tasks;
   }
 
-  var weeks = C.weeks.map(function (w) {
-    var work = w.work ? C.works[w.work] : null;
-    var tasks = weekTasks(w);
-    return {
-      raw: w, work: work, tasks: tasks,
-      from: tasks[0].date, to: tasks[tasks.length - 1].date,
-      title: work ? work.title : w.title,
-      en: work ? work.en : '',
-      hook: work ? work.hook : w.hook
-    };
+  // ---------- build the weeks from the arcs ----------
+  var ablQueue = [];
+  C.abl.forEach(function (w) {
+    if (w.mon) ablQueue.push(w.mon);
+    if (w.fri) ablQueue.push(w.fri);
+  });
+  var ablUsed = [];
+
+  var weeks = [];
+  var monday = C.meta.start;
+  C.arcs.forEach(function (arc, ai) {
+    var work = C.works[arc.work];
+    var nextArc = C.arcs[ai + 1];
+    var next = C.works[nextArc ? nextArc.work : C.later[0]];
+    if (arc.start && arc.start !== monday) monday = arc.start;
+    arc.from = monday;
+    var part = 0;
+    arc.stages.forEach(function (stage, si) {
+      var tasks = [];
+      C.rhythm[stage].forEach(function (r) {
+        var t = { date: add(monday, r.day), time: r.time || '', ch: r.ch, min: r.min, big: r.big, idea: r.idea };
+        if (r.abl) {
+          var item = ablQueue.shift();
+          if (!item) return;
+          t.what = 'ABL · ' + item;
+          ablUsed.push({ date: t.date, what: item, week: weeks.length + 1 });
+        } else {
+          t.what = fill(r.what, work, next);
+        }
+        if (r.part) { part++; t.part = part; t.what = 'Part ' + part + ' · ' + t.what; }
+        tasks.push(t);
+      });
+      C.extra.forEach(function (x) {
+        if (x.date >= monday && x.date <= add(monday, 6)) {
+          tasks.push({ date: x.date, time: x.time || '', ch: x.ch, min: x.min, big: x.big, what: fill(x.what, work, next) });
+        }
+      });
+      tasks.sort(function (a, b) {
+        return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '99') < (b.time || '99') ? -1 : 1;
+      });
+      tasks.forEach(function (t) {
+        // Stable id: date + channel + first words, so reordering data doesn't lose ticks.
+        t.id = t.date + '|' + t.ch + '|' + t.what.slice(0, 40);
+      });
+      weeks.push({
+        n: weeks.length + 1, arc: ai + 1, work: work, stage: stage, first: si === 0,
+        note: (arc.notes && arc.notes[stage]) || '',
+        from: monday, to: add(monday, 6), tasks: tasks
+      });
+      monday = add(monday, 7);
+    });
+    arc.to = add(monday, -1);
   });
   var allTasks = [].concat.apply([], weeks.map(function (w) { return w.tasks; }));
+  var endDate = weeks[weeks.length - 1].to;
 
   // ---------- header ----------
   function renderHead() {
@@ -68,11 +102,12 @@
     var next = upcoming
       ? '<div class="t">' + esc(fmt(upcoming.date)) + (upcoming.time ? ' · ' + esc(upcoming.time) : '') + '</div>' +
         '<div class="w"><span class="ch ' + upcoming.ch + '">' + upcoming.ch + '</span> ' + esc(upcoming.what) + '</div>'
-      : '<div class="t">Campaign complete</div>';
+      : '<div class="t">All arcs done — plan the next 90 days</div>';
     document.getElementById('head').innerHTML =
-      '<h1>shapes with no shadows <em>launch calendar</em></h1>' +
-      '<p class="sub">' + esc(fmt(C.meta.start)) + ' → ' + esc(fmt(C.meta.end)) +
-      ' · times ' + esc(C.meta.tz) + ' · one work every Tuesday · <a href="' + C.meta.collection + '">collection</a></p>' +
+      '<h1>shapes with no shadows <em>making calendar</em></h1>' +
+      '<p class="sub">' + esc(fmt(C.meta.start)) + ' → ' + esc(fmt(endDate)) +
+      ' · one work a month, made in public · ≤' + C.meta.maxMin + ' min a day · times ' + esc(C.meta.tz) +
+      ' · <a href="' + C.meta.collection + '">collection</a></p>' +
       '<div class="top">' +
         '<div class="card next"><h3>Next post</h3>' + next + '</div>' +
         '<div class="card"><h3>Progress</h3><div class="bar"><i style="width:' + (100 * n / total).toFixed(1) + '%"></i></div>' +
@@ -82,6 +117,7 @@
 
   // ---------- calendar ----------
   function ideaBlock(work, keys) {
+    if (!work.ideas) return '';
     return keys.map(function (k) {
       return '<div class="idea"><b>' + k + ' · ' + esc(C.ideaLabels[k]) + '</b>' + esc(work.ideas[k]) + '</div>';
     }).join('');
@@ -89,14 +125,17 @@
 
   function renderWeeks() {
     var hidePast = document.getElementById('hidePast').checked;
+    var current = weeks.some(function (x) { return x.from <= today && x.to >= today; });
     var html = weeks.map(function (w, i) {
       var state = w.to < today ? 'past' : (w.from <= today ? 'now' : '');
       if (hidePast && state === 'past') return '';
-      var open = state === 'now' || (!weeks.some(function (x) { return x.from <= today && x.to >= today; }) && i === firstFuture());
+      var open = state === 'now' || (!current && i === firstFuture());
       var byDay = {};
       w.tasks.forEach(function (t) { (byDay[t.date] = byDay[t.date] || []).push(t); });
       var days = Object.keys(byDay).sort().map(function (d) {
-        return '<div class="day"><div class="dl' + (d === today ? ' today' : '') + '">' + fmt(d) + (d === today ? ' · today' : '') + '</div><div>' +
+        var mins = byDay[d].reduce(function (s, t) { return s + (t.min || 0); }, 0);
+        return '<div class="day"><div class="dl' + (d === today ? ' today' : '') + '">' + fmt(d) + (d === today ? ' · today' : '') +
+          '<span class="mins' + (mins > C.meta.maxMin ? ' over' : '') + '">' + mins + ' min</span></div><div>' +
           byDay[d].map(function (t) {
             var isDone = !!done[t.id];
             return '<label class="task' + (t.big ? ' big' : '') + (isDone ? ' done' : '') + '">' +
@@ -106,15 +145,16 @@
               '<span class="wh2">' + esc(t.what) + '</span></label>';
           }).join('') + '</div></div>';
       }).join('');
-      var ideas = w.work ? '<div class="ideas-inline">' + ideaBlock(w.work, ['A', 'B', 'C', 'D', 'E', 'F']) + '</div>' : '';
+      var ideas = '<div class="ideas-inline">' + ideaBlock(w.work, STAGE_IDEAS[w.stage]) + '</div>';
       var cnt = w.tasks.filter(function (t) { return done[t.id]; }).length;
-      return '<div class="week ' + state + (open ? ' open' : '') + '" id="wk-' + i + '">' +
-        '<div class="wh"><div class="wn">' + esc(w.raw.label || 'Week') + '<b>' + esc(w.raw.n) + '</b></div>' +
-        '<div><div class="wt">' + esc(w.title) + (w.en ? ' <em>— ' + esc(w.en) + '</em>' : '') + '</div>' +
-        '<div class="hook">“' + esc(w.hook) + '”</div>' +
-        (w.raw.note ? '<div class="note">' + esc(w.raw.note) + '</div>' : '') + '</div>' +
-        '<div class="meta">premiere ' + esc(fmt(w.raw.tue)) + '<br>' +
-        (w.work ? '<span class="pill">' + esc(w.work.tag) + '</span> ' : '') +
+      var st = C.stages[w.stage];
+      return '<div class="week ' + state + (open ? ' open' : '') + (w.first ? ' arc-start' : '') + '" id="wk-' + i + '">' +
+        '<div class="wh"><div class="wn">Week<b>' + w.n + '</b></div>' +
+        '<div><div class="wt">' + esc(w.work.title) + ' <em>— ' + esc(st.name) + '</em></div>' +
+        '<div class="hook">“' + esc(w.work.hook) + '”</div>' +
+        '<div class="note">' + esc(st.goal) + (w.note ? ' ' + esc(w.note) : '') + '</div></div>' +
+        '<div class="meta">' + esc(fmt(w.from)) + ' – ' + esc(fmt(w.to)) + '<br>' +
+        '<span class="pill">arc ' + w.arc + '</span> <span class="pill">' + esc(w.work.tag) + '</span> ' +
         '<span class="pill">' + cnt + '/' + w.tasks.length + '</span></div></div>' +
         '<div class="wb">' + days + ideas + '</div></div>';
     }).join('');
@@ -151,17 +191,27 @@
     this.textContent = anyClosed ? 'collapse all' : 'expand all';
   });
 
-  // ---------- ideas per work ----------
+  // ---------- works ----------
+  function workLink(k) {
+    return '<div class="anchors"><a href="' + C.meta.workPage + encodeURIComponent(k.slug) + '">story, sources &amp; lyrics →</a></div>';
+  }
   function renderWorks() {
-    document.getElementById('works').innerHTML = weeks.filter(function (w) { return w.work; }).map(function (w) {
-      var k = w.work;
-      var id = 'work-' + k.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      return '<div class="work" id="' + id + '"><div class="small">week ' + esc(w.raw.n) + ' · ' + esc(fmt(w.raw.tue)) + ' · ' + esc(k.tag) + ' — ' + esc(k.who) + '</div>' +
+    var arcs = C.arcs.map(function (arc, i) {
+      var k = C.works[arc.work];
+      var first = weeks.filter(function (w) { return w.arc === i + 1; });
+      return '<div class="work" id="work-' + k.slug + '"><div class="small">arc ' + (i + 1) + ' · weeks ' + first[0].n + '–' +
+        first[first.length - 1].n + ' · ' + esc(fmt(arc.from)) + ' – ' + esc(fmt(arc.to)) + ' · ' + esc(k.tag) + (k.who ? ' — ' + esc(k.who) : '') + '</div>' +
         '<h4>' + esc(k.title) + '</h4><div class="en">' + esc(k.en) + '</div>' +
         '<div class="hook">“' + esc(k.hook) + '”</div>' +
-        ideaBlock(k, ['A', 'B', 'C', 'D', 'E', 'F']) +
-        '<div class="anchors"><a href="' + C.meta.workPage + encodeURIComponent(k.slug) + '">story, sources &amp; lyrics →</a></div></div>';
+        ideaBlock(k, ['A', 'B', 'C', 'D', 'E', 'F']) + workLink(k) + '</div>';
     }).join('');
+    var later = C.later.map(function (n, i) {
+      var k = C.works[n];
+      return '<div class="work later" id="work-' + k.slug + '"><div class="small">arc ' + (C.arcs.length + i + 1) + ' · after the first 90 days · ' + esc(k.tag) + '</div>' +
+        '<h4>' + esc(k.title) + '</h4><div class="en">' + esc(k.en) + '</div>' +
+        '<div class="hook">“' + esc(k.hook) + '”</div>' + workLink(k) + '</div>';
+    }).join('');
+    document.getElementById('works').innerHTML = arcs + later;
   }
 
   // ---------- tables ----------
@@ -173,20 +223,46 @@
   }
 
   function renderTables() {
-    var dayName = { '-3': 'Sat', '-2': 'Sun', '-1': 'Mon', '0': 'Tue', '1': 'Wed', '2': 'Thu', '3': 'Fri' };
-    document.getElementById('rhythmT').innerHTML = table(['Day', 'Time', 'Channel', 'What'],
-      C.rhythm.map(function (r) { return [dayName[r.d], r.time || '—', r.ch, r.what]; }), ['k', 'k', 'k']);
+    var dayName = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var order = ['story', 'tests', 'making', 'reveal'];
+    var generic = { title: 'the work', hook: 'the reel line', ideas: { E: 'the open question' } };
+    var rows = dayName.map(function (dn, d) {
+      return [dn].concat(order.map(function (st) {
+        return C.rhythm[st].filter(function (r) { return r.day === d; }).map(function (r) {
+          var what = r.abl ? 'ABL item' : fill(r.what, generic, null);
+          return (r.time ? r.time + ' ' : '') + r.ch + ' (' + r.min + ' min): ' + what;
+        }).join(' + ');
+      }));
+    });
+    document.getElementById('rhythmT').innerHTML =
+      '<p class="lead">' + order.map(function (s) { return '<b>' + esc(C.stages[s].name) + '</b>: ' + esc(C.stages[s].goal); }).join('<br>') +
+      '<br><b>' + esc(C.stages.more.name) + '</b>: ' + esc(C.stages.more.goal) + '</p>' +
+      table(['Day'].concat(order.map(function (s) { return C.stages[s].name; })), rows, ['k']) +
+      '<h3 class="sh">Habits</h3>' + table(['When', 'What'], C.habits, ['k']);
+    document.getElementById('miniT').innerHTML = table(['Step', 'What', 'Min'],
+      C.mini.map(function (r) { return [r[0], fill(r[1], { title: 'the current work', hook: '' }, null), r[2]]; }), ['k', null, 'k']);
+    document.getElementById('ablT').innerHTML = table(['Week', 'Date', 'ABL item'],
+      ablUsed.map(function (a) { return [String(a.week), fmt(a.date), a.what]; }), ['k', 'k']) +
+      (ablQueue.length ? '<p class="small">Pushed past the end by late works: ' + ablQueue.map(esc).join(' · ') + '</p>' : '');
     document.getElementById('webT').innerHTML = table(['When', 'Update'], C.website, ['k']);
-    document.getElementById('blockT').innerHTML = table(['Item', 'Detail'], C.blockers, ['k']);
+    document.getElementById('rulesT').innerHTML = '<ul class="rules">' +
+      C.rules.map(function (r) { return '<li>' + esc(fill(r, { title: '<work>', hook: '' }, null)) + '</li>'; }).join('') + '</ul>';
     document.getElementById('resT').innerHTML =
       table(['Finding', 'Applied here', 'Source'], C.research, [null, null, 'src']) +
-      '<div class="two" style="margin-top:14px"><div class="card"><h3>House rules</h3><ul class="rules">' +
-      C.rules.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="card"><h3>Friday check</h3>' + table(['Metric', 'Good', 'If weak'], C.metrics, ['k']) + '</div></div>';
+      '<div class="card" style="margin-top:14px"><h3>Friday check</h3>' + table(['Metric', 'Good', 'If weak'], C.metrics, ['k']) + '</div>';
   }
 
   // ---------- .ics export ----------
-  // UK time = UTC for every date in this campaign (see data.js header).
+  // Times are UK local; convert to UTC, with BST from the last Sunday in March
+  // to the last Sunday in October.
+  function lastSunday(y, m) { var d = new Date(Date.UTC(y, m + 1, 0)); d.setUTCDate(d.getUTCDate() - d.getUTCDay()); return d; }
+  function ukToUtc(date, time) {
+    var p = date.split('-').map(Number), hm = time.split(':').map(Number);
+    var t = new Date(Date.UTC(p[0], p[1] - 1, p[2], hm[0], hm[1]));
+    var bst = t >= lastSunday(p[0], 2) && t < lastSunday(p[0], 9);
+    if (bst) t = new Date(t.getTime() - 3600000);
+    return t.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  }
   function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n'); }
   function fold(line) {
     var out = [];
@@ -205,16 +281,14 @@
         lines.push('UID:' + d + '-' + i + '-' + t.ch + '@swns-calendar');
         lines.push('DTSTAMP:' + stamp);
         if (/^\d\d:\d\d$/.test(t.time)) {
-          var hm = t.time.replace(':', '');
-          lines.push('DTSTART:' + d + 'T' + hm + '00Z');
-          lines.push('DURATION:PT30M');
+          lines.push('DTSTART:' + ukToUtc(t.date, t.time));
+          lines.push('DURATION:PT' + Math.max(t.min || 30, 5) + 'M');
         } else {
           lines.push('DTSTART;VALUE=DATE:' + d);
           lines.push('DTEND;VALUE=DATE:' + add(t.date, 1).replace(/-/g, ''));
         }
-        lines.push(fold('SUMMARY:' + icsText('[' + t.ch + '] ' + w.title + ' — ' + t.what.slice(0, 60))));
-        var desc = t.what + (w.hook ? '\nHook: ' + w.hook : '');
-        lines.push(fold('DESCRIPTION:' + icsText(desc)));
+        lines.push(fold('SUMMARY:' + icsText('[' + t.ch + '] ' + w.work.title + ' — ' + t.what.slice(0, 60))));
+        lines.push(fold('DESCRIPTION:' + icsText(t.what + '\n' + (t.min ? t.min + ' min' : 'studio, not counted'))));
         lines.push('END:VEVENT');
       });
     });
@@ -222,7 +296,7 @@
     var blob = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'shapes-with-no-shadows-calendar.ics';
+    a.download = 'shapes-with-no-shadows-making.ics';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }

@@ -117,6 +117,16 @@ Look around your room. Every light still turns on. Every photo is still on the w
 
 I keep thinking about keys today. As an engineer, I trust them. They keep things safe. But the same maths that locks your door can lock you out. One key closes, the other opens, and the attacker only needs to hold one number. That idea scared me more than any film. So it became a painting. Sharing it with anyone who has ever been locked out of their own life.
 
+## Making log
+
+Arc 3 of the [making calendar](../../symbols-calendar/) (1–28 Mar 2027, reveal
+Tue 23 Mar). One line per studio step, mini test or new source. Facts found in the
+weekly story dig go here with a dated source before they go in a post.
+
+| Date | Step | What changed / what I found | Learned: keep or drop | Posted |
+|---|---|---|---|---|
+| | | | | |
+
 ## Shape (open)
 
 - A padlock, flat and black, closed, with no shadow on the wall behind it.

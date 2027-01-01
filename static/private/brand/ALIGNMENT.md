@@ -22,7 +22,7 @@ Keeps the artist brand, the collection and the avatar saying the same thing.
   only by `math-rock`.
 - [ ] **The dictionary still shows the old collection.** The collection is now
   *shapes with no shadows* (Latin phrases about global news). The website and
-  the launch calendar show the five new works; the dictionary still describes
+  the making calendar show the new works; the dictionary still describes
   the old *symbols with no shadows* concept.
 
 ### Settled

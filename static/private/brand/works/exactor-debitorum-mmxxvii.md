@@ -108,6 +108,16 @@ Cathedrals are rising in the fields. No windows. Just a hum, and lights that nev
 
 I've been reading about debt all day, and the numbers keep getting bigger. JPMorgan thinks AI will borrow around 450 billion dollars in 2027. I can't picture that number, so I pictured a person instead. Someone patient, with a ledger, waiting at the end of the road. That became this painting. I'm not sure if he's the villain or just the one who does the maths. I'll let you decide.
 
+## Making log
+
+Arc 2 of the [making calendar](../../symbols-calendar/) (1–28 Feb 2027, reveal
+Tue 23 Feb). One line per studio step, mini test or new source. Facts found in the
+weekly story dig go here with a dated source before they go in a post.
+
+| Date | Step | What changed / what I found | Learned: keep or drop | Posted |
+|---|---|---|---|---|
+| | | | | |
+
 ## Shape (open)
 
 - An upside-down pyramid of seven flat black bars, each one wider than the one

@@ -99,7 +99,7 @@ Against [Brand Identity Prism](<../ABL/ABL - Brand Identity Prism.pdf>),
 | IG line 1: who you are **+ social proof** | 🟡 | `∑ ∞!` and the name, but no proof. Add "Shown in London & Argentina" or "As seen in The Holy Art" |
 | IG line 2: curiosity call to follow | ✅ | "Signal hidden in the noise, follow to find it" |
 | IG line 3: "DM me for inquiries" + "Ship worldwide" | ✅ | |
-| IG link → email capture page, clean URL | ❌ | Links to the homepage (the launch calendar switches it to each work page) |
+| IG link → email capture page, clean URL | ❌ | Links to the homepage (the making calendar points it at each work page in its reveal week) |
 | Verified badge | ❓ | Optional, ~$15/month |
 
 ### Checklist [week 2]
@@ -168,12 +168,12 @@ the sales material and the roadmap cadence. Sources:
 | A signature **reveal format** | 🟡 | The process reel is close. Fix one repeatable reveal for all 9 works |
 | Hooks: relatable + emotional + curiosity | 🟡 | Reel lines are strong on curiosity ("The cloud has a due date."); check each also has a relatable angle |
 | Hook check: "chose to watch" ≥ 60% (YouTube Shorts) | ❌ | Friday review reads Instagram only; add Shorts |
-| 3 reels a week (from week 3) | ❌ | Calendar: 1 premiere reel + 1 trial reel a week |
-| Trial reels daily (from week 6) | 🟡 | 1 a week (alternative hook) |
-| Story a day + "available, DM me" story weekly (from week 9) | ❌ | Stories Sun + Wed only, no sales CTA |
-| Carousel ends with "DM me if you love it" | ❌ | Carousel has no CTA |
+| 3 reels a week (from week 3) | ❌ | Making calendar: 2 posts a week (Tue + Thu) in a numbered series, by choice (30 min a day at most) |
+| Trial reels daily (from week 6) | ❌ | Optional: the unused reel script options as Trial Reels in the hooks week |
+| Story a day + "available, DM me" story weekly (from week 9) | ❌ | Calendar: Sun story every week, a story per mini test, "Available — DM me" in every reveal week |
+| Carousel ends with "DM me if you love it" | ❌ | Planned: the finished carousel (part 8) of every arc ends with it |
 | First week: 3 reveal reels, 7 stories, 1 carousel | ❌ | |
-| Waiting list for unfinished works | ❌ | 7 of 9 works are only proposed: ideal waiting-list material |
+| Waiting list for unfinished works | ❌ | Planned: "DM me 'first'" from each tests week, moved to the capture page in ABL week 7 |
 | Opening event for the collection | ❌ | No venue |
 | Interior designer fit | ⚪ | Low priority: political works rarely fit designer briefs. Sabiduría may fit better |
 
@@ -257,16 +257,15 @@ the [Get Events](<../ABL/ABL - Get Events Checklist.pdf>) and
 
 ---
 
-## Course week ↔ launch calendar
+## Course week ↔ making calendar
 
-The course and the launch both start this week, so they overlap:
+The course restarted on **Mon 4 Jan 2027**, cut down to two slots a week
+(Mon 30 min, Fri 20 min) next to the [making calendar](../symbols-calendar/),
+which documents one work a month as it is made. Full list:
+[CALENDAR.md § ABL, cut down](../symbols-with-no-shadows/CALENDAR.md#5-abl-cut-down).
 
-| Course week | Dates (from 22 Dec 2026) | Launch calendar | Do first |
+| Course week | Dates | Making calendar | ABL slots |
 |---|---|---|---|
-| 1 | 22–28 Dec | Tue 22 Dec: *Pecunia Circularis* (launch) | GPS, 90-day goal, partner |
-| 2 | 29 Dec–4 Jan | holiday week, no premiere | Prism check, IG bio, capture page |
-| 3 | 5–11 Jan | Tue 5 Jan: *Exactor Debitorum MMXXVII* | Daniel interviews, reveal format, 3 reels a week |
-| 4 | 12–18 Jan | Tue 12 Jan: *Clavis Venalis* | Prices, tracker, 15 follow-ups |
-| 5 | 19–25 Jan | Tue 19 Jan: *Sitis Machinae* | 10 prospects a day, competitor list |
-| 6 | 26 Jan–1 Feb | Tue 26 Jan: *Facies Ficta* (finale) | Trial reels daily; first Daniel decision |
-| 7–12 | 2 Feb–mid Mar 2027 | Tue 2 Feb wrap-up; works 6–9 not scheduled | Venues, hooks, stories, secret page, next GPS |
+| 1–4 | 4–31 Jan | *Pecunia Circularis*: story, tests, making, reveal Tue 26 Jan | GPS + 90-day goal + partner · prism + IG bio · Daniel: why he buys, 5 chats |
+| 5–8 | 1–28 Feb | *Exactor Debitorum MMXXVII*: reveal Tue 23 Feb | Prices + payment plan · email tool + capture page · find the gold · tracker |
+| 9–12 | 1–28 Mar | *Clavis Venalis*: reveal Tue 23 Mar | Follow-ups · competitor list + prospects · hooks · venues · next GPS |

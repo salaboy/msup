@@ -114,6 +114,16 @@ A coin passes from hand to hand around a table. Every guest smiles, because ever
 
 I tried to explain circular financing to a friend and got lost halfway. It sounded like a magic trick told badly. So I picked up a brush instead. A circle is the oldest shape we have, with no start and no end. That felt right for money that never lands anywhere. I don't know where this one ends. I just wanted to share it while it's still going round.
 
+## Making log
+
+Arc 1 of the [making calendar](../../symbols-calendar/) (4–31 Jan 2027, reveal
+Tue 26 Jan). One line per studio step, mini test or new source. Facts found in the
+weekly story dig go here with a dated source before they go in a post.
+
+| Date | Step | What changed / what I found | Learned: keep or drop | Posted |
+|---|---|---|---|---|
+| | | | | |
+
 ## Shape (open)
 
 - A perfect ring of arrows, flat and black, with no drop shadow. The nodes are

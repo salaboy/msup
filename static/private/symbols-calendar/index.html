@@ -14,7 +14,7 @@
 <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet">
 <!-- Outbound links don't reveal this URL in the Referer header. -->
 <meta name="referrer" content="no-referrer">
-<title>shapes with no shadows — launch calendar</title>
+<title>shapes with no shadows — making calendar</title>
 <style>
 :root{
   --bg:#0a0a0d; --panel:#111116; --panel2:#16161d; --line:#242430;
@@ -89,6 +89,12 @@ h2{font:400 21px/1.2 var(--serif);margin:0 0 14px;padding-bottom:8px;border-bott
 .ch.trial{background:#2b1d3a;color:#d6b3ff}.ch.stories{background:#15302a;color:#9fe8c9}
 .ch.website{background:#33280f;color:#ffd98a}.ch.studio{background:#262626;color:#ddd}
 .ch.review,.ch.setup{background:#1d1d27;color:var(--ink2)}
+.ch.research{background:#1f2a14;color:#cbe89f}.ch.abl{background:#3a2414;color:#ffc49f}
+.mins{display:block;font-size:11px;color:var(--ink3)}.mins.over{color:#ff8a8a}
+.week.arc-start{margin-top:26px}
+.work.later{opacity:.75}
+p.lead{color:var(--ink2);font-size:13.5px;margin:0 0 12px}
+h3.sh{font:600 11px/1.3 var(--mono);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;margin:22px 0 6px}
 .ideas-inline{margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px}
 
 .works{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
@@ -131,10 +137,12 @@ ul.rules li{margin:4px 0}
 <header><div class="wrap" id="head"></div></header>
 <nav><div class="wrap">
   <a href="#calendar">Calendar</a>
-  <a href="#ideas">Ideas per work</a>
+  <a href="#works-s">Works</a>
+  <a href="#mini">Mini tests</a>
   <a href="#rhythm">Weekly rhythm</a>
+  <a href="#abl">ABL</a>
   <a href="#website">Website</a>
-  <a href="#blockers">Blockers</a>
+  <a href="#rules">Rules</a>
   <a href="#research">Research</a>
   <span class="sp"></span>
   <label class="tog"><input type="checkbox" id="hidePast"> hide past weeks</label>
@@ -143,11 +151,13 @@ ul.rules li{margin:4px 0}
 </div></nav>
 <main class="wrap">
   <section id="calendar"><h2>Calendar</h2><div id="weeks"></div></section>
-  <section id="ideas"><h2>Ideas per work</h2><div class="works" id="works"></div></section>
-  <section id="rhythm"><h2>Weekly rhythm</h2><div id="rhythmT"></div></section>
+  <section id="works-s"><h2>Works, one arc each</h2><div class="works" id="works"></div></section>
+  <section id="mini"><h2>When a mini test is done</h2><div id="miniT"></div></section>
+  <section id="rhythm"><h2>Weekly rhythm by stage</h2><div id="rhythmT"></div></section>
+  <section id="abl"><h2>ABL, cut down</h2><div id="ablT"></div></section>
   <section id="website"><h2>Website updates</h2><div id="webT"></div></section>
-  <section id="blockers"><h2>Blockers &amp; decisions</h2><div id="blockT"></div></section>
-  <section id="research"><h2>Research &amp; rules</h2><div id="resT"></div></section>
+  <section id="rules"><h2>Rules</h2><div id="rulesT"></div></section>
+  <section id="research"><h2>Research &amp; Friday check</h2><div id="resT"></div></section>
 </main>
 <script src="data.js"></script>
 <script src="app.js"></script>
