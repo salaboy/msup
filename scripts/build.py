@@ -508,7 +508,7 @@ def in_progress(entry, slug):
 
 
 def work_in_progress(entry, slug):
-    """`work_in_progress`: {"title", "intro", "photos": [...]} — photos of the
+    """`work_in_progress`: {"intro", "photos": [...]} — photos of the
     works as they are being made, shown as a gallery on the collection page —
     or None. Each photo is an image entry (src, alt, width, height)."""
     data = entry.get("work_in_progress")
@@ -517,17 +517,15 @@ def work_in_progress(entry, slug):
     where = "collection %r: work_in_progress" % slug
     if not isinstance(data, dict) or not isinstance(data.get("photos"), list) or not data["photos"]:
         raise ValueError("%s needs a list of photos" % where)
-    for field in ("title", "intro"):
-        if not isinstance(data.get(field) or "", str):
-            raise ValueError("%s %s must be text" % (where, field))
+    if not isinstance(data.get("intro") or "", str):
+        raise ValueError("%s intro must be text" % where)
     photos = []
     for i, ph in enumerate(data["photos"]):
         ph = photo(ph, "%s photos[%d]" % (where, i))
         if not ph:
             raise ValueError("%s photos[%d] needs a src" % (where, i))
         photos.append(ph)
-    return {"title": data.get("title") or "Work in progress", "intro": data.get("intro") or "",
-            "photos": photos}
+    return {"intro": data.get("intro") or "", "photos": photos}
 
 
 def work_sections(entry, slug, works):
@@ -1733,7 +1731,8 @@ class Site:
         )
 
     def wip_gallery(self, coll, rel):
-        """The photos of the making, in the grid of an exhibition's photos:
+        """The photos of the making, under the big word "Progress" with the
+        intro written over it, in the grid of an exhibition's photos:
         squares of one size, but with no captions, links or viewer, as they
         are shapes on test, not named works. '' if none."""
         wip = coll["work_in_progress"]
@@ -1746,14 +1745,12 @@ class Site:
             '      </div>\n'
             '    </li>' % (rel, esc(ph["src"]), esc(ph["alt"]))
             for ph in wip["photos"])
-        intro = '\n    <p class="wip-intro">%s</p>' % esc(wip["intro"]) if wip["intro"] else ""
+        intro = '<p class="wip-intro">%s</p>' % esc(wip["intro"]) if wip["intro"] else ""
         return (
-            '<section class="wip" aria-labelledby="wip-heading">\n'
-            '  <header class="wip-header">\n'
-            '    <h2 class="title" id="wip-heading">%s</h2>%s\n'
-            '  </header>\n'
+            '<section class="wip word-stage" aria-labelledby="wip-heading">\n'
+            '  <div class="word-curtain"><h2 id="wip-heading"><span>Progress</span></h2>%s</div>\n'
             '  <ul class="photo-grid" role="list">\n%s\n  </ul>\n'
-            '</section>\n' % (esc(wip["title"]), intro, cells)
+            '</section>\n' % (intro, cells)
         )
 
     def progress_banner(self, coll, works):
