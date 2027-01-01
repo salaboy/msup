@@ -96,7 +96,7 @@ CAL.stages = {
 
 // Day = 0 Mon … 6 Sun. `abl: true` takes the next item from CAL.abl.
 // `{title}`, `{hook}`, `{next}` and `{A}`…`{F}` are filled in from the work.
-// `part: true` numbers the post in the series ("Making {title} · part n").
+// `part: true` numbers the post in the series ("Off the Clock · {title} · part n").
 CAL.rhythm = {
   story: [
     { day: 0, ch: 'abl', abl: true, min: 30 },
@@ -129,7 +129,7 @@ CAL.rhythm = {
     { day: 1, time: '19:00', ch: 'reel', big: true, part: true, min: 30, idea: 'C',
       what: 'The real piece, first marks. Script: option 1 (talking to a friend) as the voice-over.' },
     { day: 2, ch: 'research', min: 30,
-      what: 'Dig: your angle (the engineer\'s view, Argentina, why this shape). Write the reveal caption from it (Tier 3 label, 74–95 words).' },
+      what: 'Dig: your angle (Argentina, the night you first saw the story, why this shape). Write the reveal caption from it (Tier 3 label, 74–95 words).' },
     { day: 3, time: '18:30', ch: 'reel', big: true, part: true, min: 30,
       what: 'The ugly middle + details, with the lyric on screen (song, album, year).' },
     { day: 4, ch: 'abl', abl: true, min: 20 },
@@ -167,7 +167,7 @@ CAL.rhythm = {
 
 // Stage tasks that only run for a given work / week of the calendar.
 CAL.extra = [
-  { date: '2027-01-09', ch: 'setup', min: 15, what: 'Set up once: reel cover template "Making {title} · part n" and a Highlight per work.' }
+  { date: '2027-01-09', ch: 'setup', min: 15, what: 'Set up once: reel cover template "Off the Clock · {title} · part n" (night, one light above, no shadows) and a Highlight per work.' }
 ];
 
 // The ABL course, restarted on 4 Jan 2027 and cut down to Mon (30 min) and
@@ -215,7 +215,8 @@ CAL.mini = [
 ];
 
 CAL.rules = [
-  'Every post is part of a numbered series: "Making {title} · part n" on the cover and in the caption\'s first line. Pin part 1 while the arc runs.',
+  'Every post is part of a numbered series: "Off the Clock · {title} · part n" on the cover and in the caption\'s first line. Pin part 1 while the arc runs.',
+  'Off the Clock: posted after work, about nothing from work. No employer, job or engineering in any post. Last line of every caption and story: "Off the clock · shapes with no shadows. Made after work, not about it."',
   'Reels for reach, carousels for saves, stories for conversations, DMs for sales.',
   'Slip rule: if the piece isn\'t finished by Saturday of the making week, add another making week (Tue: details reel; Thu: "tests so far" carousel). Everything after it moves one week.',
   'Story text is cut from the work page, never rewritten. New facts go in the Making log with a dated source first.',

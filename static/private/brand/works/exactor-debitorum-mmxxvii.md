@@ -90,7 +90,7 @@ and test the others as Trial Reels.
 
 ### Option 1 · Talking to a friend
 
-I've spent years building software that runs inside those big humming buildings we call the cloud. I never once asked who paid for the building. This year I found out: mostly borrowed money, a lot of it, and some of it due in 2049. The chips inside will be old in five years. The debt will still be young. So I painted a debt collector. He hasn't knocked yet. But he keeps a very tidy ledger.
+Every photo I save and every message I send lives inside those big humming buildings we call the cloud. I never once asked who paid for the building. This year I found out: mostly borrowed money, a lot of it, and some of it due in 2049. The chips inside will be old in five years. The debt will still be young. So I painted a debt collector. He hasn't knocked yet. But he keeps a very tidy ledger.
 
 ### Option 2 · Raw and bold
 

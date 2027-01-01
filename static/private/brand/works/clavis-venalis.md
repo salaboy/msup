@@ -99,7 +99,7 @@ and test the others as Trial Reels.
 
 ### Option 1 · Talking to a friend
 
-I've spent my whole career building software, so I know how many locks are hidden inside it. Most of them you never see. Last year, M&S and Jaguar Land Rover woke up to find their locks had changed. Nothing was stolen. Everything was still there. But someone far away had the key, and a price on it. I painted a padlock for that feeling. If everything you own needs a key, do you really own it?
+Almost everything I use has a lock hidden inside it. Most of them you never see. Last year, M&S and Jaguar Land Rover woke up to find their locks had changed. Nothing was stolen. Everything was still there. But someone far away had the key, and a price on it. I painted a padlock for that feeling. If everything you own needs a key, do you really own it?
 
 ### Option 2 · Raw and bold
 
@@ -115,7 +115,7 @@ Look around your room. Every light still turns on. Every photo is still on the w
 
 ### Option 5 · Journaling
 
-I keep thinking about keys today. As an engineer, I trust them. They keep things safe. But the same maths that locks your door can lock you out. One key closes, the other opens, and the attacker only needs to hold one number. That idea scared me more than any film. So it became a painting. Sharing it with anyone who has ever been locked out of their own life.
+I keep thinking about keys today. I've always trusted them. They keep things safe. But the same maths that locks your door can lock you out. One key closes, the other opens, and the attacker only needs to hold one number. That idea scared me more than any film. So it became a painting. Sharing it with anyone who has ever been locked out of their own life.
 
 ## Making log
 

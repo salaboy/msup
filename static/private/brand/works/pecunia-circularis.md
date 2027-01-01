@@ -96,7 +96,7 @@ and test the others as Trial Reels.
 
 ### Option 1 · Talking to a friend
 
-I've worked in software my whole career, and I've never seen money move like this. One company invests in another. That company uses the money to buy the first company's chips. Then it shows up as revenue, and everyone calls it growth. Every time I tried to draw it, I drew a circle. So I painted the circle: a coin going round a table where nobody is the host. I'm not saying it will break. I just keep wondering who will be holding the coin when the music stops.
+I've never seen money move like this. One company invests in another. That company uses the money to buy the first company's chips. Then it shows up as revenue, and everyone calls it growth. Every time I tried to draw it, I drew a circle. So I painted the circle: a coin going round a table where nobody is the host. I'm not saying it will break. I just keep wondering who will be holding the coin when the music stops.
 
 ### Option 2 · Raw and bold
 
@@ -104,7 +104,7 @@ The money goes round once and comes back as revenue. That's the whole trick. Nvi
 
 ### Option 3 · Hero journey
 
-Growing up in Argentina, I learned that money can look real right up until it isn't. For years I forgot that lesson. I moved to London, built cloud software, and believed the numbers on the screen. Then I read how the AI boom pays for itself, and the old feeling came back. Money leaves one company and returns to it as a sale. It looks like growth, but it is a loop. I painted it to get it out of my head. Maybe you'll see something in it that I can't.
+Growing up in Argentina, I learned that money can look real right up until it isn't. For years I forgot that lesson. I moved to London, built a life, and believed the numbers on the screen. Then I read how the AI boom pays for itself, and the old feeling came back. Money leaves one company and returns to it as a sale. It looks like growth, but it is a loop. I painted it to get it out of my head. Maybe you'll see something in it that I can't.
 
 ### Option 4 · Poetic
 
@@ -124,8 +124,13 @@ it to the Making log first.
 
 Shared for every post:
 
-- **Reel cover:** black, white type: `Making Pecunia Circularis · part 1` (then part 2, 3…),
-  with the stage underneath (`the story`, `the tests`). Same framing and font every time.
+- **Series:** *Off the Clock · shapes with no shadows*. Posted after work, about nothing from
+  work: no employer, job or engineering in any post, voice-over or caption.
+- **Mood:** night. One soft light straight above the table, so nothing casts a shadow. Black
+  background, quiet room sound. Film in the same spot every time.
+- **Sign-off:** last line of every caption and the last story frame: "Off the clock · shapes with no shadows. Made after work, not about it."
+- **Reel cover:** black, white type: `Off the Clock · Pecunia Circularis · part 1` (then part 2,
+  3…), with the stage underneath (`the story`, `the tests`). Same framing and font every time.
 - **Hashtags (pick 4):** #abstractart #geometricart #artinprogress #aibubble #circularfinancing
 - **Pinned comment:** "Every source, dated and linked: work page, link in bio."
 - **No trending audio.** Voice-over, or silence plus room sound.
@@ -159,6 +164,8 @@ Caption:
 > Circularis* (circular money).
 >
 > Where do you think the coin stops?
+>
+> Off the clock · shapes with no shadows. Made after work, not about it.
 
 End question in comments: reply to every answer within the first hour.
 
@@ -193,6 +200,8 @@ Caption:
 > point on the circle is real?
 >
 > Part 2 of *Pecunia Circularis*. Save this for when the music stops.
+>
+> Off the clock · shapes with no shadows. Made after work, not about it.
 
 #### Setup · Sat 9 Jan
 
@@ -206,6 +215,7 @@ Highlight `PECUNIA`, cover: a single thin black ring. Add Parts 1–2 to it.
 2. Question sticker: `Which point on the circle is real?` (backup: `Who do you think ends
    up holding the coin?`)
 3. Link sticker → the work page. Text: `Every source, dated.`
+4. Sign-off frame: night shot of the table, one light. Text: `Off the clock · shapes with no shadows. Made after work, not about it.`
 
 Then plan the week: pick which test you'll film Tuesday, charge the phone, tripod in the
 same place.
@@ -223,7 +233,7 @@ names on, then rub the names out.
 | Time | On screen (shot) | Text on screen | Voice-over |
 |---|---|---|---|
 | 0:00–0:02 | Time-lapse: arrows drawn round a circle | **Test 1: every deal as an arrow.** | (pencil sound) |
-| 0:02–0:08 | Close-up: names at the nodes (Nvidia, OpenAI, Oracle…) | with names | "Test one. I drew every deal I could find as an arrow, with the names on. It looked like a diagram from work." |
+| 0:02–0:08 | Close-up: names at the nodes (Nvidia, OpenAI, Oracle…) | with names | "Test one. I drew every deal I could find as an arrow, with the names on. It looked like a diagram, not a painting." |
 | 0:08–0:14 | Eraser takes the names off | without names | "So I rubbed the names out. Now you can't tell where it starts. That part I'm keeping." |
 | 0:14–0:20 | Step back, whole sheet | didn't work: [___] | "What didn't work: [the arrows were too neat / …]. Test two on Thursday." |
 
@@ -239,6 +249,8 @@ Caption:
 > Keeping: no names. Dropping: [___].
 >
 > Part 3. What would you keep?
+>
+> Off the clock · shapes with no shadows. Made after work, not about it.
 
 Optional pinned comment (history): "This has happened before. In the late 1990s, Lucent and
 Nortel lent money to phone companies so they could buy Lucent and Nortel kit. After 2000,
@@ -280,6 +292,8 @@ Caption:
 >
 > Tell me A or B in the comments. DM me "first" to see the finished piece before anyone.
 > Part 4.
+>
+> Off the clock · shapes with no shadows. Made after work, not about it.
 
 #### Stories · Sun 17 Jan, 18:30
 
@@ -288,6 +302,7 @@ Caption:
    Options: `about a tenth` · `about a quarter` · `just over half` ✓. Next frame: `Just over
    half. Bank of England, Nov 2026.`
 3. Text: `The real piece starts this week.` Plus a photo of the blank final surface.
+4. Sign-off frame: `Off the clock · shapes with no shadows. Made after work, not about it.`
 
 Then plan the week (the making stage starts Tue 19 Jan).
 

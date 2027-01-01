@@ -95,7 +95,7 @@ The ground under your phone is on pause until January. Rare earths aren't rare. 
 
 ### Option 3 · Hero journey
 
-As an engineer, I used to think about software, never about what it runs on. Then I learned that nearly every chip, motor and magnet I rely on depends on metals mostly processed in China. And China had paused its new rules, but only for two months. It felt like finding out the floor of your house is rented. That feeling turned into this hourglass. I still don't know how it ends, and neither does anyone else.
+I used to think about apps and screens, never about what they run on. Then I learned that nearly every chip, motor and magnet I rely on depends on metals mostly processed in China. And China had paused its new rules, but only for two months. It felt like finding out the floor of your house is rented. That feeling turned into this hourglass. I still don't know how it ends, and neither does anyone else.
 
 ### Option 4 · Poetic
 

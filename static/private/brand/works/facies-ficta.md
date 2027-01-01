@@ -95,7 +95,7 @@ The face is real. It was never filmed. Every election this year had them. Famili
 
 ### Option 3 · Hero journey
 
-I grew up believing my eyes. If you saw it, it happened. As an engineer, I watched the tools for faking a face get better every month, and I thought it was a clever trick. Then the trick showed up in real elections: in the US, in Brazil, everywhere. That's when it stopped feeling clever. Denmark decided your face should be your copyright, which sounds strange until you think about it. I painted this face to remind myself to keep asking who is really talking.
+I grew up believing my eyes. If you saw it, it happened. I watched the tools for faking a face get better every month, and I thought it was a clever trick. Then the trick showed up in real elections: in the US, in Brazil, everywhere. That's when it stopped feeling clever. Denmark decided your face should be your copyright, which sounds strange until you think about it. I painted this face to remind myself to keep asking who is really talking.
 
 ### Option 4 · Poetic
 

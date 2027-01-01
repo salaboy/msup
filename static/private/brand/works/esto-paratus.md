@@ -104,7 +104,7 @@ Three days. For what, they didn't say. Water, a torch, a radio, batteries. The g
 
 ### Option 3 · Hero journey
 
-I don't think of myself as a worried person. I'm an engineer. I like plans and checklists. So when the Be Ready campaign came out, I made the list: water, batteries, radio. Halfway through, I stopped and asked what the list was for. Nobody had said. That's when the fear arrived, after the checklist, not before it. This painting is that box in the corner of the room, calm on the outside.
+I don't think of myself as a worried person. I like plans and checklists. So when the Be Ready campaign came out, I made the list: water, batteries, radio. Halfway through, I stopped and asked what the list was for. Nobody had said. That's when the fear arrived, after the checklist, not before it. This painting is that box in the corner of the room, calm on the outside.
 
 ### Option 4 · Poetic
 

@@ -98,7 +98,7 @@ and test the others as Trial Reels.
 
 ### Option 1 · Talking to a friend
 
-I've always said "the cloud" like it floats somewhere above us. I build software for it, so I should know better. The cloud is buildings. The buildings get hot, and the cheapest way to cool them is water. In Ireland, data centres now use almost a quarter of the country's electricity. I painted a drop of water with no body around it. A thirst, without anyone being thirsty.
+I've always said "the cloud" like it floats somewhere above us. I use it every day, so I should know better. The cloud is buildings. The buildings get hot, and the cheapest way to cool them is water. In Ireland, data centres now use almost a quarter of the country's electricity. I painted a drop of water with no body around it. A thirst, without anyone being thirsty.
 
 ### Option 2 · Raw and bold
 
