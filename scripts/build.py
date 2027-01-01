@@ -661,8 +661,10 @@ def collections(cfg):
         coll["sections"] = work_sections(coll, slug, coll["works"])
         coll["landscape_first"] = coll.get("landscape_first", False)
         # Switches for the collection page only: the banner still leads the
-        # home-page row and the link previews.
-        for key in ("show_banner", "works_heading"):
+        # home-page row and the link previews. show_making: false hides the
+        # cards of the works being made (here and in the home-page row); the
+        # banner marks and the making calendar keep them.
+        for key in ("show_banner", "works_heading", "show_making"):
             coll[key] = coll.get(key, True)
             if not isinstance(coll[key], bool):
                 raise ValueError("collection %r: %s must be true or false" % (slug, key))
@@ -1661,7 +1663,7 @@ class Site:
         making_now = self.shown_placeholders(coll, works) if coll["in_progress"] else []
         if works or unlisted or making_now:
             works_html = self.collection_works(coll, works, unlisted, rel, making_now)
-        elif coll["placeholder_works"]:
+        elif coll["placeholder_works"] and not coll["in_progress"]:
             works_html = self.works_grid("\n".join(
                 self.placeholder_card(p, rel, bool(coll["in_progress"])) for p in coll["placeholder_works"]))
         else:
@@ -1674,6 +1676,19 @@ class Site:
         if coll.get("intro"):
             intro_html = '  <p class="lead">%s</p>' % esc(coll["intro"])
 
+        empty_html = "" if works or unlisted or making_now or coll["placeholder_works"] else \
+            '<p class="empty-note">Nothing from this collection is listed right now.</p>'
+        works_section = ""
+        if works_html or empty_html:
+            # No section at all when an in-progress page shows no works yet.
+            works_section = (
+                '<section class="works%s"%s>\n%s\n%s\n%s\n</section>' % (
+                    " word-stage" if coll["works_heading"] else "",
+                    ' aria-labelledby="collection-heading"' if coll["works_heading"] else ' aria-label="Works"',
+                    '  <div class="word-curtain"><h2 id="collection-heading"><span>Works</span></h2></div>'
+                    if coll["works_heading"] else "",
+                    works_html, empty_html))
+
         main_html = template("collection.html").safe_substitute(
             rel=rel,
             heading_html=in_steps(formula(heading, rel, "hero", coll["title"])),
@@ -1681,15 +1696,9 @@ class Site:
             progress_html=self.progress_banner(coll, works),
             hero_html=self.collection_hero(coll, rel) if coll["show_banner"] else "",
             statement_html=self.collection_statement(coll),
-            works_class=" word-stage" if coll["works_heading"] else "",
-            works_label=' aria-labelledby="collection-heading"' if coll["works_heading"] else ' aria-label="Works"',
-            works_heading_html='  <div class="word-curtain"><h2 id="collection-heading"><span>Works</span></h2></div>'
-            if coll["works_heading"] else "",
+            works_section=works_section,
             more_html=more_section(self.collection_spotlight(coll, rel), self.book_html(coll["book"], rel)),
             wip_html=self.wip_gallery(coll, rel),
-            works_html=works_html,
-            empty_html="" if works or unlisted or making_now or coll["placeholder_works"] else
-            '<p class="empty-note">Nothing from this collection is listed right now.</p>',
         )
 
         ld = {
@@ -1805,7 +1814,10 @@ class Site:
     def shown_placeholders(self, coll, works):
         """The stand-ins an in-progress collection shows: the works finished
         or being made, and not yet on Etsy; with none being made, the next
-        one to start. Works still to come are only marks in the banner."""
+        one to start. Works still to come are only marks in the banner.
+        None with show_making off."""
+        if not coll["show_making"]:
+            return []
         listed = {m.slugify(w["title"]) for w in works}
         waiting = [p for p in coll["placeholder_works"] if m.slugify(p["title"]) not in listed]
         states = [self.making_state(p)[0] for p in waiting]

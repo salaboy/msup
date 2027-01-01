@@ -1561,6 +1561,20 @@ class TestBuildCollections(unittest.TestCase):
         self.assertIn(self.BANNER, pages["index.html"])
         self.assertIn('content="https://example.com/%s"' % self.BANNER, page)
 
+    def test_show_making_false_leaves_the_works_being_made_off(self):
+        coll = self.collection(show_making=False, in_progress={"note": "Being made."},
+                               work_in_progress={"photos": [{"src": "img/wip/a.jpg", "alt": "First."}]},
+                               placeholder_works=[{"title": "Sine Umbra", "making": {"start": "2020-01-01"},
+                                                   "image": {"src": "img/placeholders/s.svg", "alt": "Placeholder."}}])
+        _, pages = self.render([coll], db=self.db("Something Else"))
+        page = pages["collections/winter/index.html"]
+        self.assertNotIn('class="work-title">Sine Umbra', page)
+        self.assertNotIn('<section class="works', page)
+        self.assertNotIn("img/placeholders/s.svg", pages["index.html"])
+        self.assertIn('<section class="wip"', page)
+        with self.assertRaises(ValueError):
+            self.render([self.collection(show_making="no")])
+
     def test_work_in_progress_photos_are_a_gallery(self):
         coll = self.collection(work_in_progress={"intro": "On the table.", "photos": [
             {"src": "img/wip/a.jpg", "alt": "First.", "width": 1440, "height": 1440},
