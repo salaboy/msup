@@ -16,7 +16,8 @@
     'AVATAR.md':                   { page: 'avatar.html',     section: 'avatar' },
     'RECORDS.md':                  { page: 'records.html',    section: 'records' },
     'SHAPES-WITH-NO-SHADOWS.md':   { page: 'collection.html', section: 'collection' },
-    'PROGRESS.md':                 { page: 'progress.html',   section: 'progress' }
+    'PROGRESS.md':                 { page: 'progress.html',   section: 'progress' },
+    'MERCH.md':                    { page: 'merch.html',      section: 'merch' }
   };
 
   var here = location.pathname.split('/').pop() || 'index.html';
