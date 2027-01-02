@@ -934,6 +934,31 @@
       },
       "photo_credit": "Natalia Ruszczuk",
       "photo_credit_url": "https://images.nataliaruszczuk.com/sabiduriauniversal/"
+    },
+    {
+      "slug": "holy-art-2026",
+      "title": "The Holy Art",
+      "date": "2026-02-13",
+      "end_date": "2026-02-16",
+      "place": "The Holy Art Gallery, London",
+      "intro": "Silence and Motion (part 2), a London Open Art & Art On Loop group show. El profeta iluminado, by Maryland Supreme & Sebastián Andía, hung among work by artists from around the world.",
+      "collection": "sabiduria-universal",
+      "poster": "img/exhibitions/holy-art-2026/01-147.jpg",
+      "poster_alt": "El profeta iluminado on a white gallery wall: layered angular faces in pink, gold, black and cyan under a yellow rayed sun, with PROFETA lettered across a cyan band.",
+      "poster_width": 1066,
+      "poster_height": 1600,
+      "teaser_photo": "03-159.jpg",
+      "lead_photos": ["01-147.jpg", "02-60.jpg", "03-159.jpg"],
+      "photo_alt": {
+        "01-147.jpg": "El profeta iluminado on a white gallery wall: layered angular faces in pink, gold, black and cyan under a yellow rayed sun, with PROFETA lettered across a cyan band.",
+        "02-60.jpg": "A man in a black jacket stands beside El profeta iluminado, holding a printed booklet about the work.",
+        "03-159.jpg": "El profeta iluminado on the gallery wall behind a round ceramic sculpture of a face on a wooden bench, with smaller paintings beside it.",
+        "04-149.jpg": "Close-up of the cyan band lettered PROFETA, over fine gold and black linework.",
+        "05-148.jpg": "Close-up of the painting: black, grey and ochre forms outlined in cyan, with red and white stripes.",
+        "06-4.jpg": "A visitor with long braids looks up at El profeta iluminado on a white brick wall."
+      },
+      "photo_credit": "The Holy Art Gallery",
+      "photo_credit_url": "https://www.theholyart.com/journal/london13/02/2026"
     }
   ],
   "nav": [
