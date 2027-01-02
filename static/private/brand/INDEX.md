@@ -13,6 +13,7 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 | [Records](records.html) | Daniel's record shelf: every record, artist tracklists, lyric matches | `brand/RECORDS.md` |
 | [Alignment](alignment.html) | Open conflicts between brand, collection and avatar, checks for new copy, pending website changes | `brand/ALIGNMENT.md`, `brand/WEBSITE.md` |
 | [Progress](progress.html) | ABL course checklist: gaps for the website, the collection and Daniel, with what's done | `brand/PROGRESS.md` |
+| [Portfolio](../portfolio/) | Profile page for the MA Fine Art applications (Royal Academy Schools, City & Guilds, Central Saint Martins): statement, booklets, works, exhibitions and CV | `portfolio/index.html` |
 
 ## Collections
 
