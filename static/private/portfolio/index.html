@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Mauricio Salatino (Maryland Supreme) · Portfolio</title>
+<!--
+  Unlisted portfolio for art school applications (City & Guilds, CSM, RA Schools).
+  Nothing links here: not the site nav, not brand/INDEX.md. Share the URL by hand.
+  Work images load from the live site (img/collections/...) and Etsy, so only the
+  photos in imgs/ live in this repo. Facts and wording follow masters/profile.md.
+-->
+<link rel="icon" href="https://www.marylandsupreme.com/favicon.svg" type="image/svg+xml">
+<style>
+@font-face {
+  font-family: "General Sans";
+  src: url("https://www.marylandsupreme.com/fonts/general-sans-variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Tagesschrift";
+  src: url("https://www.marylandsupreme.com/fonts/tagesschrift-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #181719;
+  --surface: #232224;
+  --text: #eff1f5;
+  --muted: rgb(239 241 245 / 0.55);
+  --accent: #e95eb6;
+  --sans: "General Sans", system-ui, sans-serif;
+  --serif: "Tagesschrift", Georgia, serif;
+  --gutter: clamp(20px, 5vw, 80px);
+  --measure: 720px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--sans);
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+header, main, footer { padding: 0 var(--gutter); max-width: 1440px; margin: 0 auto; }
+
+header { padding-top: clamp(40px, 8vw, 120px); padding-bottom: clamp(40px, 6vw, 80px); }
+.mark { font-family: var(--serif); font-size: 1.25rem; color: var(--accent); margin: 0 0 24px; }
+h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  line-height: 1;
+  margin: 0;
+}
+.aka { font-size: clamp(1.2rem, 2.4vw, 1.6rem); color: var(--muted); margin: 12px 0 0; }
+.line { font-size: clamp(1.2rem, 2.4vw, 1.6rem); margin: 32px 0 0; max-width: var(--measure); }
+nav.toc { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9375rem; }
+
+section { padding: clamp(40px, 6vw, 80px) 0; border-top: 1px solid rgb(239 241 245 / 0.15); }
+h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+h2 em { font-style: normal; }
+.meta { color: var(--muted); margin: 0 0 24px; }
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 1em; }
+h3 { font-weight: 500; font-size: 1.0625rem; margin: 48px 0 16px; color: var(--muted); }
+
+.grid {
+  display: grid;
+  gap: clamp(20px, 3vw, 40px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  align-items: start;
+  margin-top: 32px;
+}
+.grid.tall { grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.grid.wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+figure { margin: 0; }
+figure a { display: block; background: var(--surface); }
+figcaption { font-size: 0.875rem; line-height: 1.45; margin-top: 10px; color: var(--muted); }
+figcaption b { display: block; font-weight: 500; color: var(--text); }
+figcaption i { font-style: italic; }
+
+dl.cv { display: grid; grid-template-columns: 6.5em 1fr; gap: 6px 20px; max-width: var(--measure); margin: 0; }
+dl.cv dt { color: var(--muted); font-variant-numeric: tabular-nums; }
+dl.cv dd { margin: 0; }
+.cv-block + .cv-block { margin-top: 36px; }
+.cv-block h3 { margin-top: 0; }
+
+footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size: 0.875rem; border-top: 1px solid rgb(239 241 245 / 0.15); }
+
+@media (max-width: 520px) {
+  dl.cv { grid-template-columns: 1fr; gap: 0; }
+  dl.cv dd { margin-bottom: 12px; }
+}
+@media print {
+  :root { --bg: #fff; --surface: #fff; --text: #111; --muted: #555; --accent: #111; }
+  section { break-inside: avoid-page; }
+  figure { break-inside: avoid; }
+  nav.toc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="mark">∑ ∞!</p>
+  <h1>Mauricio Salatino</h1>
+  <p class="aka">Maryland Supreme · painter · London</p>
+  <p class="line">Decoding signals hidden in the noise.</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#statement">Statement</a>
+    <a href="#shapes">shapes with no shadows</a>
+    <a href="#recent">Recent works</a>
+    <a href="#sabiduria">Sabiduría Universal</a>
+    <a href="#asian">Asian questions</a>
+    <a href="#early">Early work</a>
+    <a href="#process">Process</a>
+    <a href="#cv">CV</a>
+  </nav>
+</header>
+
+<main>
+
+<section id="statement">
+  <h2>Statement</h2>
+  <div class="prose">
+    <p>I was born in Argentina and I work in London. I spent most of my career as a
+    software engineer, building cloud and open-source tools. Engineering taught me to
+    look for how things work. Painting is where I go when the answer runs out.</p>
+    <p>For more than ten years I have painted the unknown: shapes you almost
+    recognise, covered in noise, inside spaces that shouldn't exist. The perspective is
+    off on purpose, so the brain tries to build a 3D world and never finishes. Every
+    piece hides a cryptic message.</p>
+    <p>My current body of work, <i>shapes with no shadows</i>, takes stories from the
+    news and gives each one a flat black shape and a Latin name. We create our own
+    beliefs and make them feel real by repeating them. They move fortunes, but they
+    cast no shadows.</p>
+  </div>
+</section>
+
+<section id="shapes">
+  <h2><em>shapes with no shadows</em></h2>
+  <p class="meta">Collection in progress · test rounds, 2026</p>
+  <div class="prose">
+    <p>Stories, theories and symbols cast no shadows.</p>
+    <p>Each work starts from one story in the news, with dated sources. Then comes a
+    Latin name, a dead language, as a reminder that this has happened before. Then
+    the shape. Every idea is tried small first. Newsprint, paint and hand lettering go
+    down first. The black shapes go on last. Most of them won't make it. The collection
+    is in progress. The large works, acrylic on A1 paper, follow in 2027.</p>
+  </div>
+  <div class="grid">
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-01.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-01.jpg" width="1440" height="1440" loading="lazy" alt="Close-up of a test round: black capital letters curve around a black bar, over yellow and pink collage with newsprint and orange glyphs."></a>
+      <figcaption><b>Test round 1</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-02.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-02.jpg" width="1440" height="1440" loading="lazy" alt="A thick black arrow curves back on itself over bursts of yellow, pink and red, with hand lettering along the top edge."></a>
+      <figcaption><b>Test round 2</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-03.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-03.jpg" width="1440" height="1440" loading="lazy" alt="Hand lettering runs along a black arrow across pink, yellow and red triangles."></a>
+      <figcaption><b>Test round 3</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-04.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-04.jpg" width="1440" height="1440" loading="lazy" alt="Black painted bars stacked into an upside-down pyramid over red and orange stripes covered in red symbols."></a>
+      <figcaption><b>Test round 4</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-05.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-05.jpg" width="1440" height="1440" loading="lazy" alt="Black lettering over red brushwork and book pages, above three wide black bars."></a>
+      <figcaption><b>Test round 5</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-06.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-06.jpg" width="1440" height="1440" loading="lazy" alt="A flat black padlock shape over orange triangles and book pages, with cut-out letters down the left side."></a>
+      <figcaption><b>Test round 6</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-07.jpg"><img src="https://www.marylandsupreme.com/img/collections/shapes-with-no-shadows/work-in-progress/test-round-07.jpg" width="1440" height="1440" loading="lazy" alt="A black padlock shape on yellow and orange collage with cut-out letters, beside red sheets."></a>
+      <figcaption><b>Test round 7</b>2026. Acrylic and newsprint on paper.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="recent">
+  <h2>Recent works</h2>
+  <p class="meta">2025 · London and Tenerife</p>
+  <div class="prose">
+    <p>Drawings and prints made between the two bodies of work. Crowds, traffic
+    lights, sand on a beach: background noise, and the hints hidden in it.</p>
+  </div>
+  <div class="grid wide">
+    <figure>
+      <a href="https://i.etsystatic.com/59829812/r/il/71f703/7266753155/il_fullxfull.7266753155_32ip.jpg"><img src="https://i.etsystatic.com/59829812/r/il/71f703/7266753155/il_1140xN.7266753155_32ip.jpg" loading="lazy" alt="Not Equal, framed: big black letters spelling NOT EQUAL, a white tooth-like shape and a black tail over a noisy field of pink, blue and black marks."></a>
+      <figcaption><b><i>Not Equal</i></b>2025. Acrylic on paper, 105 × 77 cm. London.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://i.etsystatic.com/59829812/r/il/588a48/7064153883/il_fullxfull.7064153883_13zn.jpg"><img src="https://i.etsystatic.com/59829812/r/il/588a48/7064153883/il_1140xN.7064153883_13zn.jpg" loading="lazy" alt="CORE: a dense crowd of small black-and-white faces and zigzags, with the word CORE in blue down the right edge."></a>
+      <figcaption><b><i>CORE</i></b>2025. Two-colour screen print over acrylic on paper, A3. Printed at PigmentPress, London.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://i.etsystatic.com/59829812/r/il/e09790/7064456089/il_fullxfull.7064456089_a37q.jpg"><img src="https://i.etsystatic.com/59829812/r/il/e09790/7064456089/il_1140xN.7064456089_a37q.jpg" loading="lazy" alt="OUT: the letters OUT in black blocks over pink, blue and purple swirls packed with small symbols, faces and triangles."></a>
+      <figcaption><b><i>OUT</i></b>2025. Acrylic on paper, 18 × 26 cm. Tenerife.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://i.etsystatic.com/59829812/r/il/6f0e59/7226195833/il_fullxfull.7226195833_75cn.jpg"><img src="https://i.etsystatic.com/59829812/r/il/6f0e59/7226195833/il_1140xN.7226195833_75cn.jpg" loading="lazy" alt="IHE, framed: the letters IHE in big black outlines over yellow, pink and blue bands, surrounded by handwritten Spanish text and small symbols."></a>
+      <figcaption><b><i>IHE (Inter hypothetical experience)</i></b>2025. Acrylic on paper, 18 × 26 cm. Tenerife.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://i.etsystatic.com/59829812/r/il/f2ddbf/7399360228/il_fullxfull.7399360228_qenj.jpg"><img src="https://i.etsystatic.com/59829812/r/il/f2ddbf/7399360228/il_1140xN.7399360228_qenj.jpg" loading="lazy" alt="Microcosm!+, framed: a dense field of small black-ink machines, boxes, arrows and symbols on white."></a>
+      <figcaption><b><i>Microcosm!+</i></b>2025. Acrylic on paper, 18 × 13 cm. London.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="sabiduria">
+  <h2><em>Sabiduría Universal</em></h2>
+  <p class="meta">With Sebastián Andía · 2023–2024 · 30 works in three rings</p>
+  <div class="prose">
+    <p>The universe is expanding, but towards what? We made thirty drawings in three
+    rings. The first ring is the creation of matter, on A3. The second is how we got
+    here, on A2. The third is the future, and by then the paper had to grow to
+    90 × 150 cm. The size of the paper is part of the argument.</p>
+    <p>We handed each drawing back and forth. Every layer one of us added answered
+    the other's. My part was the concept, the texts and the layers. Below is the
+    outer ring, the four largest works.</p>
+  </div>
+  <div class="grid tall">
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/sabiduria-universal/el-profeta-iluminado.jpg"><img src="https://www.marylandsupreme.com/img/collections/sabiduria-universal/el-profeta-iluminado.jpg" width="1033" height="1600" loading="lazy" alt="El profeta iluminado: a tall painting of layered angular faces in pink, gold, black and cyan under a yellow rayed sun, with PROFETA lettered across a cyan band."></a>
+      <figcaption><b><i>El profeta iluminado</i></b>(The enlightened prophet). 2024. Acrylic on paper, 90 × 150 cm. With Sebastián Andía. Shown at The Holy Art, London.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/sabiduria-universal/combinaciones-efimeras.jpg"><img src="https://www.marylandsupreme.com/img/collections/sabiduria-universal/combinaciones-efimeras.jpg" width="1033" height="1600" loading="lazy" alt="Combinaciones efímeras: a tall painting of a figure dissolving into streams of cyan, yellow and magenta, with POLINOMIO in gold letters down the right edge and EFIMERO in a box at the bottom left."></a>
+      <figcaption><b><i>Combinaciones efímeras</i></b>(Ephemeral combinations). 2024. Acrylic on paper, 90 × 150 cm. With Sebastián Andía.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/sabiduria-universal/adelante-secuencia-adelante.jpg"><img src="https://www.marylandsupreme.com/img/collections/sabiduria-universal/adelante-secuencia-adelante.jpg" width="1033" height="1600" loading="lazy" alt="Adelante, Secuencia, Adelante: a tall painting with INFINITO over a grid of coloured squares, SECUENCIA and ALTERNATIVA either side of a pink diamond, above swirls of cyan and black brushstrokes and the word INICIO."></a>
+      <figcaption><b><i>Adelante, Secuencia, Adelante</i></b>(Forward, sequence, forward). 2024. Acrylic on paper, 90 × 150 cm. With Sebastián Andía.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/sabiduria-universal/filtro-natural-ciclo-eterno.jpg"><img src="https://www.marylandsupreme.com/img/collections/sabiduria-universal/filtro-natural-ciclo-eterno.jpg" width="1033" height="1600" loading="lazy" alt="Filtro natural / Ciclo Eterno: a tall painting of a black downward triangle hung with circles and arrows over red and yellow linework, with CICLO ETERNO lettered in pink at the lower right."></a>
+      <figcaption><b><i>Filtro natural / Ciclo Eterno</i></b>(Natural filter / eternal cycle). 2024. Acrylic on paper, 90 × 150 cm. With Sebastián Andía.</figcaption>
+    </figure>
+  </div>
+
+  <h3>Installation views · Argentinian Residency, 49 Belgrave Square, London, 10 November 2026 · Photos by Natalia Ruszczuk</h3>
+  <div class="grid wide">
+    <figure>
+      <a href="imgs/installation-profeta.jpg"><img src="imgs/installation-profeta.jpg" width="1080" height="1440" loading="lazy" alt="El profeta iluminado, framed, leaning against a marble fireplace under a gilt clock, with a visitor looking at it."></a>
+      <figcaption><b><i>El profeta iluminado</i> in the room</b>Sabiduría Universal, London, 2026.</figcaption>
+    </figure>
+    <figure>
+      <a href="imgs/installation-room.jpg"><img src="imgs/installation-room.jpg" width="1080" height="1440" loading="lazy" alt="A framed work from the series on an easel under a chandelier, in a room with a tapestry and a grand piano."></a>
+      <figcaption><b>On an easel under the chandelier</b>Sabiduría Universal, London, 2026.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="asian">
+  <h2><em>Asian questions</em></h2>
+  <p class="meta">2023 · 20 works · acrylic on paper, 13 × 13 cm</p>
+  <div class="prose">
+    <p>New shapes, loads of people. Crowds, conversations I couldn't follow, signs I
+    couldn't read. Small squares to decode a city.</p>
+  </div>
+  <div class="grid">
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/visual-anagram-5-10.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/visual-anagram-5-10.jpg" width="1600" height="1600" loading="lazy" alt="Thick black brush loops on yellow, framed by the words ANAGRAM and VISUAL, numbered 5/10 with an arrow in the corner."></a>
+      <figcaption><b><i>Visual Anagram 5/10</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/faraway-tango-from-sound-to-vibration.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/faraway-tango-from-sound-to-vibration.jpg" width="1600" height="1600" loading="lazy" alt="A grinning X-shaped figure on yellow beside the word TANGO, surrounded by arrows, symbols and question marks."></a>
+      <figcaption><b><i>Faraway tango, from sound to vibration</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/cosmopolitan-people-skyline-1.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/cosmopolitan-people-skyline-1.jpg" width="1600" height="1600" loading="lazy" alt="A crowd of interlocking cartoon faces drawn in black over a bright turquoise ground."></a>
+      <figcaption><b><i>Cosmopolitan People Skyline #1</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/meaning-translation.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/meaning-translation.jpg" width="1600" height="1600" loading="lazy" alt="A black ink splash under pink maze lines and a pink-edged triangle, with an eye below and the word MEANING across the bottom."></a>
+      <figcaption><b><i>Meaning translation, the tools we use to decode</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/characters-and-characters.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/characters-and-characters.jpg" width="1600" height="1600" loading="lazy" alt="Angular red, blue and white blocks forming a fragmented face, with a striped dome and a column of symbols on the right."></a>
+      <figcaption><b><i>Characters and Characters</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/collections/asian-questions/high-life-polyglot-societies.jpg"><img src="https://www.marylandsupreme.com/img/collections/asian-questions/high-life-polyglot-societies.jpg" width="1600" height="1600" loading="lazy" alt="Close-packed black-outlined shapes and faces on orange, with scales, eyes and small symbols tucked between them."></a>
+      <figcaption><b><i>High-life, polyglot societies</i></b>2023. Acrylic on paper, 13 × 13 cm.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="early">
+  <h2>Early work and collaborations</h2>
+  <p class="meta">2010–2023 · from the <i>Maryland Supreme 2010 / 2023</i> catalogue, 90 pages, 2023</p>
+  <div class="prose">
+    <p>Thirteen years of drawings, collections and experiments, before the signal and
+    the noise. It starts with unconscious exploration on paper. Then come
+    characters, games and whole collections. Then come the first collaborations.</p>
+    <p>With the musician Rocío Frías, <i>Hacer nada</i> looked at daily routines. The
+    drawings became the album cover and a printed booklet, and they hang on stage when
+    she plays the album live. With the architect Sebastián Andía, <i>Universal
+    Understanding</i> asked where the universe is expanding to. That work grew into
+    <i>Sabiduría Universal</i>.</p>
+    <p><a href="https://www.marylandsupreme.com/about/#early-years">Turn every page of the catalogue</a></p>
+  </div>
+  <div class="grid tall">
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg" width="846" height="1200" loading="lazy" alt="Catalogue cover: MARYLAND SUPREME in huge white letters over a black marker drawing of a smiling face on bright orange."></a>
+      <figcaption><b>Catalogue cover</b><i>Maryland Supreme 2010 / 2023</i>.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/028.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/028.jpg" width="846" height="1200" loading="lazy" alt="A catalogue page: a grey striped figure with one eye, surrounded by small drawn symbols and words such as REIGN, FORCED, SUPREME and UNDERSCORE."></a>
+      <figcaption><b><i>The prophet, connections, and concepts</i></b>2023. Acrylic on paper, A3. From <i>Meaning &amp; Religion</i>.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/076.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/076.jpg" width="846" height="1200" loading="lazy" alt="A dense black-and-white ink drawing of interlocking cartoon faces, figures and objects."></a>
+      <figcaption><b><i>The Black &amp; White conundrum</i></b>Collection page.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/058.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/058.jpg" width="846" height="1200" loading="lazy" alt="A round white character with a propeller hat and a yellow body, in a blue room full of shelves, books and boxes."></a>
+      <figcaption><b><i>Game works, unfinished</i></b>2019. Acrylic on paper, A4. Characters and scenes for a game, scanned for animation.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/042.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/042.jpg" width="846" height="1200" loading="lazy" alt="A guitarist plays on stage under a spotlight, with framed drawings lined up along the front of the stage."></a>
+      <figcaption><b><i>Hacer nada</i>, live</b>With Rocío Frías. The drawings on stage while she plays the album.</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/048.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/048.jpg" width="846" height="1200" loading="lazy" alt="A grey and black brushed cloud with VACÍO written across it, above the words ÉTER and NACIMIENTO and a splash of yellow."></a>
+      <figcaption><b><i>Vacío</i></b>With Sebastián Andía, <i>Universal Understanding</i>. How do you represent what is not there?</figcaption>
+    </figure>
+    <figure>
+      <a href="https://www.marylandsupreme.com/img/books/ms-catalog/084.jpg"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/084.jpg" width="846" height="1200" loading="lazy" alt="A green creature with a key in a speech bubble and a treasure chest, on a blue ground over green hills."></a>
+      <figcaption><b><i>Simple puzzles, big enjoyment</i></b>2010–2017. Acrylic on paper. Early work.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="process">
+  <h2>Process</h2>
+  <p class="meta">Screen printing</p>
+  <div class="prose">
+    <p>Some works go through the screen as well as the brush. A printed layer sits
+    under or over the hand-drawn noise, and no two pulls come out the same.</p>
+  </div>
+  <div class="grid wide">
+    <figure>
+      <a href="imgs/printing-screen.jpg"><img src="imgs/printing-screen.jpg" width="1080" height="1440" loading="lazy" alt="Leaning over a green screen, checking the stencil for the CORE print."></a>
+      <figcaption><b>Checking the screen for <i>CORE</i></b>PigmentPress, London, 2025.</figcaption>
+    </figure>
+    <figure>
+      <a href="imgs/printing-pull.jpg"><img src="imgs/printing-pull.jpg" width="1080" height="1440" loading="lazy" alt="Lining up a sheet printed with pink and yellow shapes on the print bed."></a>
+      <figcaption><b>Registering a two-colour print</b>Screen printing in the studio.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="cv">
+  <h2>CV</h2>
+  <p class="meta">Mauricio Salatino (Maryland Supreme) · born in Argentina · lives and works in London</p>
+
+  <div class="cv-block">
+    <h3>Bodies of work</h3>
+    <dl class="cv">
+      <dt>2026–</dt><dd><i>shapes with no shadows</i>. Acrylic on paper, A1. In progress.</dd>
+      <dt>2025</dt><dd>Acrylic on paper and screen prints, London and Tenerife (<i>Not Equal</i>, <i>CORE</i>, <i>OUT</i>)</dd>
+      <dt>2023–24</dt><dd><i>Sabiduría Universal</i>, with Sebastián Andía. 30 works in three rings, acrylic on paper, A3, A2 and 90 × 150 cm</dd>
+      <dt>2023</dt><dd><i>Asian questions</i>. 20 works, acrylic on paper, 13 × 13 cm</dd>
+      <dt>2010–23</dt><dd>Early works and collaborations with Rocío Frías (<i>Hacer nada</i>) and Sebastián Andía (<i>Universal Understanding</i>), collected in the <i>Maryland Supreme 2010 / 2023</i> catalogue</dd>
+    </dl>
+  </div>
+
+  <div class="cv-block">
+    <h3>Exhibitions</h3>
+    <dl class="cv">
+      <dt>2026</dt><dd><i>Sabiduría Universal</i>, with Sebastián Andía. Argentinian Residency, 49 Belgrave Square, London</dd>
+      <dt>2026</dt><dd>The Holy Art Gallery, London. Group shows, with <i>El profeta iluminado</i></dd>
+    </dl>
+  </div>
+
+  <div class="cv-block">
+    <h3>Press and publications</h3>
+    <dl class="cv">
+      <dt>2026</dt><dd>“Artist spotlight: Sebastian Andia &amp; Mauricio Salatino”, <a href="https://www.theholyart.com/journal/sebastian-andia-mauricio-salatino">The Holy Art journal</a></dd>
+      <dt>2024</dt><dd><i>Sabiduría Universal / Universal Understandings</i>. Exhibition booklet, with Sebastián Andía, foreword by Sofia Jacky-Rosell</dd>
+      <dt>2023</dt><dd><i>Maryland Supreme 2010 / 2023</i>. Catalogue of early work, 90 pages</dd>
+    </dl>
+  </div>
+
+  <div class="cv-block">
+    <h3>Education</h3>
+    <dl class="cv">
+      <dt>2008</dt><dd>Informatics Engineering, Mendoza, Argentina</dd>
+      <dt>Before</dt><dd>Secondary school in Argentina, art-oriented track</dd>
+    </dl>
+  </div>
+
+  <div class="cv-block">
+    <h3>Work</h3>
+    <dl class="cv">
+      <dt>Now</dt><dd>Software engineer, building cloud and open-source tools</dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://www.marylandsupreme.com/">marylandsupreme.com</a> ·
+  <a href="https://instagram.com/marylandsupreme">@marylandsupreme</a></p>
+  <p>Portfolio for postgraduate applications · January 2027</p>
+</footer>
+
+</body>
+</html>
