@@ -110,6 +110,49 @@ footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size
   figure { break-inside: avoid; }
   nav.toc { display: none; }
 }
+
+/* Browse my previous works: covers that open the book reader (book.js, from the site) */
+.books { display: flex; flex-wrap: wrap; gap: 32px; }
+.books figure { width: min(100%, 300px); }
+.book-cover { display: grid; place-items: center; padding: 28px 0; background: var(--surface); perspective: 1200px; }
+.book-cover img { width: 72%; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6); transform-origin: left center; transition: transform 300ms ease; }
+.book-cover:hover img, .book-cover:focus-visible img { transform: rotateY(-14deg); }
+html:has(.book-dialog[open]) { overflow: hidden; }
+.book-dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--text); overflow: hidden; }
+.book-dialog:focus-visible { outline: none; }
+.book-dialog[open] { display: flex; flex-direction: column; }
+.book-dialog::backdrop { background: var(--bg); }
+.book-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 64px clamp(0.75rem, 4vw, 4rem) 0.75rem; touch-action: pinch-zoom; user-select: none; -webkit-user-select: none; cursor: pointer; }
+.book { --flip: 700ms; position: relative; perspective: 3000px; transition: transform var(--flip) ease; }
+.book.is-closed-front { transform: translateX(-25%); }
+.book.is-closed-back { transform: translateX(25%); }
+.book-page, .book-leaf-face { position: absolute; top: 0; bottom: 0; overflow: hidden; background: #fff; }
+.book-page { width: 50%; box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6); }
+.book-page.is-left { left: 0; }
+.book-page.is-right { left: 50%; }
+.book-page img, .book-leaf-face img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.book-page.is-blank, .book-leaf-face.is-blank { visibility: hidden; }
+.book-page::after, .book-leaf-face::after { content: ""; position: absolute; top: 0; bottom: 0; width: 10%; pointer-events: none; }
+.book-page.is-left::after, .book-leaf.is-prev .book-leaf-front::after, .book-leaf.is-next .book-leaf-back::after { right: 0; background: linear-gradient(to left, rgb(0 0 0 / 0.18), transparent); }
+.book-page.is-right::after, .book-leaf.is-next .book-leaf-front::after, .book-leaf.is-prev .book-leaf-back::after { left: 0; background: linear-gradient(to right, rgb(0 0 0 / 0.18), transparent); }
+.book-leaf { display: none; position: absolute; top: 0; bottom: 0; width: 50%; z-index: 2; transform-style: preserve-3d; transition: transform var(--flip) cubic-bezier(0.45, 0.05, 0.3, 1), opacity calc(var(--flip) / 2) ease; }
+.book-leaf.is-on { display: block; }
+.book-leaf.is-next { left: 50%; transform-origin: left center; }
+.book-leaf.is-prev { left: 0; transform-origin: right center; }
+.book-leaf-face { inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.book-leaf-back { transform: rotateY(180deg); }
+.book.is-single .book-page.is-left { display: none; }
+.book.is-single .book-page.is-right, .book.is-single .book-leaf { left: 0; width: 100%; }
+.book.is-single .book-leaf { transform-origin: left center; }
+.book.is-single .book-page::after, .book.is-single .book-leaf-face::after { display: none; }
+.book-bar { display: flex; align-items: baseline; justify-content: center; gap: 1.25rem; padding: 0.25rem 1rem max(20px, env(safe-area-inset-bottom)); }
+.book-counter { margin: 0; min-width: 9.5rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); position: relative; top: -1px; }
+.book-close, .book-nav { height: 40px; padding: 0 12px; border: 0; background: var(--bg); color: var(--text); font: 500 0.875rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+:is(.book-close, .book-nav):is(:hover, :focus-visible) { color: var(--accent); }
+:is(.book-close, .book-nav):focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.book-nav:disabled { opacity: 0.3; color: var(--text); cursor: default; }
+.book-dialog form { position: absolute; top: 16px; right: 16px; margin: 0; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .book, .book-cover img { transition: none; } .book-cover:hover img, .book-cover:focus-visible img { transform: none; } }
 </style>
 </head>
 <body>
@@ -121,6 +164,7 @@ footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size
   <p class="line">Decoding signals hidden in the noise.</p>
   <nav class="toc" aria-label="On this page">
     <a href="#statement">Statement</a>
+    <a href="#books">Previous works</a>
     <a href="#shapes">shapes with no shadows</a>
     <a href="#recent">Recent works</a>
     <a href="#sabiduria">Sabiduría Universal</a>
@@ -147,6 +191,21 @@ footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size
     news and gives each one a flat black shape and a Latin name. We create our own
     beliefs and make them feel real by repeating them. They move fortunes, but they
     cast no shadows.</p>
+  </div>
+</section>
+
+<section id="books">
+  <h2>Browse my previous works</h2>
+  <p class="meta">Two printed books · click a cover to open it and turn the pages</p>
+  <div class="books">
+    <figure>
+      <a class="book-cover" href="https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg" data-book-open="book-ms-catalog" aria-haspopup="dialog"><img src="https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg" width="846" height="1200" loading="lazy" alt="Open the book: Maryland Supreme 2010 / 2023. The cover shows the name in huge white letters over a black marker drawing of a smiling face on bright orange."></a>
+      <figcaption><b><i>Maryland Supreme 2010 / 2023</i></b>Catalogue of early work and collaborations, 2023. 90 pages.</figcaption>
+    </figure>
+    <figure>
+      <a class="book-cover" href="https://www.marylandsupreme.com/img/books/sabiduria-universal/001.jpg" data-book-open="book-sabiduria" aria-haspopup="dialog"><img src="https://www.marylandsupreme.com/img/books/sabiduria-universal/001.jpg" width="846" height="1200" loading="lazy" alt="Open the book: Sabiduría Universal / Universal Understandings. The cover shows the title in white over a painting of layered lines in cyan, pink, black and ochre."></a>
+      <figcaption><b><i>Sabiduría Universal / Universal Understandings</i></b>Exhibition booklet with Sebastián Andía, 2024. 30 works, foreword by Sofia Jacky-Rosell. 104 pages.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -315,7 +374,7 @@ footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size
     she plays the album live. With the architect Sebastián Andía, <i>Universal
     Understanding</i> asked where the universe is expanding to. That work grew into
     <i>Sabiduría Universal</i>.</p>
-    <p><a href="https://www.marylandsupreme.com/about/#early-years">Turn every page of the catalogue</a></p>
+    <p><a href="https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg" data-book-open="book-ms-catalog" aria-haspopup="dialog">Turn every page of the catalogue</a></p>
   </div>
   <div class="grid tall">
     <figure>
@@ -424,5 +483,42 @@ footer { padding-top: 40px; padding-bottom: 60px; color: var(--muted); font-size
   <p>Portfolio for postgraduate applications · January 2027</p>
 </footer>
 
+<dialog class="book-dialog" id="book-ms-catalog" aria-label="Maryland Supreme 2010 / 2023" data-ratio="0.7050" data-pages="[&quot;https://www.marylandsupreme.com/img/books/ms-catalog/001.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/002.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/003.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/004.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/005.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/006.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/007.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/008.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/009.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/010.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/011.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/012.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/013.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/014.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/015.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/016.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/017.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/018.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/019.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/020.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/021.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/022.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/023.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/024.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/025.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/026.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/027.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/028.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/029.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/030.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/031.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/032.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/033.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/034.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/035.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/036.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/037.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/038.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/039.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/040.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/041.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/042.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/043.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/044.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/045.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/046.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/047.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/048.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/049.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/050.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/051.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/052.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/053.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/054.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/055.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/056.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/057.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/058.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/059.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/060.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/061.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/062.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/063.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/064.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/065.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/066.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/067.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/068.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/069.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/070.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/071.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/072.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/073.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/074.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/075.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/076.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/077.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/078.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/079.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/080.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/081.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/082.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/083.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/084.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/085.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/086.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/087.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/088.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/089.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/ms-catalog/090.jpg&quot;]" tabindex="-1">
+  <div class="book-stage">
+    <div class="book">
+      <div class="book-page is-left"><img alt="" draggable="false"></div>
+      <div class="book-page is-right"><img alt="" draggable="false"></div>
+      <div class="book-leaf" aria-hidden="true">
+        <div class="book-leaf-face book-leaf-front"><img alt="" draggable="false"></div>
+        <div class="book-leaf-face book-leaf-back"><img alt="" draggable="false"></div>
+      </div>
+    </div>
+  </div>
+  <div class="book-bar">
+    <button type="button" class="book-nav" data-book-prev aria-label="Previous page">Prev</button>
+    <p class="book-counter" aria-live="polite"></p>
+    <button type="button" class="book-nav" data-book-next aria-label="Next page">Next</button>
+  </div>
+  <form method="dialog"><button class="book-close" aria-label="Close the book">Close</button></form>
+</dialog>
+<dialog class="book-dialog" id="book-sabiduria" aria-label="Sabiduría Universal / Universal Understandings" data-ratio="0.7050" data-pages="[&quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/001.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/002.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/003.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/004.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/005.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/006.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/007.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/008.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/009.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/010.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/011.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/012.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/013.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/014.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/015.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/016.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/017.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/018.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/019.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/020.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/021.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/022.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/023.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/024.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/025.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/026.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/027.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/028.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/029.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/030.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/031.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/032.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/033.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/034.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/035.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/036.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/037.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/038.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/039.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/040.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/041.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/042.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/043.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/044.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/045.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/046.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/047.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/048.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/049.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/050.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/051.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/052.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/053.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/054.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/055.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/056.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/057.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/058.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/059.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/060.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/061.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/062.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/063.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/064.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/065.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/066.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/067.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/068.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/069.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/070.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/071.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/072.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/073.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/074.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/075.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/076.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/077.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/078.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/079.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/080.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/081.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/082.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/083.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/084.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/085.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/086.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/087.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/088.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/089.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/090.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/091.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/092.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/093.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/094.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/095.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/096.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/097.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/098.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/099.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/100.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/101.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/102.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/103.jpg&quot;, &quot;https://www.marylandsupreme.com/img/books/sabiduria-universal/104.jpg&quot;]" tabindex="-1">
+  <div class="book-stage">
+    <div class="book">
+      <div class="book-page is-left"><img alt="" draggable="false"></div>
+      <div class="book-page is-right"><img alt="" draggable="false"></div>
+      <div class="book-leaf" aria-hidden="true">
+        <div class="book-leaf-face book-leaf-front"><img alt="" draggable="false"></div>
+        <div class="book-leaf-face book-leaf-back"><img alt="" draggable="false"></div>
+      </div>
+    </div>
+  </div>
+  <div class="book-bar">
+    <button type="button" class="book-nav" data-book-prev aria-label="Previous page">Prev</button>
+    <p class="book-counter" aria-live="polite"></p>
+    <button type="button" class="book-nav" data-book-next aria-label="Next page">Next</button>
+  </div>
+  <form method="dialog"><button class="book-close" aria-label="Close the book">Close</button></form>
+</dialog>
+<script src="book.js" defer></script>
 </body>
 </html>
