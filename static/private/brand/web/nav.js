@@ -17,6 +17,7 @@
     ['alignment.html', 'Alignment'],
     ['progress.html', 'Progress'],
     ['merch.html', 'Merch'],
+    ['merch-editor.html', 'Merch editor'],
     ['collection.html', 'Collection'],
     ['../symbols-calendar/', 'Calendar'],
     ['../symbols-with-no-shadows/', 'Dictionary']

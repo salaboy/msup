@@ -14,6 +14,7 @@ markdown file in `brand/`. Edit the file, push to `main`, and the page updates.
 | [Alignment](alignment.html) | Open conflicts between brand, collection and avatar, checks for new copy, pending website changes | `brand/ALIGNMENT.md`, `brand/WEBSITE.md` |
 | [Progress](progress.html) | ABL course checklist: gaps for the website, the collection and Daniel, with what's done | `brand/PROGRESS.md` |
 | [Merch](merch.html) | T-shirt, hoodie and sticker mock-ups with the `∑ ∞!` mark and the full logo, what other artists do, print notes | `brand/MERCH.md`, `scripts/build-merch-mockups.js` |
+| [Merch editor](merch-editor.html) | Design your own tee, hoodie or sticker: move and resize the logo, change colours, download a mock-up or a print file | `brand/merch-editor.html`, `brand/web/merch-editor.js` |
 | [Portfolio](../portfolio/) | Profile page for the MA Fine Art applications (Royal Academy Schools, City & Guilds, Central Saint Martins): statement, booklets, works, exhibitions and CV | `portfolio/index.html` |
 
 ## Collections

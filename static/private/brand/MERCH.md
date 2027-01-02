@@ -4,6 +4,12 @@ First ideas for wearing the brand. Every mock-up is drawn from the live logo
 (`static/logo.svg` in [salaboy/msup](https://github.com/salaboy/msup)): the
 `∑ ∞!` mark alone, or the full logo (mark + MARYLAND SUPREME!).
 
+**[Open the merch editor](merch-editor.html)** to make your own: pick the tee,
+hoodie or a sticker, change the garment and ink colours, drag, resize and
+rotate the mark, the logo, the glitch mark or text, then download a mock-up
+(PNG), a real-size print file (SVG) or a link to the design. Every mock-up
+below is there as a starting point. Click an image to open it full size.
+
 ![All mock-ups](merch/mockups/00-overview.jpg)
 
 ## Why merch, and why now
@@ -144,4 +150,9 @@ Chrome + macOS `sips`, no npm packages):
     node scripts/build-merch-mockups.js
 
 Edit a design there (placements, sizes, colours, captions) and re-run. If
-`logo.svg` changes on the site, re-run it to pick up the new logo.
+`logo.svg` changes on the site, re-run it to pick up the new logo (the editor
+reads it from `merch/art/logo-paper.svg`, which the script writes).
+
+The tee, hoodie and sticker drawings live in `web/merch-draw.js`, shared by
+the script and the [merch editor](merch-editor.html) (`merch-editor.html`,
+`web/merch-editor.js`), so a change to a garment shows up in both.

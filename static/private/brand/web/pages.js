@@ -92,7 +92,8 @@
       },
       image: function (href, title, text) {
         href = resolve(href);
-        return '<figure class="img"><img src="' + esc(href) + '" alt="' + esc(text) + '" data-src="' + esc(href) + '">' +
+        return '<figure class="img"><a href="' + esc(href) + '" target="_blank" title="Open full size">' +
+          '<img src="' + esc(href) + '" alt="' + esc(text) + '" data-src="' + esc(href) + '"></a>' +
           (title ? '<figcaption>' + esc(title) + '</figcaption>' : '') + '</figure>';
       }
     }
@@ -158,7 +159,7 @@
     // Missing images (e.g. the avatar photo before it's added) get a placeholder.
     [].forEach.call(document.querySelectorAll('#content img'), function (img) {
       img.addEventListener('error', function () {
-        img.parentNode.outerHTML = '<div class="ph"><span>Image not added yet:<br><code>brand/' +
+        img.closest('figure').outerHTML = '<div class="ph"><span>Image not added yet:<br><code>brand/' +
           esc(img.getAttribute('data-src')) + '</code></span></div>';
       });
     });

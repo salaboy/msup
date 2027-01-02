@@ -68,6 +68,10 @@ hr{border:0;border-top:1px solid var(--line);margin:2em 0}
 .src code{font-size:11.5px}
 figure.img{margin:1em 0}
 figure.img img{max-width:320px;width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+/* Pages of mock-ups (<body data-wide-img>) show images at the full column width. */
+body[data-wide-img] figure.img img{max-width:100%}
+figure.img a{display:block;width:fit-content;max-width:100%}
+figure.img a:hover img{border-color:var(--acc)}
 .ph{width:260px;height:300px;display:flex;align-items:center;justify-content:center;text-align:center;
   border:1px dashed var(--ink3);border-radius:10px;color:var(--ink3);font:12px/1.6 var(--mono);padding:16px;margin:1em 0}
 .err{border:1px solid var(--acc2);background:color-mix(in srgb,var(--acc2) 10%,var(--bg));border-radius:8px;padding:16px;font-size:14px;margin-top:30px}
